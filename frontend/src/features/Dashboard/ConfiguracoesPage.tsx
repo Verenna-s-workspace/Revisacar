@@ -7,20 +7,24 @@ import { FuncionariosCard } from './Configuracoes/FuncionariosCard';
 import { Input } from '../../components/inputs/input';
 import { DEFAULT_HORA_ABERTURA, DEFAULT_HORA_FECHAMENTO } from '../../utils/agenda';
 import { notificarHorarioAtualizado } from '../../utils/horario_funcionamento';
+import { useAuth } from '../../context/AuthContext';
 
+// Sem nada salvo neste navegador, os campos começam vazios (nome e CNPJ vêm da
+// conta logada) — antes vinham dados de exemplo que pareciam ser da oficina.
 const WORKSHOP_DEFAULTS = {
-  nome: 'RevisaCar Premium',
-  cnpj: '12.345.678/0001-95',
-  telefone: '(11) 98765-4321',
-  email: 'contato@revisacarpremium.com.br',
-  endereco: 'Av. Paulista, 1000 - Bela Vista, São Paulo - SP',
-  valorHora: 120,
+  nome: '',
+  cnpj: '',
+  telefone: '',
+  email: '',
+  endereco: '',
+  valorHora: 0,
   horaAbertura: DEFAULT_HORA_ABERTURA,
   horaFechamento: DEFAULT_HORA_FECHAMENTO,
 };
 
 export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
   const { theme, toggleTheme } = useTheme();
+  const { user } = useAuth();
   
   // Connection state
   const [online, setOnline] = useState(navigator.onLine);
@@ -33,15 +37,18 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
   // pra preencher campos novos (como o horário de funcionamento) que não
   // existiam ainda em configurações salvas antes dessa funcionalidade.
   const [workshop, setWorkshop] = useState(() => {
+    // Só a conta do dono é a oficina; no login de funcionário `nome` é o da pessoa.
+    const dono = user && user.tipo !== 'funcionario';
+    const padrao = { ...WORKSHOP_DEFAULTS, nome: dono ? user.nome : '', cnpj: dono ? user.doc ?? '' : '' };
     const saved = localStorage.getItem('oficina_config');
     if (saved) {
       try {
-        return { ...WORKSHOP_DEFAULTS, ...JSON.parse(saved) };
+        return { ...padrao, ...JSON.parse(saved) };
       } catch {
-        return WORKSHOP_DEFAULTS;
+        return padrao;
       }
     }
-    return WORKSHOP_DEFAULTS;
+    return padrao;
   });
 
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -187,7 +194,7 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
                   error={horarioTentouSalvar && horarioInvalido ? 'Deve ser depois do horário de abertura.' : undefined}
                 />
               </div>
-              <span style={{ fontSize: '0.7rem', color: tokens.color.muted }}>
+              <span style={{ fontSize: '0.75rem', color: tokens.color.muted }}>
                 Define automaticamente os horários disponíveis na tela de Agendamentos.
               </span>
             </div>
@@ -232,7 +239,7 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Theme card */}
           <Card style={{ padding: 20 }}>
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 12 }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 12 }}>
               Aparência do Sistema
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -284,7 +291,7 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
           {/* Network & PWA Card */}
           <Card style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div>
-              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 10 }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 10 }}>
                 Status de Conectividade
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -308,7 +315,7 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
 
             {installable && (
               <div style={{ borderTop: `1px solid ${tokens.color.border}`, paddingTop: 14 }}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8 }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: tokens.color.muted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8 }}>
                   Aplicativo Instalável
                 </div>
                 <button
