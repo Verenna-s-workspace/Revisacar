@@ -184,7 +184,8 @@
 .osf-slot__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .osf-slot__rotulo { font-size: 0.875rem; font-weight: 600; text-align: center; }
 .osf-slot__dica { font-size: 0.75rem; color: var(--color-muted); text-align: center; line-height: 1.3; }
-.osf-slot__acoes { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.osf-slot__acoes { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.osf-link:disabled { opacity: 0.5; cursor: not-allowed; }
 .osf-slot__erro { font-size: 0.75rem; color: var(--color-crit); text-align: center; }
 
 /* ── Assinatura ──────────────────────────────────────────────────────────── */
