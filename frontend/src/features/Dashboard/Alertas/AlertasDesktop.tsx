@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../Primitives';
 import { ProdutoModal } from '../Estoque/ProdutoModal';
-import { TransacaoModal } from '../Financeiro/TransacaoModal';
+import { ModalPagamentoOS } from '../../Pagamento/ModalPagamentoOS';
 import { api } from '../../../utils/api';
 import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
 import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
@@ -11,7 +11,6 @@ import { OPCOES_ADIAR, formatarAte, maisGrave } from '../../../utils/alertas';
 import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
 import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
 import type { OrdemRow } from '../../../types/dashboard';
-import type { Categorias, Transacao } from '../Financeiro/types';
 import { ALVO } from '../../../utils/destaque';
 import { RegistrarCompraModal } from './RegistrarCompraModal';
 import './alertas.css';
@@ -193,12 +192,11 @@ export function AlertasDesktop({
   // Dados auxiliares para abrir modais específicos e redirecionar WhatsApp sem bloquear popup
   const [ordensMapa, setOrdensMapa] = useState<Map<string, OrdemRow>>(new Map());
   const [estoqueMapa, setEstoqueMapa] = useState<Map<string, EstoqueItem>>(new Map());
-  const [categoriasFin, setCategoriasFin] = useState<Categorias | null>(null);
 
   // Estado dos modais específicos
   const [modalAjustarMinimo, setModalAjustarMinimo] = useState<EstoqueItem | null>(null);
   const [modalCompra, setModalCompra] = useState<EstoqueItem | null>(null);
-  const [modalPagamento, setModalPagamento] = useState<{ transacao?: Transacao; ordemId: string } | null>(null);
+  const [modalPagamento, setModalPagamento] = useState<{ ordemId: string } | null>(null);
   const [salvandoModal, setSalvandoModal] = useState(false);
   const [erroModal, setErroModal] = useState<string | null>(null);
   const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
@@ -334,27 +332,11 @@ export function AlertasDesktop({
     }
   };
 
-  const abrirRegistrarPagamento = async (alerta: AlertaItem) => {
-    const ordemId = idObjetoDoAlerta(alerta.id);
+  // O pagamento é lançado no bloco de Pagamento da OS (mesmo das fases Execução e Fechamento).
+  const abrirRegistrarPagamento = (alerta: AlertaItem) => {
     setErroModal(null);
     setAvisoLocal(null);
-    try {
-      const [cats, pendentes] = await Promise.all([
-        categoriasFin ? Promise.resolve(categoriasFin) : (api.categoriasFinanceiro() as Promise<Categorias>),
-        api.listarTransacoes({ status: 'pendente', tipo: 'entrada', semPeriodo: true }) as Promise<Transacao[]>,
-      ]);
-      setCategoriasFin(cats);
-      const transacao = Array.isArray(pendentes)
-        ? pendentes.find(t => t.ordem_servico_id === ordemId)
-        : undefined;
-      if (transacao) {
-        setModalPagamento({ transacao: { ...transacao, status: 'pago' }, ordemId });
-      } else {
-        setModalPagamento({ ordemId });
-      }
-    } catch (e) {
-      setAvisoLocal(mensagemDoErro(e, 'Não foi possível carregar os dados financeiros dessa OS.'));
-    }
+    setModalPagamento({ ordemId: idObjetoDoAlerta(alerta.id) });
   };
 
   const abrirWhatsApp = (alerta: AlertaItem) => {
@@ -395,17 +377,6 @@ export function AlertasDesktop({
     } finally {
       setSalvandoModal(false);
     }
-  };
-
-  const handleSalvarPagamento = async (payload: Record<string, unknown>) => {
-    if (!modalPagamento) return;
-    if (modalPagamento.transacao) {
-      await api.atualizarTransacao(modalPagamento.transacao.id, payload);
-    } else {
-      await api.criarTransacao({ ...payload, ordem_servico_id: modalPagamento.ordemId });
-    }
-    setModalPagamento(null);
-    onRecarregar();
   };
 
   // ── Render de ações por linha ───────────────────────────────────────────────
@@ -459,7 +430,7 @@ export function AlertasDesktop({
           <button type="button" className="al-btn al-btn--ghost" onClick={() => void handleAdiar(alerta.id, 3)}>
             Adiar 3 dias
           </button>
-          <button type="button" className="al-btn al-btn--secondary" onClick={() => void abrirRegistrarPagamento(alerta)}>
+          <button type="button" className="al-btn al-btn--secondary" onClick={() => abrirRegistrarPagamento(alerta)}>
             Registrar pagamento
           </button>
           {menuAdiarDispensar}
@@ -732,13 +703,8 @@ export function AlertasDesktop({
         />
       )}
 
-      {modalPagamento && categoriasFin && (
-        <TransacaoModal
-          categorias={categoriasFin}
-          transacao={modalPagamento.transacao}
-          onFechar={() => setModalPagamento(null)}
-          onSalvar={handleSalvarPagamento}
-        />
+      {modalPagamento && (
+        <ModalPagamentoOS ordemId={modalPagamento.ordemId} onFechar={() => setModalPagamento(null)} onMudou={onRecarregar} />
       )}
     </div>
   );

@@ -161,7 +161,7 @@ def pg_dsn():
                  "0003_integracao_cliente_oficina.sql", "0004_auth_persistence.sql", "0005_config_oficina.sql",
                  "0006_codigo_acesso_equipe.sql", "0007_fotos_veiculos.sql", "0008_reserva_caixa.sql",
                  "0009_taxa_maquininha.sql", "0010_excluir_conta.sql",
-                 "0011_veiculo_placa_unica_oficina.sql"):
+                 "0011_veiculo_placa_unica_oficina.sql", "0012_os_pagamento_entrega.sql"):
         sql = (BACKEND_DIR / "sql" / "migrations" / nome).read_text(encoding="utf-8")
         cur.execute(sql)
         cur.execute(sql)  # idempotência
@@ -185,7 +185,7 @@ def db(pg_dsn):
     cur.execute(
         "truncate public.estoque_movimentos, public.estoque_kit_itens, "
         "public.estoque_kits, public.estoque_itens, public.servicos, "
-        "public.ordens, public.financeiro_transacoes, public.financeiro_reservas, public.orcamentos, public.orcamento_itens, public.alertas_dispensados, "
+        "public.ordens, public.os_recebimentos, public.financeiro_transacoes, public.financeiro_reservas, public.orcamentos, public.orcamento_itens, public.alertas_dispensados, "
         "public.appointments, public.customer_vehicles, public.oficina_convites, public.oficina_clientes, "
         "public.customers, public.notifications, public.funcionarios cascade"
     )

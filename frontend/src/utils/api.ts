@@ -559,6 +559,25 @@ export const api = {
   concluirOrdem: (ordemId: string, payload: { observacao?: string; ignorarFaltas?: boolean }) =>
     authFetch(`${API_BASE}/ordens/${ordemId}/concluir`, { method: 'POST', body: JSON.stringify(payload) }),
 
+  // ── Pagamento e entrega (contrato novo; o backend vem em outra sessão) ───────
+  // Ver: financeiro.ver · lançar/desfazer: financeiro.editar · entrega: ordens.editar.
+  obterPagamento: (ordemId: string) => authFetch(`${API_BASE}/ordens/${ordemId}/pagamento`),
+
+  /** Prévia do que o recebimento faz (líquido, saldo e reserva de caixa). A reserva é calculada só no servidor. */
+  previaPagamento: (ordemId: string, valor: number, taxa: number) =>
+    authFetch(`${API_BASE}/ordens/${ordemId}/pagamento/previa?valor=${encodeURIComponent(String(valor))}&taxa=${encodeURIComponent(String(taxa))}`),
+
+  /** `chave` é gerada por tentativa e repetida no reenvio (o servidor não duplica o recebimento). */
+  registrarPagamento: (ordemId: string, payload: { valor: number; taxa: number; formaPagamento: string; data: string; chave: string }) =>
+    authFetch(`${API_BASE}/ordens/${ordemId}/pagamento`, { method: 'POST', body: JSON.stringify(payload) }),
+
+  desfazerPagamento: (ordemId: string, recebimentoId: string) =>
+    authFetch(`${API_BASE}/ordens/${ordemId}/pagamento/${recebimentoId}`, { method: 'DELETE' }),
+
+  /** Só com a OS finalizada. 409 `saldo_em_aberto` pede confirmação (reenviar com confirmarSaldoAberto: true). */
+  registrarEntrega: (ordemId: string, payload: { data: string; hora: string; kmSaida: string; confirmarSaldoAberto: boolean }) =>
+    authFetch(`${API_BASE}/ordens/${ordemId}/entrega`, { method: 'POST', body: JSON.stringify(payload) }),
+
   /** PDF da versão (só preço cobrado). */
   // Link público do orçamento (Fase 6). Ver: ordens.ver; gerar/renovar/revogar: ordens.editar.
   obterLinkOrcamento: (id: string) => authFetch(`${API_BASE}/orcamentos/${id}/link`),

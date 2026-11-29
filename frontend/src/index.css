@@ -46,21 +46,21 @@
   --color-ferrari-mid: rgba(204,20,0,0.06);
 
   /* Colors — Backgrounds */
-  --color-bg: #F7F6F3;
+  --color-bg: #FFFFFF;
   --color-bg-alt: #FAFAF8;
   --color-surface: #FFFFFF;
-  --color-surface-high: #F3F1EC;
+  --color-surface-high: #EEF0F3;
   --color-card: #FFFFFF;
 
   /* Colors — Borders */
-  --color-border: #E5E2DA;
+  --color-border: #E2E5EA;
   --color-border-md: #D6D2C8;
-  --color-border-high: #C4C0B5;
+  --color-border-high: #C9CED6;
 
   /* Colors — Text */
-  --color-text: #1A1A1A;
+  --color-text: #1A1D22;
   --color-text-high: #0D0D0D;
-  --color-text-second: #3D3B37;
+  --color-text-second: #4F5661;
   --color-muted: #6B6760;
   --color-subtle: #736E65;   /* era #9A958C (2,8:1); agora 5:1 sobre branco */
   --color-ghost: #8A857C;    /* era #C8C4BB (1,7:1); só ícones/desabilitado. Texto usa --color-subtle */

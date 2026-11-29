@@ -33,6 +33,7 @@ Fluxo: analisar → planejar → backend → banco → APIs → frontend → int
 | Relatórios | 🟡 Backend + SQL + testes + hook prontos (tsc + build ok). Falta: rodar `ordens_oficina.sql`, relogar, validar no navegador |
 | Travas do frontend (Fase 0) | 🟡 Configs prontas (ESLint, Prettier, alias `@/`, passo no CI), todas as regras como aviso. Falta: instalar as dependências (`npm install -D …`), rodar `npm run lint`, `tsc` e `build`, e commitar o `package-lock.json` |
 | Busca global (⌘K / Ctrl+K) | 🟡 Backend + front + testes prontos (1092 testes; tsc + build ok; paleta exercitada no navegador com API simulada, 44 verificações em Windows/Linux e Mac). Sem migração. Falta: validar contra o Supabase real e conferir à mão a abertura do registro em cada tela |
+| OS — pagamento, entrega e redesign do Orçamento ao Fechamento | 🟡 SQL + API + front + testes prontos (1183 testes; flake8 nos arquivos Python tocados, tsc + build ok; navegador com o backend real sobre Postgres de teste). Falta: rodar `0012_os_pagamento_entrega.sql` e validar contra o Supabase real |
 
 ## Estoque — backend (2026-10-04)
 **Arquivos:** `backend/sql/estoque.sql`, `backend/orders/estoque_views.py`, seção "Estoque" em `serializers.py`, rotas em `urls.py`, `backend/tests/*`, `requirements-dev.txt`.
@@ -739,6 +740,80 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **NÃO validado:** nada contra o backend real; telas com dados preenchidos; demais modais no navegador; desktop no navegador; Estoque e Veículos no navegador.
 
+## Checklist de ENTRADA redesenhado por fases (2026-11-24, branch feat/checklist-entrada-redesign, parte de main)
+
+**Pedido:** redesenhar só a fase de Entrada da OS (protótipo "Entrada da OS" + CSS do Figma + print do Diagnóstico), com a base (stepper de fases, sub-etapas, cabeçalho, painel de resumo, gaveta) reutilizável pelas próximas fases. Sem mudar regra de negócio.
+
+**Problema:** dois menus competiam (stepper de processo + abas Resumo/Orçamento/Financeiro/Fotos/Histórico) e a tela parecia um visualizador da OS. "Previsão de entrega" não existia no payload.
+
+**Decisões**
+- Estrutura: stepper de 6 fases → 4 sub-etapas da Entrada (Cliente e veículo · Relato e avarias · Fotos · Responsável e assinatura; `os.step` 1–4) → card da etapa (com Voltar/Continuar) + painel fixo "Resumo da entrada". No celular o painel vai abaixo. Histórico virou gaveta (relógio); não há aba de Financeiro.
+- Cabeçalho monta ao identificar o veículo (placa Mercosul pelo `Placa` existente, `StatusOSBadge` com o rótulo atual "Em andamento", linha "OS #… · cliente · entrada · km"); antes: "Nova OS" + placa tracejada. Breadcrumb "Operação / Ordens / Nova OS → OS #n" (`DesktopTopBar` ganhou prop opcional `trilha`).
+- Regras mantidas: Relato e Avarias opcionais; responsável (técnico) obrigatório para sair de rascunho, sugerido pelo usuário logado; Etapa 1 pede nome+telefone do cliente, modelo e placa do veículo e nº/data/hora da OS (automáticos, editáveis, exigidos pelo servidor); "Concluir entrada" libera com Etapa 1 + 5 fotos resolvidas + responsável. A assinatura NÃO bloqueia.
+- **Assinatura = do TÉCNICO, só para o PDF.** `AssinaturaPad` na sub-etapa 4; a imagem fica em `os.assinaturaTecnico` (memória da sessão), NÃO vai no payload nem é gravada no servidor (como era antes, quando era o canvas `sigRef` do hook). Sem assinatura, o PDF sai com a linha em branco e a tela avisa. A assinatura do cliente não existe na Entrada: será coletada no Fechamento (retirada) e na Aprovação (aceite do orçamento), em prompts futuros.
+- **Reversão (correção desta entrega):** a primeira versão guardava `assinaturas.entrada` (status assinada/adiada/pendente, termo do cliente, "assinar depois", pendência no resumo). Foi removida por inteiro: `backend/orders/assinaturas_os.py`, o campo e os serializers de assinatura, o carimbo em `views.py` (que voltou idêntico à `main`) e os testes correspondentes. Ficou só `previsao_entrega`/`previsao_hora`.
+- PDF da entrada: botão "Gerar PDF da entrada" na sub-etapa 4, no menu "…" do cabeçalho e no `Topbar` do celular (`onExportPDF` voltou a ser obrigatório, como na `main`); usa o `utils/exportPDF` de sempre. "Gerar laudo PDF" (OS concluída) continua fora da Entrada.
+- Campos restaurados (nada recriado no PDF; o `exportPDF` já imprime todos): sub-etapa 1 → bloco recolhido "Dados da OS" (nº, data e hora de entrada), tipo de combustível e chassi (opcionais) além do nível; sub-etapa 4 → Registro/CREA (opcional) e bloco recolhido "Dados de saída" (km, data, hora de saída e parecer geral), com `TODO(Fechamento)` no código: pertencem ao Fechamento e devem ser movidos para lá. Não são pré-preenchidos (a tela antiga mostrava data/hora de agora sem gravar).
+- Rascunho é criado ao identificar o veículo (antes: ao sair da Identificação). Salvamento automático usa `saveOrder({ manter: true })` (não promove nem rebaixa o status); só "Concluir entrada" (`saveOrder()`) promove rascunho → em_orcamento, e o servidor continua exigindo as 5 fotos.
+- Previsão de entrega (sem migração): `os_header.previsao_entrega` (AAAA-MM-DD) e `previsao_hora` (HH:MM), opcionais; não pode ser anterior à data de entrada; hora exige data. Declarados no `OSHeaderSerializer` (o payload gravado é `serializer.data`: campo não declarado é descartado).
+- Fotos: slots com legenda em todos ("Painel (km)", Frente, Traseira, "Lateral dir.", "Lateral esq."), contador real "x de 5", estados vazio/registrada/"Sem foto", "Não consigo tirar" e "Refazer"; lógica toda em `useFotosObrigatorias`/`CameraCapture`/`PularFotoSheet`. Avançar para a sub-etapa 4 sem as 5 resolvidas volta para Fotos e realça o que falta.
+- Histórico da OS monta eventos só do que já está registrado (criação e fotos); não há log de eventos no servidor.
+
+**Arquivos**
+- Backend: `orders/serializers.py` (só a previsão), `tests/test_ordens_previsao.py` (novo).
+- Front, compartilhado: `components/os/*` (StepperFases, SubEtapas, CabecalhoOS, PainelResumo, GavetaOS, RodapeEtapa, LayoutFaseOS, Recolhivel, IconeEtapa, os-fase.css), `utils/os_fases.ts`.
+- Front, Entrada: `pages/InitialChecklist.tsx` (reescrita), `features/Checklist/Entrada/*`, `utils/{entrada_os,historico_os,usar_cadastro}.ts`, `hooks/useOrdemServico.ts` (previsão, `assinaturaTecnico`, `saveError`, `saveOrder({manter})`), `types/index.ts`, `utils/campos_checklist.ts`, `components/DesktopTopBar.tsx`, `styles/desktop-topbar.css`, `App.tsx` (voltar do Diagnóstico cai na sub-etapa 4).
+
+**Validado:** regras de `utils/entrada_os.ts` executadas (relato opcional, assinatura não bloqueia, responsável obrigatório, fotos, cabeçalho da OS, etapas bloqueadas, contador); `py_compile` de serializers/views/testes; `views.py` idêntico ao da `main`; `tsc` sem erro de sintaxe nos arquivos tocados (os demais erros vêm de `@types/react` ausente, não de tipo real).
+
+**Validado após mesclar com a `main` (fb1a2b0, 2026-11-26):** `tsc --noEmit` limpo, `npm run build` ok e `pytest` (167 passaram, 935 pulados). Os 6 `onClick={saveOrder}` dos Steps antigos viraram `onClick={() => saveOrder()}` por causa da nova assinatura `saveOrder(opts?)`. A top-bar manteve a busca global (⌘K) junto com a `trilha`.
+**NÃO validado:** ESLint e `flake8`; contra o Supabase real; no navegador a 390px e em aparelho (câmera, toque da assinatura); fluxo "Fazer OS"/"Iniciar Atendimento" ponta a ponta; abrir o PDF gerado; reabrir OS antiga na tela nova.
+
+**Pendências:** `Step1/Step2/Step3` antigos da Entrada (`features/Checklist/Steps/Initial/*`, `configs/initial.tsx`, `StepTabs`) ficaram sem uso — candidatos a limpeza após validar a tela nova; o PDF da entrada tem só a caixa de assinatura do técnico (não há linha em branco para o cliente assinar à mão — não foi criada) e não imprime a previsão de entrega; mover "Dados de saída" para o Fechamento; sem log de eventos no servidor para o Histórico.
+
+## 2026-11-27 — Redesign da fase Diagnóstico (Serviços · Diagnóstico · Peças · Texto)
+
+**O que mudou:** a tela passou para a estrutura da Entrada (`components/os`): cabeçalho, stepper de fases, sub-etapas, painel lateral e gaveta de histórico. Regras e dados continuam no hook `useOrdemServico`; a apresentação é nova.
+- Menu lateral de sistemas (coluna ≥1180px; tira rolável abaixo disso) com contagem por sistema; "+ Adicionar sistema" abre a gaveta "Sistemas da OS" (selecionar/desmarcar um ou todos; "Inspeção Personalizada" continua sendo o grupo de itens digitados).
+- Item de inspeção: 4 status (ícone + texto), Trocar, observação; Crítico abre a observação e destaca a linha; atalhos 1–4 e ↑/↓ no desktop; "Marcar N restantes como OK".
+- Painel "Resumo da inspeção" (OK/Atenção/Crítico/Pendentes, aviso de críticos sem observação, lista "Para trocar") e ação principal por sub-etapa.
+- Tabela de Peças no padrão das tabelas do Estoque (cartões no celular); etapa Texto com prévia somente leitura.
+- Botão "Gerar PDF" removido desta página (`Topbar.onExportPDF` ficou opcional).
+- CSS sem larguras/posições fixas do Figma: flex/grid e container query do card (`.osd-card`).
+
+**Arquivos**
+- Novos: `features/Checklist/Diagnostico/*` (EtapaServicos, EtapaDiagnostico, EtapaPecas, EtapaTexto, ItemInspecao, MenuSistemas, SeletorSistemas, TabelaPecas, PainelInspecao, icones, diagnostico.css), `utils/diagnostico_os.ts`, `utils/cabecalho_os.ts`.
+- Alterados: `pages/InspectionChecklist.tsx` (reescrita), `pages/InitialChecklist.tsx` (usa `montarCabecalhoOS`), `components/os/{LayoutFaseOS,RodapeEtapa}.tsx` + `os-fase.css` (slot `menu`, slot `extra`), `components/Topbar.tsx`.
+- Removidos (sem uso): `features/Checklist/Steps/inspection/*`, `configs/inspection.tsx`.
+
+**Validado:** imports relativos resolvem e não há erro de sintaxe (`tsc` sem `@types/react` neste ambiente; os erros restantes são os mesmos dos arquivos antigos); layout conferido em HTML estático com os CSS reais a 360/390/1050/1280/1440px, sem estouro horizontal.
+**NÃO validado:** `npm run build`, ESLint, comportamento real no app (atalhos, gaveta, autosave ao trocar de sub-etapa, "Limpar OS"), contra o Supabase, aparelho real.
+**Mudanças de comportamento a conferir:** trocar de sub-etapa agora salva com `saveOrder({manter:true})` (como a Entrada); "Limpar OS" pede confirmação em modal e volta à visão geral; Voltar na sub-etapa 1 vai à Entrada.
+**Pendências:** foto por item (câmera do Figma) — exige armazenamento novo; vários sistemas personalizados com nome próprio — exige campo novo no payload.
+
+## 2026-11-29 — Pagamento na OS, entrega do veículo e redesign do Orçamento ao Fechamento
+
+**O que mudou**
+- Frontend (feito em outra sessão, recebido em zip): telas de Orçamento, Aprovação, Execução e Fechamento na estrutura `components/os`; pagamento dentro da OS (sinal na Execução, etapa Pagamento do Fechamento e Alertas); etapa Entrega. "Dados de saída" saiu da Entrada.
+- Migration `0012_os_pagamento_entrega.sql`: tabela `os_recebimentos`, `financeiro_transacoes.recebimento_id`, colunas `ordens.entrega_*` e funções de ratear, registrar, desfazer e entregar. O índice de "um lançamento de orçamento por categoria" passa a valer só para o pendente.
+- Rotas: `GET/POST /ordens/<id>/pagamento`, `GET .../pagamento/previa`, `DELETE .../pagamento/<recebimento>`, `POST /ordens/<id>/entrega`. `GET .../fechamento` ganhou `entrega` e `quitado` (sim/não, sem valores).
+- Pagamento parcial e dividido: a parte paga vira linha própria; o total do Financeiro não muda. Reenvio com a mesma `chave` não duplica.
+- **Correção:** revisão de orçamento depois de pago não cobrava a diferença. Agora pendente = novo total − recebido.
+- Tela Financeiro: parte paga por recebimento da OS não muda valor, situação, taxa, categoria ou forma, nem é excluída (409); cobrança do orçamento não troca de categoria; edição simultânea a um pagamento dá 409 em vez de sobrescrever.
+- PDFs e o modal da lista de OS usam a entrega registrada; OS antiga continua com `payload.tecnico`.
+- Sem a 0012, só pagamento e entrega respondem 503.
+
+**Atenção:** rodar `orcamentos.sql` de novo depois da 0012 recria as funções antigas; rode a 0012 em seguida.
+
+**Em aberto**
+- Lançamento manual ligado à OS (tela Financeiro) não entra no pagamento da OS; os Alertas "sem pagamento" ainda somam esses lançamentos.
+- Recebido acima do orçamento (revisão para baixo): há aviso, mas não há campo de crédito/devolução.
+- Atendente não recebe pagamento (sem `financeiro.*`); criar permissão "só receber" é decisão de produto.
+- Entrega registrada não pode ser corrigida nem desfeita pela tela.
+- Fora do escopo: garantia, mecânico e início da execução, assinatura final do cliente.
+
+**Validado:** `pytest` completo em Postgres de teste (1183); `flake8` nos arquivos Python tocados; `tsc --noEmit` e `npm run build`; revisão independente do SQL (4 achados em edições pela tela Financeiro, corrigidos com testes); no navegador (1366px) com o backend real: sinal parcial com taxa, prévia da reserva, concluir serviço, entrega com saldo e confirmação, quitar, desfazer, receber de novo e Fechamento como mecânico, sem valores.
+**NÃO validado:** Supabase real; celular nas telas de Orçamento a Fechamento; modal de pagamento dos Alertas no navegador; PDF aberto no navegador; teclado e leitor de tela. No primeiro teste no navegador, um registro de pagamento respondeu 500 uma vez; o log não ficou guardado e não reproduziu (13 execuções no navegador e 150 repetições pela API). O backend registra o código do erro no log ("Pagamento: erro do banco").
 ## Foco da busca global e gasto total do cliente (2026-11-28, branch fix/busca-foco-e-gasto-clientes, parte de main)
 
 **Pedido:** tirar a borda vermelha do campo da busca global (só o cursor) e preencher "Gasto total" na tela de Clientes somando as OS de cada cliente.

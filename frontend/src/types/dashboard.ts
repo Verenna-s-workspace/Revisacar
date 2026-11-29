@@ -4,6 +4,9 @@ export type NavPage =
   | 'relatorios' | 'configuracoes' | 'atendimento' | 'alertas' | 'dicas' | 'mais';
 
 export interface OrdemRow {
+  /** Entrega registrada (migration 0012). OS antigas guardam a saída em payload.tecnico. */
+  entrega_data?: string | null;
+  entrega_km?: string | null;
   id: string;
   os_num: string;
   cliente: string;
