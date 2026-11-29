@@ -738,3 +738,17 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `tsc --noEmit` e `npm run build`; Agenda, Financeiro e Relatórios a 390px (API simulada, listas vazias/erro 503) idênticos pixel a pixel à versão anterior ao merge; filtros e novo agendamento da Agenda e o modal de período abrem sem erro.
 
 **NÃO validado:** nada contra o backend real; telas com dados preenchidos; demais modais no navegador; desktop no navegador; Estoque e Veículos no navegador.
+
+## Foco da busca global e gasto total do cliente (2026-11-28, branch fix/busca-foco-e-gasto-clientes, parte de main)
+
+**Pedido:** tirar a borda vermelha do campo da busca global (só o cursor) e preencher "Gasto total" na tela de Clientes somando as OS de cada cliente.
+
+**Problemas:** o `input:focus-visible` do `index.css` vencia o `outline: 0` da paleta; a coluna era um "—" fixo (desktop e mobile); o perfil usava OS finalizadas × R$ 480; OS e cliente eram cruzados só pelo nome (homônimos recebiam as mesmas OS).
+
+**Decisões:** `calcularGastoTotal` (`utils/clientes_utils.ts`) soma o `valor_total` do `GET /ordens` (total do orçamento) nas OS `aprovada`, `em_execucao`, `aguardando` e `finalizada`; orçamento só enviado ou recusado não é gasto. É valor orçado/aprovado, não pagamento recebido. OS casa por `customer_id`; sem vínculo, por nome só quando não há homônimo. Valor segue a tela Ordens: exige `financeiro.ver` e respeita o modo privacidade. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`; Chromium com API simulada a 1440px e 390px (soma com centavos, recusada/pendente fora, homônimos sem contar em dobro; foco da busca com `outline: none` e sem borda).
+
+**NÃO validado:** contra o Supabase real; perfil do cliente (modal) no navegador; usuário sem `financeiro.ver` no navegador.
+
+**Pendências:** `GET /ordens` não pagina (o Supabase corta em 1000 linhas), então acima disso o total fica incompleto; a tela mobile de Clientes não tem o botão de mostrar valores.
