@@ -131,6 +131,25 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
     }
   }, [enviarBlob]);
 
+  /** Foto escolhida pelo gerenciador de arquivos: comprime e envia, igual à da câmera. */
+  const escolherArquivo = useCallback(async (slot: SlotFoto, arquivo: File): Promise<boolean> => {
+    if (!arquivo.type.startsWith('image/')) {
+      marcar(setErros, slot, 'Escolha um arquivo de imagem (JPG, PNG ou similar).');
+      return false;
+    }
+    marcar(setOcupados, slot, true);
+    marcar(setErros, slot, undefined);
+    try {
+      const { blob, dataUrl } = await comprimirImagem(arquivo);
+      return await enviarBlob(slot, blob, dataUrl);
+    } catch (e) {
+      marcar(setErros, slot, mensagemDoErro(e, 'Não foi possível preparar a foto. Ela pode estar corrompida ou em formato não aceito: escolha outra ou tire a foto.'));
+      return false;
+    } finally {
+      marcar(setOcupados, slot, undefined);
+    }
+  }, [enviarBlob]);
+
   const reenviar = useCallback(async (slot: SlotFoto): Promise<boolean> => {
     const falha = falhasRef.current[slot];
     if (!falha) return false;
@@ -176,7 +195,7 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
   return {
     resumo, fonte, erroGeral, miniaturas, ocupados, erros, falhas,
     exigida, somenteLeitura, liberado, fotosParaPdf,
-    carregar, tirarFoto, reenviar, pular,
+    carregar, tirarFoto, escolherArquivo, reenviar, pular,
   };
 }
 

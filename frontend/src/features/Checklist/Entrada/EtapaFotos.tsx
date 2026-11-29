@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
 import { Button } from '../../../components/system';
@@ -27,9 +27,12 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
   const [cameraSlot, setCameraSlot] = useState<SlotFoto | null>(null);
   const [cameraExtra, setCameraExtra] = useState(false);
   const [pularSlot, setPularSlot] = useState<SlotFoto | null>(null);
+  const arquivoRef = useRef<HTMLInputElement>(null);
+  const arquivoSlot = useRef<SlotFoto | null>(null);
+
+  const abrirArquivos = (slot: SlotFoto) => { arquivoSlot.current = slot; arquivoRef.current?.click(); };
 
   const modoAntigo = fonte === 'indisponivel';
-  const carregando = !modoAntigo && fonte !== 'ok' && fonte !== 'erro';
   const travado = !orderId || fonte === 'carregando' || fonte === 'erro' || somenteLeitura;
   const pct = resumo.total ? Math.round((resumo.resolvidas / resumo.total) * 100) : 0;
   const itemPular = pularSlot ? resumo.itens.find((i) => i.slot === pularSlot) : undefined;
@@ -52,11 +55,6 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
           <div style={{ marginTop: 10 }}><Button variant="primary" onClick={() => void fotosObrig.carregar()} style={{ minHeight: 44 }}>Tentar de novo</Button></div>
         </div>
       )}
-      {modoAntigo && (
-        <div className="osf-aviso" data-tom="warn" role="status">
-          As fotos obrigatórias ainda não estão ativas neste ambiente (falta rodar a migração de fotos no Supabase). Você pode seguir; as 5 fotos não serão exigidas por enquanto.
-        </div>
-      )}
       {!modoAntigo && !orderId && <div className="osf-aviso" role="status">Preparando a OS para receber as fotos…</div>}
       {!modoAntigo && exigida === false && (
         <div className="osf-aviso" role="status">
@@ -70,7 +68,6 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
             const miniatura = fotosObrig.miniaturas[item.slot] ?? fotosObrig.falhas[item.slot]?.dataUrl;
             const ocupado = !!fotosObrig.ocupados[item.slot];
             const rotulo = ROTULO_TELA[item.slot] ?? item.rotulo;
-            const cfg = SLOTS_FOTO.find((s) => s.id === item.slot);
             const falta = destacarFaltas && item.situacao === 'pendente';
             const quando = formatarQuando(item.em);
             const erro = pularSlot === item.slot ? undefined : fotosObrig.erros[item.slot];
@@ -98,12 +95,12 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
                   )}
                 </button>
                 <div className="osf-slot__rotulo">{rotulo}</div>
-                {cfg?.dica && <div className="osf-slot__dica">{cfg.dica}</div>}
                 {item.situacao !== 'pendente' && quando && <div className="osf-slot__dica">{item.porNome ? `${item.porNome} · ` : ''}{quando}</div>}
                 {erro && <div className="osf-slot__erro" role="alert">{erro}</div>}
                 {fotosObrig.falhas[item.slot] && <button type="button" className="osf-link" style={{ minHeight: 44 }} onClick={() => void fotosObrig.reenviar(item.slot)}>Tentar de novo</button>}
                 {!travado && (
                   <div className="osf-slot__acoes">
+                    <button type="button" className="osf-link" disabled={ocupado} onClick={() => abrirArquivos(item.slot)}>Escolher arquivo</button>
                     {item.situacao === 'pendente' && <button type="button" className="osf-link" onClick={() => setPularSlot(item.slot)}>Não consigo tirar</button>}
                     {item.situacao !== 'pendente' && <button type="button" className="osf-link" onClick={() => setCameraSlot(item.slot)}>Refazer</button>}
                     {item.situacao === 'pulada' && <button type="button" className="osf-link" onClick={() => setPularSlot(item.slot)}>Alterar motivo</button>}
@@ -114,7 +111,6 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
           })}
         </div>
       )}
-      {!modoAntigo && <p className="osf-nota">Cada foto guarda quem tirou e quando. “Não consigo tirar” pede um motivo curto e conta como resolvida.{carregando ? ' Carregando…' : ''}</p>}
 
       <div className="osf-sec" style={{ gap: 12 }}>
         <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Fotos adicionais <span style={{ fontWeight: 500, color: 'var(--color-muted)' }}>· opcional</span></h3>
@@ -122,6 +118,15 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
         <div><Button variant="secondary" icon={<IconeCamera size={18} />} onClick={() => setCameraExtra(true)} style={{ minHeight: 44 }}>Tirar foto adicional</Button></div>
         <PhotoGrid photos={photos} handlePhotos={handlePhotos} onRemove={removePhoto} onPreview={(src) => setLightbox(src)} />
       </div>
+
+      <input
+        ref={arquivoRef} type="file" accept="image/*" style={{ display: 'none' }}
+        onChange={(e) => {
+          const arquivo = e.target.files?.[0]; const slot = arquivoSlot.current;
+          e.target.value = ''; arquivoSlot.current = null;
+          if (arquivo && slot) void fotosObrig.escolherArquivo(slot, arquivo);
+        }}
+      />
 
       {cameraSlot && createPortal(
         <CameraCapture
