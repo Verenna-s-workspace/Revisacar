@@ -328,10 +328,19 @@ def _payload_da_ordem(ordem: dict) -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
+def _saida_da_ordem(ordem: dict, tecnico) -> tuple:
+    """(data, hora, km) da saída do veículo. Vale a entrega registrada (migration 0012); OS antiga,
+    sem entrega, continua com os "dados de saída" que ficavam no checklist (`payload.tecnico`)."""
+    if ordem.get("entrega_data"):
+        return str(ordem["entrega_data"])[:10], ordem.get("entrega_hora") or "", ordem.get("entrega_km") or ""
+    tecnico = tecnico if isinstance(tecnico, dict) else {}
+    return tecnico.get("data_saida", ""), tecnico.get("hora_saida", ""), tecnico.get("km_saida", "")
+
+
 def _dados_para_pdf(oficina_doc: str, row: dict, itens: list, assinatura_png) -> dict:
     """Monta SÓ o que o cliente pode ver. Custo, margem e vínculos internos não entram."""
     ordem = (
-        supabase.table("ordens").select("os_num,payload")
+        supabase.table("ordens").select("*")
         .eq("id", row["ordem_id"]).eq("oficina_doc", oficina_doc).limit(1).execute()
     ).data
     ordem = ordem[0] if ordem else {}
@@ -350,7 +359,7 @@ def _dados_para_pdf(oficina_doc: str, row: dict, itens: list, assinatura_png) ->
         "cliente": {k: cliente.get(k, "") for k in ("nome", "tel", "doc", "email")},
         "veiculo": {
             **{k: veiculo.get(k, "") for k in ("placa", "modelo", "ano", "cor")},
-            "km_saida": tecnico.get("km_saida", "") if isinstance(tecnico, dict) else "",
+            "km_saida": _saida_da_ordem(ordem, tecnico)[2],
         },
         "itens": [{
             "tipo": i["tipo"], "descricao": i["descricao"], "marca": i.get("marca") or "",

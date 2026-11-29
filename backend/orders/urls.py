@@ -8,7 +8,7 @@ from . import relatorios_views
 from . import visao_geral_views
 from . import agendamentos_views, clientes_views, veiculos_views
 from . import alertas_views, fechamento_views, fotos_obrigatorias, orcamento_link_views, orcamento_views
-from . import oficina_config_views, acesso_equipe_views, conta_views, busca_views
+from . import oficina_config_views, acesso_equipe_views, conta_views, busca_views, pagamento_views
 
 urlpatterns = [
     # Root
@@ -22,6 +22,13 @@ urlpatterns = [
     path("ordens/<str:ordem_id>/concluir", fechamento_views.ordem_concluir),
     path("ordens/<str:ordem_id>/fechamento", fechamento_views.fechamento),
     path("ordens/<str:ordem_id>/pdf-concluida", fechamento_views.ordem_pdf_concluida),
+
+    # Pagamento dentro da OS (financeiro.ver / financeiro.editar) e entrega do veículo (ordens.editar).
+    # "previa" ANTES de "<recebimento_id>".
+    path("ordens/<str:ordem_id>/pagamento", pagamento_views.pagamento),
+    path("ordens/<str:ordem_id>/pagamento/previa", pagamento_views.pagamento_previa),
+    path("ordens/<str:ordem_id>/pagamento/<str:recebimento_id>", pagamento_views.pagamento_recebimento),
+    path("ordens/<str:ordem_id>/entrega", pagamento_views.entrega),
 
     # Orçamento da OS (versões + itens) — ordens.ver / ordens.editar; custo e margem: financeiro.ver_margem
     path("ordens/<str:ordem_id>/orcamentos", orcamento_views.orcamentos_da_ordem),

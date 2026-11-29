@@ -44,6 +44,40 @@ CAMPOS_EDITAVEIS = {
     "data_competencia", "data_vencimento", "data_pagamento", "cliente_nome",
 }
 
+# Numa parte paga por um recebimento da OS (migration 0012), estes não mudam pela tela Financeiro.
+CAMPOS_DO_RECEBIMENTO = ("valor", "taxa", "status", "categoria", "forma_pagamento")
+
+
+def _mudou(campo: str, atual: dict, dados: dict) -> bool:
+    antes, depois = atual.get(campo), dados.get(campo)
+    if campo in ("valor", "taxa"):
+        return Decimal(str(antes or 0)) != Decimal(str(depois or 0))
+    return (antes or "") != (depois or "")
+
+
+def _mudou_no_meio():
+    return Response(
+        {"detail": "Este lançamento mudou enquanto você editava (ex.: um pagamento na OS). "
+                   "Recarregue a tela e tente de novo.",
+         "codigo": "lancamento_mudou"},
+        status=http_status.HTTP_409_CONFLICT,
+    )
+
+
+def _so_se_nao_mudou(consulta, atual: dict):
+    """Só grava se situação e valor ainda são os que foram lidos: um recebimento na OS no mesmo instante
+    (que paga a linha ou a divide) não pode ser sobrescrito."""
+    return consulta.eq("status", atual["status"]).eq("valor", atual["valor"])
+
+
+def _veio_da_os():
+    return Response(
+        {"detail": "Este pagamento foi registrado dentro da OS. Para mudar ou excluir, "
+                   "desfaça o recebimento no pagamento da própria OS.",
+         "codigo": "recebimento_da_os"},
+        status=http_status.HTTP_409_CONFLICT,
+    )
+
 
 # ── Erros do banco ────────────────────────────────────────────────────────────
 
@@ -269,12 +303,22 @@ def transacao_detail(request, transacao_id):
         return Response({"detail": "Não encontrado"}, status=http_status.HTTP_404_NOT_FOUND)
     atual = atual[0]
 
+    # Parte paga criada por um recebimento da OS: valor, situação e taxa só mudam desfazendo o recebimento
+    # (senão o "pago/em aberto" da OS deixa de bater).
+    da_os = atual["status"] == "pago" and atual.get("recebimento_id")
+
     if request.method == "DELETE":
+        if da_os:
+            return _veio_da_os()
         # Nunca apaga de verdade — registro financeiro cancelado ainda é
         # histórico. "Excluir" na UI só marca como cancelado (e repetir é inofensivo).
         if atual["status"] != "cancelado":
-            (supabase.table(TABELA).update({"status": "cancelado"})
-             .eq("id", transacao_id).eq("oficina_doc", oficina_doc).execute())
+            feito = _so_se_nao_mudou(
+                supabase.table(TABELA).update({"status": "cancelado"})
+                .eq("id", transacao_id).eq("oficina_doc", oficina_doc), atual,
+            ).execute().data
+            if not feito:
+                return _mudou_no_meio()
         return Response(status=http_status.HTTP_204_NO_CONTENT)
 
     if not _corpo_valido(request):
@@ -301,6 +345,14 @@ def transacao_detail(request, transacao_id):
     if not serializer.is_valid():
         return Response(serializer.errors, status=http_status.HTTP_422_UNPROCESSABLE_ENTITY)
     dados = serializer.validated_data
+    if atual.get("origem") == "orcamento" and "categoria" in entrada and _mudou("categoria", atual, dados):
+        return Response(
+            {"detail": "A categoria de uma cobrança criada pelo orçamento não pode ser trocada "
+                       "(a próxima revisão cobraria de novo)."},
+            status=http_status.HTTP_409_CONFLICT,
+        )
+    if da_os and any(_mudou(campo, atual, dados) for campo in CAMPOS_DO_RECEBIMENTO if campo in entrada):
+        return _veio_da_os()
 
     if dados["status"] != "pago":
         dados["data_pagamento"] = None  # voltou pra pendente: não houve pagamento
@@ -310,12 +362,22 @@ def transacao_detail(request, transacao_id):
         k: v for k, v in dados.items()
         if k in entrada or (k == "data_pagamento" and mexeu_no_pagamento)
     })
-    res = (
-        supabase.table(TABELA).update(atualizacao)
-        .eq("id", transacao_id).eq("oficina_doc", oficina_doc).execute()
-    )
+    try:
+        res = _so_se_nao_mudou(
+            supabase.table(TABELA).update(atualizacao)
+            .eq("id", transacao_id).eq("oficina_doc", oficina_doc), atual,
+        ).execute()
+    except APIError as e:
+        # Voltar para pendente uma parte paga quando a OS já tem o restante pendente.
+        if getattr(e, "code", None) != "23505" or atual.get("origem") != "orcamento":
+            raise
+        return Response(
+            {"detail": "Esta OS já tem uma cobrança pendente desta categoria. "
+                       "Desfaça o recebimento pela própria OS."},
+            status=http_status.HTTP_409_CONFLICT,
+        )
     if not res.data:
-        return Response({"detail": "Não encontrado"}, status=http_status.HTTP_404_NOT_FOUND)
+        return _mudou_no_meio()
     return Response(_para_api(res.data[0], hoje))
 
 

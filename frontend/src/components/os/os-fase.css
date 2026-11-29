@@ -65,6 +65,7 @@
 .osf-fase[data-estado='atual'] .osf-fase__marca { border: 2px solid var(--color-text); color: var(--color-text); }
 .osf-fase[data-estado='concluida'] { color: var(--color-text); }
 .osf-fase[data-estado='concluida'] .osf-fase__marca { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
+.osf-fase[data-alcancada='true'] { color: var(--color-text-second); }
 .osf-fase__conector { flex: 1 1 12px; min-width: 8px; height: 1px; background: var(--color-border-md); }
 /* celular: só o rótulo da fase atual; o resto vira marcador numerado */
 @media (max-width: 639px) {
@@ -243,4 +244,39 @@
     grid-template-areas: 'menu card painel';
   }
   .osf-corpo--menu > .osd-menu { position: sticky; top: 16px; }
+}
+
+/* ── Painel de total (Orçamento → Fechamento) ────────────────────────────── */
+.osf-total { display: flex; flex-direction: column; gap: 2px; }
+.osf-total__rot { font-size: 0.8125rem; font-weight: 500; color: var(--color-text-second); }
+.osf-total__val { font-size: 1.75rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.osf-kv { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.osf-kv__linha { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.875rem; }
+.osf-kv__linha dt { color: var(--color-text-second); }
+.osf-kv__linha dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.osf-kv__linha dd[data-tom='warn'] { color: var(--color-warn); }
+.osf-kv__linha dd[data-tom='ok'] { color: var(--color-ok); }
+.osf-kv__linha dd[data-tom='crit'] { color: var(--color-crit); }
+.osf-resumo__sec { display: flex; flex-direction: column; gap: 8px; }
+.osf-resumo__sec .sys-btn { width: 100%; min-height: 44px; }
+.osf-aviso[data-tom='ok'] { background: var(--color-ok-bg); border-color: var(--color-ok); }
+.osf-aviso[data-tom='info'] { background: var(--color-surface-high); }
+.osf-aviso > :first-child { margin-top: 0; }
+.osf-aviso__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.osf-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.osf-acoes .sys-btn { min-height: 44px; }
+.osf-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 8px 0; }
+.osf-vazio__t { margin: 0; font-size: 1.0625rem; font-weight: 700; }
+.osf-carregando { padding: 28px 0; text-align: center; color: var(--color-text-second); font-size: 0.9375rem; }
+.osf-selo { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-md); background: var(--color-surface-high); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; color: var(--color-text-second); white-space: nowrap; }
+.osf-selo[data-tom='ok'] { color: var(--color-ok); background: var(--color-ok-bg); border-color: var(--color-ok-border); }
+.osf-selo[data-tom='warn'] { color: var(--color-warn); background: var(--color-warn-bg); border-color: var(--color-warn-border); }
+.osf-selo[data-tom='crit'] { color: var(--color-crit); background: var(--color-crit-bg); border-color: var(--color-crit-border); }
+
+/* Celular: várias fases concluídas viram botões de 44px; sem folga entre eles os seis marcadores + o nome da atual cabem em 358px. */
+@media (max-width: 639px) {
+  .osf-fases { gap: 0; }
+  .osf-fase__btn { padding: 4px 10px; }
+  .osf-fases > li.osf-fase__sep { flex: 1 1 0; min-width: 0; }
+  .osf-fase__conector { min-width: 0; }
 }

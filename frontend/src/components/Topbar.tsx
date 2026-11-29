@@ -7,7 +7,8 @@ import "../styles/topbar.css";
 interface TopbarProps {
   saveStatus: SaveStatus;
   savedAt: string | null;
-  onReset: () => void;
+  /** Sem esta função não há "Limpar tudo" (fases depois do diagnóstico: a OS não se descarta por aqui). */
+  onReset?: () => void;
   /** Sem esta função o botão "Gerar PDF" não aparece (ex.: Diagnóstico). */
   onExportPDF?: () => void;
   /** Logo → visão geral (sai do checklist). */
@@ -162,9 +163,11 @@ export function Topbar({
           {Logo}
           <div className="topbar__actions">
             {SaveIndicator}
-            <button className={buttonClass()} onClick={onReset}>
-              Limpar tudo
-            </button>
+            {onReset && (
+              <button className={buttonClass()} onClick={onReset}>
+                Limpar tudo
+              </button>
+            )}
             {onExportPDF && (
               <button className={buttonClass(true)} onClick={onExportPDF}>
                 <svg
@@ -225,6 +228,7 @@ export function Topbar({
              
             </button>
           )}
+          {onReset && (
           <div className="topbar-menu" ref={menuRef}>
             
             <button
@@ -253,6 +257,7 @@ export function Topbar({
               </div>
             )}
           </div>
+          )}
         </>
       }
    

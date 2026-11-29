@@ -116,13 +116,13 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
           </ModalDetails>
         </ModalSection>
 
-        {tec.nome && (
+        {(tec.nome || ordem.entrega_data) && (
           <ModalSection icon={Icons.wrench} title="Técnico">
             <ModalDetails>
               <ModalDetail label="Nome">{tec.nome}</ModalDetail>
               <ModalDetail label="Registro">{tec.registro}</ModalDetail>
-              <ModalDetail label="Data de saída">{dataBR(tec.data_saida)}</ModalDetail>
-              <ModalDetail label="KM de saída">{formatKm(tec.km_saida)}</ModalDetail>
+              <ModalDetail label="Data de saída">{dataBR(ordem.entrega_data || tec.data_saida)}</ModalDetail>
+              <ModalDetail label="KM de saída">{formatKm(ordem.entrega_data ? ordem.entrega_km ?? '' : tec.km_saida)}</ModalDetail>
               {tec.parecer_geral && <ModalDetail label="Parecer geral" wide>{tec.parecer_geral}</ModalDetail>}
             </ModalDetails>
           </ModalSection>

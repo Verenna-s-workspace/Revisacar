@@ -33,6 +33,7 @@ Fluxo: analisar → planejar → backend → banco → APIs → frontend → int
 | Relatórios | 🟡 Backend + SQL + testes + hook prontos (tsc + build ok). Falta: rodar `ordens_oficina.sql`, relogar, validar no navegador |
 | Travas do frontend (Fase 0) | 🟡 Configs prontas (ESLint, Prettier, alias `@/`, passo no CI), todas as regras como aviso. Falta: instalar as dependências (`npm install -D …`), rodar `npm run lint`, `tsc` e `build`, e commitar o `package-lock.json` |
 | Busca global (⌘K / Ctrl+K) | 🟡 Backend + front + testes prontos (1092 testes; tsc + build ok; paleta exercitada no navegador com API simulada, 44 verificações em Windows/Linux e Mac). Sem migração. Falta: validar contra o Supabase real e conferir à mão a abertura do registro em cada tela |
+| OS — pagamento, entrega e redesign do Orçamento ao Fechamento | 🟡 SQL + API + front + testes prontos (1183 testes; flake8 nos arquivos Python tocados, tsc + build ok; navegador com o backend real sobre Postgres de teste). Falta: rodar `0012_os_pagamento_entrega.sql` e validar contra o Supabase real |
 
 ## Estoque — backend (2026-10-04)
 **Arquivos:** `backend/sql/estoque.sql`, `backend/orders/estoque_views.py`, seção "Estoque" em `serializers.py`, rotas em `urls.py`, `backend/tests/*`, `requirements-dev.txt`.
@@ -789,3 +790,27 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **NÃO validado:** `npm run build`, ESLint, comportamento real no app (atalhos, gaveta, autosave ao trocar de sub-etapa, "Limpar OS"), contra o Supabase, aparelho real.
 **Mudanças de comportamento a conferir:** trocar de sub-etapa agora salva com `saveOrder({manter:true})` (como a Entrada); "Limpar OS" pede confirmação em modal e volta à visão geral; Voltar na sub-etapa 1 vai à Entrada.
 **Pendências:** foto por item (câmera do Figma) — exige armazenamento novo; vários sistemas personalizados com nome próprio — exige campo novo no payload.
+
+## 2026-11-29 — Pagamento na OS, entrega do veículo e redesign do Orçamento ao Fechamento
+
+**O que mudou**
+- Frontend (feito em outra sessão, recebido em zip): telas de Orçamento, Aprovação, Execução e Fechamento na estrutura `components/os`; pagamento dentro da OS (sinal na Execução, etapa Pagamento do Fechamento e Alertas); etapa Entrega. "Dados de saída" saiu da Entrada.
+- Migration `0012_os_pagamento_entrega.sql`: tabela `os_recebimentos`, `financeiro_transacoes.recebimento_id`, colunas `ordens.entrega_*` e funções de ratear, registrar, desfazer e entregar. O índice de "um lançamento de orçamento por categoria" passa a valer só para o pendente.
+- Rotas: `GET/POST /ordens/<id>/pagamento`, `GET .../pagamento/previa`, `DELETE .../pagamento/<recebimento>`, `POST /ordens/<id>/entrega`. `GET .../fechamento` ganhou `entrega` e `quitado` (sim/não, sem valores).
+- Pagamento parcial e dividido: a parte paga vira linha própria; o total do Financeiro não muda. Reenvio com a mesma `chave` não duplica.
+- **Correção:** revisão de orçamento depois de pago não cobrava a diferença. Agora pendente = novo total − recebido.
+- Tela Financeiro: parte paga por recebimento da OS não muda valor, situação, taxa, categoria ou forma, nem é excluída (409); cobrança do orçamento não troca de categoria; edição simultânea a um pagamento dá 409 em vez de sobrescrever.
+- PDFs e o modal da lista de OS usam a entrega registrada; OS antiga continua com `payload.tecnico`.
+- Sem a 0012, só pagamento e entrega respondem 503.
+
+**Atenção:** rodar `orcamentos.sql` de novo depois da 0012 recria as funções antigas; rode a 0012 em seguida. **Não apague arquivos seguindo `frontend/src/REMOVER.txt`:** a lista (já versionada na branch) inclui arquivos em uso, como as telas de Aprovação, Execução, Fechamento e Pagamento.
+
+**Em aberto**
+- Lançamento manual ligado à OS (tela Financeiro) não entra no pagamento da OS; os Alertas "sem pagamento" ainda somam esses lançamentos.
+- Recebido acima do orçamento (revisão para baixo): há aviso, mas não há campo de crédito/devolução.
+- Atendente não recebe pagamento (sem `financeiro.*`); criar permissão "só receber" é decisão de produto.
+- Entrega registrada não pode ser corrigida nem desfeita pela tela.
+- Fora do escopo: garantia, mecânico e início da execução, assinatura final do cliente.
+
+**Validado:** `pytest` completo em Postgres de teste (1183); `flake8` nos arquivos Python tocados; `tsc --noEmit` e `npm run build`; revisão independente do SQL (4 achados em edições pela tela Financeiro, corrigidos com testes); no navegador (1366px) com o backend real: sinal parcial com taxa, prévia da reserva, concluir serviço, entrega com saldo e confirmação, quitar, desfazer, receber de novo e Fechamento como mecânico, sem valores.
+**NÃO validado:** Supabase real; celular nas telas de Orçamento a Fechamento; modal de pagamento dos Alertas no navegador; PDF aberto no navegador; teclado e leitor de tela. No primeiro teste no navegador, um registro de pagamento respondeu 500 uma vez; o log não ficou guardado e não reproduziu (13 execuções no navegador e 150 repetições pela API). O backend registra o código do erro no log ("Pagamento: erro do banco").

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { btnAccent, btnDisabled } from '../../components/ui';
+import { Button } from '../../components/system';
 import { useToast } from '../../components/Toast';
 import { api } from '../../utils/api';
 import { mensagemDoErro } from '../../utils/api_erro';
@@ -16,6 +17,8 @@ interface Props {
   status?: string | null;
   /** Ocupa a largura toda (rodapés de modal no celular). */
   bloco?: boolean;
+  /** Botão secundário do sistema (telas de fase, onde o único primário é o do painel de resumo). */
+  secundario?: boolean;
 }
 
 /**
@@ -25,7 +28,7 @@ interface Props {
  * recebendo o clique: um `disabled` de verdade não dispara nada, e o usuário ficaria sem saber por
  * que não funciona. O clique mostra o aviso (toast) com o motivo.
  */
-export function BotaoPdfOsConcluida({ ordemId, osNum, status, bloco }: Props) {
+export function BotaoPdfOsConcluida({ ordemId, osNum, status, bloco, secundario }: Props) {
   const toast = useToast();
   const [gerando, setGerando] = useState(false);
   const liberado = status === 'finalizada' && !!ordemId;
@@ -53,6 +56,18 @@ export function BotaoPdfOsConcluida({ ordemId, osNum, status, bloco }: Props) {
     ...(bloco ? { width: '100%' } : {}),
     ...(gerando ? { cursor: 'progress' } : {}),
   };
+
+  if (secundario) {
+    return (
+      <Button
+        variant="secondary" onClick={() => { void clicar(); }} aria-disabled={!liberado || gerando} loading={gerando}
+        title={liberado ? 'Baixar o relatório final da OS em PDF' : MSG_OS_NAO_FINALIZADA}
+        style={{ minHeight: 44, ...(liberado ? {} : { opacity: 0.6 }) }}
+      >
+        {gerando ? 'Gerando PDF…' : 'Gerar PDF da OS Concluída'}
+      </Button>
+    );
+  }
 
   return (
     <button

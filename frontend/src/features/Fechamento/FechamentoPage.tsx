@@ -1,354 +1,122 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { useOrdemServico } from '../../hooks/useOrdemServico';
+import { useFechamento } from '../../hooks/useFechamento';
+import { usePagamento } from '../../hooks/usePagamento';
 import { usePermissions } from '../../hooks/usePermissions';
-import { tokens } from '../../constants';
-import { btnAccent, btnDisabled, btnGhost, btnSolid, pfNote } from '../../components/ui';
-import { api } from '../../utils/api';
-import { corpoDoErro, mensagemDoErro } from '../../utils/api_erro';
+import { Button } from '../../components/system';
+import { AvisoOS, PaginaFaseOS, PainelTotal, RodapeEtapa, SubEtapas } from '../../components/os';
 import { formatBRL } from '../../utils/dashboard';
-import { ROTULO_STATUS } from '../../utils/ordem_status';
-import type { StatusOrdem } from '../../utils/ordem_status';
-import { dataBR } from '../../utils/orcamento_utils';
-import { ItensLeitura } from '../Orcamento/ItensLeitura';
-import { Textarea } from '../../components/inputs/textarea';
-import {
-  Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalNotice, ModalSection,
-} from '../../components/system';
-import { Icons } from '../Dashboard/Icons';
-import { BotaoPdfOsConcluida } from './BotaoPdfOsConcluida';
-import type { FaltaAoConcluir, Fechamento } from '../../types/fechamento';
+import { ETAPA_FEC, etapasDoFechamento } from '../../utils/fechamento_os';
+import { situacaoDasFases, type FaseId } from '../../utils/os_fases';
+import { useRecebimentoForm } from '../Pagamento/useRecebimentoForm';
+import { AvisarCliente } from './AvisarCliente';
+import { EtapaEntrega } from './EtapaEntrega';
+import { EtapaPagamento } from './EtapaPagamento';
+import { EtapaResumo } from './EtapaResumo';
+import { useEntregaForm } from './useEntregaForm';
 
 interface Props {
   os: ReturnType<typeof useOrdemServico>;
   onBackToStart: () => void;
-  onGoOrcamento: () => void;
+  onIrParaFase: (fase: FaseId) => void;
 }
 
-const cartao: React.CSSProperties = {
-  border: `1px solid ${tokens.color.border}`, borderRadius: tokens.radius.lg, background: tokens.color.card, padding: 16,
-  display: 'flex', flexDirection: 'column', gap: 10,
-};
-const tituloBloco: React.CSSProperties = {
-  fontFamily: tokens.fontMono, fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase',
-  color: tokens.color.subtle, margin: 0,
-};
-
-function Aviso({ tom, children }: { tom: 'info' | 'ok' | 'warn' | 'crit'; children: React.ReactNode }) {
-  const cores = {
-    info: [tokens.color.textSecond, tokens.color.surfaceHigh, tokens.color.border],
-    ok: [tokens.color.ok, tokens.color.okBg, tokens.color.okBorder],
-    warn: [tokens.color.warn, tokens.color.warnBg, tokens.color.warnBorder],
-    crit: [tokens.color.crit, tokens.color.critBg, tokens.color.critBorder],
-  }[tom];
-  return (
-    <div role={tom === 'crit' ? 'alert' : 'status'} style={{
-      color: cores[0], background: cores[1], border: `1px solid ${cores[2]}`, borderRadius: tokens.radius.md,
-      padding: '10px 14px', fontSize: '0.84rem', lineHeight: 1.5,
-    }}>{children}</div>
-  );
-}
-
-const unidades = (n: number) => String(n).replace('.', ',');
-const dataHora = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? dataBR(iso) : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-};
-
-type Acao = 'carregando' | 'iniciando' | 'pausando' | 'retomando' | 'concluindo';
-
-export default function FechamentoPage({ os, onBackToStart, onGoOrcamento }: Props) {
+/**
+ * Fase FECHAMENTO. Sub-etapas: 1 Resumo · 2 Pagamento · 3 Entrega. A ação principal de cada uma fica no painel
+ * (continuar, registrar pagamento, registrar entrega). O check da fase só vem com a OS quitada e a entrega registrada.
+ */
+export default function FechamentoPage({ os, onBackToStart, onIrParaFase }: Props) {
   const { can } = usePermissions();
   const podeEditar = can('ordens.editar');
-  const [dados, setDados] = useState<Fechamento | null>(null);
-  const [erro, setErro] = useState<string | null>(null);
-  const [acao, setAcao] = useState<Acao | null>('carregando');
-  const [modal, setModal] = useState(false);
-  const [obs, setObs] = useState('');
-  const [faltas, setFaltas] = useState<FaltaAoConcluir[] | null>(null);
-  const [erroModal, setErroModal] = useState<string | null>(null);
+  const podeMarcarAvisado = can('ordens.editar') || can('ordens.criar');
+  const podeVerFinanceiro = can('financeiro.ver');
+  const podeEditarFinanceiro = can('financeiro.editar');
 
-  const ordemId = os.orderId;
+  const fech = useFechamento(os.orderId, os.setOrdemStatus);
+  const pag = usePagamento(os.orderId, podeVerFinanceiro);
+  const recebimento = useRecebimentoForm(os.orderId, podeVerFinanceiro, pag);
+  const entrega = useEntregaForm(os, fech);
+  const [sub, setSub] = useState<number>(ETAPA_FEC.resumo);
 
-  const carregar = useCallback(async () => {
-    if (!ordemId) return;
-    setAcao('carregando');
-    try {
-      const d = (await api.obterFechamento(ordemId)) as Fechamento;
-      setDados(d);
-      setErro(null);
-      os.setOrdemStatus(d.osStatus);
-    } catch (e) {
-      setErro(mensagemDoErro(e, 'Não foi possível carregar o fechamento.'));
-    } finally {
-      setAcao(null);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ordemId]);
-
-  useEffect(() => { void carregar(); }, [carregar]);
-
-  const mudarStatus = async (novo: string, qual: Acao) => {
-    if (!ordemId) return;
-    setAcao(qual);
-    setErro(null);
-    try {
-      await api.definirStatusOrdem(ordemId, novo);
-      os.setOrdemStatus(novo);
-      await carregar();
-    } catch (e) {
-      setErro(mensagemDoErro(e, 'Não foi possível mudar o status da OS.'));
-      setAcao(null);
-    }
-  };
-
-  const concluir = async (ignorarFaltas: boolean) => {
-    if (!ordemId) return;
-    setAcao('concluindo');
-    setErroModal(null);
-    try {
-      const d = (await api.concluirOrdem(ordemId, { observacao: obs.trim(), ignorarFaltas })) as Fechamento;
-      setDados(d);
-      os.setOrdemStatus(d.osStatus);
-      setModal(false);
-      setFaltas(null);
-      setObs('');
-    } catch (e) {
-      const corpo = corpoDoErro<{ codigo?: string; faltas?: FaltaAoConcluir[] }>(e);
-      if (corpo?.codigo === 'estoque_insuficiente' && corpo.faltas) setFaltas(corpo.faltas);
-      else setErroModal(mensagemDoErro(e, 'Não foi possível concluir a OS.'));
-    } finally {
-      setAcao(null);
-    }
-  };
-
-  const status = (dados?.osStatus ?? os.ordemStatus) as StatusOrdem | null;
-  const nomeOS = dados?.osNum || os.osHeader.os_num || 'OS';
-  const ocupado = acao !== null;
-  const reservasComFalta = dados?.reservas.filter(r => r.falta) ?? [];
-
-  const cabecalho = (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '14px 20px',
-      background: tokens.color.surface, borderBottom: `1px solid ${tokens.color.border}`,
-    }}>
-      <button type="button" onClick={onBackToStart} style={btnGhost}>← Painel</button>
-      <div style={{ minWidth: 0 }}>
-        <h1 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: tokens.color.text }}>Fechamento · {nomeOS}</h1>
-        <div style={{ fontSize: '0.78rem', color: tokens.color.muted }}>
-          {[os.cliente.nome, [os.veiculo.modelo, os.veiculo.placa].filter(Boolean).join(' · ')].filter(Boolean).join(' — ')}
-        </div>
-      </div>
-      {status && ROTULO_STATUS[status] && (
-        <span style={{ fontFamily: tokens.fontMono, fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tokens.color.textSecond, background: tokens.color.surfaceHigh, borderRadius: tokens.radius.full, padding: '4px 12px' }}>
-          OS: {ROTULO_STATUS[status]}
-        </span>
-      )}
-      <div style={{ marginLeft: 'auto' }}>
-        <button type="button" onClick={onGoOrcamento} style={btnGhost}>Orçamento</button>
-      </div>
-    </div>
-  );
-
-  const moldura = (conteudo: React.ReactNode) => (
-    <div style={{ fontFamily: tokens.fontSans, background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
-      {cabecalho}
-      <div style={{ maxWidth: 900, margin: '0 auto', padding: '20px 16px 40px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        {conteudo}
-      </div>
-    </div>
-  );
-
-  if (!ordemId) return moldura(<Aviso tom="warn">Abra uma OS salva para ver o fechamento.</Aviso>);
-  if (!dados) {
-    return moldura(erro ? <Aviso tom="crit">{erro}</Aviso> : <div style={{ color: tokens.color.muted }}>Carregando…</div>);
-  }
-
-  // ── Execução ──────────────────────────────────────────────────────────────
-  const botoesExecucao: React.ReactNode[] = [];
-  if (podeEditar) {
-    if (status === 'aprovada') {
-      botoesExecucao.push(
-        <button key="ini" type="button" disabled={ocupado} style={ocupado ? btnDisabled : btnAccent}
-          onClick={() => { void mudarStatus('em_execucao', 'iniciando'); }}>
-          {acao === 'iniciando' ? 'Iniciando…' : 'Iniciar execução'}
-        </button>,
-      );
-    }
-    if (status === 'em_execucao') {
-      botoesExecucao.push(
-        <button key="con" type="button" disabled={ocupado} style={ocupado ? btnDisabled : btnAccent}
-          onClick={() => { setErroModal(null); setFaltas(null); setModal(true); }}>Concluir serviço</button>,
-        <button key="pau" type="button" disabled={ocupado} style={btnSolid}
-          onClick={() => { void mudarStatus('aguardando', 'pausando'); }}>
-          {acao === 'pausando' ? 'Pausando…' : 'Pausar (aguardando peças)'}
-        </button>,
-      );
-    }
-    if (status === 'aguardando') {
-      botoesExecucao.push(
-        <button key="ret" type="button" disabled={ocupado} style={ocupado ? btnDisabled : btnAccent}
-          onClick={() => { void mudarStatus('em_execucao', 'retomando'); }}>
-          {acao === 'retomando' ? 'Retomando…' : 'Retomar execução'}
-        </button>,
-        <button key="con" type="button" disabled={ocupado} style={btnSolid}
-          onClick={() => { setErroModal(null); setFaltas(null); setModal(true); }}>Concluir serviço</button>,
-      );
-    }
-  }
-
+  const dados = fech.dados;
+  const status = dados?.osStatus ?? os.ordemStatus;
   const concluida = status === 'finalizada';
-  const antesDaAprovacao = !!status && ['rascunho', 'em_orcamento', 'pendente_aprovacao', 'recusada'].includes(status);
+  const entregue = !!dados?.entrega;
+  // O pagamento é o mais recente (muda ao receber); sem financeiro.ver, vale o sim/não do fechamento.
+  const quitado = pag.dados?.quitado ?? !!dados?.quitado;
+  const etapas = etapasDoFechamento({ concluida, podeVerFinanceiro, pagamento: pag.dados, quitado, entrega: dados?.entrega });
+  const situacao = situacaoDasFases(status, { quitado, entregue });
 
-  return moldura(
-    <>
-      {erro && <Aviso tom="crit">{erro}</Aviso>}
+  const proxima = podeVerFinanceiro ? ETAPA_FEC.pagamento : ETAPA_FEC.entrega;
+  const voltar = () => (sub > ETAPA_FEC.resumo ? setSub(sub - 1) : onIrParaFase('execucao'));
 
-      <div style={cartao}>
-        <h2 style={tituloBloco}>Execução</h2>
-        {antesDaAprovacao && (
-          <>
-            <div style={{ fontSize: '0.88rem', color: tokens.color.textSecond }}>
-              {status === 'recusada' ? 'O orçamento foi recusado: não há serviço a executar.' : 'O serviço só começa depois que o cliente aprovar o orçamento.'}
-            </div>
-            <div><button type="button" onClick={onGoOrcamento} style={btnSolid}>Ir para o orçamento</button></div>
-          </>
-        )}
-        {status === 'aprovada' && <div style={{ fontSize: '0.88rem', color: tokens.color.textSecond }}>Orçamento aprovado. Inicie a execução quando o veículo entrar na bancada.</div>}
-        {status === 'em_execucao' && <div style={{ fontSize: '0.88rem', color: tokens.color.textSecond }}>Serviço em andamento. Ao concluir, as peças reservadas saem do estoque.</div>}
-        {status === 'aguardando' && <div style={{ fontSize: '0.88rem', color: tokens.color.textSecond }}>Serviço parado, aguardando peças ou resposta.</div>}
-        {concluida && (
-          <Aviso tom="ok">
-            Serviço concluído{dados.concluidaEm ? ` em ${dataHora(dados.concluidaEm)}` : ''}{dados.concluidaPorNome ? ` por ${dados.concluidaPorNome}` : ''}.
-            {dados.obsConclusao && <div style={{ marginTop: 4 }}>“{dados.obsConclusao}”</div>}
-          </Aviso>
-        )}
-        {!podeEditar && !concluida && !antesDaAprovacao && <div style={pfNote}>Seu cargo pode consultar, mas não alterar a execução.</div>}
-        {botoesExecucao.length > 0 && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{botoesExecucao}</div>}
-      </div>
+  // ── Ação principal do painel (uma só por sub-etapa) ────────────────────────
+  let acao: { rotulo: string; desabilitada?: boolean; ocupada?: boolean; onClick: () => void } | undefined;
+  let ajuda: string | undefined;
+  if (sub === ETAPA_FEC.resumo) {
+    acao = { rotulo: podeVerFinanceiro ? 'Continuar para o pagamento' : 'Continuar para a entrega', onClick: () => setSub(proxima) };
+  } else if (sub === ETAPA_FEC.pagamento) {
+    if (podeVerFinanceiro && podeEditarFinanceiro && recebimento.podeReceber) {
+      acao = { rotulo: recebimento.rotulo, desabilitada: !recebimento.podeEnviar, ocupada: recebimento.enviando, onClick: () => void recebimento.enviar() };
+    } else {
+      acao = { rotulo: 'Continuar para a entrega', onClick: () => setSub(ETAPA_FEC.entrega) };
+    }
+  } else if (!entregue) {
+    acao = { rotulo: 'Registrar entrega', desabilitada: !concluida || !podeEditar || entrega.ocupado, ocupada: entrega.ocupado, onClick: () => void entrega.enviar() };
+    ajuda = !concluida ? 'Conclua o serviço antes de registrar a entrega.' : !podeEditar ? 'Seu cargo pode consultar, mas não registrar a entrega.' : undefined;
+  } else {
+    ajuda = 'Entrega registrada.';
+  }
 
-      {dados.orcamento && (
-        <div style={cartao}>
-          <h2 style={tituloBloco}>Serviço e peças · orçamento v{dados.orcamento.versao}</h2>
-          <ItensLeitura itens={dados.orcamento.itens} />
-          <div style={{ textAlign: 'right', fontSize: '1.1rem', fontWeight: 800, color: tokens.color.ferrari }}>
-            Total {formatBRL(dados.orcamento.total)}
-          </div>
-        </div>
-      )}
+  const total = pag.dados?.total ?? dados?.orcamento?.total ?? 0;
+  const painel = (
+    <PainelTotal
+      titulo="Resumo do fechamento" rotuloTotal="Total da OS" total={formatBRL(total)}
+      linhas={podeVerFinanceiro && pag.dados ? [
+        { rotulo: 'Recebido', valor: formatBRL(pag.dados.pago) },
+        { rotulo: 'Em aberto', valor: formatBRL(pag.dados.emAberto), tom: pag.dados.emAberto > 0 ? 'warn' : 'ok' },
+      ] : []}
+      acao={acao} ajuda={ajuda}
+      secundarias={os.orderId ? (
+        <AvisarCliente ordemId={os.orderId} clienteNome={os.cliente.nome} clienteTel={os.cliente.tel} veiculo={[os.veiculo.modelo, os.veiculo.placa].filter(Boolean).join(' ')} podeMarcar={podeMarcarAvisado && concluida} />
+      ) : undefined}
+    />
+  );
 
-      <div style={cartao}>
-        <h2 style={tituloBloco}>Relatório final</h2>
-        <div style={{ fontSize: '0.88rem', color: tokens.color.textSecond, lineHeight: 1.5 }}>
-          {concluida
-            ? 'Documento de encerramento em uma página: ficha de entrada e saída, fotos, parecer, peças, serviços e aprovação do cliente.'
-            : 'O relatório final fica disponível quando o serviço for concluído.'}
-        </div>
-        <div>
-          <BotaoPdfOsConcluida ordemId={ordemId} osNum={dados.osNum} status={status} />
-        </div>
-      </div>
+  let conteudo: React.ReactNode;
+  if (!os.orderId) {
+    conteudo = <div className="osf-vazio"><AvisoOS tom="warn">Abra uma OS salva para ver o fechamento.</AvisoOS><Button variant="secondary" onClick={() => onIrParaFase('entrada')}>Ir para a entrada</Button></div>;
+  } else if (fech.carregando && !dados) {
+    conteudo = <div className="osf-carregando" role="status">Carregando fechamento…</div>;
+  } else if (!dados) {
+    conteudo = <div className="osf-vazio"><AvisoOS tom="crit">{fech.erro ?? 'Não foi possível carregar a OS.'}</AvisoOS><Button variant="secondary" onClick={fech.recarregar}>Tentar de novo</Button></div>;
+  } else {
+    conteudo = (
+      <>
+        {fech.erro && <AvisoOS tom="crit">{fech.erro}</AvisoOS>}
+        {sub === ETAPA_FEC.resumo && <EtapaResumo dados={dados} ordemId={os.orderId} />}
+        {sub === ETAPA_FEC.pagamento && <EtapaPagamento pag={pag} form={recebimento} podeVer={podeVerFinanceiro} podeEditar={podeEditarFinanceiro} />}
+        {sub === ETAPA_FEC.entrega && <EtapaEntrega form={entrega} entrega={dados.entrega} concluida={concluida} podeEditar={podeEditar} dataEntrada={os.osHeader.os_date || undefined} />}
+      </>
+    );
+  }
 
-      {(dados.reservas.length > 0 || dados.baixas.length > 0) && (
-        <div style={cartao}>
-          <h2 style={tituloBloco}>Estoque</h2>
-          {dados.reservas.length > 0 && (
-            <>
-              <div style={{ fontSize: '0.82rem', color: tokens.color.textSecond }}>Reservado para esta OS (sai do estoque ao concluir):</div>
-              {dados.reservas.map(r => (
-                <div key={r.itemId} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: '0.86rem' }}>
-                  <span>{r.nome}</span>
-                  <span style={{ color: r.falta ? tokens.color.crit : tokens.color.textSecond, fontWeight: r.falta ? 700 : 400 }}>
-                    {unidades(r.reservado)} reservado · {unidades(r.disponivel)} em estoque{r.falta ? ' — falta' : ''}
-                  </span>
-                </div>
-              ))}
-              {reservasComFalta.length > 0 && !concluida && (
-                <Aviso tom="warn">Há peça reservada que não está toda em estoque. Dê entrada no Estoque antes de concluir, ou conclua baixando só o que existe.</Aviso>
-              )}
-            </>
-          )}
-          {dados.baixas.length > 0 && (
-            <>
-              <div style={{ fontSize: '0.82rem', color: tokens.color.textSecond }}>Baixado do estoque:</div>
-              {dados.baixas.map(b => (
-                <div key={b.itemId} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem' }}>
-                  <span>{b.nome}</span><span>−{unidades(b.quantidade)} un.</span>
-                </div>
-              ))}
-            </>
-          )}
-        </div>
-      )}
-
-      {dados.financeiro && (
-        <div style={cartao}>
-          <h2 style={tituloBloco}>Financeiro</h2>
-          {dados.financeiro.length === 0 && <div style={{ fontSize: '0.86rem', color: tokens.color.muted }}>Nenhum lançamento ligado a esta OS.</div>}
-          {dados.financeiro.map(l => (
-            <div key={l.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: '0.86rem', flexWrap: 'wrap' }}>
-              <span>{l.descricao || l.categoria}</span>
-              <span>
-                <strong>{formatBRL(l.valor)}</strong>{' '}
-                <span style={{ color: l.status === 'pago' ? tokens.color.ok : tokens.color.warn }}>
-                  · {l.status === 'pago' ? `pago${l.dataPagamento ? ` em ${dataBR(l.dataPagamento)}` : ''}` : 'pendente'}
-                </span>
-              </span>
-            </div>
-          ))}
-          <div style={pfNote}>Concluir o serviço não recebe o pagamento — registre o recebimento na tela Financeiro.</div>
-        </div>
-      )}
-
-      {modal && (
-        <Modal size="md" onClose={() => { if (!ocupado) setModal(false); }} closeOnBackdrop={!ocupado}>
-          <ModalHeader icon={Icons.check} title="Concluir serviço" description="Encerra a OS e dá baixa nas peças reservadas." />
-
-          <ModalBody>
-            <ModalNotice tone="attention">
-              A OS passa para “Concluída” e as peças reservadas saem do estoque. Isso não pode ser desfeito por aqui.
-            </ModalNotice>
-
-            <ModalSection title="Observação">
-              <Textarea
-                name="fech-obs"
-                label="Observação (opcional)"
-                rows={3}
-                maxLength={1000}
-                value={obs}
-                onChangeValue={setObs}
-                placeholder="Ex.: cliente retirou o veículo às 17h; peças antigas devolvidas"
-                disabled={ocupado}
-              />
-            </ModalSection>
-
-            {faltas && (
-              <ModalNotice tone="attention" title="Estoque insuficiente — nada foi alterado">
-                {faltas.map(f => (
-                  <div key={f.itemId}>• {f.nome}: precisa de {unidades(f.necessario)}, há {unidades(f.disponivel)}.</div>
-                ))}
-                <div style={{ marginTop: 4 }}>Dê entrada das peças no Estoque e tente de novo, ou conclua mesmo assim (baixa só o que existe).</div>
-              </ModalNotice>
-            )}
-          </ModalBody>
-
-          <ModalFooter notice={erroModal ? <ModalNotice tone="error" role="alert">{erroModal}</ModalNotice> : undefined}>
-            <Button variant="ghost" onClick={() => setModal(false)} disabled={ocupado}>Voltar</Button>
-            {faltas ? (
-              <>
-                <Button variant="secondary" onClick={() => { void concluir(false); }} disabled={ocupado}>Tentar de novo</Button>
-                <Button variant="primary" onClick={() => { void concluir(true); }} loading={ocupado}>
-                  {acao === 'concluindo' ? 'Concluindo…' : 'Concluir mesmo assim'}
-                </Button>
-              </>
-            ) : (
-              <Button variant="primary" onClick={() => { void concluir(false); }} loading={ocupado}>
-                {acao === 'concluindo' ? 'Concluindo…' : 'Concluir serviço'}
-              </Button>
-            )}
-          </ModalFooter>
-        </Modal>
-      )}
-    </>,
+  return (
+    <PaginaFaseOS
+      os={os} fase="fechamento" situacao={situacao}
+      onIrParaFase={onIrParaFase} onBackToStart={onBackToStart}
+      onVoltar={voltar} backAriaLabel={sub > ETAPA_FEC.resumo ? 'Voltar uma etapa' : 'Voltar para a Execução'}
+      subetapas={<SubEtapas etapas={etapas} atual={sub} onSelecionar={setSub} rotuloNav="Etapas do Fechamento" />}
+      resumo={painel}
+    >
+      <main className="osf-card" aria-live="polite">
+        {conteudo}
+        <RodapeEtapa
+          onVoltar={voltar}
+          onContinuar={sub < ETAPA_FEC.entrega ? () => setSub(sub === ETAPA_FEC.resumo ? proxima : ETAPA_FEC.entrega) : undefined}
+          continuarRotulo={sub === ETAPA_FEC.resumo && podeVerFinanceiro ? 'Pagamento' : 'Entrega'}
+        />
+      </main>
+    </PaginaFaseOS>
   );
 }

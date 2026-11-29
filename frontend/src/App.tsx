@@ -7,11 +7,14 @@ import type { OSPrefillInput } from './types/atendimento';
 import { useAuth } from './context/AuthContext';
 import { DEVICE_OFICINA_KEY } from './utils/acesso_equipe_utils';
 import { preCarregarQuandoOcioso, telaSobDemanda } from './utils/telaSobDemanda';
+import { faseDoStatus, type FaseId } from './utils/os_fases';
 
 // Cada tela é um arquivo à parte, baixado quando abre (ver utils/telaSobDemanda.ts).
 const Check = telaSobDemanda(() => import('./pages/InitialChecklist').then((m) => m.default));
 const Check2 = telaSobDemanda(() => import('./pages/InspectionChecklist').then((m) => m.default));
 const OrcamentoPage = telaSobDemanda(() => import('./features/Orcamento/OrcamentoPage').then((m) => m.default));
+const AprovacaoPage = telaSobDemanda(() => import('./features/Aprovacao/AprovacaoPage').then((m) => m.default));
+const ExecucaoPage = telaSobDemanda(() => import('./features/Execucao/ExecucaoPage').then((m) => m.default));
 const FechamentoPage = telaSobDemanda(() => import('./features/Fechamento/FechamentoPage').then((m) => m.default));
 const Dashboard = telaSobDemanda(() => import('./pages/Dashboard').then((m) => m.Dashboard));
 const AuthPage = telaSobDemanda(() => import('./pages/AuthPage').then((m) => m.AuthPage));
@@ -19,7 +22,7 @@ const ResetPasswordScreen = telaSobDemanda(() => import('./pages/ResetPasswordSc
 const LearningCenterModal = telaSobDemanda(
   () => import('./features/Dashboard/LearningCenter/LearningCenterModal').then((m) => m.LearningCenterModal));
 
-type View = 'dashboard' | 'os' | 'os2' | 'orcamento' | 'fechamento' | 'login' | 'reset-password';
+type View = 'dashboard' | 'os' | 'os2' | 'orcamento' | 'aprovacao' | 'execucao' | 'fechamento' | 'login' | 'reset-password';
 
 function TelaCarregando() {
   return (
@@ -70,7 +73,7 @@ export default function App() {
   useEffect(() => {
     if (loading) return;
     preCarregarQuandoOcioso(logado
-      ? [Check, Check2, OrcamentoPage, FechamentoPage]
+      ? [Check, Check2, OrcamentoPage, AprovacaoPage, ExecucaoPage, FechamentoPage]
       : [Dashboard]);
   }, [loading, logado]);
 
@@ -94,13 +97,15 @@ export default function App() {
     setView('os');
   };
 
-  // Abre uma OS existente. Rascunho volta pro checklist; a partir de "em orçamento"
-  // o trabalho está no orçamento (as etapas 1 e 2 continuam a um clique).
+  // Abre uma OS existente. Rascunho volta pro checklist; depois o status decide a fase:
+  // em_orcamento → Orçamento · pendente_aprovacao/recusada → Aprovação · aprovada/em_execucao/aguardando → Execução ·
+  // finalizada → Fechamento. (As etapas anteriores continuam a um clique, pelo stepper.)
   const handleLoadRascunho = async (ordem: { id: string; status?: string }) => {
     await os.loadOrder(ordem);
     setPrefillOS(null);
-    const emServico = ['em_execucao', 'aguardando', 'finalizada'].includes(ordem.status ?? '');
-    setView(emServico ? 'fechamento' : ordem.status && ordem.status !== 'rascunho' ? 'orcamento' : 'os');
+    if (!ordem.status || ordem.status === 'rascunho') { setView('os'); return; }
+    const fase = faseDoStatus(ordem.status);
+    setView(fase === 'aprovacao' ? 'aprovacao' : fase === 'execucao' ? 'execucao' : fase === 'fechamento' ? 'fechamento' : 'orcamento');
   };
 
   const handleBackToDashboard = () => {
@@ -130,8 +135,11 @@ export default function App() {
     window.scrollTo({ top: 0 });
   };
 
-  const handleGoToFechamento = () => {
-    setView('fechamento');
+  // Navegação entre as fases (stepper e botões das telas de fase).
+  const handleIrParaFase = (fase: FaseId) => {
+    if (fase === 'entrada') return handleGoToEntrada();
+    if (fase === 'diagnostico') return handleGoToCheck2();
+    setView(fase);
     window.scrollTo({ top: 0 });
   };
 
@@ -205,15 +213,25 @@ export default function App() {
             <FechamentoPage
               os={os}
               onBackToStart={handleBackToDashboard}
-              onGoOrcamento={handleGoToOrcamento}
+              onIrParaFase={handleIrParaFase}
+            />
+          ) : view === 'execucao' ? (
+            <ExecucaoPage
+              os={os}
+              onBackToStart={handleBackToDashboard}
+              onIrParaFase={handleIrParaFase}
+            />
+          ) : view === 'aprovacao' ? (
+            <AprovacaoPage
+              os={os}
+              onBackToStart={handleBackToDashboard}
+              onIrParaFase={handleIrParaFase}
             />
           ) : view === 'orcamento' ? (
             <OrcamentoPage
               os={os}
               onBackToStart={handleBackToDashboard}
-              onGoEntrada={handleGoToEntrada}
-              onGoDiagnostico={handleGoToCheck2}
-              onGoFechamento={handleGoToFechamento}
+              onIrParaFase={handleIrParaFase}
             />
           ) : view === 'os2' ? (
             <Check2

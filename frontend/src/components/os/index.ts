@@ -8,3 +8,7 @@ export { RodapeEtapa } from './RodapeEtapa';
 export { Recolhivel } from './Recolhivel';
 export { LayoutFaseOS } from './LayoutFaseOS';
 export { IconeEtapa } from './IconeEtapa';
+export { PaginaFaseOS } from './PaginaFaseOS';
+export { PainelTotal } from './PainelTotal';
+export type { LinhaTotal } from './PainelTotal';
+export { AvisoOS } from './AvisoOS';

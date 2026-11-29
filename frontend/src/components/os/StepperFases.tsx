@@ -5,6 +5,8 @@ interface StepperFasesProps {
   atual: FaseId;
   /** Fases já concluídas (ficam com check). Só estas aceitam clique, e só se `onSelecionar` existir. */
   concluidas?: readonly FaseId[];
+  /** Fases já alcançadas pela OS (também clicáveis, mesmo sem check — ex.: Aprovação recusada). */
+  alcancadas?: readonly FaseId[];
   fases?: readonly FaseOS[];
   onSelecionar?: (fase: FaseId) => void;
 }
@@ -19,13 +21,14 @@ const IcCheck = (
  * Stepper das 6 fases da OS (Entrada → Fechamento). Genérico: a fase atual vem de fora e cada tela de fase
  * só o monta. Fase concluída = check; atual = contorno; futura = cinza. No celular só a fase atual mostra o nome.
  */
-export function StepperFases({ atual, concluidas = [], fases = FASES_OS, onSelecionar }: StepperFasesProps) {
+export function StepperFases({ atual, concluidas = [], alcancadas = [], fases = FASES_OS, onSelecionar }: StepperFasesProps) {
   return (
     <nav aria-label="Fases da OS">
       <ol className="osf-fases">
         {fases.map((f, i) => {
           const estado = f.id === atual ? 'atual' : concluidas.includes(f.id) ? 'concluida' : 'futura';
-          const clicavel = !!onSelecionar && estado === 'concluida';
+          const alcancada = estado !== 'atual' && alcancadas.includes(f.id);
+          const clicavel = !!onSelecionar && (estado === 'concluida' || alcancada);
           const miolo = (
             <>
               <span className="osf-fase__marca">{estado === 'concluida' ? IcCheck : i + 1}</span>
@@ -33,7 +36,7 @@ export function StepperFases({ atual, concluidas = [], fases = FASES_OS, onSelec
             </>
           );
           return [
-            <li key={f.id} className="osf-fase" data-estado={estado} aria-current={estado === 'atual' ? 'step' : undefined}>
+            <li key={f.id} className="osf-fase" data-estado={estado} data-alcancada={alcancada ? 'true' : undefined} aria-current={estado === 'atual' ? 'step' : undefined}>
               {clicavel ? (
                 <button type="button" className="osf-fase__btn" onClick={() => onSelecionar?.(f.id)}>{miolo}</button>
               ) : (
