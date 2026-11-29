@@ -15,6 +15,9 @@ interface PularFotoSheetProps {
   ocupado?: boolean;
   /** Erro vindo do servidor ao confirmar. */
   erro?: string;
+  /** Título e descrição próprios (ex.: dispensar várias fotos de uma vez). */
+  titulo?: string;
+  descricao?: string;
   onConfirmar: (motivo: string) => void;
   onCancelar: () => void;
 }
@@ -22,7 +25,7 @@ interface PularFotoSheetProps {
 const OUTRO = '__outro__';
 
 /** Folha na base da tela: motivo curto de "Não consigo tirar esta foto" (atalhos ou texto livre). */
-export function PularFotoSheet({ rotulo, motivoAtual, ocupado, erro, onConfirmar, onCancelar }: PularFotoSheetProps) {
+export function PularFotoSheet({ rotulo, motivoAtual, ocupado, erro, titulo, descricao, onConfirmar, onCancelar }: PularFotoSheetProps) {
   const inicialPadrao = motivoAtual && MOTIVOS_PADRAO.includes(motivoAtual) ? motivoAtual : '';
   const [escolha, setEscolha] = useState<string>(inicialPadrao || (motivoAtual ? OUTRO : ''));
   const [texto, setTexto] = useState(inicialPadrao ? '' : motivoAtual ?? '');
@@ -43,7 +46,7 @@ export function PularFotoSheet({ rotulo, motivoAtual, ocupado, erro, onConfirmar
 
   return (
     <Modal size="sm" onClose={onCancelar} onSubmit={confirmar} closeOnBackdrop={!ocupado}>
-      <ModalHeader title="Não consigo tirar esta foto" description={`${rotulo} — escolha o motivo.`} />
+      <ModalHeader title={titulo ?? 'Não consigo tirar esta foto'} description={descricao ?? `${rotulo} — escolha o motivo.`} />
 
       <ModalBody>
         <ModalSection title="Motivo">

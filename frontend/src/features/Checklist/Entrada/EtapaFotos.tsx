@@ -27,6 +27,9 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
   const [cameraSlot, setCameraSlot] = useState<SlotFoto | null>(null);
   const [cameraExtra, setCameraExtra] = useState(false);
   const [pularSlot, setPularSlot] = useState<SlotFoto | null>(null);
+  const [pularTodas, setPularTodas] = useState(false);
+  const [dispensando, setDispensando] = useState(false);
+  const [erroLote, setErroLote] = useState<string>();
   const arquivoRef = useRef<HTMLInputElement>(null);
   const arquivoSlot = useRef<SlotFoto | null>(null);
 
@@ -35,6 +38,7 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
   const modoAntigo = fonte === 'indisponivel';
   const travado = !orderId || fonte === 'carregando' || fonte === 'erro' || somenteLeitura;
   const pct = resumo.total ? Math.round((resumo.resolvidas / resumo.total) * 100) : 0;
+  const pendentes = resumo.itens.filter((i) => i.situacao === 'pendente').map((i) => i.slot);
   const itemPular = pularSlot ? resumo.itens.find((i) => i.slot === pularSlot) : undefined;
 
   useEffect(() => { if (destacarFaltas) document.getElementById(`foto-${resumo.faltam[0]}`)?.scrollIntoView({ block: 'center' }); }, [destacarFaltas]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -112,6 +116,12 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
         </div>
       )}
 
+      {!modoAntigo && !travado && pendentes.length > 1 && (
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <button type="button" className="osf-link" onClick={() => { setErroLote(undefined); setPularTodas(true); }}>Dispensar todas as fotos pendentes</button>
+        </div>
+      )}
+
       <div className="osf-sec" style={{ gap: 12 }}>
         <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Fotos adicionais <span style={{ fontWeight: 500, color: 'var(--color-muted)' }}>· opcional</span></h3>
         <p className="osf-nota">Defeitos, riscos, pontos de atenção — quantas quiser.</p>
@@ -137,6 +147,19 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
       {cameraExtra && createPortal(
         <CameraCapture titulo="Foto adicional" onCapture={(foto) => { void addPhotoFromCamera(foto); setCameraExtra(false); }} onClose={() => setCameraExtra(false)} />,
         document.body)}
+      {pularTodas && createPortal(
+        <PularFotoSheet
+          rotulo="Fotos pendentes" titulo="Dispensar fotos pendentes"
+          descricao={`As ${pendentes.length} fotos pendentes serão dispensadas com o mesmo motivo. Fotos já tiradas não mudam.`}
+          ocupado={dispensando} erro={erroLote}
+          onCancelar={() => setPularTodas(false)}
+          onConfirmar={async (motivo) => {
+            setDispensando(true); setErroLote(undefined);
+            const r = await fotosObrig.pularPendentes(pendentes, motivo);
+            setDispensando(false);
+            if (r.ok) setPularTodas(false); else setErroLote(r.erro);
+          }}
+        />, document.body)}
       {pularSlot && itemPular && createPortal(
         <PularFotoSheet
           rotulo={ROTULO_TELA[pularSlot]} motivoAtual={itemPular.situacao === 'pulada' ? itemPular.motivo : undefined}

@@ -178,6 +178,28 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
     }
   }, [orderId, aplicar]);
 
+  /** "Dispensar todas as pendentes": mesmo motivo para cada foto ainda pendente (as já tiradas ou puladas não mudam). Uma por vez; para na primeira que falhar. */
+  const pularPendentes = useCallback(async (slots: SlotFoto[], motivoBruto: string): Promise<{ ok: boolean; erro?: string }> => {
+    if (!orderId) return { ok: false, erro: 'A OS ainda está sendo preparada. Tente de novo em instantes.' };
+    const valido = validarMotivo(motivoBruto);
+    if (!valido.ok) return { ok: false, erro: valido.erro };
+    for (const slot of slots) {
+      marcar(setOcupados, slot, true);
+      try {
+        const resposta = (await api.pularFotoObrigatoria(orderId, slot, valido.motivo)) as FotosObrigatorias;
+        aplicar(resposta);
+        marcar(setMiniaturas, slot, undefined);
+        marcar(setFalhas, slot, undefined);
+        setFonte('ok');
+      } catch (e) {
+        return { ok: false, erro: mensagemDoErro(e, 'Não foi possível registrar o motivo de todas as fotos. As que deram certo já foram dispensadas; tente de novo.') };
+      } finally {
+        marcar(setOcupados, slot, undefined);
+      }
+    }
+    return { ok: true };
+  }, [orderId, aplicar]);
+
   const exigida = exigeFotosObrigatorias(ordemStatus);
   const somenteLeitura = !fotosEditaveis(ordemStatus);
   const resumo = dados ?? fotosObrigatoriasVazias();
@@ -195,7 +217,7 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
   return {
     resumo, fonte, erroGeral, miniaturas, ocupados, erros, falhas,
     exigida, somenteLeitura, liberado, fotosParaPdf,
-    carregar, tirarFoto, escolherArquivo, reenviar, pular,
+    carregar, tirarFoto, escolherArquivo, reenviar, pular, pularPendentes,
   };
 }
 
