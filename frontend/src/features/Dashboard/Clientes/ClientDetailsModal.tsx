@@ -13,7 +13,8 @@ import {
 import { ownerInitial, formatKm } from '../../../utils/veiculos_utils';
 import { formatAgendadoBadge, formatDataCurta } from '../../../utils/clientes_utils';
 import { formatBRL } from '../../../utils/dashboard';
-import { TICKET } from '../../../utils/relatorios';
+import { usePermissions } from '../../../hooks/usePermissions';
+import { Valor } from '../../../components/Privacidade';
 import type { ClienteComDados } from '../../../types/cliente';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 import type { Agendamento } from '../../../types/agendamento';
@@ -61,7 +62,8 @@ export function ClientDetailsModal({ cliente: c, onClose, onEdit, onDelete, onVi
   ];
 
   const concluidas = c.ordens.filter(o => o.status === 'finalizada');
-  const gastosEstimados = concluidas.length * TICKET;
+  const { can } = usePermissions();
+  const verValor = can('financeiro.ver');
   const rotuloStatus = c.status === 'agendado' && c.proximoAgendamento
     ? `Agendado • ${formatAgendadoBadge(c.proximoAgendamento)}`
     : CLIENTE_STATUS_CONFIG[c.status].label;
@@ -152,8 +154,8 @@ export function ClientDetailsModal({ cliente: c, onClose, onEdit, onDelete, onVi
               <ModalHighlight label="Concluídas" icon={ClienteIcons.checkCircle} hint="Finalizadas">
                 <ModalValue>{concluidas.length}</ModalValue>
               </ModalHighlight>
-              <ModalHighlight label="Gastos estimados" icon={Icons.money} hint="Por ordem concluída">
-                <ModalValue>{gastosEstimados > 0 ? formatBRL(gastosEstimados) : '—'}</ModalValue>
+              <ModalHighlight label="Gasto total" icon={Icons.money} hint="Ordens aprovadas">
+                <ModalValue>{verValor && c.gastoTotal !== null ? <Valor texto={formatBRL(c.gastoTotal)} /> : '—'}</ModalValue>
               </ModalHighlight>
             </ModalHighlights>
 

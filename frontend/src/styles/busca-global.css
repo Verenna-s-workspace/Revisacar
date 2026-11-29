@@ -58,6 +58,9 @@ body.dark .rv-busca {
   flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0;
   background: transparent; color: var(--bs-texto); font: inherit; font-size: 16px; line-height: 24px;
 }
+/* Sem anel de foco: o cursor piscando já indica a digitação. Precisa deste seletor para vencer o
+   `input:focus-visible` global do index.css, que tem mais peso que o `outline: 0` acima. */
+.rv-busca__entrada:focus-visible { outline: none; }
 .rv-busca__entrada::placeholder { color: var(--bs-mudo); }
 .rv-busca__esc, .rv-busca__rodape kbd {
   display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px;
