@@ -814,3 +814,16 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **Validado:** `pytest` completo em Postgres de teste (1183); `flake8` nos arquivos Python tocados; `tsc --noEmit` e `npm run build`; revisão independente do SQL (4 achados em edições pela tela Financeiro, corrigidos com testes); no navegador (1366px) com o backend real: sinal parcial com taxa, prévia da reserva, concluir serviço, entrega com saldo e confirmação, quitar, desfazer, receber de novo e Fechamento como mecânico, sem valores.
 **NÃO validado:** Supabase real; celular nas telas de Orçamento a Fechamento; modal de pagamento dos Alertas no navegador; PDF aberto no navegador; teclado e leitor de tela. No primeiro teste no navegador, um registro de pagamento respondeu 500 uma vez; o log não ficou guardado e não reproduziu (13 execuções no navegador e 150 repetições pela API). O backend registra o código do erro no log ("Pagamento: erro do banco").
+## Foco da busca global e gasto total do cliente (2026-11-28, branch fix/busca-foco-e-gasto-clientes, parte de main)
+
+**Pedido:** tirar a borda vermelha do campo da busca global (só o cursor) e preencher "Gasto total" na tela de Clientes somando as OS de cada cliente.
+
+**Problemas:** o `input:focus-visible` do `index.css` vencia o `outline: 0` da paleta; a coluna era um "—" fixo (desktop e mobile); o perfil usava OS finalizadas × R$ 480; OS e cliente eram cruzados só pelo nome (homônimos recebiam as mesmas OS).
+
+**Decisões:** `calcularGastoTotal` (`utils/clientes_utils.ts`) soma o `valor_total` do `GET /ordens` (total do orçamento) nas OS `aprovada`, `em_execucao`, `aguardando` e `finalizada`; orçamento só enviado ou recusado não é gasto. É valor orçado/aprovado, não pagamento recebido. OS casa por `customer_id`; sem vínculo, por nome só quando não há homônimo. Valor segue a tela Ordens: exige `financeiro.ver` e respeita o modo privacidade. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`; Chromium com API simulada a 1440px e 390px (soma com centavos, recusada/pendente fora, homônimos sem contar em dobro; foco da busca com `outline: none` e sem borda).
+
+**NÃO validado:** contra o Supabase real; perfil do cliente (modal) no navegador; usuário sem `financeiro.ver` no navegador.
+
+**Pendências:** `GET /ordens` não pagina (o Supabase corta em 1000 linhas), então acima disso o total fica incompleto; a tela mobile de Clientes não tem o botão de mostrar valores.

@@ -7,6 +7,9 @@ import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { filtrosAtivos, formatDataCurta } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
+import { formatBRL } from '../../../utils/dashboard';
+import { usePermissions } from '../../../hooks/usePermissions';
+import { Valor } from '../../../components/Privacidade';
 import type { ClienteStats } from '../../../utils/clientes_utils';
 import type { ClienteComDados, ClienteFiltros, ClienteStatus, ClienteStatusFiltro } from '../../../types/cliente';
 import {
@@ -96,6 +99,8 @@ export function ClientesMobile({
   onSchedule,
   onDelete,
 }: ClientesMobileProps) {
+  const { can } = usePermissions();
+  const verValor = can('financeiro.ver');
   const [limite, setLimite] = useState(POR_PAGINA);
   const [aberto, setAberto] = useState<string | null>(null);
   const [arrasto, setArrasto] = useState<{ id: string; x: number } | null>(null);
@@ -371,7 +376,10 @@ export function ClientesMobile({
                           {statusLabel}
                         </span>
                         <span className="clm-meta-topo">{metaTopo}</span>
-                        <span className="clm-gasto" aria-label="Gasto total">—</span>
+                        <span className="clm-gasto">
+                          <span className="privacidade-sr">Gasto total: </span>
+                          {verValor && c.gastoTotal !== null ? <Valor texto={formatBRL(c.gastoTotal)} /> : '—'}
+                        </span>
                         <button
                           type="button"
                           className="clm-mais-btn"

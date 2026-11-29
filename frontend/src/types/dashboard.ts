@@ -20,6 +20,8 @@ export interface OrdemRow {
   /** Total do orçamento que vale hoje, calculado pelo GET /ordens (não é coluna).
    *  null = OS sem orçamento enviado; a tela mostra "—". */
   valor_total?: number | null;
+  /** Cliente da carteira ligado à OS (coluna do banco). null/ausente = OS sem vínculo. */
+  customer_id?: string | null;
   /** Cliente já foi avisado de que o serviço terminou (banco; só existe depois do script alertas.sql). */
   cliente_avisado?: boolean;
   cliente_avisado_em?: string | null;
