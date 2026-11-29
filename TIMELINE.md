@@ -803,7 +803,7 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 - PDFs e o modal da lista de OS usam a entrega registrada; OS antiga continua com `payload.tecnico`.
 - Sem a 0012, só pagamento e entrega respondem 503.
 
-**Atenção:** rodar `orcamentos.sql` de novo depois da 0012 recria as funções antigas; rode a 0012 em seguida. **Não apague arquivos seguindo `frontend/src/REMOVER.txt`:** a lista (já versionada na branch) inclui arquivos em uso, como as telas de Aprovação, Execução, Fechamento e Pagamento.
+**Atenção:** rodar `orcamentos.sql` de novo depois da 0012 recria as funções antigas; rode a 0012 em seguida.
 
 **Em aberto**
 - Lançamento manual ligado à OS (tela Financeiro) não entra no pagamento da OS; os Alertas "sem pagamento" ainda somam esses lançamentos.
