@@ -827,3 +827,15 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **NÃO validado:** contra o Supabase real; perfil do cliente (modal) no navegador; usuário sem `financeiro.ver` no navegador.
 
 **Pendências:** `GET /ordens` não pagina (o Supabase corta em 1000 linhas), então acima disso o total fica incompleto; a tela mobile de Clientes não tem o botão de mostrar valores.
+
+## Landing page responsiva no celular (2026-11-30, branch fix/landing-responsiva-mobile, parte de main)
+
+**Pedido:** no celular o botão "Criar conta" saía da tela e a página rolava para o lado.
+
+**Problemas:** as entradas laterais (`data-reveal="esq"/"dir"`, ±56px) alargavam a página antes de aparecer (390px → 430px) e o topo fixo esticava junto; o `overflow-x: hidden` só no `body` não segurava. Em 320px os botões do topo também não cabiam.
+
+**Decisões:** até 860px as telas entram de baixo; `overflow-x: clip` (com `hidden` de reserva) no `html` e `clip` em `.secao`; topo compacto abaixo de 380px e só o ícone da marca abaixo de 340px; botões do hero em largura total até 400px; rotação do celular do zigue-zague só no desktop. Só `frontend/src/landing/landing.css`; sem migração.
+
+**Validado:** `npm run build`; Chromium (emulação de celular até 600px, fonte Outfit local) com animações ligadas e desligadas, de 320 a 1280px: largura da página igual à da tela no carregamento em todas as larguras medidas (320, 360, 375, 390, 430, 600, 768, 979, 980 e 1280px); rolagem completa em 320 e 390px sem alargar; capturas conferidas em 320 e 390px.
+
+**NÃO validado:** aparelho físico e Safari/iOS; tamanho de fonte ampliado no sistema.

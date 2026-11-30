@@ -22,13 +22,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0; background: var(--branco); color: var(--texto);
   font-family: var(--fonte); font-size: 1.0625rem; line-height: 1.6;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 { margin: 0; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; }
 h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-weight: 700; letter-spacing: -0.025em; }
@@ -109,8 +109,18 @@ img { display: block; max-width: 100%; height: auto; }
   .topo__faixa { gap: 8px; min-height: 72px; }
   .marca__nome { font-size: 1.2rem; }
   .topo__acoes { gap: 6px; }
-  .topo__acoes .botao { padding: 0 14px; font-size: .9375rem; min-height: 40px; }
+  .topo__acoes .botao { padding: 0 14px; font-size: .9375rem; min-height: 44px; }
 }
+@media (max-width: 379px) {
+  .topo__faixa { padding: 0 12px; gap: 6px; }
+  .marca { gap: 6px; }
+  .marca__icone, .marca__icone img { width: 32px; height: 32px; }
+  .marca__icone { border-radius: 10px; }
+  .marca__nome { font-size: 1.05rem; }
+  .topo__acoes .botao { padding: 0 10px; font-size: .875rem; }
+}
+/* aparelhos mínimos ou fonte ampliada: fica só o ícone da marca */
+@media (max-width: 339px) { .marca__nome { display: none; } }
 
 .hero__corpo { position: relative; z-index: 2; text-align: center; padding-top: clamp(32px, 6vw, 72px); }
 .hero__corpo h1 { max-width: 19ch; margin: 0 auto; text-wrap: balance; }
@@ -146,7 +156,9 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 640px) {
   .celular { right: var(--gutter); bottom: 0; }
   .notebook { margin-right: 18%; }
+  .notebook__base { margin: 0 -4%; }
 }
+@media (max-width: 400px) { .botao--grande { padding: 0 20px; } .hero__acoes .botao { width: 100%; } }
 
 /* ── Faixa de destaques ────────────────────────────────────────────── */
 .fatos { background: var(--vermelho); color: #fff; }
@@ -165,7 +177,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* ── Seções ────────────────────────────────────────────────────────── */
-.secao { padding: clamp(64px, 9vw, 112px) 0; }
+.secao { padding: clamp(64px, 9vw, 112px) 0; overflow-x: clip; /* entradas laterais não alargam a página */ }
 /* o topo é fixo: âncoras do menu param abaixo dele */
 [id] { scroll-margin-top: 72px; }
 .secao--sem-topo { padding-top: 0; }
@@ -379,6 +391,10 @@ img { display: block; max-width: 100%; height: auto; }
 .js-motion [data-reveal="esq"]  { translate: -56px 0; }
 .js-motion [data-reveal="dir"]  { translate: 56px 0; }
 .js-motion [data-reveal="zoom"] { translate: 0 24px; scale: .94; }
+/* em uma coluna, entrar pelos lados jogaria a tela para fora do aparelho */
+@media (max-width: 860px) {
+  .js-motion [data-reveal="esq"], .js-motion [data-reveal="dir"] { translate: 0 32px; }
+}
 .js-motion [data-reveal].visivel { opacity: 1; translate: 0 0; scale: 1; }
 
 /* Etapas: o tracejado se desenha de uma etapa para a próxima */
@@ -398,8 +414,10 @@ img { display: block; max-width: 100%; height: auto; }
       animation: dentro linear both; animation-timeline: view(); animation-range: cover;
     }
     @keyframes dentro { from { transform: scale(1.06) translateY(2.5%); } to { transform: scale(1.06) translateY(-2.5%); } }
-    .zigue__item--celular .zigue__tela {
-      animation: flutua linear both; animation-timeline: view(); animation-range: cover;
+    @media (min-width: 861px) {
+      .zigue__item--celular .zigue__tela {
+        animation: flutua linear both; animation-timeline: view(); animation-range: cover;
+      }
     }
     @keyframes flutua { from { transform: translateY(40px) rotate(-3deg); } to { transform: translateY(-40px) rotate(2deg); } }
   }
