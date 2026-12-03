@@ -839,3 +839,13 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `npm run build`; Chromium (emulação de celular até 600px, fonte Outfit local) com animações ligadas e desligadas, de 320 a 1280px: largura da página igual à da tela no carregamento em todas as larguras medidas (320, 360, 375, 390, 430, 600, 768, 979, 980 e 1280px); rolagem completa em 320 e 390px sem alargar; capturas conferidas em 320 e 390px.
 
 **NÃO validado:** aparelho físico e Safari/iOS; tamanho de fonte ampliado no sistema.
+
+## "Operação" clicável na top-bar (2026-12-03, branch feat/topbar-operacao-hoje, parte de main)
+
+**Pedido:** na top-bar do desktop, clicar em "Operação" volta para a tela Hoje (inicial).
+
+**Decisões:** vale nas telas do grupo Operação (breadcrumb padrão) e na trilha das telas da OS, onde usa a mesma saída do item "Ordens" (`onBackToStart`). "Cadastros", "Gestão" e "Sistema" seguem como texto. Reusa o estilo `rv-tb__crumb-link`. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`.
+
+**NÃO validado:** clique no navegador.

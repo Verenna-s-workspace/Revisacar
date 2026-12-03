@@ -123,7 +123,7 @@ export default function Check2({ os, onBackToStart, onNextChecklist, onPrevCheck
           page="ordens"
           onNav={() => onBackToStart?.()}
           trilha={[
-            { rotulo: 'Operação' },
+            { rotulo: 'Operação', onClick: onBackToStart },
             { rotulo: 'Ordens', onClick: onBackToStart },
             { rotulo: `OS #${osHeader.os_num}` },
           ]}

@@ -183,7 +183,7 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
           page="ordens"
           onNav={() => onBackToStart?.()}
           trilha={[
-            { rotulo: 'Operação' },
+            { rotulo: 'Operação', onClick: onBackToStart },
             { rotulo: 'Ordens', onClick: onBackToStart },
             { rotulo: identificado ? `OS #${osHeader.os_num}` : 'Nova OS' },
           ]}

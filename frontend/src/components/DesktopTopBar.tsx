@@ -92,7 +92,9 @@ export function DesktopTopBar({ page, onNav, trilha }: { page: NavPage; onNav: (
           );
         }) : (
           <>
-            <span>{grupo}</span>
+            {grupo === 'Operação'
+              ? <button type="button" className="rv-tb__crumb-link" onClick={() => onNav('dashboard')}>{grupo}</button>
+              : <span>{grupo}</span>}
             <span aria-hidden="true">/</span>
             <span className="rv-tb__crumb-atual" aria-current="page">{tela}</span>
           </>

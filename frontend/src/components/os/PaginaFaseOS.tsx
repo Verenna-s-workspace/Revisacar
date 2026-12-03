@@ -62,7 +62,7 @@ export function PaginaFaseOS({
           page="ordens"
           onNav={() => onBackToStart()}
           trilha={[
-            { rotulo: 'Operação' },
+            { rotulo: 'Operação', onClick: onBackToStart },
             { rotulo: 'Ordens', onClick: onBackToStart },
             { rotulo: `OS #${osHeader.os_num}` },
           ]}
