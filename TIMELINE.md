@@ -849,3 +849,18 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `tsc --noEmit` e `npm run build`.
 
 **NÃO validado:** clique no navegador.
+
+
+## Fase 1: remoção dos modais de exclusão sem uso (2026-12-04, branch `chore/fase-1-modais-exclusao`, parte de `main`)
+
+**Pedido.** Primeiro PR da limpeza de código morto da reorganização do frontend.
+
+**Decisões**
+- Só os 4 modais, por serem os únicos candidatos sem nenhuma branch aberta tocando neles (conferido com `verificar-orfaos.sh`).
+- `public/sw.js` aparece como "sem uso" no knip, mas é registrado por texto em `src/main.tsx`; fica.
+
+**Arquivos removidos:** `Clientes/DeleteConfirmModal.tsx`, `Servicos/DeleteConfirmModal.tsx`, `Veiculos/DeleteConfirmModal.tsx`, `Estoque/ConfirmDeleteModal.tsx`.
+
+**Validado:** grep sem imports, `tsc --noEmit`, `npm run build` (Vite 8.4.0, 977 módulos), `npx knip` sem arquivo novo sem uso. **NÃO validado:** fluxo de exclusão no navegador.
+
+**Pendências:** PRs de Serviços, Estoque e Clientes (este depois do porte dos convites); CSS órfãos; `knip.json` com `public/sw.js` ignorado.
