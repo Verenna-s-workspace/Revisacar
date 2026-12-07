@@ -881,3 +881,16 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 42 -> 34 arquivos sem uso, nenhum novo órfão.
 
 **Validado:** teste no navegador (desktop e mobile < 980 px)
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr8)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Atendimento/KanbanBoard.tsx`
+- `src/features/Dashboard/Atendimento/KanbanColuna.tsx`
+- `src/features/Dashboard/Atendimento/ProximoAgendamento.tsx`
+- `src/features/Dashboard/Atendimento/ResumoOperacional.tsx`
+- `src/features/Dashboard/Atendimento/Desktop/AtendimentoPage.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 34 -> 29 arquivos sem uso, nenhum novo órfão.
+
+**Validado:** teste no navegador (desktop e mobile < 980 px) — preencher depois de testar.
