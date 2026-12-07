@@ -896,6 +896,17 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **Validado:** teste no navegador (desktop e mobile < 980 px) — preencher depois de testar.
 
+## Técnico sugerido na entrada (2026-12-07, branch `feat/tecnico-sugerido-entrada`, parte de `main`)
+
+**Pedido.** Porte da `feat/sugerir-tecnico-logado` (19/11), cuja parte de tela caiu em `Steps/Initial/StepClosure.tsx`, hoje órfão depois do redesign da entrada.
+
+**Decisões**
+- O "encerramento" da intenção original é o campo "Responsável pela entrada" de `Checklist/Entrada/EtapaAssinatura.tsx`: é o único campo de nome do técnico no fluxo novo (a `Fechamento/EtapaEntrega.tsx` só tem o "Parecer geral do técnico").
+- Lógica da branch original mantida: sugere o nome de quem está logado uma vez por OS, nunca sobrescreve nome já digitado ou salvo, não sugere para o cargo Atendente.
+
+**Arquivos:** novos `hooks/useTecnicoSugerido.ts` e `utils/tecnico_sugerido.ts` (da branch original); `hooks/useOrdemServico.ts` (`tecnicoSugeridoRef`, zerada ao abrir/começar outra OS); `Checklist/Entrada/EtapaAssinatura.tsx` (chama o hook).
+
+**Validado:** `tsc --noEmit`, `npm run build`, eslint sem aviso novo nos arquivos tocados, knip sem arquivo novo sem uso. **NÃO validado:** no navegador (logado como dono, mecânico e atendente; OS nova e OS reaberta).
 ## Correção: gravação "fantasma" quando o carregamento falha (2026-12-07, branch `fix/usingapi-gravacao-fantasma`, parte de `main`)
 
 **Problema.** Em `useClientes`, `useVeiculos`, `useServicos` e `useAgendamentos`, se o `load()` falhasse (ou enquanto ainda carregava), `usingApi` ficava `false` e `add`/`update`/`delete` mexiam só na memória e devolviam sucesso, sem chamar a API: o registro sumia ao recarregar. Alcançável hoje: a `ClientesPage` usa `useVeiculos` e `useAgendamentos` sem olhar o `erro` deles. Era o resto do modo demonstração removido em 30/10.

@@ -73,6 +73,8 @@ export function useOrdemServico() {
   // Assinatura do TÉCNICO responsável pela entrada (AssinaturaPad). Vive só na memória da sessão e serve
   // apenas para o PDF do checklist inicial: NÃO vai no payload e não é gravada no servidor (como era antes).
   const [assinaturaTecnico, setAssinaturaTecnico] = useState<string | null>(null);
+  // "Já sugeri o técnico logado nesta OS?" (ver useTecnicoSugerido). Zerada ao começar/abrir outra OS.
+  const tecnicoSugeridoRef = useRef(false);
 
   // 5 fotos obrigatórias da entrada (hodômetro, frente, traseira, laterais): estado compartilhado
   // pelas etapas pro bloqueio valer na tela de fotos, nas abas e no "Próxima etapa".
@@ -502,6 +504,7 @@ export function useOrdemServico() {
     setVeiculo({ ...INITIAL_VEICULO, ...(payload.veiculo || {}) });
     setTecnico(payload.tecnico    || INITIAL_TECNICO);
     setAssinaturaTecnico(null);
+    tecnicoSugeridoRef.current = false;
 
     setSelected(new Set(payload.servicos_selecionados || []));
     setChecklist(payload.checklist || initChecklist());
@@ -560,6 +563,7 @@ export function useOrdemServico() {
     setVeiculo(INITIAL_VEICULO);
     setTecnico(INITIAL_TECNICO);
     setAssinaturaTecnico(null);
+    tecnicoSugeridoRef.current = false;
     setSelected(new Set());
     setChecklist(initChecklist());
     setItensAdicionais([]);
@@ -606,7 +610,7 @@ export function useOrdemServico() {
     osHeader, setOsHeader,
     cliente,  setCliente,
     veiculo,  setVeiculo,
-    tecnico,  setTecnico,
+    tecnico,  setTecnico, tecnicoSugeridoRef,
     assinaturaTecnico, setAssinaturaTecnico,
     saveError,
     photos,   setPhotos,
