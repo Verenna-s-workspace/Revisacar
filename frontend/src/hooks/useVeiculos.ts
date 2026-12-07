@@ -73,18 +73,15 @@ export function useVeiculos() {
 
     setVeiculos(prev => [novo, ...prev]);
 
-    if (usingApi) {
-      try {
-        const salvo: VeiculoCadastrado = await api.criarVeiculo(input);
-        setVeiculos(prev => [salvo, ...prev.filter(v => v.id !== novo.id && v.id !== salvo.id)]);
-        return salvo;
-      } catch (e) {
-        setVeiculos(prev => prev.filter(v => v.id !== novo.id));
-        throw new Error(mensagemDeErro(e, 'Não foi possível salvar o veículo. Tente novamente.'));
-      }
+    try {
+      const salvo: VeiculoCadastrado = await api.criarVeiculo(input);
+      setVeiculos(prev => [salvo, ...prev.filter(v => v.id !== novo.id && v.id !== salvo.id)]);
+      return salvo;
+    } catch (e) {
+      setVeiculos(prev => prev.filter(v => v.id !== novo.id));
+      throw new Error(mensagemDeErro(e, 'Não foi possível salvar o veículo. Tente novamente.'));
     }
-    return novo;
-  }, [usingApi]);
+  }, []);
 
   const updateVeiculo = useCallback(async (id: string, patch: Partial<NovoVeiculoInput>) => {
     const anterior = veiculos.find(v => v.id === id);
@@ -98,30 +95,26 @@ export function useVeiculos() {
       }
       : v)));
 
-    if (usingApi) {
-      try {
-        const salvo: VeiculoCadastrado = await api.atualizarVeiculo(id, patch);
-        if (salvo?.id) setVeiculos(prev => prev.map(v => (v.id === id ? salvo : v)));
-      } catch (e) {
-        if (anterior) setVeiculos(prev => prev.map(v => (v.id === id ? anterior : v)));
-        throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o veículo. Tente novamente.'));
-      }
+    try {
+      const salvo: VeiculoCadastrado = await api.atualizarVeiculo(id, patch);
+      if (salvo?.id) setVeiculos(prev => prev.map(v => (v.id === id ? salvo : v)));
+    } catch (e) {
+      if (anterior) setVeiculos(prev => prev.map(v => (v.id === id ? anterior : v)));
+      throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o veículo. Tente novamente.'));
     }
-  }, [usingApi, veiculos]);
+  }, [veiculos]);
 
   const deleteVeiculo = useCallback(async (id: string) => {
     const anterior = veiculos.find(v => v.id === id);
     setVeiculos(prev => prev.filter(v => v.id !== id));
 
-    if (usingApi) {
-      try {
-        await api.deletarVeiculo(id);
-      } catch (e) {
-        if (anterior) setVeiculos(prev => [anterior, ...prev]);
-        throw new Error(mensagemDeErro(e, 'Não foi possível excluir o veículo. Tente novamente.'));
-      }
+    try {
+      await api.deletarVeiculo(id);
+    } catch (e) {
+      if (anterior) setVeiculos(prev => [anterior, ...prev]);
+      throw new Error(mensagemDeErro(e, 'Não foi possível excluir o veículo. Tente novamente.'));
     }
-  }, [usingApi, veiculos]);
+  }, [veiculos]);
 
   const changeOwner = useCallback(async (id: string, proprietario: VeiculoProprietario | null) => {
     await updateVeiculo(id, { proprietario });
