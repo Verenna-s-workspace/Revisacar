@@ -864,3 +864,20 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** grep sem imports, `tsc --noEmit`, `npm run build` (Vite 8.4.0, 977 módulos), `npx knip` sem arquivo novo sem uso. **NÃO validado:** fluxo de exclusão no navegador.
 
 **Pendências:** PRs de Serviços, Estoque e Clientes (este depois do porte dos convites); CSS órfãos; `knip.json` com `public/sw.js` ignorado.
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr4)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Agendamentos/mobile/MobileFiltersSheet.tsx`
+- `src/features/Dashboard/Agendamentos/mobile/MobileStatsRail.tsx`
+- `src/features/Dashboard/Agendamentos/mobile/statusTheme.ts`
+- `src/features/Dashboard/Relatorios/ItensEstoqueMaisMovimentadosChart.tsx`
+- `src/features/Dashboard/Relatorios/ServicosMaisRealizadosChart.tsx`
+- `src/components/buttons/buttonAdd.tsx`
+- `src/components/buttons/button.css`
+- `src/features/Dashboard/Ordens/PlacaMercosul.tsx`
+- `src/pages/FuncionarioLogin/BrandPanel.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 42 -> 34 arquivos sem uso, nenhum novo órfão.
+
+**Validado:** teste no navegador (desktop e mobile < 980 px)
