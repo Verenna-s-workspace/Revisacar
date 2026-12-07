@@ -85,18 +85,15 @@ export function useAgendamentos() {
     };
     setAgendamentos(prev => sortAgendamentos([...prev, novo]));
 
-    if (usingApi) {
-      try {
-        const saved: Agendamento = await api.criarAgendamento(novo);
-        setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === novo.id ? { ...novo, ...saved } : a))));
-        return { ...novo, ...saved };
-      } catch (e) {
-        setAgendamentos(prev => prev.filter(a => a.id !== novo.id));
-        throw new Error(mensagemDeErro(e, 'Não foi possível salvar o agendamento. Tente novamente.'));
-      }
+    try {
+      const saved: Agendamento = await api.criarAgendamento(novo);
+      setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === novo.id ? { ...novo, ...saved } : a))));
+      return { ...novo, ...saved };
+    } catch (e) {
+      setAgendamentos(prev => prev.filter(a => a.id !== novo.id));
+      throw new Error(mensagemDeErro(e, 'Não foi possível salvar o agendamento. Tente novamente.'));
     }
-    return novo;
-  }, [usingApi]);
+  }, []);
 
   const updateAgendamento = useCallback(async (id: string, changes: Partial<Agendamento>) => {
     const anterior = agendamentosRef.current.find(a => a.id === id);
@@ -105,16 +102,14 @@ export function useAgendamentos() {
         prev.map(a => (a.id === id ? { ...a, ...changes, updatedAt: new Date().toISOString() } : a))
       )
     );
-    if (usingApi) {
-      try {
-        const saved: Agendamento = await api.atualizarAgendamento(id, changes);
-        if (saved?.id) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? { ...a, ...saved } : a))));
-      } catch (e) {
-        if (anterior) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? anterior : a))));
-        throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o agendamento. Tente novamente.'));
-      }
+    try {
+      const saved: Agendamento = await api.atualizarAgendamento(id, changes);
+      if (saved?.id) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? { ...a, ...saved } : a))));
+    } catch (e) {
+      if (anterior) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? anterior : a))));
+      throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o agendamento. Tente novamente.'));
     }
-  }, [usingApi]);
+  }, []);
 
   const updateStatus = useCallback(
     (id: string, status: AppointmentStatus) => updateAgendamento(id, { status }),
@@ -158,15 +153,13 @@ export function useAgendamentos() {
               reagendamento,
               updatedAt: new Date().toISOString(),
             };
-            if (usingApi) {
-              api.atualizarAgendamento(id, changes).catch(() => {});
-            }
+            api.atualizarAgendamento(id, changes).catch(() => {});
             return changes;
           })
         )
       );
     },
-    [usingApi]
+    []
   );
 
   // ── Derivados ────────────────────────────────────────────────────────────
