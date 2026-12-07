@@ -63,19 +63,16 @@ export function useClientes() {
 
     setClientes(prev => [novo, ...prev]);
 
-    if (usingApi) {
-      try {
-        // O servidor é quem dá o id (uuid) e pode reaproveitar um cadastro arquivado: usa o que ele devolveu.
-        const salvo: Cliente = await api.criarCliente(input);
-        setClientes(prev => [salvo, ...prev.filter(c => c.id !== novo.id && c.id !== salvo.id)]);
-        return salvo;
-      } catch (e) {
-        setClientes(prev => prev.filter(c => c.id !== novo.id));
-        throw new Error(mensagemDeErro(e, 'Não foi possível salvar o cliente. Tente novamente.'));
-      }
+    try {
+      // O servidor é quem dá o id (uuid) e pode reaproveitar um cadastro arquivado: usa o que ele devolveu.
+      const salvo: Cliente = await api.criarCliente(input);
+      setClientes(prev => [salvo, ...prev.filter(c => c.id !== novo.id && c.id !== salvo.id)]);
+      return salvo;
+    } catch (e) {
+      setClientes(prev => prev.filter(c => c.id !== novo.id));
+      throw new Error(mensagemDeErro(e, 'Não foi possível salvar o cliente. Tente novamente.'));
     }
-    return novo;
-  }, [usingApi]);
+  }, []);
 
   const updateCliente = useCallback(async (id: string, patch: Partial<NovoClienteInput>) => {
     const anterior = clientes.find(c => c.id === id);
@@ -89,30 +86,26 @@ export function useClientes() {
       }
       : c)));
 
-    if (usingApi) {
-      try {
-        const salvo: Cliente = await api.atualizarCliente(id, patch);
-        if (salvo?.id) setClientes(prev => prev.map(c => (c.id === id ? salvo : c)));
-      } catch (e) {
-        if (anterior) setClientes(prev => prev.map(c => (c.id === id ? anterior : c)));
-        throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o cliente. Tente novamente.'));
-      }
+    try {
+      const salvo: Cliente = await api.atualizarCliente(id, patch);
+      if (salvo?.id) setClientes(prev => prev.map(c => (c.id === id ? salvo : c)));
+    } catch (e) {
+      if (anterior) setClientes(prev => prev.map(c => (c.id === id ? anterior : c)));
+      throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o cliente. Tente novamente.'));
     }
-  }, [usingApi, clientes]);
+  }, [clientes]);
 
   const deleteCliente = useCallback(async (id: string) => {
     const anterior = clientes.find(c => c.id === id);
     setClientes(prev => prev.filter(c => c.id !== id));
 
-    if (usingApi) {
-      try {
-        await api.deletarCliente(id);
-      } catch (e) {
-        if (anterior) setClientes(prev => [anterior, ...prev]);
-        throw new Error(mensagemDeErro(e, 'Não foi possível excluir o cliente. Tente novamente.'));
-      }
+    try {
+      await api.deletarCliente(id);
+    } catch (e) {
+      if (anterior) setClientes(prev => [anterior, ...prev]);
+      throw new Error(mensagemDeErro(e, 'Não foi possível excluir o cliente. Tente novamente.'));
     }
-  }, [usingApi, clientes]);
+  }, [clientes]);
 
   return {
     clientes,

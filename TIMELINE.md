@@ -907,4 +907,16 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Arquivos:** novos `hooks/useTecnicoSugerido.ts` e `utils/tecnico_sugerido.ts` (da branch original); `hooks/useOrdemServico.ts` (`tecnicoSugeridoRef`, zerada ao abrir/começar outra OS); `Checklist/Entrada/EtapaAssinatura.tsx` (chama o hook).
 
 **Validado:** `tsc --noEmit`, `npm run build`, eslint sem aviso novo nos arquivos tocados, knip sem arquivo novo sem uso. **NÃO validado:** no navegador (logado como dono, mecânico e atendente; OS nova e OS reaberta).
+## Correção: gravação "fantasma" quando o carregamento falha (2026-12-07, branch `fix/usingapi-gravacao-fantasma`, parte de `main`)
+
+**Problema.** Em `useClientes`, `useVeiculos`, `useServicos` e `useAgendamentos`, se o `load()` falhasse (ou enquanto ainda carregava), `usingApi` ficava `false` e `add`/`update`/`delete` mexiam só na memória e devolviam sucesso, sem chamar a API: o registro sumia ao recarregar. Alcançável hoje: a `ClientesPage` usa `useVeiculos` e `useAgendamentos` sem olhar o `erro` deles. Era o resto do modo demonstração removido em 30/10.
+
+**Decisões**
+- As escritas sempre chamam a API; falhou, desfaz a mudança otimista e lança a mensagem de erro (como já acontecia com a API no ar). `usingApi` continua no retorno dos hooks (só informa se o carregamento deu certo).
+- `useServicos`: removido o caminho local e o `makeId` que só ele usava.
+- Fora do escopo (anotado): `rescheduleAgendamento` engole erro da API com `.catch(() => {})` e chama a API dentro do updater do `setState`.
+
+**Arquivos:** `hooks/useClientes.ts`, `hooks/useVeiculos.ts`, `hooks/useServicos.ts`, `hooks/useAgendamentos.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois, nenhum novo). **NÃO validado:** no navegador (criar/editar/excluir com o backend no ar e com ele fora).
 
