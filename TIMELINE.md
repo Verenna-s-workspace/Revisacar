@@ -1008,3 +1008,17 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 26 arquivos sem uso, nenhum novo órfão.
 
 **NÃO validado:** no navegador (desktop e < 980 px): a tela de Veículos continua igual.
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-clientes)
+
+**Por quê agora:** a `feat/convites-clientes`, única branch que mexia no `ClientCard`, foi arquivada (tag `arquivo/feat/convites-clientes`); o `InviteModal` e o `useConvites` ficam na tag para quando a tela de convites for refeita.
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Clientes/ClientCard.tsx`
+- `src/features/Dashboard/Clientes/ClientFilters.tsx`
+- `src/features/Dashboard/Clientes/ClientGrid.tsx`
+- `src/features/Dashboard/Clientes/ClientStats.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 14 -> 10 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Clientes continua igual.
