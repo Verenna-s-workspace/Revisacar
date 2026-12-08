@@ -1023,6 +1023,29 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **NÃO validado:** no navegador (desktop e < 980 px): a tela de Clientes continua igual.
 
+## PR #77 atualizado com a main (2026-12-08, branch `fix/polimento-auditoria`)
+
+O PR é de 24/11 (base 1c13425a) e ficou em conflito com o redesign da OS (Entrada/Orçamento/Fechamento) e dos modais. A main foi juntada na branch e cada item foi conferido contra o código atual.
+
+**Mantidos:**
+- Detalhe da OS (Ordens) mostra o orçamento: serviços, peças e total, só com `financeiro.ver`. Refeito no `Modal` do sistema (`ModalSection` + `ModalRows`) e com `versaoAtual`, a mesma versão que a tela de Orçamento abre.
+- Topbar dos checklists (desktop): seta visível ao lado do logo que volta ao painel; o texto do botão passou de "Home" para "painel".
+- Visão Geral desktop: o "·" antes de "Editar meta" não fica mais pendurado no fim da linha.
+- Login: CNPJ com `autoComplete="username"` (o gerenciador de senhas associa o CNPJ à senha).
+- Cadastro de veículo: placeholder da cor passou para "ex.: Prata", para não parecer valor preenchido.
+- Km de saída: não pode ser menor que o de entrada nem passar de 5.000 km acima dele. Foi para a **Entrega** (`validarEntrega` em `utils/fechamento_os.ts`), que é onde o km de saída é digitado hoje.
+
+**Descartados (já resolvidos ou só no código legado):**
+- Placa obrigatória: a Entrada nova já exige (`clienteVeiculoCompleto` em `utils/entrada_os.ts`); o `validateStep1` só é usado pelo checklist legado.
+- `StepIdentification.tsx` e `tec_km` em `validarFormatosTecnico`: só o checklist legado (`Steps/Initial`, sem uso) usa, e ele sai no item I.
+- Detalhe da OS como diálogo acessível (`role="dialog"`, `aria-modal`): o `Modal` do sistema já faz.
+
+**Validado:** `npx tsc --noEmit`, `npm run build` e `eslint` nos arquivos alterados passaram; knip continua com 10 arquivos sem uso (nenhum novo).
+
+**NÃO validado:** no navegador:
+- o detalhe da OS (Ordens) com e sem orçamento, e com usuário sem `financeiro.ver`, que não deve ver valores;
+- a seta do Topbar na Entrada (desktop);
+- a Entrega com km menor que o de entrada, que deve dar erro.
 ## PR #76 atualizado com a main (2026-12-08, branch `fix/consistencia-status-clientes`)
 
 O PR é de 24/11 (base 1c13425a). Depois dele, a main ganhou o gasto total dos clientes (d553b2ce) e a tela de Execução com Iniciar/Pausar/Retomar. A main foi juntada na branch e cada item foi conferido contra o código atual.

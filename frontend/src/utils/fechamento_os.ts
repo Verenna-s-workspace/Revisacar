@@ -1,6 +1,7 @@
 // Regras da fase FECHAMENTO da OS (sem React): estado das sub-etapas, validação da entrega e mensagem ao cliente.
 import type { EtapaFase } from './os_fases';
 import { dataBR } from './orcamento_utils';
+import { onlyDigits } from '../components/inputs/masks';
 import { validarData, validarKm } from './campos_checklist';
 import type { Entrega, Pagamento } from '../types/pagamento';
 
@@ -37,8 +38,23 @@ export function etapasDoFechamento(i: EntradaFechamento): EtapaFase[] {
 export interface CamposEntrega { data: string; hora: string; km: string }
 export interface ErrosEntrega { data?: string; hora?: string; km?: string }
 
-/** Data e hora são obrigatórias; o km de saída é opcional, mas se vier precisa ser válido. */
-export function validarEntrega(c: CamposEntrega, entrada?: string): ErrosEntrega {
+/** Km rodado entre entrada e saída acima disso é quase sempre dígito a mais (teste de rodagem é curto). */
+const KM_RODADO_MAX = 5000;
+
+/** Km de saída comparado com o de entrada (só quando os dois foram preenchidos). */
+function validarKmSaida(kmEntrada: string | undefined, kmSaida: string): string | undefined {
+  const formato = validarKm(kmSaida);
+  if (formato) return formato;
+  const e = onlyDigits(kmEntrada ?? ''), s = onlyDigits(kmSaida);
+  if (!e || !s) return undefined;
+  const rodado = Number(s) - Number(e);
+  if (rodado < 0) return 'Menor que o km de entrada.';
+  if (rodado > KM_RODADO_MAX) return `${rodado.toLocaleString('pt-BR')} km a mais que na entrada: confira os números.`;
+  return undefined;
+}
+
+/** Data e hora são obrigatórias; o km de saída é opcional, mas se vier precisa ser válido e coerente com o de entrada. */
+export function validarEntrega(c: CamposEntrega, entrada?: string, kmEntrada?: string): ErrosEntrega {
   const e: ErrosEntrega = {};
   if (!c.data) e.data = 'Informe a data da saída.';
   else {
@@ -47,7 +63,7 @@ export function validarEntrega(c: CamposEntrega, entrada?: string): ErrosEntrega
     else if (entrada && c.data < entrada) e.data = 'Anterior à data de entrada.';
   }
   if (!c.hora) e.hora = 'Informe a hora da saída.';
-  const k = validarKm(c.km);
+  const k = validarKmSaida(kmEntrada, c.km);
   if (k) e.km = k;
   return e;
 }

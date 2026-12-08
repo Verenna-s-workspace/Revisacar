@@ -27,7 +27,7 @@ export function useEntregaForm(os: ReturnType<typeof useOrdemServico>, fech: Ret
     setHora((v) => v || tecnico.hora_saida || horaAgora());
   }, [tecnico.km_saida, tecnico.data_saida, tecnico.hora_saida]);
 
-  const erros = validarEntrega({ data, hora, km }, osHeader.os_date || undefined);
+  const erros = validarEntrega({ data, hora, km }, osHeader.os_date || undefined, osHeader.os_km);
   const valido = Object.keys(erros).length === 0;
   const ocupado = salvando || fech.acao === 'entregando';
 

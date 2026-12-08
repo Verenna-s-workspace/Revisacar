@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { tokens } from '../../constants';
 import { Icons } from './Icons';
 import { StatusBadge, OS_STATUS_TOM, rotuloStatusOS } from './Primitives';
@@ -8,8 +8,14 @@ import { useAbrirRegistro } from '../../hooks/useAbrirRegistro';
 import { api } from '../../utils/api';
 import { mensagemDoErro } from '../../utils/api_erro';
 import {
-  Button, Modal, ModalBadge, ModalBody, ModalDetail, ModalDetails, ModalFooter, ModalHeader, ModalSection,
+  Button, Modal, ModalBadge, ModalBody, ModalDetail, ModalDetails, ModalFooter, ModalHeader, ModalRow, ModalRows,
+  ModalSection,
 } from '../../components/system';
+import { Valor } from '../../components/Privacidade';
+import { usePermissions } from '../../hooks/usePermissions';
+import { formatBRL } from '../../utils/dashboard';
+import { ROTULO_STATUS_ORCAMENTO, fusoDoNavegador, versaoAtual } from '../../utils/orcamento_utils';
+import type { Orcamento } from '../../types/orcamento';
 import { formatCpfCnpj, formatPhoneBR, formatKm } from '../../components/inputs/masks';
 import type { AbrirRegistro } from '../../types/busca';
 import type { OrdemRow, NavPage } from '../../types/dashboard';
@@ -66,6 +72,70 @@ export function OSRow({ ordem, onClick }: { ordem: OrdemRow; onClick: () => void
 
 // ── OSModal ───────────────────────────────────────────────────────────────────
 
+/**
+ * Serviços, peças e total do orçamento da OS (o detalhe mostrava só identificação). A versão mostrada é a
+ * mesma que a tela de Orçamento abre (`versaoAtual`). Valores só com `financeiro.ver`.
+ */
+function ResumoOrcamento({ ordemId }: { ordemId: string }) {
+  const { can } = usePermissions();
+  const verValor = can('financeiro.ver');
+  const [estado, setEstado] = useState<{ carregando: boolean; orcamento: Orcamento | null; erro: string | null }>(
+    { carregando: true, orcamento: null, erro: null });
+
+  useEffect(() => {
+    let vivo = true;
+    setEstado({ carregando: true, orcamento: null, erro: null });
+    api.listarOrcamentos(ordemId, fusoDoNavegador())
+      .then((lista: Orcamento[]) => {
+        if (vivo) setEstado({ carregando: false, orcamento: versaoAtual(Array.isArray(lista) ? lista : []), erro: null });
+      })
+      .catch((e: unknown) => {
+        if (vivo) setEstado({ carregando: false, orcamento: null, erro: mensagemDoErro(e, 'Não foi possível carregar o orçamento.') });
+      });
+    return () => { vivo = false; };
+  }, [ordemId]);
+
+  const { carregando, orcamento, erro } = estado;
+  const descricao = orcamento ? `Versão ${orcamento.versao} · ${ROTULO_STATUS_ORCAMENTO[orcamento.status]}` : undefined;
+  const nota = (texto: string) => <p style={{ margin: 0, color: tokens.color.muted, fontSize: '0.875rem' }}>{texto}</p>;
+
+  let corpo: ReactNode;
+  if (carregando) corpo = nota('Carregando…');
+  else if (erro) corpo = nota(erro);
+  else if (!orcamento || orcamento.itens.length === 0) corpo = nota('Nenhum serviço ou peça lançado ainda.');
+  else {
+    const grupos = [{ tipo: 'servico', rotulo: 'Serviços' }, { tipo: 'peca', rotulo: 'Peças' }] as const;
+    corpo = (
+      <>
+        {grupos.map(({ tipo, rotulo }) => {
+          const itens = orcamento.itens.filter(i => i.tipo === tipo);
+          if (!itens.length) return null;
+          return (
+            <ModalRows key={tipo} label={rotulo}>
+              {itens.map(i => (
+                <ModalRow
+                  key={i.id}
+                  title={<>{i.quantidade !== 1 && `${i.quantidade.toLocaleString('pt-BR')}× `}{i.descricao}</>}
+                  subtitle={[rotulo.slice(0, -1), i.marca].filter(Boolean).join(' · ')}
+                  aside={verValor ? <span className="os-orc-valor"><Valor texto={formatBRL(i.subtotal)} /></span> : undefined}
+                />
+              ))}
+            </ModalRows>
+          );
+        })}
+        {verValor && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, marginTop: 8 }}>
+            <span>Total</span>
+            <span className="os-orc-valor"><Valor texto={formatBRL(orcamento.total)} /></span>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  return <ModalSection icon={Icons.money} title="Orçamento" description={descricao}>{corpo}</ModalSection>;
+}
+
 interface OSModalProps {
   ordem: OrdemRow;
   onClose: () => void;
@@ -96,6 +166,8 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
             <ModalDetail label="KM">{formatKm(h.os_km)}</ModalDetail>
           </ModalDetails>
         </ModalSection>
+
+        <ResumoOrcamento ordemId={ordem.id} />
 
         <ModalSection icon={Icons.user} title="Cliente">
           <ModalDetails>
