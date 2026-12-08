@@ -13,7 +13,6 @@ export interface ServicoStats {
 export function useServicos() {
   const [servicos, setServicos] = useState<ServicoItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [usingApi, setUsingApi] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   // Se a API falhar, mostra o erro real (nunca dados fictícios). Uma resposta bem
@@ -25,10 +24,8 @@ export function useServicos() {
       const data = await api.listarServicos();
       const lista: ServicoItem[] = Array.isArray(data) ? data : data?.servicos ?? [];
       setServicos(lista);
-      setUsingApi(true);
     } catch (e) {
       setServicos([]);
-      setUsingApi(false);
       setErro(mensagemDoErro(e, 'Não foi possível carregar o catálogo de serviços.'));
     } finally {
       setLoading(false);
@@ -94,7 +91,6 @@ export function useServicos() {
   return {
     servicos,
     loading,
-    usingApi,
     erro,
     stats,
     reload: load,

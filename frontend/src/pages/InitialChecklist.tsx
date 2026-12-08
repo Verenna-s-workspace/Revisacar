@@ -13,6 +13,7 @@ import { EtapaFotos } from '../features/Checklist/Entrada/EtapaFotos';
 import { EtapaAssinatura } from '../features/Checklist/Entrada/EtapaAssinatura';
 import { tokens } from '../constants';
 import { api } from '../utils/api';
+import { mensagemDeErro } from '../utils/erros';
 import { exportPDF } from '../utils/exportPDF';
 import { useAuth } from '../context/AuthContext';
 import { salvarOverlay } from '../utils/atendimento_utils';
@@ -50,6 +51,7 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
   const [destacarFaltas, setDestacarFaltas] = useState(false);
   const [concluindo, setConcluindo] = useState(false);
   const [falhaRascunho, setFalhaRascunho] = useState(false);
+  const [falhaVinculo, setFalhaVinculo] = useState<string | null>(null);   // agendamento → OS não gravou
 
   // ── Pré-preenchimento (Atendimento / veículo) — mesma lógica de antes, só com o salvamento "manter" ────────
   const limpo = useMemo(() => (prefill ? sanitizarPrefill(prefill) : null), [prefill]);
@@ -95,12 +97,21 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
     if (identificado && cadastroCompleto && !os.orderId && !rascunhoDisparado.current && !falhaRascunho) criarRascunho();
   }, [identificado, cadastroCompleto, os.orderId, falhaRascunho, criarRascunho]);
 
+  // Liga o agendamento de origem à OS. Se falhar, a OS continua valendo, mas o agendamento ficaria
+  // sem OS em silêncio: avisa e deixa tentar de novo.
+  const vincularAgendamento = useCallback((agendamentoId: string, orderId: string) => {
+    setFalhaVinculo(null);
+    api.atualizarAgendamento(agendamentoId, { ordemServicoId: orderId }).catch((e) => {
+      setFalhaVinculo(mensagemDeErro(e, 'Não foi possível ligar o agendamento a esta OS.'));
+    });
+  }, []);
+
   useEffect(() => {
     if (!prefill || prefill.apenasPreencher || !os.orderId || prefillVinculado.current || !prefillAplicado.current) return;
     prefillVinculado.current = true;
     salvarOverlay(os.orderId, { iniciadoEm: new Date().toISOString() });
-    if (prefill.agendamentoId) api.atualizarAgendamento(prefill.agendamentoId, { ordemServicoId: os.orderId }).catch(() => {});
-  }, [prefill, os.orderId]);
+    if (prefill.agendamentoId) vincularAgendamento(prefill.agendamentoId, os.orderId);
+  }, [prefill, os.orderId, vincularAgendamento]);
 
   // Sugere o técnico logado como responsável pela entrada (uma vez; dá para trocar). Não sugere
   // para cargo que não executa serviço (Atendente): ver utils/tecnico_sugerido.
@@ -229,6 +240,14 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
               {os.saveError ?? 'Não foi possível criar o rascunho da OS.'}
               <div style={{ marginTop: 10 }}>
                 <button type="button" className="osf-link" onClick={criarRascunho}>Tentar salvar de novo</button>
+              </div>
+            </div>
+          )}
+          {falhaVinculo && prefill?.agendamentoId && os.orderId && (
+            <div className="osf-aviso" data-tom="crit" role="alert">
+              {falhaVinculo} A OS foi criada, mas o agendamento ainda aparece sem OS.
+              <div style={{ marginTop: 10 }}>
+                <button type="button" className="osf-link" onClick={() => vincularAgendamento(prefill.agendamentoId!, os.orderId!)}>Tentar ligar de novo</button>
               </div>
             </div>
           )}
