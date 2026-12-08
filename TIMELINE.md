@@ -31,7 +31,10 @@ Fluxo: analisar → planejar → backend → banco → APIs → frontend → int
 | Minha conta — trocar o nome e excluir a conta | 🟡 SQL + API + front + testes prontos (1026 testes backend; tsc + build ok; navegador com API simulada, desktop dono e 390px funcionário). Falta: rodar `0010_excluir_conta.sql` no Supabase (depois da 0004 e das demais) e validar contra o Supabase/Storage reais |
 | Veículos, Agendamentos | 🔴 não iniciados |
 | Relatórios | 🟡 Backend + SQL + testes + hook prontos (tsc + build ok). Falta: rodar `ordens_oficina.sql`, relogar, validar no navegador |
-| Travas do frontend (Fase 0) | 🟡 Configs prontas (ESLint, Prettier, alias `@/`, passo no CI), todas as regras como aviso. Falta: instalar as dependências (`npm install -D …`), rodar `npm run lint`, `tsc` e `build`, e commitar o `package-lock.json` |
+| Travas do frontend (Fase 0) | ✅ Na `main` (#63): ESLint, Prettier, alias `@/` e lint no CI, todas as regras como aviso; dependências instaladas e `package-lock.json` commitado |
+| Código morto do frontend (Fase 1) | 🟡 Mesclados #91, #93, #94, #95, #96; #101–#103 abertos; knip no CI como aviso. Falta: `Clientes/Client*` (depois de arquivar `feat/convites-clientes`), `VehicleStats`/`OSKanbanCard` (depois do #76), checklist legado e CSS órfão |
+| Busca global (⌘K / Ctrl+K) | 🟡 Backend + front + testes prontos (1092 testes; tsc + build ok; paleta exercitada no navegador com API simulada, 44 verificações em Windows/Linux e Mac). Sem migração. Falta: validar contra o Supabase real e conferir à mão a abertura do registro em cada tela |
+| OS — pagamento, entrega e redesign do Orçamento ao Fechamento | 🟡 SQL + API + front + testes prontos (1183 testes; flake8 nos arquivos Python tocados, tsc + build ok; navegador com o backend real sobre Postgres de teste). Falta: rodar `0012_os_pagamento_entrega.sql` e validar contra o Supabase real |
 
 ## Estoque — backend (2026-10-04)
 **Arquivos:** `backend/sql/estoque.sql`, `backend/orders/estoque_views.py`, seção "Estoque" em `serializers.py`, rotas em `urls.py`, `backend/tests/*`, `requirements-dev.txt`.
@@ -703,3 +706,347 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **NÃO validado:** contra o backend/Supabase reais; em aparelho físico (iOS/Android); gesto de deslize por toque real (só renderização); download do CSV no iOS; retirada/desfazer da reserva ponta a ponta.
 
 **Pendências:** o layout antigo do Financeiro (KpiCards, ReservaCard, ContasWidget etc.) ficou sem uso no celular e, fora `ContasListaCompleta`, também no desktop — candidato a limpeza; `nomeDoLancamento/rotuloStatus/classeStatus` duplicam helpers de `FinanceiroDesktop` (unificar depois).
+
+## Busca global na top-bar, ⌘K / Ctrl+K (2026-11-25, branch `feat/busca-global`, parte de `refactor/shell-desktop-unico`)
+
+**Pedido (saJ):** a busca da top-bar era só desenho e não funcionava; quer que procure no sistema e que clicar num resultado abra o registro direto.
+
+**Decisões**
+- Primeira versão com **Clientes, Veículos e Ordens de Serviço**. A OS abre o **modal de resumo** (o mesmo da lista de Ordens); cliente e veículo abrem o detalhe da própria tela.
+- `GET /busca?q=` no backend, sem migração: traz só as colunas leves (sem fotos em data URL) e filtra em Python, ignorando acento e caixa. Se a oficina crescer a ponto de pesar, o próximo passo é uma função SQL com `unaccent`/`pg_trgm` (migração 0012).
+- Relevância: código exato (placa/telefone/CPF/nº da OS) > prefixo de código > nome exato > prefixo do nome > trecho; empate vai para o mais novo. Telefone, CPF e placa casam em qualquer formatação (só dígitos/letras).
+- Permissão por grupo, conferida no servidor: `clientes.ver` libera Clientes e Veículos (veículo é dado do cliente, mesma regra de `veiculos_views`); `ordens.ver` libera OS. Sem nenhuma das duas, 403. Cliente arquivado e veículo excluído não aparecem; oficina vem do token.
+- Falha do banco em um grupo não derruba a busca: a resposta traz `indisponiveis` e a paleta avisa.
+- Frontend: botão na top-bar abre a paleta; **o atalho e a paleta vivem no `BuscaGlobalProvider` (Dashboard)**, não na top-bar, que remonta a cada troca de tela. ⌘K no Mac, **Ctrl+K** no Windows/Linux (a tecla Windows/Super é do sistema e não chega à página); o rótulo se adapta. `preventDefault` evita o Ctrl+K do Firefox.
+- Paleta: espera 250 ms, 2+ caracteres, resposta velha nunca sobrescreve a nova, setas/Enter/Esc, foco volta ao campo anterior, ARIA de combobox/listbox.
+- "Abrir direto": o Dashboard guarda `abrirRegistro {tipo, id, nonce}` (mesmo molde de `agendaFocus`/`estoqueFocus`, limpo por `handleNav`); a tela de destino espera a **própria lista** carregar e abre o item pelo id com o hook `useAbrirRegistro`. O pedido é consumido mesmo se o registro não existir mais.
+- O cache de GET de 5 s do `authFetch` vale para a busca; é limpo a cada escrita.
+
+**Arquivos:** `backend/orders/{busca_views.py,carteira.py,urls.py}`, `backend/tests/test_busca.py`; `frontend/src/{components/BuscaGlobal.tsx,components/DesktopTopBar.tsx,context/BuscaGlobalContext.tsx,hooks/useAbrirRegistro.ts,styles/busca-global.css,styles/desktop-topbar.css,types/busca.ts,utils/api.ts,pages/Dashboard.tsx}`, `Dashboard/{OrdensPage,Veiculos/VeiculosPage,Clientes/ClientesPage}.tsx`.
+
+**Rotas:** `GET /busca?q=` (mín. 2 caracteres; máx. 80).
+
+**Validado:** `pytest` completo (1092, 16 novos em `test_busca.py`: acento/caixa, telefone/CPF/e-mail/placa, relevância, limite e total, arquivados, isolamento entre oficinas, permissão por grupo, falha de um grupo); `flake8`; `tsc --noEmit`, `npm run build`, eslint sem erros nos arquivos novos. Paleta no navegador (Chromium) com API simulada: atalho nas duas plataformas, alternar, foco, debounce, teclado, clique, vazio, erro sem texto técnico, corrida de respostas.
+**NÃO validado:** contra o Supabase/PostgREST reais (a leitura usa as mesmas tabelas das telas); a **abertura do registro dentro de Clientes/Veículos/Ordens** (o hook compila e a lógica foi lida, mas o app completo não foi rodado); desempenho com oficina grande; 390px/mobile (a top-bar é só desktop; Ctrl+K funciona em tela larga com teclado); modo escuro; leitor de tela.
+
+**Pendências/ideias:** Agendamentos, Estoque e Serviços na busca; "itens recentes" e "ir para" ao abrir sem texto; ícone de lupa no topo do celular; função SQL com `unaccent` se a lista crescer; realce do trecho que casou.
+
+## Regressão do merge do redesign dos modais (2026-11-25, branch fix/regressao-merge-modal, parte de main)
+
+**Problema:** depois do PR #80 (`feat/modal-redesign`), telas mobile voltaram ao design antigo. Os commits do redesign traziam cópias antigas de arquivos, que sobrescreveram trabalho mais novo sem gerar conflito.
+
+**Arquivos:** 15 restaurados para a versão de `aee2b577` (main antes do PR #80): Agenda mobile (componentes, CSS, ícones, página), Financeiro mobile (página, fluxo de caixa, `pages/Dashboard.tsx`), Relatórios (desktop e mobile, `PeriodoModal`), `estoqueMobile.css` e ícones de veículo. Correções de tipo em `Modal.tsx` e import de `RodapeAcoes` em `MinhaContaCard.tsx`. Imports sem uso removidos de `OrdensPage.tsx`. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`; Agenda, Financeiro e Relatórios a 390px (API simulada, listas vazias/erro 503) idênticos pixel a pixel à versão anterior ao merge; filtros e novo agendamento da Agenda e o modal de período abrem sem erro.
+
+**NÃO validado:** nada contra o backend real; telas com dados preenchidos; demais modais no navegador; desktop no navegador; Estoque e Veículos no navegador.
+
+## Checklist de ENTRADA redesenhado por fases (2026-11-24, branch feat/checklist-entrada-redesign, parte de main)
+
+**Pedido:** redesenhar só a fase de Entrada da OS (protótipo "Entrada da OS" + CSS do Figma + print do Diagnóstico), com a base (stepper de fases, sub-etapas, cabeçalho, painel de resumo, gaveta) reutilizável pelas próximas fases. Sem mudar regra de negócio.
+
+**Problema:** dois menus competiam (stepper de processo + abas Resumo/Orçamento/Financeiro/Fotos/Histórico) e a tela parecia um visualizador da OS. "Previsão de entrega" não existia no payload.
+
+**Decisões**
+- Estrutura: stepper de 6 fases → 4 sub-etapas da Entrada (Cliente e veículo · Relato e avarias · Fotos · Responsável e assinatura; `os.step` 1–4) → card da etapa (com Voltar/Continuar) + painel fixo "Resumo da entrada". No celular o painel vai abaixo. Histórico virou gaveta (relógio); não há aba de Financeiro.
+- Cabeçalho monta ao identificar o veículo (placa Mercosul pelo `Placa` existente, `StatusOSBadge` com o rótulo atual "Em andamento", linha "OS #… · cliente · entrada · km"); antes: "Nova OS" + placa tracejada. Breadcrumb "Operação / Ordens / Nova OS → OS #n" (`DesktopTopBar` ganhou prop opcional `trilha`).
+- Regras mantidas: Relato e Avarias opcionais; responsável (técnico) obrigatório para sair de rascunho, sugerido pelo usuário logado; Etapa 1 pede nome+telefone do cliente, modelo e placa do veículo e nº/data/hora da OS (automáticos, editáveis, exigidos pelo servidor); "Concluir entrada" libera com Etapa 1 + 5 fotos resolvidas + responsável. A assinatura NÃO bloqueia.
+- **Assinatura = do TÉCNICO, só para o PDF.** `AssinaturaPad` na sub-etapa 4; a imagem fica em `os.assinaturaTecnico` (memória da sessão), NÃO vai no payload nem é gravada no servidor (como era antes, quando era o canvas `sigRef` do hook). Sem assinatura, o PDF sai com a linha em branco e a tela avisa. A assinatura do cliente não existe na Entrada: será coletada no Fechamento (retirada) e na Aprovação (aceite do orçamento), em prompts futuros.
+- **Reversão (correção desta entrega):** a primeira versão guardava `assinaturas.entrada` (status assinada/adiada/pendente, termo do cliente, "assinar depois", pendência no resumo). Foi removida por inteiro: `backend/orders/assinaturas_os.py`, o campo e os serializers de assinatura, o carimbo em `views.py` (que voltou idêntico à `main`) e os testes correspondentes. Ficou só `previsao_entrega`/`previsao_hora`.
+- PDF da entrada: botão "Gerar PDF da entrada" na sub-etapa 4, no menu "…" do cabeçalho e no `Topbar` do celular (`onExportPDF` voltou a ser obrigatório, como na `main`); usa o `utils/exportPDF` de sempre. "Gerar laudo PDF" (OS concluída) continua fora da Entrada.
+- Campos restaurados (nada recriado no PDF; o `exportPDF` já imprime todos): sub-etapa 1 → bloco recolhido "Dados da OS" (nº, data e hora de entrada), tipo de combustível e chassi (opcionais) além do nível; sub-etapa 4 → Registro/CREA (opcional) e bloco recolhido "Dados de saída" (km, data, hora de saída e parecer geral), com `TODO(Fechamento)` no código: pertencem ao Fechamento e devem ser movidos para lá. Não são pré-preenchidos (a tela antiga mostrava data/hora de agora sem gravar).
+- Rascunho é criado ao identificar o veículo (antes: ao sair da Identificação). Salvamento automático usa `saveOrder({ manter: true })` (não promove nem rebaixa o status); só "Concluir entrada" (`saveOrder()`) promove rascunho → em_orcamento, e o servidor continua exigindo as 5 fotos.
+- Previsão de entrega (sem migração): `os_header.previsao_entrega` (AAAA-MM-DD) e `previsao_hora` (HH:MM), opcionais; não pode ser anterior à data de entrada; hora exige data. Declarados no `OSHeaderSerializer` (o payload gravado é `serializer.data`: campo não declarado é descartado).
+- Fotos: slots com legenda em todos ("Painel (km)", Frente, Traseira, "Lateral dir.", "Lateral esq."), contador real "x de 5", estados vazio/registrada/"Sem foto", "Não consigo tirar" e "Refazer"; lógica toda em `useFotosObrigatorias`/`CameraCapture`/`PularFotoSheet`. Avançar para a sub-etapa 4 sem as 5 resolvidas volta para Fotos e realça o que falta.
+- Histórico da OS monta eventos só do que já está registrado (criação e fotos); não há log de eventos no servidor.
+
+**Arquivos**
+- Backend: `orders/serializers.py` (só a previsão), `tests/test_ordens_previsao.py` (novo).
+- Front, compartilhado: `components/os/*` (StepperFases, SubEtapas, CabecalhoOS, PainelResumo, GavetaOS, RodapeEtapa, LayoutFaseOS, Recolhivel, IconeEtapa, os-fase.css), `utils/os_fases.ts`.
+- Front, Entrada: `pages/InitialChecklist.tsx` (reescrita), `features/Checklist/Entrada/*`, `utils/{entrada_os,historico_os,usar_cadastro}.ts`, `hooks/useOrdemServico.ts` (previsão, `assinaturaTecnico`, `saveError`, `saveOrder({manter})`), `types/index.ts`, `utils/campos_checklist.ts`, `components/DesktopTopBar.tsx`, `styles/desktop-topbar.css`, `App.tsx` (voltar do Diagnóstico cai na sub-etapa 4).
+
+**Validado:** regras de `utils/entrada_os.ts` executadas (relato opcional, assinatura não bloqueia, responsável obrigatório, fotos, cabeçalho da OS, etapas bloqueadas, contador); `py_compile` de serializers/views/testes; `views.py` idêntico ao da `main`; `tsc` sem erro de sintaxe nos arquivos tocados (os demais erros vêm de `@types/react` ausente, não de tipo real).
+
+**Validado após mesclar com a `main` (fb1a2b0, 2026-11-26):** `tsc --noEmit` limpo, `npm run build` ok e `pytest` (167 passaram, 935 pulados). Os 6 `onClick={saveOrder}` dos Steps antigos viraram `onClick={() => saveOrder()}` por causa da nova assinatura `saveOrder(opts?)`. A top-bar manteve a busca global (⌘K) junto com a `trilha`.
+**NÃO validado:** ESLint e `flake8`; contra o Supabase real; no navegador a 390px e em aparelho (câmera, toque da assinatura); fluxo "Fazer OS"/"Iniciar Atendimento" ponta a ponta; abrir o PDF gerado; reabrir OS antiga na tela nova.
+
+**Pendências:** `Step1/Step2/Step3` antigos da Entrada (`features/Checklist/Steps/Initial/*`, `configs/initial.tsx`, `StepTabs`) ficaram sem uso — candidatos a limpeza após validar a tela nova; o PDF da entrada tem só a caixa de assinatura do técnico (não há linha em branco para o cliente assinar à mão — não foi criada) e não imprime a previsão de entrega; mover "Dados de saída" para o Fechamento; sem log de eventos no servidor para o Histórico.
+
+## 2026-11-27 — Redesign da fase Diagnóstico (Serviços · Diagnóstico · Peças · Texto)
+
+**O que mudou:** a tela passou para a estrutura da Entrada (`components/os`): cabeçalho, stepper de fases, sub-etapas, painel lateral e gaveta de histórico. Regras e dados continuam no hook `useOrdemServico`; a apresentação é nova.
+- Menu lateral de sistemas (coluna ≥1180px; tira rolável abaixo disso) com contagem por sistema; "+ Adicionar sistema" abre a gaveta "Sistemas da OS" (selecionar/desmarcar um ou todos; "Inspeção Personalizada" continua sendo o grupo de itens digitados).
+- Item de inspeção: 4 status (ícone + texto), Trocar, observação; Crítico abre a observação e destaca a linha; atalhos 1–4 e ↑/↓ no desktop; "Marcar N restantes como OK".
+- Painel "Resumo da inspeção" (OK/Atenção/Crítico/Pendentes, aviso de críticos sem observação, lista "Para trocar") e ação principal por sub-etapa.
+- Tabela de Peças no padrão das tabelas do Estoque (cartões no celular); etapa Texto com prévia somente leitura.
+- Botão "Gerar PDF" removido desta página (`Topbar.onExportPDF` ficou opcional).
+- CSS sem larguras/posições fixas do Figma: flex/grid e container query do card (`.osd-card`).
+
+**Arquivos**
+- Novos: `features/Checklist/Diagnostico/*` (EtapaServicos, EtapaDiagnostico, EtapaPecas, EtapaTexto, ItemInspecao, MenuSistemas, SeletorSistemas, TabelaPecas, PainelInspecao, icones, diagnostico.css), `utils/diagnostico_os.ts`, `utils/cabecalho_os.ts`.
+- Alterados: `pages/InspectionChecklist.tsx` (reescrita), `pages/InitialChecklist.tsx` (usa `montarCabecalhoOS`), `components/os/{LayoutFaseOS,RodapeEtapa}.tsx` + `os-fase.css` (slot `menu`, slot `extra`), `components/Topbar.tsx`.
+- Removidos (sem uso): `features/Checklist/Steps/inspection/*`, `configs/inspection.tsx`.
+
+**Validado:** imports relativos resolvem e não há erro de sintaxe (`tsc` sem `@types/react` neste ambiente; os erros restantes são os mesmos dos arquivos antigos); layout conferido em HTML estático com os CSS reais a 360/390/1050/1280/1440px, sem estouro horizontal.
+**NÃO validado:** `npm run build`, ESLint, comportamento real no app (atalhos, gaveta, autosave ao trocar de sub-etapa, "Limpar OS"), contra o Supabase, aparelho real.
+**Mudanças de comportamento a conferir:** trocar de sub-etapa agora salva com `saveOrder({manter:true})` (como a Entrada); "Limpar OS" pede confirmação em modal e volta à visão geral; Voltar na sub-etapa 1 vai à Entrada.
+**Pendências:** foto por item (câmera do Figma) — exige armazenamento novo; vários sistemas personalizados com nome próprio — exige campo novo no payload.
+
+## 2026-11-29 — Pagamento na OS, entrega do veículo e redesign do Orçamento ao Fechamento
+
+**O que mudou**
+- Frontend (feito em outra sessão, recebido em zip): telas de Orçamento, Aprovação, Execução e Fechamento na estrutura `components/os`; pagamento dentro da OS (sinal na Execução, etapa Pagamento do Fechamento e Alertas); etapa Entrega. "Dados de saída" saiu da Entrada.
+- Migration `0012_os_pagamento_entrega.sql`: tabela `os_recebimentos`, `financeiro_transacoes.recebimento_id`, colunas `ordens.entrega_*` e funções de ratear, registrar, desfazer e entregar. O índice de "um lançamento de orçamento por categoria" passa a valer só para o pendente.
+- Rotas: `GET/POST /ordens/<id>/pagamento`, `GET .../pagamento/previa`, `DELETE .../pagamento/<recebimento>`, `POST /ordens/<id>/entrega`. `GET .../fechamento` ganhou `entrega` e `quitado` (sim/não, sem valores).
+- Pagamento parcial e dividido: a parte paga vira linha própria; o total do Financeiro não muda. Reenvio com a mesma `chave` não duplica.
+- **Correção:** revisão de orçamento depois de pago não cobrava a diferença. Agora pendente = novo total − recebido.
+- Tela Financeiro: parte paga por recebimento da OS não muda valor, situação, taxa, categoria ou forma, nem é excluída (409); cobrança do orçamento não troca de categoria; edição simultânea a um pagamento dá 409 em vez de sobrescrever.
+- PDFs e o modal da lista de OS usam a entrega registrada; OS antiga continua com `payload.tecnico`.
+- Sem a 0012, só pagamento e entrega respondem 503.
+
+**Atenção:** rodar `orcamentos.sql` de novo depois da 0012 recria as funções antigas; rode a 0012 em seguida.
+
+**Em aberto**
+- Lançamento manual ligado à OS (tela Financeiro) não entra no pagamento da OS; os Alertas "sem pagamento" ainda somam esses lançamentos.
+- Recebido acima do orçamento (revisão para baixo): há aviso, mas não há campo de crédito/devolução.
+- Atendente não recebe pagamento (sem `financeiro.*`); criar permissão "só receber" é decisão de produto.
+- Entrega registrada não pode ser corrigida nem desfeita pela tela.
+- Fora do escopo: garantia, mecânico e início da execução, assinatura final do cliente.
+
+**Validado:** `pytest` completo em Postgres de teste (1183); `flake8` nos arquivos Python tocados; `tsc --noEmit` e `npm run build`; revisão independente do SQL (4 achados em edições pela tela Financeiro, corrigidos com testes); no navegador (1366px) com o backend real: sinal parcial com taxa, prévia da reserva, concluir serviço, entrega com saldo e confirmação, quitar, desfazer, receber de novo e Fechamento como mecânico, sem valores.
+**NÃO validado:** Supabase real; celular nas telas de Orçamento a Fechamento; modal de pagamento dos Alertas no navegador; PDF aberto no navegador; teclado e leitor de tela. No primeiro teste no navegador, um registro de pagamento respondeu 500 uma vez; o log não ficou guardado e não reproduziu (13 execuções no navegador e 150 repetições pela API). O backend registra o código do erro no log ("Pagamento: erro do banco").
+## Foco da busca global e gasto total do cliente (2026-11-28, branch fix/busca-foco-e-gasto-clientes, parte de main)
+
+**Pedido:** tirar a borda vermelha do campo da busca global (só o cursor) e preencher "Gasto total" na tela de Clientes somando as OS de cada cliente.
+
+**Problemas:** o `input:focus-visible` do `index.css` vencia o `outline: 0` da paleta; a coluna era um "—" fixo (desktop e mobile); o perfil usava OS finalizadas × R$ 480; OS e cliente eram cruzados só pelo nome (homônimos recebiam as mesmas OS).
+
+**Decisões:** `calcularGastoTotal` (`utils/clientes_utils.ts`) soma o `valor_total` do `GET /ordens` (total do orçamento) nas OS `aprovada`, `em_execucao`, `aguardando` e `finalizada`; orçamento só enviado ou recusado não é gasto. É valor orçado/aprovado, não pagamento recebido. OS casa por `customer_id`; sem vínculo, por nome só quando não há homônimo. Valor segue a tela Ordens: exige `financeiro.ver` e respeita o modo privacidade. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`; Chromium com API simulada a 1440px e 390px (soma com centavos, recusada/pendente fora, homônimos sem contar em dobro; foco da busca com `outline: none` e sem borda).
+
+**NÃO validado:** contra o Supabase real; perfil do cliente (modal) no navegador; usuário sem `financeiro.ver` no navegador.
+
+**Pendências:** `GET /ordens` não pagina (o Supabase corta em 1000 linhas), então acima disso o total fica incompleto; a tela mobile de Clientes não tem o botão de mostrar valores.
+
+## Landing page responsiva no celular (2026-11-30, branch fix/landing-responsiva-mobile, parte de main)
+
+**Pedido:** no celular o botão "Criar conta" saía da tela e a página rolava para o lado.
+
+**Problemas:** as entradas laterais (`data-reveal="esq"/"dir"`, ±56px) alargavam a página antes de aparecer (390px → 430px) e o topo fixo esticava junto; o `overflow-x: hidden` só no `body` não segurava. Em 320px os botões do topo também não cabiam.
+
+**Decisões:** até 860px as telas entram de baixo; `overflow-x: clip` (com `hidden` de reserva) no `html` e `clip` em `.secao`; topo compacto abaixo de 380px e só o ícone da marca abaixo de 340px; botões do hero em largura total até 400px; rotação do celular do zigue-zague só no desktop. Só `frontend/src/landing/landing.css`; sem migração.
+
+**Validado:** `npm run build`; Chromium (emulação de celular até 600px, fonte Outfit local) com animações ligadas e desligadas, de 320 a 1280px: largura da página igual à da tela no carregamento em todas as larguras medidas (320, 360, 375, 390, 430, 600, 768, 979, 980 e 1280px); rolagem completa em 320 e 390px sem alargar; capturas conferidas em 320 e 390px.
+
+**NÃO validado:** aparelho físico e Safari/iOS; tamanho de fonte ampliado no sistema.
+
+## "Operação" clicável na top-bar (2026-12-03, branch feat/topbar-operacao-hoje, parte de main)
+
+**Pedido:** na top-bar do desktop, clicar em "Operação" volta para a tela Hoje (inicial).
+
+**Decisões:** vale nas telas do grupo Operação (breadcrumb padrão) e na trilha das telas da OS, onde usa a mesma saída do item "Ordens" (`onBackToStart`). "Cadastros", "Gestão" e "Sistema" seguem como texto. Reusa o estilo `rv-tb__crumb-link`. Sem migração.
+
+**Validado:** `tsc --noEmit` e `npm run build`.
+
+**NÃO validado:** clique no navegador.
+
+
+## Fase 1: remoção dos modais de exclusão sem uso (2026-12-04, branch `chore/fase-1-modais-exclusao`, parte de `main`)
+
+**Pedido.** Primeiro PR da limpeza de código morto da reorganização do frontend.
+
+**Decisões**
+- Só os 4 modais, por serem os únicos candidatos sem nenhuma branch aberta tocando neles (conferido com `verificar-orfaos.sh`).
+- `public/sw.js` aparece como "sem uso" no knip, mas é registrado por texto em `src/main.tsx`; fica.
+
+**Arquivos removidos:** `Clientes/DeleteConfirmModal.tsx`, `Servicos/DeleteConfirmModal.tsx`, `Veiculos/DeleteConfirmModal.tsx`, `Estoque/ConfirmDeleteModal.tsx`.
+
+**Validado:** grep sem imports, `tsc --noEmit`, `npm run build` (Vite 8.4.0, 977 módulos), `npx knip` sem arquivo novo sem uso. **NÃO validado:** fluxo de exclusão no navegador.
+
+**Pendências:** PRs de Serviços, Estoque e Clientes (este depois do porte dos convites); CSS órfãos; `knip.json` com `public/sw.js` ignorado.
+
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr4)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Agendamentos/mobile/MobileFiltersSheet.tsx`
+- `src/features/Dashboard/Agendamentos/mobile/MobileStatsRail.tsx`
+- `src/features/Dashboard/Agendamentos/mobile/statusTheme.ts`
+- `src/features/Dashboard/Relatorios/ItensEstoqueMaisMovimentadosChart.tsx`
+- `src/features/Dashboard/Relatorios/ServicosMaisRealizadosChart.tsx`
+- `src/components/buttons/buttonAdd.tsx`
+- `src/components/buttons/button.css`
+- `src/features/Dashboard/Ordens/PlacaMercosul.tsx`
+- `src/pages/FuncionarioLogin/BrandPanel.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 42 -> 34 arquivos sem uso, nenhum novo órfão.
+
+**Validado:** teste no navegador (desktop e mobile < 980 px)
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr8)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Atendimento/KanbanBoard.tsx`
+- `src/features/Dashboard/Atendimento/KanbanColuna.tsx`
+- `src/features/Dashboard/Atendimento/ProximoAgendamento.tsx`
+- `src/features/Dashboard/Atendimento/ResumoOperacional.tsx`
+- `src/features/Dashboard/Atendimento/Desktop/AtendimentoPage.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 34 -> 29 arquivos sem uso, nenhum novo órfão.
+
+**Validado:** teste no navegador (desktop e mobile < 980 px) — preencher depois de testar.
+
+## Técnico sugerido na entrada (2026-12-07, branch `feat/tecnico-sugerido-entrada`, parte de `main`)
+
+**Pedido.** Porte da `feat/sugerir-tecnico-logado` (19/11), cuja parte de tela caiu em `Steps/Initial/StepClosure.tsx`, hoje órfão depois do redesign da entrada.
+
+**Decisões**
+- O "encerramento" da intenção original é o campo "Responsável pela entrada" de `Checklist/Entrada/EtapaAssinatura.tsx`: é o único campo de nome do técnico no fluxo novo (a `Fechamento/EtapaEntrega.tsx` só tem o "Parecer geral do técnico").
+- Lógica da branch original mantida: sugere o nome de quem está logado uma vez por OS, nunca sobrescreve nome já digitado ou salvo, não sugere para o cargo Atendente.
+
+**Arquivos:** novos `hooks/useTecnicoSugerido.ts` e `utils/tecnico_sugerido.ts` (da branch original); `hooks/useOrdemServico.ts` (`tecnicoSugeridoRef`, zerada ao abrir/começar outra OS); `Checklist/Entrada/EtapaAssinatura.tsx` (chama o hook).
+
+**Validado:** `tsc --noEmit`, `npm run build`, eslint sem aviso novo nos arquivos tocados, knip sem arquivo novo sem uso. **NÃO validado:** no navegador (logado como dono, mecânico e atendente; OS nova e OS reaberta).
+## Correção: gravação "fantasma" quando o carregamento falha (2026-12-07, branch `fix/usingapi-gravacao-fantasma`, parte de `main`)
+
+**Problema.** Em `useClientes`, `useVeiculos`, `useServicos` e `useAgendamentos`, se o `load()` falhasse (ou enquanto ainda carregava), `usingApi` ficava `false` e `add`/`update`/`delete` mexiam só na memória e devolviam sucesso, sem chamar a API: o registro sumia ao recarregar. Alcançável hoje: a `ClientesPage` usa `useVeiculos` e `useAgendamentos` sem olhar o `erro` deles. Era o resto do modo demonstração removido em 30/10.
+
+**Decisões**
+- As escritas sempre chamam a API; falhou, desfaz a mudança otimista e lança a mensagem de erro (como já acontecia com a API no ar). `usingApi` continua no retorno dos hooks (só informa se o carregamento deu certo).
+- `useServicos`: removido o caminho local e o `makeId` que só ele usava.
+- Fora do escopo (anotado): `rescheduleAgendamento` engole erro da API com `.catch(() => {})` e chama a API dentro do updater do `setState`.
+
+**Arquivos:** `hooks/useClientes.ts`, `hooks/useVeiculos.ts`, `hooks/useServicos.ts`, `hooks/useAgendamentos.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois, nenhum novo). **NÃO validado:** no navegador (criar/editar/excluir com o backend no ar e com ele fora).
+
+
+## Correção: sugestão do técnico duplicada (2026-12-07, branch `fix/tecnico-sugerido-duplicado`, parte de `main`)
+
+**Problema.** O #98 portou a `feat/sugerir-tecnico-logado` para o `EtapaAssinatura` sem ver que a `main` já sugeria o técnico logado desde 26/11 (efeito no `pages/InitialChecklist.tsx`, commit `814f194`). Ficaram duas sugestões: a do checklist preenchia primeiro e a do #98 nunca agia. Com isso, a regra "não sugerir para Atendente", que só existia na versão do #98, não valia na prática.
+
+**Decisões**
+- Fica uma só: o efeito do `InitialChecklist` (sugere ao identificar o veículo, então o nome já aparece no resumo), agora usando `nomeSugeridoParaTecnico` de `utils/tecnico_sugerido.ts` (regra do Atendente e mesmo filtro do campo). Também não sobrescreve um nome digitado entre o efeito e a gravação.
+- Saem `hooks/useTecnicoSugerido.ts`, a chamada no `EtapaAssinatura` e o `tecnicoSugeridoRef` do `useOrdemServico`.
+
+**Arquivos:** `pages/InitialChecklist.tsx`, `features/Checklist/Entrada/EtapaAssinatura.tsx`, `hooks/useOrdemServico.ts`, removido `hooks/useTecnicoSugerido.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois), knip sem arquivo novo sem uso. **NÃO validado:** no navegador: OS nova logado como dono e mecânico (nome preenchido) e como atendente (campo vazio); OS reaberta com nome salvo (não muda).
+## Correção: erros engolidos (2026-12-07, branch `fix/erros-engolidos`, parte de `main`)
+
+**Problema.** Mesma família do `usingApi` (#97): seis `.catch(() => {})` faziam falhas da API passarem por sucesso.
+- `rescheduleAgendamento` (`useAgendamentos.ts`): mostrava o horário novo, engolia o erro e não desfazia. Acontecia **sempre com o cargo Mecânico**: ele tem só `agendamentos.ver`, a tela mostra "Reagendar" para ele e o 403 era engolido. A chamada à API ficava dentro do atualizador do `setAgendamentos` (com `StrictMode`, dois PATCH em desenvolvimento) e mandava o agendamento inteiro, o que fazia o backend reaplicar todos os campos (mecânico desativado era desatribuído ao remarcar). Horário fora do expediente só fazia `console.warn`.
+- `InitialChecklist.tsx`: ligar o agendamento de origem à OS falhava calado.
+- `AlertasDesktop.tsx` e `AlertasMobile.tsx` (4): com as OS fora do ar, o WhatsApp abria `wa.me/` sem número.
+
+**Decisões**
+- `rescheduleAgendamento` virou assíncrona: calcula data e hora fora do atualizador, lança erro fora do expediente e chama `updateAgendamento` só com `data`, `horaInicio`, `horaFim` e `reagendamento` (otimista com rollback e mensagem). `AgendamentosPage` espera e mostra o erro.
+- Checklist: aviso na tela com "Tentar ligar de novo"; a OS continua valendo.
+- Alertas: o bloco idêntico das duas telas virou `useMapasAlertas` em `Alertas/alertasComum.ts`. Falha nas OS vira aviso ao tentar o WhatsApp. Falha no estoque continua sem aviso, de propósito e comentado: as ações já buscam o item direto quando ele não está no mapa.
+- Resíduos do #97: removido o estado `usingApi` dos 4 hooks (ninguém mais usava), comentário de "dados de demonstração" do `useClientes` corrigido, `makeId` documentado como id provisório.
+- Fora do escopo (anotado): a tela de Agendamentos não usa `can()`; o botão "Reagendar" continua aparecendo para o mecânico, agora com o erro de permissão em vez de sucesso falso. Fica para o guard amplo do RBAC.
+
+**Arquivos:** `hooks/useAgendamentos.ts`, `hooks/useClientes.ts`, `hooks/useVeiculos.ts`, `hooks/useServicos.ts`, `features/Dashboard/Agendamentos/AgendamentosPage.tsx`, `pages/InitialChecklist.tsx`, `features/Dashboard/Alertas/{AlertasDesktop,AlertasMobile}.tsx`, novo `features/Dashboard/Alertas/alertasComum.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 → 63 avisos; nos arquivos tocados 6 → 4, todos antigos), knip sem arquivo novo sem uso, nenhum `.catch(() => {})` vazio restante. **NÃO validado:** no navegador: remarcar logado como mecânico (deve aparecer o erro de permissão e o horário voltar), remarcar com a API fora, "Iniciar atendimento" de um agendamento com a API caindo depois do rascunho, WhatsApp dos Alertas com `/ordens` fora.
+
+## Fase 1 do frontend: registro consolidado e knip no CI (2026-12-07, branch `chore/fase1-registro-knip`, parte de `main`)
+
+**Por quê.** Os PRs #93 e #94 entraram sem seção neste arquivo, a tabela de status ainda dava a Fase 0 como pendente e não havia como ver, a cada PR, se o código morto voltou a crescer.
+
+**O que a Fase 1 removeu até aqui** (arquivos sem nenhum importador na `main`, substituídos pelo redesign; cada PR conferido com `tsc`, build e knip):
+| PR | Data | Removidos (em `frontend/src/`) |
+|---|---|---|
+| #91 | 04/12 | 4 modais de exclusão duplicados: `Clientes/DeleteConfirmModal`, `Estoque/ConfirmDeleteModal`, `Servicos/DeleteConfirmModal`, `Veiculos/DeleteConfirmModal` (as telas usam `system/ConfirmDeleteDialog`) |
+| #93 | 05/12 | Serviços: `ServicoCard`, `ServicoFilters`, `ServicoStats` |
+| #94 | 05/12 | Estoque: `CategoriaGrid`, `EstoqueBaixoTira`, `EstoqueFilters`, `EstoqueItemCard`, `EstoqueStats`, `KitCard`, `QuarentenaAlert` |
+| #95 | 07/12 | Soltos (PR 4): `components/buttons/{buttonAdd.tsx,button.css}`, `Agendamentos/mobile/{MobileFiltersSheet,MobileStatsRail,statusTheme}`, `Ordens/PlacaMercosul` (a órfã; a viva fica em `Dashboard/`), `Relatorios/{ItensEstoqueMaisMovimentadosChart,ServicosMaisRealizadosChart}`, `pages/FuncionarioLogin/BrandPanel` |
+| #96 | 07/12 | Atendimento (PR 8): Kanban antigo `KanbanBoard`, `KanbanColuna`, `ProximoAgendamento`, `ResumoOperacional`, `Desktop/AtendimentoPage` (vazio) |
+| #101–#103 | 07/12 | Abertos: Veículos (PR 5), Agendamentos (PR 6, com `index.css`), Relatórios (PR 7) |
+
+**Ainda sem uso e por quê** (27 no knip nesta `main`): os 13 dos #101–#103; `Clientes/{ClientCard,ClientFilters,ClientGrid,ClientStats}`, que esperam arquivar `feat/convites-clientes` (ela mexe no `ClientCard`); `Veiculos/VehicleStats` e `Atendimento/OSKanbanCard`, que esperam o #76; e o checklist legado (`components/StepTabs`, `Checklist/configs/initial`, `Steps/Initial/*`, `FotosObrigatorias/FotoObrigatoriaItem`, `Checklist/Utils/icons`), em rodada própria. O knip não vê CSS: `styles/closure-mobile.css`, `styles/screens.css` e `styles/steptabs.css` saem junto com o checklist legado.
+
+**Knip no CI**
+- `knip` entra como dependência de desenvolvimento (`^6.53.0`; o `package-lock.json` só ganha os pacotes dele, nenhum outro muda) e `npm run knip` lista os arquivos sem uso.
+- `frontend/knip.json` ignora o que é usado de um jeito que ele não enxerga: `public/sw.js` (registrado por texto em `src/main.tsx`) e `src/hooks/useTheme.ts` (mantido de propósito para o modo escuro, decisão de 30/11). `src/landing/*` não precisa: o knip já lê o `index.html`.
+- Passo novo no job do frontend: "Knip (arquivos sem uso, só aviso)", com `--no-exit-code`. A lista aparece no log e não reprova o PR. Quando a Fase 1 acabar, dá para tirar o `--no-exit-code` e passar a barrar código morto novo.
+
+**Validado:** `npm ci` limpo, `npm run knip` (27 arquivos, todos os previstos acima, nenhuma dica de configuração), `npx tsc --noEmit`, `npm run build`, `npm run lint`. **NÃO validado:** o passo no GitHub Actions (só roda no PR).
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr7)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Relatorios/FaturamentoComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/MediaDiariaInfo.tsx`
+- `src/features/Dashboard/Relatorios/OrdensComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/PeriodoSelector.tsx`
+- `src/features/Dashboard/Relatorios/TopItensEstoqueDestaque.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Relatórios continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr6)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Agendamentos/AppointmentFilters.tsx`
+- `src/features/Dashboard/Agendamentos/AppointmentStats.tsx`
+- `src/features/Dashboard/Agendamentos/DailyView.tsx`
+- `src/features/Dashboard/Agendamentos/WeeklyView.tsx`
+- `src/features/Dashboard/Agendamentos/MonthlyView.tsx`
+- `src/features/Dashboard/Agendamentos/index.css`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Agendamentos continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr5)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Veiculos/VehicleCard.tsx`
+- `src/features/Dashboard/Veiculos/VehicleFilters.tsx`
+- `src/features/Dashboard/Veiculos/VehicleGrid.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 26 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Veículos continua igual.
+
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-clientes)
+
+**Por quê agora:** a `feat/convites-clientes`, única branch que mexia no `ClientCard`, foi arquivada (tag `arquivo/feat/convites-clientes`); o `InviteModal` e o `useConvites` ficam na tag para quando a tela de convites for refeita.
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Clientes/ClientCard.tsx`
+- `src/features/Dashboard/Clientes/ClientFilters.tsx`
+- `src/features/Dashboard/Clientes/ClientGrid.tsx`
+- `src/features/Dashboard/Clientes/ClientStats.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 14 -> 10 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Clientes continua igual.
+
+## PR #76 atualizado com a main (2026-12-08, branch `fix/consistencia-status-clientes`)
+
+O PR é de 24/11 (base 1c13425a). Depois dele, a main ganhou o gasto total dos clientes (d553b2ce) e a tela de Execução com Iniciar/Pausar/Retomar. A main foi juntada na branch e cada item foi conferido contra o código atual.
+
+**Mantidos:**
+- Regra única de "carro na oficina" (`naOficina` em `utils/ordem_status.ts`): toda OS aberta mais as concluídas hoje. Ordens e Veículos passam a contar igual à Visão Geral.
+- Atendimento: as colunas saem só do status gravado no banco. O `iniciadoEm` do localStorage fazia cada aparelho mostrar um "Em execução" diferente. A OS aprovada fica na Fila até alguém tocar em **Iniciar** na Execução.
+- "Peça chegou" / Desbloquear volta a OS para `em_execucao` (igual ao Retomar da Execução). Antes ia para `rascunho` e o carro caía na Fila.
+- Rótulos iguais em todas as telas: `rascunho` = "Entrada", "Aguardando peça"; em Veículos, `na_oficina` passa a se chamar "Em serviço" e o subtítulo conta todos os carros na oficina.
+- Ordens no celular: abre em "Todas" (antes abria em "No pátio", às vezes vazio); "No pátio" virou "Na oficina".
+- Backend: veículo cuja última OS foi concluída hoje (fuso de São Paulo) aparece como "pronto p/ entrega" (`status_do_veiculo`, com teste).
+
+**Descartados:**
+- `totalOS`/`gastoTotal` dos clientes vindos do backend (`clientes_views.py`, tipos, telas de Clientes, `useClientes`, testes). A main já mostra o gasto total pela soma das OS aprovadas e casa as OS por `customer_id`. Duas definições de "gasto" na mesma tela confundiriam.
+- Abrir uma OS aprovada gravando `em_execucao` sozinho (`garantirIniciado`): a main agora tem o botão Iniciar explícito.
+- `OSKanbanCard.tsx` e `VehicleStats.tsx`: sem uso, saem no item G.
+
+**Validado:**
+- `npx tsc --noEmit`, `npm run build` e `eslint` nos arquivos alterados passaram (sobraram só 2 avisos que já existiam);
+- knip continua com 10 arquivos sem uso;
+- `pytest tests/test_carteira.py -k status_do_veiculo` passou (os testes que precisam de Postgres foram pulados aqui).
+
+**NÃO validado:** no navegador:
+- "na oficina" com o mesmo número na Visão Geral, em Ordens e em Veículos;
+- Atendimento: OS aprovada na Fila até o Iniciar, e "Peça chegou" voltando para Em execução;
+- Ordens no celular abrindo em "Todas";
+- Veículos com "Pronto p/ entrega" no dia da conclusão.

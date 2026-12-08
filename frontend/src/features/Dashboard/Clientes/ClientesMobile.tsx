@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
-import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { filtrosAtivos, formatDataCurta } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
+import { formatBRL } from '../../../utils/dashboard';
+import { usePermissions } from '../../../hooks/usePermissions';
+import { Valor } from '../../../components/Privacidade';
 import type { ClienteStats } from '../../../utils/clientes_utils';
 import type { ClienteComDados, ClienteFiltros, ClienteStatus, ClienteStatusFiltro } from '../../../types/cliente';
 import {
@@ -98,6 +99,8 @@ export function ClientesMobile({
   onSchedule,
   onDelete,
 }: ClientesMobileProps) {
+  const { can } = usePermissions();
+  const verValor = can('financeiro.ver');
   const [limite, setLimite] = useState(POR_PAGINA);
   const [aberto, setAberto] = useState<string | null>(null);
   const [arrasto, setArrasto] = useState<{ id: string; x: number } | null>(null);
@@ -317,7 +320,7 @@ export function ClientesMobile({
               {visiveis.map(c => {
                 const telefone = formatarTelefone(c.telefone);
                 const extras = Math.max(0, c.veiculos.length - 1);
-                const qtdOS = c.totalOS ?? c.ordens.length;
+                const qtdOS = c.ordens.length;
                 const osLabel = `${qtdOS} OS`;
                 const visitaLabel = c.ultimaVisita ? formatDataCurta(c.ultimaVisita) : null;
                 const metaTopo = [osLabel, visitaLabel].filter(Boolean).join(' · ');
@@ -373,7 +376,10 @@ export function ClientesMobile({
                           {statusLabel}
                         </span>
                         <span className="clm-meta-topo">{metaTopo}</span>
-                        <span className="clm-gasto" aria-label="Gasto total">{c.gastoTotal !== undefined && c.gastoTotal > 0 ? <Valor texto={formatBRL(c.gastoTotal)} /> : '—'}</span>
+                        <span className="clm-gasto">
+                          <span className="privacidade-sr">Gasto total: </span>
+                          {verValor && c.gastoTotal !== null ? <Valor texto={formatBRL(c.gastoTotal)} /> : '—'}
+                        </span>
                         <button
                           type="button"
                           className="clm-mais-btn"
@@ -422,67 +428,20 @@ export function ClientesMobile({
         )}
       </section>
 
-      {/* Bottom Sheet: ações completas do cliente */}
-      {acaoItem &&
-        createPortal(
-          <div className="clm-sheet-backdrop" onClick={() => setAcaoItem(null)}>
-            <div
-              className="clm-sheet"
-              role="dialog"
-              aria-modal="true"
-              aria-label={`Ações para ${acaoItem.nome}`}
-              onClick={e => e.stopPropagation()}
-            >
-              <div className="clm-sheet__grab" aria-hidden="true" />
-              <h2 className="clm-sheet__titulo">{acaoItem.nome}</h2>
-              <p className="clm-sheet__sub">
-                {formatarTelefone(acaoItem.telefone) ?? 'Sem telefone'}
-                {acaoItem.veiculoPrincipal ? ` · ${acaoItem.veiculoPrincipal.placa}` : ''}
-              </p>
-
-              <button
-                type="button"
-                className="clm-sheet__opt"
-                onClick={() => { const c = acaoItem; setAcaoItem(null); onView(c); }}
-              >
-                {IcOlho}
-                Visualizar detalhes
-              </button>
-
-              <button
-                type="button"
-                className="clm-sheet__opt"
-                onClick={() => { const c = acaoItem; setAcaoItem(null); onEdit(c); }}
-              >
-                {IcEditar}
-                Editar cliente
-              </button>
-
-              <button
-                type="button"
-                className="clm-sheet__opt"
-                onClick={() => { const c = acaoItem; setAcaoItem(null); onSchedule(c); }}
-              >
-                {IcCalendario}
-                Agendar
-              </button>
-
-              <button
-                type="button"
-                className="clm-sheet__opt clm-sheet__opt--perigo"
-                onClick={() => { const c = acaoItem; setAcaoItem(null); onDelete(c); }}
-              >
-                {IcLixeira}
-                Excluir cliente
-              </button>
-
-              <button type="button" className="clm-sheet__cancel" onClick={() => setAcaoItem(null)}>
-                Cancelar
-              </button>
-            </div>
-          </div>,
-          document.body,
-        )}
+      {/* Sheet de ações do cliente */}
+      {acaoItem && (
+        <ActionSheet
+          title={acaoItem.nome}
+          description={`${formatarTelefone(acaoItem.telefone) ?? 'Sem telefone'}${acaoItem.veiculoPrincipal ? ` · ${acaoItem.veiculoPrincipal.placa}` : ''}`}
+          onClose={() => setAcaoItem(null)}
+          actions={[
+            { label: 'Visualizar detalhes', icon: IcOlho, onSelect: () => { const c = acaoItem; setAcaoItem(null); onView(c); } },
+            { label: 'Editar cliente', icon: IcEditar, onSelect: () => { const c = acaoItem; setAcaoItem(null); onEdit(c); } },
+            { label: 'Agendar', icon: IcCalendario, onSelect: () => { const c = acaoItem; setAcaoItem(null); onSchedule(c); } },
+            { label: 'Excluir cliente', icon: IcLixeira, tone: 'danger', onSelect: () => { const c = acaoItem; setAcaoItem(null); onDelete(c); } },
+          ]}
+        />
+      )}
     </div>
   );
 }

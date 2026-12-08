@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Sidebar, MobileNav, MobileSafeTop } from './Navigation';
-import { DesktopTopBar } from '../../components/DesktopTopBar';
+import { MobileNav, MobileSafeTop } from './Navigation';
+import { DesktopShell } from '../../components/DesktopShell';
 import { Card, Skeleton } from './Primitives';
 import { useEstoque } from '../../hooks/useEstoque';
 import { usePermissions } from '../../hooks/usePermissions';
@@ -13,7 +13,7 @@ import { ProdutoModal } from './Estoque/ProdutoModal';
 import { ProdutoDetalheModal } from './Estoque/ProdutoDetalheModal';
 import { KitDetalheModal } from './Estoque/KitDetalheModal';
 import { CriarKitModal } from './Estoque/CriarKitModal';
-import { ConfirmDeleteModal } from './Estoque/ConfirmDeleteModal';
+import { ConfirmDeleteDialog } from '../../components/system';
 
 interface EstoquePageProps {
   onNav: (p: NavPage) => void;
@@ -173,9 +173,9 @@ export function EstoquePage({ onNav, isMobile, onNewOS, initialSearch }: Estoque
         />
       )}
       {excluindoItem && (
-        <ConfirmDeleteModal
+        <ConfirmDeleteDialog
           nome={excluindoItem.nome}
-          entidadeLabel="produto"
+          entidade="produto"
           onConfirm={() => confirmarExclusao(() => excluirItem(excluindoItem.id))}
           onClose={() => setExcluindoItem(null)}
         />
@@ -191,9 +191,9 @@ export function EstoquePage({ onNav, isMobile, onNewOS, initialSearch }: Estoque
         />
       )}
       {excluindoKit && (
-        <ConfirmDeleteModal
+        <ConfirmDeleteDialog
           nome={excluindoKit.nome}
-          entidadeLabel="kit"
+          entidade="kit"
           onConfirm={() => confirmarExclusao(() => excluirKit(excluindoKit.id))}
           onClose={() => setExcluindoKit(null)}
         />
@@ -233,10 +233,8 @@ export function EstoquePage({ onNav, isMobile, onNewOS, initialSearch }: Estoque
 
   // Desktop: tela redesenhada em ./Estoque (EstoqueDesktop).
   return (
-    <div style={{ display: 'flex', minHeight: '100dvh' }}>
-      <Sidebar active="estoque" onNav={onNav} onNewOS={onNewOS} />
-      <main style={{ flex: 1, minWidth: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-        <DesktopTopBar page="estoque" onNav={onNav} />
+    <>
+      <DesktopShell page="estoque" onNav={onNav} onNewOS={onNewOS}>
         <EstoqueDesktop
           itens={itens}
           kits={kits}
@@ -259,8 +257,8 @@ export function EstoquePage({ onNav, isMobile, onNewOS, initialSearch }: Estoque
           erroAplicarKit={erroAplicarKit}
           disponibilidadeKit={disponibilidadeKit}
         />
-      </main>
+      </DesktopShell>
       {modals}
-    </div>
+    </>
   );
 }

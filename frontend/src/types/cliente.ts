@@ -6,7 +6,8 @@
 // O cruzamento entre um Cliente e seus veículos/agendamentos/ordens é feito
 // em `enrichClientes` (`utils/clientes_utils.ts`): veículos pelo `clienteId` do
 // proprietário (`VeiculoProprietario.clienteId` = `Cliente.id`, vínculo real em
-// `customer_vehicles.customer_id`); agendamentos e ordens ainda por nome.
+// `customer_vehicles.customer_id`); ordens por `ordens.customer_id` (nome só quando
+// a OS não tem vínculo); agendamentos ainda por nome.
 
 import type { VeiculoCadastrado, VeiculoCategoria } from './veiculo';
 import type { Agendamento } from './agendamento';
@@ -24,10 +25,6 @@ export interface Cliente {
   observacoes?: string;
   createdAt: string;
   updatedAt?: string;
-  /** OS da oficina ligadas a este cliente (ordens.customer_id), sem as recusadas. Vem de GET /clientes. */
-  totalOS?: number;
-  /** Soma das entradas PAGAS do Financeiro dessas OS. Só vem para quem tem `financeiro.ver`. */
-  gastoTotal?: number;
 }
 
 /** Payload utilizado para criar/editar um cliente a partir do modal de cadastro. */
@@ -97,5 +94,6 @@ export interface ClienteComDados extends Cliente {
   agendamentosFuturos: Agendamento[];
   agendamentosPassados: Agendamento[];
   ordens: OrdemRow[];
+  gastoTotal: number | null; // soma das OS aprovadas; null = nenhuma com valor
   status: ClienteStatus;
 }

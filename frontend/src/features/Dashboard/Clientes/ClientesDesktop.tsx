@@ -3,11 +3,12 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
-import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { filtrosAtivos, formatDataCurta } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
+import { formatBRL } from '../../../utils/dashboard';
+import { usePermissions } from '../../../hooks/usePermissions';
+import { Valor } from '../../../components/Privacidade';
 import type { ClienteStats } from '../../../utils/clientes_utils';
 import type { ClienteComDados, ClienteFiltros, ClienteStatusFiltro } from '../../../types/cliente';
 import {
@@ -88,6 +89,8 @@ export function ClientesDesktop({
   onSchedule,
   onDelete,
 }: ClientesDesktopProps) {
+  const { can } = usePermissions();
+  const verValor = can('financeiro.ver');
   const [pagina, setPagina] = useState(1);
   const [menu, setMenu] = useState<MenuAberto | null>(null);
 
@@ -348,11 +351,11 @@ export function ClientesDesktop({
                       </div>
 
                       <div role="cell" className="cl-cel cl-cel-num">
-                        {c.totalOS ?? c.ordens.length}
+                        {c.ordens.length}
                       </div>
 
                       <div role="cell" className="cl-cel cl-cel-num">
-                        {c.gastoTotal !== undefined && c.gastoTotal > 0
+                        {verValor && c.gastoTotal !== null
                           ? <Valor texto={formatBRL(c.gastoTotal)} />
                           : <span className="cl-vazio">—</span>}
                       </div>

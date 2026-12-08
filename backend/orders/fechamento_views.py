@@ -40,7 +40,7 @@ from .estoque_views import _corpo_valido, _jsonb, _negado, _nao_encontrado, _num
 from .oficina_config_views import COLUNA_AUSENTE, config_para_api
 from .orcamento_views import (
     _assinatura_guardada, _centavos, _itens_de, _payload_da_ordem, _tratar_erros_banco, _ver_margem,
-    orcamento_para_api,
+    orcamento_para_api, _saida_da_ordem,
 )
 from .serializers import ConclusaoOrdemSerializer
 from .views import supabase, require_auth, _oficina_doc_do_token, _now
@@ -180,6 +180,17 @@ def resumo_do_fechamento(request, oficina_doc: str, ordem: dict) -> dict:
         b["quantidade"] += float(m["quantidade"])
     out["baixas"] = sorted(({**b, "quantidade": _num(b["quantidade"])} for b in baixas.values()), key=lambda b: b["nome"])
 
+    out["entrega"] = None
+    if ordem.get("entrega_data"):   # colunas da migration 0012; sem ela, não há entrega
+        data, hora, km = _saida_da_ordem(ordem, {})
+        out["entrega"] = {"data": data, "hora": hora, "kmSaida": km,
+                          "registradaPorNome": ordem.get("entrega_por_nome") or ""}
+    # Só o "sim/não" (sem valores): quem não vê o Financeiro também precisa saber se a etapa fechou.
+    cobrancas = supabase.table("financeiro_transacoes").select("status").eq("oficina_doc", oficina_doc) \
+        .eq("ordem_servico_id", ordem_id).eq("origem", "orcamento").neq("status", "cancelado").execute().data or []
+    situacoes = {c["status"] for c in cobrancas}
+    out["quitado"] = situacoes == {"pago"}
+
     if "financeiro.ver" in permissoes:
         lancs = supabase.table("financeiro_transacoes") \
             .select("id,categoria,descricao,valor,status,forma_pagamento,data_pagamento,origem") \
@@ -249,6 +260,7 @@ def dados_do_relatorio_final(oficina_doc: str, ordem: dict) -> dict:
         assinatura = _assinatura_guardada(orc)
 
     extras = ordem.get("fotos_paths") or payload.get("fotos_paths") or []
+    saida_data, saida_hora, km_saida = _saida_da_ordem(ordem, tecnico)
     return {
         "oficina": _dados_oficina(oficina_doc),
         "os_num": ordem.get("os_num") or ordem_id,
@@ -260,11 +272,11 @@ def dados_do_relatorio_final(oficina_doc: str, ordem: dict) -> dict:
         "veiculo": {
             **{k: veiculo.get(k, "") for k in ("placa", "modelo", "ano", "cor", "chassi", "combustivel",
                                                "nivel_combustivel")},
-            "km_entrada": cabecalho.get("os_km", ""), "km_saida": tecnico.get("km_saida", ""),
+            "km_entrada": cabecalho.get("os_km", ""), "km_saida": km_saida,
         },
         "tecnico": {"nome": tecnico.get("nome", ""), "registro": tecnico.get("registro", "")},
         "entrada": {"data": cabecalho.get("os_date", ""), "hora": cabecalho.get("os_time", "")},
-        "saida": {"data": tecnico.get("data_saida", ""), "hora": tecnico.get("hora_saida", "")},
+        "saida": {"data": saida_data, "hora": saida_hora},
         "fotos": _fotos_do_relatorio(oficina_doc, ordem_id),
         "fotos_extras": len(extras) if isinstance(extras, list) else 0,
         "parecer": tecnico.get("parecer_geral", ""),

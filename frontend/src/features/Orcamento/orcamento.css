@@ -1,0 +1,52 @@
+/* Orçamento (e telas que reaproveitam seus blocos): itens, leitura e versões. Só tokens; 390px sem rolagem lateral. */
+.orc-itens { display: flex; flex-direction: column; gap: 12px; }
+.orc-item { display: flex; flex-direction: column; gap: 14px; padding: 16px; box-sizing: border-box; min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.orc-item[data-erro='true'] { border-color: var(--color-crit); }
+.orc-item__topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.orc-item__n { font-size: 0.8125rem; font-weight: 600; color: var(--color-muted); }
+.orc-item__rm { margin-left: auto; }
+.orc-item__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .orc-item__grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } }
+.orc-item__sub { display: flex; flex-direction: column; gap: 6px; }
+.orc-item__sub-r { font-size: 0.8125rem; font-weight: 500; }
+.orc-item__sub-v { min-height: 36px; display: flex; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.orc-item__erro { font-size: 0.8125rem; color: var(--color-crit); }
+.orc-item__falta { font-size: 0.8125rem; color: var(--color-warn); }
+.orc-vazio { padding: 28px 12px; text-align: center; color: var(--color-muted); font-size: 0.9375rem; }
+.orc-link { background: none; border: 0; min-height: 44px; padding: 0 8px; font-size: 0.8125rem; text-decoration: underline; color: var(--color-muted); cursor: pointer; }
+
+/* leitura: tabela a partir de 640px, cartões no celular */
+.orc-tabela { display: none; }
+.orc-lista { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .orc-tabela { display: block; overflow-x: auto; } .orc-lista { display: none; } }
+.orc-tabela table { width: 100%; border-collapse: collapse; }
+.orc-tabela th { text-align: left; font-size: 0.8125rem; font-weight: 600; color: var(--color-muted); padding: 8px 10px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.orc-tabela td { padding: 12px 10px; font-size: 0.875rem; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+.orc-tabela .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orc-tabela .tot { font-weight: 700; }
+.orc-li { padding: 14px 0; border-bottom: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 4px; }
+.orc-li__linha { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.orc-li__nome { font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; min-width: 0; }
+.orc-li__val { font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+.orc-li__meta { font-size: 0.8125rem; color: var(--color-muted); overflow-wrap: anywhere; }
+.orc-tipo { margin-left: 8px; font-size: 0.75rem; font-weight: 500; color: var(--color-muted); }
+.orc-meta { font-size: 0.8125rem; color: var(--color-muted); }
+
+/* versões */
+.orc-vers { display: flex; flex-direction: column; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.orc-vers__t { margin: 0; padding: 10px 14px; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-second); border-bottom: 1px solid var(--color-border); background: var(--color-surface-high); }
+.orc-vers__b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; min-height: 48px; padding: 8px 14px; box-sizing: border-box; text-align: left;
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-border); cursor: pointer; font: inherit; color: var(--color-text); }
+.orc-vers__b:last-child { border-bottom: 0; }
+.orc-vers__b[aria-current='true'] { background: var(--color-surface-high); }
+.orc-vers__b:hover { background: var(--color-surface-high); }
+.orc-vers__v { font-weight: 700; font-size: 0.9375rem; }
+.orc-vers__tot { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.orc-vers__d { font-size: 0.8125rem; color: var(--color-muted); }
+
+/* apontamentos do diagnóstico sem item */
+.orc-apont { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
+.orc-apont:last-child { border-bottom: 0; }
+.orc-apont__t { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.orc-apont__t span { color: var(--color-muted); }

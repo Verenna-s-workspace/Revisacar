@@ -211,12 +211,9 @@ def _invalidate_refresh_tokens_for_doc(doc: str):
 
 
 def _send_reset_email(email: str, token: str) -> bool:
-    """Envia o link de redefinição. Retorna True se o e-mail saiu.
+    """Envia o link de redefinição via Resend. Retorna True se o e-mail saiu."""
+    from .email import send_email
 
-    O link leva o token na query string (`/reset-password?token=...`); o
-    frontend lê o token e o tira da barra de endereço (ver ResetPasswordScreen).
-    O token só vai para o log em DEBUG — em produção, quem lê o log não pode
-    conseguir redefinir a senha de ninguém."""
     frontend_url = (getattr(settings, 'FRONTEND_URL', '') or '').rstrip('/')
     if not frontend_url:
         logger.error("[PASSWORD RESET] FRONTEND_URL não configurada — e-mail NÃO enviado.")
@@ -225,7 +222,17 @@ def _send_reset_email(email: str, token: str) -> bool:
     reset_link = f"{frontend_url}/reset-password?token={urllib.parse.quote(token, safe='')}"
     subject = 'Redefinição de senha Revisacar'
     minutos = RESET_TOKEN_LIFETIME_SECONDS // 60
-    message = (
+
+    html_content = f"""
+    <p>Olá,</p>
+    <p>Recebemos uma solicitação para redefinir a senha da sua conta Revisacar.</p>
+    <p>Use o link abaixo para escolher uma nova senha (válido por {minutos} minutos):</p>
+    <p><a href="{reset_link}">{reset_link}</a></p>
+    <p>Se você não solicitou esta alteração, ignore esta mensagem — sua senha continua a mesma.</p>
+    <p>Atenciosamente,<br>Revisacar</p>
+    """
+
+    text_content = (
         'Olá,\n\n'
         'Recebemos uma solicitação para redefinir a senha da sua conta Revisacar.\n\n'
         f'Use o link abaixo para escolher uma nova senha (válido por {minutos} minutos):\n\n'
@@ -233,35 +240,45 @@ def _send_reset_email(email: str, token: str) -> bool:
         'Se você não solicitou esta alteração, ignore esta mensagem — sua senha continua a mesma.\n\n'
         'Atenciosamente,\nRevisacar'
     )
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'no-reply@revisacar.local')
 
-    try:
-        send_mail(subject, message, from_email, [email], fail_silently=False)
-        logger.info("[PASSWORD RESET] email enviado")
-        return True
-    except Exception as exc:
-        logger.error("[PASSWORD RESET] falha ao enviar email (%s): %s", settings.EMAIL_BACKEND, exc)
-        if settings.DEBUG:
-            logger.info("[PASSWORD RESET] link (só em desenvolvimento): %s", reset_link)
-        return False
+    return send_email(
+        to=email,
+        subject=subject,
+        html=html_content,
+        text=text_content,
+    )
 
 
-def _send_pin_email(email: str, nome: str, pin: str):
+def _send_pin_email(email: str, nome: str, pin: str) -> bool:
+    """Envia novo PIN via Resend. Retorna True se enviado."""
+    from .email import send_email
+
     subject = 'Seu PIN de acesso Revisacar'
-    message = (
+
+    html_content = f"""
+    <p>Olá, {nome},</p>
+    <p>Recebemos uma solicitação para recuperar o PIN de acesso à oficina.</p>
+    <p>Seu novo PIN é: <strong>{pin}</strong></p>
+    <p>Esse PIN substitui o anterior — use-o na tela de login.</p>
+    <p>Se você não solicitou isso, avise o responsável pela oficina.</p>
+    <p>Atenciosamente,<br>Revisacar</p>
+    """
+
+    text_content = (
         f'Olá, {nome},\n\n'
         'Recebemos uma solicitação para recuperar o PIN de acesso à oficina.\n\n'
         f'Seu novo PIN é: {pin}\n\n'
         'Esse PIN substitui o anterior — use-o na tela de login.\n\n'
         'Se você não solicitou isso, avise o responsável pela oficina.\n\n'
-        'Atenciosamente,\nRevisacar'
+        'Atenciososamente,\nRevisacar'
     )
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'no-reply@revisacar.local')
-    try:
-        send_mail(subject, message, from_email, [email], fail_silently=False)
-        logger.info("[PIN RESET] email enviado para %s", email)
-    except Exception as exc:
-        logger.error("[PIN RESET] Falha ao enviar email para %s: %s", email, exc)
+
+    return send_email(
+        to=email,
+        subject=subject,
+        html=html_content,
+        text=text_content,
+    )
 
 
 def _pin_attempt_allowed(funcionario_id: str) -> bool:
@@ -716,6 +733,31 @@ def _vincular_ordem(request, oficina_doc, ordem_id, ordem):
     return os_vinculo.vincular(oficina_doc, ordem_id, ordem, pode_cadastrar=pode_cadastrar)
 
 
+def _com_valor_total(oficina_doc: str, ordens: list) -> list:
+    """Preenche `valor_total` de cada OS com o total do orçamento que vale hoje:
+    o aprovado; sem aprovado, o enviado; sem os dois, o recusado mais novo.
+    Rascunho não conta. Sem orçamento (ou se a consulta falhar) fica None."""
+    from .estoque_views import _listar_todos  # import tardio: estoque_views importa este módulo
+
+    prioridade = {"aprovado": 3, "enviado": 2, "recusado": 1}
+    try:
+        linhas = _listar_todos(lambda: (
+            supabase.table("orcamentos").select("id,ordem_id,versao,status,total")
+            .eq("oficina_doc", oficina_doc).in_("status", list(prioridade))
+            .order("id")
+        ))
+    except APIError as e:  # ex.: orcamentos.sql não rodado — a lista de OS não pode cair
+        logger.error("Ordens: não foi possível ler os totais dos orçamentos: %s", getattr(e, "message", e))
+        linhas = []
+    escolhido = {}
+    for linha in linhas:
+        chave = (prioridade[linha["status"]], linha["versao"])
+        atual = escolhido.get(linha["ordem_id"])
+        if atual is None or chave > atual[0]:
+            escolhido[linha["ordem_id"]] = (chave, float(linha["total"]))
+    return [{**o, "valor_total": escolhido.get(o["id"], (None, None))[1]} for o in ordens]
+
+
 @api_view(["GET", "POST"])
 @require_auth
 @_ordens_precisam_do_sql
@@ -736,7 +778,7 @@ def ordens_list(request):
         if status_filter:
             query = query.eq("status", status_filter)
         res = query.execute()
-        return Response(res.data)
+        return Response(_com_valor_total(oficina_doc, res.data))
 
     # POST
     serializer = OrdemServicoSerializer(data=request.data)

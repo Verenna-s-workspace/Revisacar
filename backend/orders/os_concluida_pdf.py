@@ -56,13 +56,11 @@ CINZA = colors.HexColor("#4A4A4A")      # texto secundário
 ROTULO = colors.HexColor("#595959")     # rótulos dos campos (≈ 7:1 sobre branco)
 FIO = colors.HexColor("#B9B6B0")
 FUNDO = colors.HexColor("#F4F3F0")
-ESCURO = colors.HexColor("#1A1D22")
 VERDE = colors.HexColor("#1B6B34")
 VERDE_FUNDO = colors.HexColor("#E7F4EA")
 VERDE_BORDA = colors.HexColor("#9FD0AD")
 ALERTA_FUNDO = colors.HexColor("#FDECE9")
 ALERTA_BORDA = colors.HexColor("#EDB0A6")
-SOBRE_ESCURO = colors.HexColor("#E3E3E3")
 
 MARGEM = 14 * mm
 LARGURA = A4[0] - 2 * MARGEM
@@ -503,21 +501,18 @@ def _construir(dados: dict, fk: float, sp: float, limite, corte):
 
     total_pecas, total_mao = _soma(pecas), _soma(servicos)
     linhas_totais = [
-        [ctx.p("Peças", "peq", "r", SOBRE_ESCURO), ctx.p(brl(total_pecas), "peq", "m", colors.white, TA_RIGHT)],
-        [ctx.p("Mão de obra", "peq", "r", SOBRE_ESCURO), ctx.p(brl(total_mao), "peq", "m", colors.white, TA_RIGHT)],
-        [ctx.p("Total geral", "peq", "m", SOBRE_ESCURO), ""],
-        [ctx.p(brl(total_pecas + total_mao), "destaque", "b", colors.white, TA_RIGHT), ""],
+        [ctx.p("Peças", "peq", "r", ROTULO), ctx.p(brl(total_pecas), "peq", "m", TINTA, TA_RIGHT)],
+        [ctx.p("Mão de obra", "peq", "r", ROTULO), ctx.p(brl(total_mao), "peq", "m", TINTA, TA_RIGHT)],
+        [ctx.p("Total geral", "corpo", "m"), ctx.p(brl(total_pecas + total_mao), "forte", "b", TINTA, TA_RIGHT)],
     ]
     caixa = Table(linhas_totais, colWidths=[larg_dir * 0.45, larg_dir * 0.55])
-    pad = ctx.esp(10)
+    pad = ctx.esp(9)
     caixa.setStyle(TableStyle([
-        ("ROUNDEDCORNERS", [4, 4, 4, 4]), ("BACKGROUND", (0, 0), (-1, -1), ESCURO),
+        ("ROUNDEDCORNERS", [4, 4, 4, 4]), ("BACKGROUND", (0, 0), (-1, -1), FUNDO),
         ("LEFTPADDING", (0, 0), (-1, -1), pad), ("RIGHTPADDING", (0, 0), (-1, -1), pad),
         ("TOPPADDING", (0, 0), (-1, -1), ctx.esp(2.5)), ("BOTTOMPADDING", (0, 0), (-1, -1), ctx.esp(2.5)),
         ("TOPPADDING", (0, 0), (-1, 0), pad), ("BOTTOMPADDING", (0, -1), (-1, -1), pad),
-        ("SPAN", (0, 2), (1, 2)), ("SPAN", (0, 3), (1, 3)), ("TOPPADDING", (0, 2), (-1, 2), ctx.esp(8)),
-        ("BOTTOMPADDING", (0, 2), (-1, 2), 0), ("TOPPADDING", (0, 3), (-1, 3), 0),
-        ("LINEABOVE", (0, 2), (-1, 2), 0.5, colors.Color(1, 1, 1, 0.35)),
+        ("TOPPADDING", (0, 2), (-1, 2), ctx.esp(6)), ("LINEABOVE", (0, 2), (-1, 2), 0.5, FIO),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
     inferior = Table([[esq, "", caixa]], colWidths=[larg_esq, gap, larg_dir])

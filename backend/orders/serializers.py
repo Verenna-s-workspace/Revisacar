@@ -15,6 +15,9 @@ class OSHeaderSerializer(serializers.Serializer):
     os_date = serializers.CharField(default="", allow_blank=True)
     os_time = serializers.CharField(default="", allow_blank=True)
     os_km = serializers.CharField(default="", allow_blank=True)
+    # Previsão de entrega do veículo ao cliente (data AAAA-MM-DD e hora HH:MM, ambas opcionais).
+    previsao_entrega = serializers.CharField(default="", allow_blank=True)
+    previsao_hora = serializers.CharField(default="", allow_blank=True)
 
     # Regras de formato dos campos da OS: orders/campos_os.py (espelho de utils/campos_checklist.ts).
     def validate_os_num(self, value):
@@ -28,6 +31,20 @@ class OSHeaderSerializer(serializers.Serializer):
 
     def validate_os_km(self, value):
         return campos.km(value)
+
+    def validate_previsao_entrega(self, value):
+        return campos.data_iso(value)      # pode ser futura (é uma previsão)
+
+    def validate_previsao_hora(self, value):
+        return campos.hora(value)
+
+    def validate(self, attrs):
+        prev, entrada = attrs.get("previsao_entrega"), attrs.get("os_date")
+        if prev and entrada and prev < entrada:
+            raise serializers.ValidationError({"previsao_entrega": "A previsão não pode ser anterior à data de entrada"})
+        if attrs.get("previsao_hora") and not prev:
+            raise serializers.ValidationError({"previsao_hora": "Informe a data da previsão"})
+        return attrs
 
 
 def _id_opcional(value):
@@ -703,6 +720,64 @@ class ConclusaoOrdemSerializer(serializers.Serializer):
     """Conclusão do serviço (Fase 5). `ignorarFaltas`: baixa só o que existe em estoque."""
     observacao = serializers.CharField(max_length=1000, required=False, allow_blank=True, allow_null=True)
     ignorarFaltas = serializers.BooleanField(required=False, default=False)
+
+
+# ── Pagamento e entrega da OS (migration 0012) ───────────────────────────────
+
+FORMAS_COM_TAXA = ("pix", "debito", "credito")
+
+
+class PreviaPagamentoSerializer(serializers.Serializer):
+    valor = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=Decimal("0.01"))
+    taxa = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=Decimal("0"),
+                                    required=False, default=Decimal("0"))
+
+    def validate(self, attrs):
+        if attrs["taxa"] >= attrs["valor"]:
+            raise serializers.ValidationError({"taxa": ["A taxa precisa ser menor que o valor recebido."]})
+        return attrs
+
+
+class PagamentoOSSerializer(PreviaPagamentoSerializer):
+    """Um recebimento na OS. `chave` identifica a tentativa e é repetida no reenvio. context: hoje."""
+    formaPagamento = serializers.ChoiceField(choices=list(FORMAS_PAGAMENTO))
+    data = serializers.DateField()
+    chave = serializers.CharField(min_length=8, max_length=80)
+
+    def validate_data(self, value):
+        if value > self.context["hoje"]:
+            raise serializers.ValidationError("A data do recebimento não pode ser no futuro.")
+        if value < campos.DATA_MIN:
+            raise serializers.ValidationError("Data muito antiga.")
+        return value
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        if attrs["taxa"] > 0 and attrs["formaPagamento"] not in FORMAS_COM_TAXA:
+            raise serializers.ValidationError({"taxa": ["Só Pix, débito e crédito têm taxa."]})
+        return attrs
+
+
+class EntregaOSSerializer(serializers.Serializer):
+    """Saída do veículo. context: hoje, entrada (data de entrada da OS ou None)."""
+    data = serializers.DateField()
+    hora = serializers.CharField(max_length=5)
+    kmSaida = serializers.CharField(max_length=20, required=False, allow_blank=True, default="")
+    confirmarSaldoAberto = serializers.BooleanField(required=False, default=False)
+
+    def validate_data(self, value):
+        if value > self.context["hoje"]:
+            raise serializers.ValidationError("A data da entrega não pode ser no futuro.")
+        entrada = self.context.get("entrada")
+        if value < campos.DATA_MIN or (entrada and value < entrada):
+            raise serializers.ValidationError("A entrega não pode ser antes da entrada do veículo.")
+        return value
+
+    def validate_hora(self, value):
+        return campos.hora(value)
+
+    def validate_kmSaida(self, value):
+        return campos.km(value)
 
 
 class ClienteAvisadoSerializer(serializers.Serializer):
