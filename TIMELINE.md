@@ -920,3 +920,15 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois, nenhum novo). **NÃO validado:** no navegador (criar/editar/excluir com o backend no ar e com ele fora).
 
+
+## Correção: sugestão do técnico duplicada (2026-12-07, branch `fix/tecnico-sugerido-duplicado`, parte de `main`)
+
+**Problema.** O #98 portou a `feat/sugerir-tecnico-logado` para o `EtapaAssinatura` sem ver que a `main` já sugeria o técnico logado desde 26/11 (efeito no `pages/InitialChecklist.tsx`, commit `814f194`). Ficaram duas sugestões: a do checklist preenchia primeiro e a do #98 nunca agia. Com isso, a regra "não sugerir para Atendente", que só existia na versão do #98, não valia na prática.
+
+**Decisões**
+- Fica uma só: o efeito do `InitialChecklist` (sugere ao identificar o veículo, então o nome já aparece no resumo), agora usando `nomeSugeridoParaTecnico` de `utils/tecnico_sugerido.ts` (regra do Atendente e mesmo filtro do campo). Também não sobrescreve um nome digitado entre o efeito e a gravação.
+- Saem `hooks/useTecnicoSugerido.ts`, a chamada no `EtapaAssinatura` e o `tecnicoSugeridoRef` do `useOrdemServico`.
+
+**Arquivos:** `pages/InitialChecklist.tsx`, `features/Checklist/Entrada/EtapaAssinatura.tsx`, `hooks/useOrdemServico.ts`, removido `hooks/useTecnicoSugerido.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois), knip sem arquivo novo sem uso. **NÃO validado:** no navegador: OS nova logado como dono e mecânico (nome preenchido) e como atendente (campo vazio); OS reaberta com nome salvo (não muda).

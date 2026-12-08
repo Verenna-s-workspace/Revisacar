@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
-import { useTecnicoSugerido } from '../../../hooks/useTecnicoSugerido';
 import { AssinaturaPad } from '../../../components/AssinaturaPad';
 import { Input } from '../../../components/inputs/input';
 import { Button } from '../../../components/system';
@@ -23,7 +22,6 @@ const IcBaixar = <svg width={16} height={16} viewBox="0 0 24 24" fill="none" str
 export function EtapaAssinatura({ os, onExportPDF }: Props) {
   const { tecnico, setTecnico, assinaturaTecnico, setAssinaturaTecnico } = os;
   const [refazendo, setRefazendo] = useState(0);        // muda a key do pad para limpar o canvas
-  useTecnicoSugerido(os);                               // "Quem recebeu o veículo" já vem com quem está logado
 
   return (
     <section className="osf-sec" aria-labelledby="et4-titulo">
