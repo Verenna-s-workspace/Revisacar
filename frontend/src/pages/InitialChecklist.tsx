@@ -18,8 +18,8 @@ import { exportPDF } from '../utils/exportPDF';
 import { useAuth } from '../context/AuthContext';
 import { salvarOverlay } from '../utils/atendimento_utils';
 import type { OSPrefillInput } from '../types/atendimento';
-import { LIM, sanitizarPrefill } from '../utils/campos_checklist';
-import { formatNome } from '../components/inputs/masks';
+import { sanitizarPrefill } from '../utils/campos_checklist';
+import { nomeSugeridoParaTecnico } from '../utils/tecnico_sugerido';
 import { AvisoCadastro } from '../features/Checklist/Steps/Initial/CadastroExistente';
 import { ETAPA, clienteVeiculoCompleto, etapasDaEntrada, resumoDaEntrada } from '../utils/entrada_os';
 import { eventosDaOS } from '../utils/historico_os';
@@ -113,12 +113,14 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
     if (prefill.agendamentoId) vincularAgendamento(prefill.agendamentoId, os.orderId);
   }, [prefill, os.orderId, vincularAgendamento]);
 
-  // Sugere o técnico logado como responsável pela entrada (uma vez; dá para trocar).
+  // Sugere o técnico logado como responsável pela entrada (uma vez; dá para trocar). Não sugere
+  // para cargo que não executa serviço (Atendente): ver utils/tecnico_sugerido.
   const tecnicoSugerido = useRef(false);
   useEffect(() => {
     if (!identificado || tecnicoSugerido.current) return;
     tecnicoSugerido.current = true;
-    if (!os.tecnico.nome.trim() && user?.nome) os.setTecnico((p) => ({ ...p, nome: formatNome(user.nome, LIM.nome).trim() }));
+    const sugestao = nomeSugeridoParaTecnico(user);
+    if (sugestao && !os.tecnico.nome.trim()) os.setTecnico((p) => (p.nome.trim() ? p : { ...p, nome: sugestao }));
   }, [identificado, user, os]);
 
   // ── Estado de cada sub-etapa / resumo ──────────────────────────────────────
