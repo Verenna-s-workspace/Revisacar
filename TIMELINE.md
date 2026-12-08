@@ -950,6 +950,18 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 → 63 avisos; nos arquivos tocados 6 → 4, todos antigos), knip sem arquivo novo sem uso, nenhum `.catch(() => {})` vazio restante. **NÃO validado:** no navegador: remarcar logado como mecânico (deve aparecer o erro de permissão e o horário voltar), remarcar com a API fora, "Iniciar atendimento" de um agendamento com a API caindo depois do rascunho, WhatsApp dos Alertas com `/ordens` fora.
 
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr7)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Relatorios/FaturamentoComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/MediaDiariaInfo.tsx`
+- `src/features/Dashboard/Relatorios/OrdensComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/PeriodoSelector.tsx`
+- `src/features/Dashboard/Relatorios/TopItensEstoqueDestaque.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Relatórios continua igual.
 ## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr6)
 
 **Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
