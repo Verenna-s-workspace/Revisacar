@@ -129,20 +129,19 @@ RESET_TOKEN_LIFETIME_SECONDS = int(os.getenv("RESET_TOKEN_LIFETIME_SECONDS", "90
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 
 # ── Email / links de redefinição ──────────────────────────────────────────────
-# O Django NÃO lê estas variáveis sozinho: precisam estar declaradas aqui.
-# Em desenvolvimento (DEBUG=True) o e-mail é impresso no terminal; em produção
-# usa SMTP (configure EMAIL_HOST, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD...).
-EMAIL_BACKEND = os.getenv(
-    "EMAIL_BACKEND",
-    "django.core.mail.backends.console.EmailBackend" if DEBUG
-    else "django.core.mail.backends.smtp.EmailBackend",
-)
-EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
-EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
-EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", True)
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-EMAIL_TIMEOUT = 10  # o pedido não trava se o servidor SMTP não responder
+# AGORA USA RESEND, SMTP comentado porque o Render bloqueia portas SMTP
+# As variáveis abaixo NÃO são mais usadas
+# EMAIL_BACKEND = os.getenv(
+#     "EMAIL_BACKEND",
+#     "django.core.mail.backends.console.EmailBackend" if DEBUG
+#     else "django.core.mail.backends.smtp.EmailBackend",
+# )
+# EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
+# EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+# EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", True)
+# EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+# EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+# EMAIL_TIMEOUT = 10  # o pedido não trava se o servidor SMTP não responder
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Revisacar <no-reply@revisacar.local>")
 
 # Endereço público do frontend, usado para montar o link do e-mail
