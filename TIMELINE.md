@@ -962,3 +962,26 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
 
 **NÃO validado:** no navegador (desktop e < 980 px): a tela de Relatórios continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr6)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Agendamentos/AppointmentFilters.tsx`
+- `src/features/Dashboard/Agendamentos/AppointmentStats.tsx`
+- `src/features/Dashboard/Agendamentos/DailyView.tsx`
+- `src/features/Dashboard/Agendamentos/WeeklyView.tsx`
+- `src/features/Dashboard/Agendamentos/MonthlyView.tsx`
+- `src/features/Dashboard/Agendamentos/index.css`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Agendamentos continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr5)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Veiculos/VehicleCard.tsx`
+- `src/features/Dashboard/Veiculos/VehicleFilters.tsx`
+- `src/features/Dashboard/Veiculos/VehicleGrid.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 26 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Veículos continua igual.
