@@ -8,6 +8,7 @@ import type {
   VeiculoStatus,
 } from '../types/veiculo';
 
+/** Id provisório do item novo na lista, até o servidor responder com o id real. */
 function makeId(): string {
   return `v-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -22,7 +23,6 @@ export interface VeiculoStats {
 export function useVeiculos() {
   const [veiculos, setVeiculos] = useState<VeiculoCadastrado[]>([]);
   const [loading, setLoading] = useState(true);
-  const [usingApi, setUsingApi] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   // Se a API falhar, mostra o erro real (nunca dados fictícios). Uma resposta bem
@@ -34,10 +34,8 @@ export function useVeiculos() {
       const data = await api.listarVeiculos();
       const lista: VeiculoCadastrado[] = Array.isArray(data) ? data : data?.veiculos ?? [];
       setVeiculos(lista);
-      setUsingApi(true);
     } catch (e) {
       setVeiculos([]);
-      setUsingApi(false);
       setErro(mensagemDeErro(e, 'Não foi possível carregar os veículos.'));
     } finally {
       setLoading(false);
@@ -134,7 +132,6 @@ export function useVeiculos() {
   return {
     veiculos,
     loading,
-    usingApi,
     erro,
     stats,
     reload: load,

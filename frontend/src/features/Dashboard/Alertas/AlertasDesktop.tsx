@@ -13,6 +13,7 @@ import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
 import type { OrdemRow } from '../../../types/dashboard';
 import { ALVO } from '../../../utils/destaque';
 import { RegistrarCompraModal } from './RegistrarCompraModal';
+import { useMapasAlertas } from './alertasComum';
 import './alertas.css';
 
 type Filtro = 'todos' | SeveridadeAlerta;
@@ -190,8 +191,7 @@ export function AlertasDesktop({
   const [desfazer, setDesfazer] = useState<{ id: string; texto: string } | null>(null);
 
   // Dados auxiliares para abrir modais específicos e redirecionar WhatsApp sem bloquear popup
-  const [ordensMapa, setOrdensMapa] = useState<Map<string, OrdemRow>>(new Map());
-  const [estoqueMapa, setEstoqueMapa] = useState<Map<string, EstoqueItem>>(new Map());
+  const { ordensMapa, estoqueMapa, erroOrdens } = useMapasAlertas(alertas);
 
   // Estado dos modais específicos
   const [modalAjustarMinimo, setModalAjustarMinimo] = useState<EstoqueItem | null>(null);
@@ -203,26 +203,6 @@ export function AlertasDesktop({
 
   const timerDesfazer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timerDesfazer.current) clearTimeout(timerDesfazer.current); }, []);
-
-  // Carrega listas em cache para ações síncronas (WhatsApp) e modais
-  useEffect(() => {
-    let ativo = true;
-    api.listarOrdens()
-      .then((lista: OrdemRow[]) => {
-        if (!ativo || !Array.isArray(lista)) return;
-        setOrdensMapa(new Map(lista.map(o => [o.id, o])));
-      })
-      .catch(() => {});
-
-    api.listarEstoque()
-      .then((lista: EstoqueItem[]) => {
-        if (!ativo || !Array.isArray(lista)) return;
-        setEstoqueMapa(new Map(lista.map(i => [i.id, i])));
-      })
-      .catch(() => {});
-
-    return () => { ativo = false; };
-  }, [alertas]);
 
   // Fecha popover de "Adiar / Dispensar" ao clicar fora ou apertar Esc
   useEffect(() => {
@@ -341,7 +321,9 @@ export function AlertasDesktop({
 
   const abrirWhatsApp = (alerta: AlertaItem) => {
     const ordemId = alerta.acao.destino.tipo === 'ordem' ? alerta.acao.destino.ordemId : idObjetoDoAlerta(alerta.id);
-    const numero = telefoneDaOrdem(ordensMapa.get(ordemId));
+    const ordem = ordensMapa.get(ordemId);
+    if (!ordem && erroOrdens) { setAvisoLocal(`${erroOrdens} Sem ela não dá para saber o telefone do cliente.`); return; }
+    const numero = telefoneDaOrdem(ordem);
     const url = numero ? `https://wa.me/${numero}` : 'https://wa.me/';
     window.open(url, '_blank', 'noopener,noreferrer');
   };

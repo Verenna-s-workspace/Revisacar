@@ -920,3 +920,21 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 avisos antes e depois, nenhum novo). **NÃO validado:** no navegador (criar/editar/excluir com o backend no ar e com ele fora).
 
+
+## Correção: erros engolidos (2026-12-07, branch `fix/erros-engolidos`, parte de `main`)
+
+**Problema.** Mesma família do `usingApi` (#97): seis `.catch(() => {})` faziam falhas da API passarem por sucesso.
+- `rescheduleAgendamento` (`useAgendamentos.ts`): mostrava o horário novo, engolia o erro e não desfazia. Acontecia **sempre com o cargo Mecânico**: ele tem só `agendamentos.ver`, a tela mostra "Reagendar" para ele e o 403 era engolido. A chamada à API ficava dentro do atualizador do `setAgendamentos` (com `StrictMode`, dois PATCH em desenvolvimento) e mandava o agendamento inteiro, o que fazia o backend reaplicar todos os campos (mecânico desativado era desatribuído ao remarcar). Horário fora do expediente só fazia `console.warn`.
+- `InitialChecklist.tsx`: ligar o agendamento de origem à OS falhava calado.
+- `AlertasDesktop.tsx` e `AlertasMobile.tsx` (4): com as OS fora do ar, o WhatsApp abria `wa.me/` sem número.
+
+**Decisões**
+- `rescheduleAgendamento` virou assíncrona: calcula data e hora fora do atualizador, lança erro fora do expediente e chama `updateAgendamento` só com `data`, `horaInicio`, `horaFim` e `reagendamento` (otimista com rollback e mensagem). `AgendamentosPage` espera e mostra o erro.
+- Checklist: aviso na tela com "Tentar ligar de novo"; a OS continua valendo.
+- Alertas: o bloco idêntico das duas telas virou `useMapasAlertas` em `Alertas/alertasComum.ts`. Falha nas OS vira aviso ao tentar o WhatsApp. Falha no estoque continua sem aviso, de propósito e comentado: as ações já buscam o item direto quando ele não está no mapa.
+- Resíduos do #97: removido o estado `usingApi` dos 4 hooks (ninguém mais usava), comentário de "dados de demonstração" do `useClientes` corrigido, `makeId` documentado como id provisório.
+- Fora do escopo (anotado): a tela de Agendamentos não usa `can()`; o botão "Reagendar" continua aparecendo para o mecânico, agora com o erro de permissão em vez de sucesso falso. Fica para o guard amplo do RBAC.
+
+**Arquivos:** `hooks/useAgendamentos.ts`, `hooks/useClientes.ts`, `hooks/useVeiculos.ts`, `hooks/useServicos.ts`, `features/Dashboard/Agendamentos/AgendamentosPage.tsx`, `pages/InitialChecklist.tsx`, `features/Dashboard/Alertas/{AlertasDesktop,AlertasMobile}.tsx`, novo `features/Dashboard/Alertas/alertasComum.ts`.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 → 63 avisos; nos arquivos tocados 6 → 4, todos antigos), knip sem arquivo novo sem uso, nenhum `.catch(() => {})` vazio restante. **NÃO validado:** no navegador: remarcar logado como mecânico (deve aparecer o erro de permissão e o horário voltar), remarcar com a API fora, "Iniciar atendimento" de um agendamento com a API caindo depois do rascunho, WhatsApp dos Alertas com `/ordens` fora.
