@@ -31,7 +31,8 @@ Fluxo: analisar → planejar → backend → banco → APIs → frontend → int
 | Minha conta — trocar o nome e excluir a conta | 🟡 SQL + API + front + testes prontos (1026 testes backend; tsc + build ok; navegador com API simulada, desktop dono e 390px funcionário). Falta: rodar `0010_excluir_conta.sql` no Supabase (depois da 0004 e das demais) e validar contra o Supabase/Storage reais |
 | Veículos, Agendamentos | 🔴 não iniciados |
 | Relatórios | 🟡 Backend + SQL + testes + hook prontos (tsc + build ok). Falta: rodar `ordens_oficina.sql`, relogar, validar no navegador |
-| Travas do frontend (Fase 0) | 🟡 Configs prontas (ESLint, Prettier, alias `@/`, passo no CI), todas as regras como aviso. Falta: instalar as dependências (`npm install -D …`), rodar `npm run lint`, `tsc` e `build`, e commitar o `package-lock.json` |
+| Travas do frontend (Fase 0) | ✅ Na `main` (#63): ESLint, Prettier, alias `@/` e lint no CI, todas as regras como aviso; dependências instaladas e `package-lock.json` commitado |
+| Código morto do frontend (Fase 1) | 🟡 Mesclados #91, #93, #94, #95, #96; #101–#103 abertos; knip no CI como aviso. Falta: `Clientes/Client*` (depois de arquivar `feat/convites-clientes`), `VehicleStats`/`OSKanbanCard` (depois do #76), checklist legado e CSS órfão |
 | Busca global (⌘K / Ctrl+K) | 🟡 Backend + front + testes prontos (1092 testes; tsc + build ok; paleta exercitada no navegador com API simulada, 44 verificações em Windows/Linux e Mac). Sem migração. Falta: validar contra o Supabase real e conferir à mão a abertura do registro em cada tela |
 | OS — pagamento, entrega e redesign do Orçamento ao Fechamento | 🟡 SQL + API + front + testes prontos (1183 testes; flake8 nos arquivos Python tocados, tsc + build ok; navegador com o backend real sobre Postgres de teste). Falta: rodar `0012_os_pagamento_entrega.sql` e validar contra o Supabase real |
 
@@ -949,3 +950,26 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Arquivos:** `hooks/useAgendamentos.ts`, `hooks/useClientes.ts`, `hooks/useVeiculos.ts`, `hooks/useServicos.ts`, `features/Dashboard/Agendamentos/AgendamentosPage.tsx`, `pages/InitialChecklist.tsx`, `features/Dashboard/Alertas/{AlertasDesktop,AlertasMobile}.tsx`, novo `features/Dashboard/Alertas/alertasComum.ts`.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run lint` (64 → 63 avisos; nos arquivos tocados 6 → 4, todos antigos), knip sem arquivo novo sem uso, nenhum `.catch(() => {})` vazio restante. **NÃO validado:** no navegador: remarcar logado como mecânico (deve aparecer o erro de permissão e o horário voltar), remarcar com a API fora, "Iniciar atendimento" de um agendamento com a API caindo depois do rascunho, WhatsApp dos Alertas com `/ordens` fora.
+
+## Fase 1 do frontend: registro consolidado e knip no CI (2026-12-07, branch `chore/fase1-registro-knip`, parte de `main`)
+
+**Por quê.** Os PRs #93 e #94 entraram sem seção neste arquivo, a tabela de status ainda dava a Fase 0 como pendente e não havia como ver, a cada PR, se o código morto voltou a crescer.
+
+**O que a Fase 1 removeu até aqui** (arquivos sem nenhum importador na `main`, substituídos pelo redesign; cada PR conferido com `tsc`, build e knip):
+| PR | Data | Removidos (em `frontend/src/`) |
+|---|---|---|
+| #91 | 04/12 | 4 modais de exclusão duplicados: `Clientes/DeleteConfirmModal`, `Estoque/ConfirmDeleteModal`, `Servicos/DeleteConfirmModal`, `Veiculos/DeleteConfirmModal` (as telas usam `system/ConfirmDeleteDialog`) |
+| #93 | 05/12 | Serviços: `ServicoCard`, `ServicoFilters`, `ServicoStats` |
+| #94 | 05/12 | Estoque: `CategoriaGrid`, `EstoqueBaixoTira`, `EstoqueFilters`, `EstoqueItemCard`, `EstoqueStats`, `KitCard`, `QuarentenaAlert` |
+| #95 | 07/12 | Soltos (PR 4): `components/buttons/{buttonAdd.tsx,button.css}`, `Agendamentos/mobile/{MobileFiltersSheet,MobileStatsRail,statusTheme}`, `Ordens/PlacaMercosul` (a órfã; a viva fica em `Dashboard/`), `Relatorios/{ItensEstoqueMaisMovimentadosChart,ServicosMaisRealizadosChart}`, `pages/FuncionarioLogin/BrandPanel` |
+| #96 | 07/12 | Atendimento (PR 8): Kanban antigo `KanbanBoard`, `KanbanColuna`, `ProximoAgendamento`, `ResumoOperacional`, `Desktop/AtendimentoPage` (vazio) |
+| #101–#103 | 07/12 | Abertos: Veículos (PR 5), Agendamentos (PR 6, com `index.css`), Relatórios (PR 7) |
+
+**Ainda sem uso e por quê** (27 no knip nesta `main`): os 13 dos #101–#103; `Clientes/{ClientCard,ClientFilters,ClientGrid,ClientStats}`, que esperam arquivar `feat/convites-clientes` (ela mexe no `ClientCard`); `Veiculos/VehicleStats` e `Atendimento/OSKanbanCard`, que esperam o #76; e o checklist legado (`components/StepTabs`, `Checklist/configs/initial`, `Steps/Initial/*`, `FotosObrigatorias/FotoObrigatoriaItem`, `Checklist/Utils/icons`), em rodada própria. O knip não vê CSS: `styles/closure-mobile.css`, `styles/screens.css` e `styles/steptabs.css` saem junto com o checklist legado.
+
+**Knip no CI**
+- `knip` entra como dependência de desenvolvimento (`^6.53.0`; o `package-lock.json` só ganha os pacotes dele, nenhum outro muda) e `npm run knip` lista os arquivos sem uso.
+- `frontend/knip.json` ignora o que é usado de um jeito que ele não enxerga: `public/sw.js` (registrado por texto em `src/main.tsx`) e `src/hooks/useTheme.ts` (mantido de propósito para o modo escuro, decisão de 30/11). `src/landing/*` não precisa: o knip já lê o `index.html`.
+- Passo novo no job do frontend: "Knip (arquivos sem uso, só aviso)", com `--no-exit-code`. A lista aparece no log e não reprova o PR. Quando a Fase 1 acabar, dá para tirar o `--no-exit-code` e passar a barrar código morto novo.
+
+**Validado:** `npm ci` limpo, `npm run knip` (27 arquivos, todos os previstos acima, nenhuma dica de configuração), `npx tsc --noEmit`, `npm run build`, `npm run lint`. **NÃO validado:** o passo no GitHub Actions (só roda no PR).

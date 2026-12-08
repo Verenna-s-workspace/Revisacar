@@ -81,6 +81,11 @@ jobs:
         # Regras em frontend/eslint.config.js. Na Fase 0 todas são aviso (não derrubam o CI).
         run: npm run lint
 
+      # Arquivos que nenhuma tela usa mais (código morto). Por enquanto só avisa:
+      # a lista aparece no log, mas não reprova o PR (--no-exit-code).
+      - name: Knip (arquivos sem uso, só aviso)
+        run: npm run knip -- --no-exit-code
+
       - name: Build
         run: npm run build
         env:
