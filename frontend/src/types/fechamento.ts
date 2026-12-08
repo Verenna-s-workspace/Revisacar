@@ -1,5 +1,6 @@
 // ── Fechamento da OS (etapa 4, opcional): resposta de GET /ordens/<id>/fechamento ──
 import type { Orcamento } from './orcamento';
+import type { Entrega } from './pagamento';
 
 export interface ReservaFechamento {
   itemId: string;
@@ -41,6 +42,10 @@ export interface Fechamento {
   baixas: BaixaFechamento[];
   /** Só vem pra quem tem financeiro.ver. */
   financeiro?: LancamentoFechamento[];
+  /** Entrega do veículo (POST /ordens/<id>/entrega). null = ainda não entregue. Rota nova: pode faltar no servidor. */
+  entrega?: Entrega | null;
+  /** Cobrança do orçamento toda paga. Só o sim/não: vem também pra quem não vê o Financeiro. */
+  quitado?: boolean;
   /** Só na resposta de POST /concluir. */
   baixasFeitas?: { itemId: string; nome: string; reservado: number; baixado: number; faltou: number }[];
 }

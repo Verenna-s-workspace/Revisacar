@@ -213,19 +213,20 @@ def test_refazer_depois_de_recusar_e_aprovar_cria_lancamento_novo(dono, db):
 
 # ── lançamento já pago nunca é mexido ────────────────────────────────────────
 
-def test_lancamento_pago_e_preservado(dono, db):
+def test_lancamento_pago_e_preservado_e_a_diferenca_e_cobrada(dono, db):
     oid = _os(dono)
     orc = _enviado(dono, oid, [_peca("P", 1, 100)])
     _aprovar(dono, orc)
     db.cursor().execute("update financeiro_transacoes set status='pago' where ordem_servico_id=%s", (oid,))
 
     v2 = _revisar(dono, oid, [_peca("P", 1, 999)])
-    assert v2["efeitos"]["avisos"] == [{"codigo": "lancamento_pago", "categoria": "pecas"}]
-    assert [(l["valor"], l["status"]) for l in _lancamentos(db, oid)] == [(100, "pago")]
+    assert v2["efeitos"]["avisos"] == []
+    assert v2["efeitos"]["financeiro"] == [{"categoria": "pecas", "acao": "criado", "valor": 899}]
+    assert sorted((l["valor"], l["status"]) for l in _lancamentos(db, oid)) == [(100, "pago"), (899, "pendente")]
 
     r = dono.post(f"/orcamentos/{v2['id']}/recusar", format="json")
     assert r.json()["efeitos"]["avisos"] == [{"codigo": "lancamento_pago", "categoria": "pecas"}]
-    assert [l["status"] for l in _lancamentos(db, oid)] == ["pago"]
+    assert [(l["valor"], l["status"]) for l in _lancamentos(db, oid)] == [(100, "pago")]
 
 
 # ── estoque, OS apagada, permissões ──────────────────────────────────────────

@@ -47,7 +47,6 @@ export function useAgendamentos() {
   const agendamentosRef = useRef<Agendamento[]>([]);
   agendamentosRef.current = agendamentos;
   const [loading, setLoading] = useState(true);
-  const [usingApi, setUsingApi] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   // Se a API falhar, mostra o erro real (nunca dados fictícios). Uma resposta bem
@@ -59,10 +58,8 @@ export function useAgendamentos() {
       const data = await api.listarAgendamentos();
       const lista: Agendamento[] = Array.isArray(data) ? data : [];
       setAgendamentos(sortAgendamentos(lista));
-      setUsingApi(true);
     } catch (e) {
       setAgendamentos([]);
-      setUsingApi(false);
       setErro(mensagemDeErro(e, 'Não foi possível carregar os agendamentos.'));
     } finally {
       setLoading(false);
@@ -85,18 +82,15 @@ export function useAgendamentos() {
     };
     setAgendamentos(prev => sortAgendamentos([...prev, novo]));
 
-    if (usingApi) {
-      try {
-        const saved: Agendamento = await api.criarAgendamento(novo);
-        setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === novo.id ? { ...novo, ...saved } : a))));
-        return { ...novo, ...saved };
-      } catch (e) {
-        setAgendamentos(prev => prev.filter(a => a.id !== novo.id));
-        throw new Error(mensagemDeErro(e, 'Não foi possível salvar o agendamento. Tente novamente.'));
-      }
+    try {
+      const saved: Agendamento = await api.criarAgendamento(novo);
+      setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === novo.id ? { ...novo, ...saved } : a))));
+      return { ...novo, ...saved };
+    } catch (e) {
+      setAgendamentos(prev => prev.filter(a => a.id !== novo.id));
+      throw new Error(mensagemDeErro(e, 'Não foi possível salvar o agendamento. Tente novamente.'));
     }
-    return novo;
-  }, [usingApi]);
+  }, []);
 
   const updateAgendamento = useCallback(async (id: string, changes: Partial<Agendamento>) => {
     const anterior = agendamentosRef.current.find(a => a.id === id);
@@ -105,16 +99,14 @@ export function useAgendamentos() {
         prev.map(a => (a.id === id ? { ...a, ...changes, updatedAt: new Date().toISOString() } : a))
       )
     );
-    if (usingApi) {
-      try {
-        const saved: Agendamento = await api.atualizarAgendamento(id, changes);
-        if (saved?.id) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? { ...a, ...saved } : a))));
-      } catch (e) {
-        if (anterior) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? anterior : a))));
-        throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o agendamento. Tente novamente.'));
-      }
+    try {
+      const saved: Agendamento = await api.atualizarAgendamento(id, changes);
+      if (saved?.id) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? { ...a, ...saved } : a))));
+    } catch (e) {
+      if (anterior) setAgendamentos(prev => sortAgendamentos(prev.map(a => (a.id === id ? anterior : a))));
+      throw new Error(mensagemDeErro(e, 'Não foi possível atualizar o agendamento. Tente novamente.'));
     }
-  }, [usingApi]);
+  }, []);
 
   const updateStatus = useCallback(
     (id: string, status: AppointmentStatus) => updateAgendamento(id, { status }),
@@ -126,47 +118,31 @@ export function useAgendamentos() {
     [updateAgendamento]
   );
 
+  // Remarcar = atualizar só data/hora pelo updateAgendamento, que mostra na hora, desfaz se o
+  // servidor recusar (sem permissão, sem rede…) e lança a mensagem para a tela mostrar.
+  // Manda só os campos que mudaram: reenviar o agendamento inteiro fazia o backend reaplicar
+  // tudo (ex.: mecânico desativado era desatribuído ao remarcar).
   const rescheduleAgendamento = useCallback(
-    (id: string, novaData: string, novaHora: string, novaDuracao?: number) => {
-      setAgendamentos(prev =>
-        sortAgendamentos(
-          prev.map(a => {
-            if (a.id !== id) return a;
-            // Mantém a duração que o agendamento já tinha (30 min continua 30 min); só cai no padrão
-            // se o fim guardado for inválido. `novaDuracao` permite o mecânico mudar na remarcação.
-            const atual = duracaoEmMinutos(a.horaInicio, a.horaFim);
-            const duracao = novaDuracao ?? (atual > 0 ? atual : DEFAULT_DURATION_MINUTES);
-            const novoFim = minutesToTime(timeToMinutes(novaHora) + duracao);
-            if (!dentroDoHorarioFuncionamento(novaHora, novoFim)) {
-              // Não deveria acontecer pelo seletor de horário (só oferece
-              // slots dentro do expediente), mas não aceita silenciosamente
-              // um reagendamento fora do horário se chegar aqui de outro jeito.
-              console.warn('Reagendamento rejeitado: fora do horário de funcionamento.', { id, novaData, novaHora });
-              return a;
-            }
-            const reagendamento: AppointmentReschedule = {
-              dataAnterior: a.data,
-              horaAnterior: a.horaInicio,
-              novaData,
-              novaHora,
-            };
-            const changes: Agendamento = {
-              ...a,
-              data: novaData,
-              horaInicio: novaHora,
-              horaFim: novoFim,
-              reagendamento,
-              updatedAt: new Date().toISOString(),
-            };
-            if (usingApi) {
-              api.atualizarAgendamento(id, changes).catch(() => {});
-            }
-            return changes;
-          })
-        )
-      );
+    async (id: string, novaData: string, novaHora: string, novaDuracao?: number) => {
+      const a = agendamentosRef.current.find(x => x.id === id);
+      if (!a) throw new Error('Agendamento não encontrado. Atualize a página e tente de novo.');
+      // Mantém a duração que o agendamento já tinha (30 min continua 30 min); só cai no padrão
+      // se o fim guardado for inválido. `novaDuracao` permite o mecânico mudar na remarcação.
+      const atual = duracaoEmMinutos(a.horaInicio, a.horaFim);
+      const duracao = novaDuracao ?? (atual > 0 ? atual : DEFAULT_DURATION_MINUTES);
+      const novoFim = minutesToTime(timeToMinutes(novaHora) + duracao);
+      if (!dentroDoHorarioFuncionamento(novaHora, novoFim)) {
+        throw new Error('Esse horário está fora do funcionamento da oficina.');
+      }
+      const reagendamento: AppointmentReschedule = {
+        dataAnterior: a.data,
+        horaAnterior: a.horaInicio,
+        novaData,
+        novaHora,
+      };
+      await updateAgendamento(id, { data: novaData, horaInicio: novaHora, horaFim: novoFim, reagendamento });
     },
-    [usingApi]
+    [updateAgendamento]
   );
 
   // ── Derivados ────────────────────────────────────────────────────────────
@@ -194,7 +170,6 @@ export function useAgendamentos() {
   return {
     agendamentos,
     loading,
-    usingApi,
     erro,
     stats,
     reload: load,

@@ -19,7 +19,7 @@ import type {
  * Ticket usado como fallback quando a OS não tem nenhum serviço reconhecido
  * na tabela de preços abaixo. Visão Geral e Relatórios agora calculam isso no
  * servidor (relatorios_views.py usa o mesmo valor); aqui sobra para o modo
- * demo e para "Gastos estimados" no perfil do cliente.
+ * demo.
  */
 export const TICKET = 480;
 

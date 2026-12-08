@@ -1,12 +1,11 @@
 /* --- START OF FILE src/features/Dashboard/Alertas/AlertasMobile.tsx --- */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { tokens } from '../../../constants';
 import { Skeleton } from '../Primitives';
+import { Icons } from '../Icons';
+import { ActionSheet } from '../../../components/system';
 import { ProdutoModal } from '../Estoque/ProdutoModal';
-import { TransacaoModal } from '../Financeiro/TransacaoModal';
-import { Input } from '../../../components/inputs/input';
+import { ModalPagamentoOS } from '../../Pagamento/ModalPagamentoOS';
 import { api } from '../../../utils/api';
 import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
 import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
@@ -14,8 +13,9 @@ import { OPCOES_ADIAR, formatarAte, maisGrave } from '../../../utils/alertas';
 import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
 import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
 import type { OrdemRow } from '../../../types/dashboard';
-import type { Categorias, Transacao } from '../Financeiro/types';
 import { ALVO } from '../../../utils/destaque';
+import { RegistrarCompraModal } from './RegistrarCompraModal';
+import { useMapasAlertas } from './alertasComum';
 import './AlertasMobile.css';
 
 type Filtro = 'todos' | SeveridadeAlerta;
@@ -146,110 +146,6 @@ function telefoneDaOrdem(ordem?: OrdemRow): string | null {
   return typeof tel === 'string' ? telefoneParaWhatsApp(tel) : null;
 }
 
-interface RegistrarCompraModalProps {
-  item: EstoqueItem;
-  salvando: boolean;
-  erro: string | null;
-  onConfirmar: (quantidadeComprada: number, novoPreco?: number) => Promise<void>;
-  onClose: () => void;
-}
-
-function RegistrarCompraModal({ item, salvando, erro, onConfirmar, onClose }: RegistrarCompraModalProps) {
-  const sugerida = Math.max(1, item.minimo - item.quantidade);
-  const [quantidade, setQuantidade] = useState(String(sugerida));
-  const [preco, setPreco] = useState(item.preco ? String(item.preco) : '');
-
-  const qtdNum = Number(quantidade);
-  const precoNum = Number(preco);
-  const valido = Number.isFinite(qtdNum) && qtdNum > 0;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!valido || salvando) return;
-    void onConfirmar(qtdNum, Number.isFinite(precoNum) && precoNum > 0 ? precoNum : undefined);
-  };
-
-  return (
-    <div className="dashboard-modal-backdrop sheet-backdrop" onClick={onClose}>
-      <div className="dashboard-modal sheet-panel" onClick={e => e.stopPropagation()} style={{ maxWidth: 440 }}>
-        <div className="dashboard-modal__header">
-          <div>
-            <div className="dashboard-modal__title">Registrar compra</div>
-            <div className="dashboard-modal__subtitle">{item.nome}</div>
-          </div>
-          <button type="button" onClick={onClose} className="dashboard-button--close" aria-label="Fechar">×</button>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <div className="dashboard-modal__body">
-            <div style={{ fontSize: '0.84rem', color: tokens.color.textSecond, lineHeight: 1.5 }}>
-              Estoque atual: <strong style={{ color: tokens.color.text }}>{item.quantidade} un.</strong> (mínimo: {item.minimo} un.)
-            </div>
-
-            <Input
-              name="compra_quantidade_mobile"
-              type="number"
-              label="Quantidade comprada"
-              required
-              autoFocus
-              min={1}
-              value={quantidade}
-              onChangeValue={setQuantidade}
-            />
-
-            <Input
-              name="compra_preco_mobile"
-              type="currency"
-              label="Preço unitário (opcional)"
-              value={preco}
-              onChangeValue={setPreco}
-              placeholder="R$ 0,00"
-            />
-
-            <div style={{ fontSize: '0.82rem', color: tokens.color.muted }}>
-              Novo estoque após entrada: <strong style={{ color: tokens.color.text }}>{item.quantidade + (valido ? qtdNum : 0)} un.</strong>
-            </div>
-
-            {erro && (
-              <div role="alert" style={{ padding: '10px 12px', borderRadius: 8, background: tokens.color.critBg, color: tokens.color.crit, fontSize: '0.8rem', fontWeight: 600 }}>
-                {erro}
-              </div>
-            )}
-          </div>
-
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px', borderTop: `1px solid ${tokens.color.border}` }}>
-            <button
-              type="button"
-              onClick={onClose}
-              style={{ flex: 1, minHeight: 44, padding: '10px 16px', background: 'transparent', border: `1px solid ${tokens.color.border}`, borderRadius: 8, color: tokens.color.textSecond, fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              disabled={!valido || salvando}
-              style={{
-                flex: 1,
-                minHeight: 44,
-                padding: '10px 16px',
-                background: !valido ? tokens.color.surfaceHigh : tokens.color.ferrari,
-                color: !valido ? tokens.color.subtle : 'white',
-                border: 'none',
-                borderRadius: 8,
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                cursor: !valido || salvando ? 'not-allowed' : 'pointer',
-              }}
-            >
-              {salvando ? 'Salvando…' : 'Confirmar entrada'}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
 export interface AlertasMobileProps {
   grupos: GrupoAlertas[];
   alertas: AlertaItem[];
@@ -289,47 +185,17 @@ export function AlertasMobile({
   const [mostrarEscondidos, setMostrarEscondidos] = useState(false);
   const [desfazer, setDesfazer] = useState<{ id: string; texto: string } | null>(null);
 
-  const [ordensMapa, setOrdensMapa] = useState<Map<string, OrdemRow>>(new Map());
-  const [estoqueMapa, setEstoqueMapa] = useState<Map<string, EstoqueItem>>(new Map());
-  const [categoriasFin, setCategoriasFin] = useState<Categorias | null>(null);
+  const { ordensMapa, estoqueMapa, erroOrdens } = useMapasAlertas(alertas);
 
   const [modalAjustarMinimo, setModalAjustarMinimo] = useState<EstoqueItem | null>(null);
   const [modalCompra, setModalCompra] = useState<EstoqueItem | null>(null);
-  const [modalPagamento, setModalPagamento] = useState<{ transacao?: Transacao; ordemId: string } | null>(null);
+  const [modalPagamento, setModalPagamento] = useState<{ ordemId: string } | null>(null);
   const [salvandoModal, setSalvandoModal] = useState(false);
   const [erroModal, setErroModal] = useState<string | null>(null);
   const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
 
   const timerDesfazer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timerDesfazer.current) clearTimeout(timerDesfazer.current); }, []);
-
-  useEffect(() => {
-    let ativo = true;
-    api.listarOrdens()
-      .then((lista: OrdemRow[]) => {
-        if (!ativo || !Array.isArray(lista)) return;
-        setOrdensMapa(new Map(lista.map(o => [o.id, o])));
-      })
-      .catch(() => {});
-
-    api.listarEstoque()
-      .then((lista: EstoqueItem[]) => {
-        if (!ativo || !Array.isArray(lista)) return;
-        setEstoqueMapa(new Map(lista.map(i => [i.id, i])));
-      })
-      .catch(() => {});
-
-    return () => { ativo = false; };
-  }, [alertas]);
-
-  useEffect(() => {
-    if (!sheetAlerta) return;
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSheetAlerta(null);
-    };
-    document.addEventListener('keydown', aoTeclar);
-    return () => document.removeEventListener('keydown', aoTeclar);
-  }, [sheetAlerta]);
 
   const qtd = useMemo(() => ({
     todos: alertas.length,
@@ -420,32 +286,18 @@ export function AlertasMobile({
     }
   };
 
-  const abrirRegistrarPagamento = async (alerta: AlertaItem) => {
-    const ordemId = idObjetoDoAlerta(alerta.id);
+  // O pagamento é lançado no bloco de Pagamento da OS (mesmo das fases Execução e Fechamento).
+  const abrirRegistrarPagamento = (alerta: AlertaItem) => {
     setErroModal(null);
     setAvisoLocal(null);
-    try {
-      const [cats, pendentes] = await Promise.all([
-        categoriasFin ? Promise.resolve(categoriasFin) : (api.categoriasFinanceiro() as Promise<Categorias>),
-        api.listarTransacoes({ status: 'pendente', tipo: 'entrada', semPeriodo: true }) as Promise<Transacao[]>,
-      ]);
-      setCategoriasFin(cats);
-      const transacao = Array.isArray(pendentes)
-        ? pendentes.find(t => t.ordem_servico_id === ordemId)
-        : undefined;
-      if (transacao) {
-        setModalPagamento({ transacao: { ...transacao, status: 'pago' }, ordemId });
-      } else {
-        setModalPagamento({ ordemId });
-      }
-    } catch (e) {
-      setAvisoLocal(mensagemDoErro(e, 'Não foi possível carregar os dados financeiros dessa OS.'));
-    }
+    setModalPagamento({ ordemId: idObjetoDoAlerta(alerta.id) });
   };
 
   const abrirWhatsApp = (alerta: AlertaItem) => {
     const ordemId = alerta.acao.destino.tipo === 'ordem' ? alerta.acao.destino.ordemId : idObjetoDoAlerta(alerta.id);
-    const numero = telefoneDaOrdem(ordensMapa.get(ordemId));
+    const ordem = ordensMapa.get(ordemId);
+    if (!ordem && erroOrdens) { setAvisoLocal(`${erroOrdens} Sem ela não dá para saber o telefone do cliente.`); return; }
+    const numero = telefoneDaOrdem(ordem);
     const url = numero ? `https://wa.me/${numero}` : 'https://wa.me/';
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -483,17 +335,6 @@ export function AlertasMobile({
     }
   };
 
-  const handleSalvarPagamento = async (payload: Record<string, unknown>) => {
-    if (!modalPagamento) return;
-    if (modalPagamento.transacao) {
-      await api.atualizarTransacao(modalPagamento.transacao.id, payload);
-    } else {
-      await api.criarTransacao({ ...payload, ordem_servico_id: modalPagamento.ordemId });
-    }
-    setModalPagamento(null);
-    onRecarregar();
-  };
-
   const renderAcoesDaLinha = (alerta: AlertaItem) => {
     if (alerta.fonte === 'os_sem_pagamento') {
       return (
@@ -501,7 +342,7 @@ export function AlertasMobile({
           <button type="button" className="alm-btn alm-btn--ghost" onClick={() => void handleAdiar(alerta.id, 3)}>
             Adiar 3 dias
           </button>
-          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => void abrirRegistrarPagamento(alerta)}>
+          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => abrirRegistrarPagamento(alerta)}>
             Registrar pagamento
           </button>
         </>
@@ -744,42 +585,21 @@ export function AlertasMobile({
         )}
       </div>
 
-      {/* Bottom sheet: Adiar ou dispensar */}
-      {sheetAlerta && createPortal(
-        <div className="alm-sheet-backdrop" onClick={() => setSheetAlerta(null)}>
-          <div
-            className="alm-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Adiar ou dispensar: ${sheetAlerta.titulo}`}
-            onClick={e => e.stopPropagation()}
-          >
-            <div className="alm-sheet__grab" aria-hidden="true" />
-            <h3 className="alm-sheet__titulo">{sheetAlerta.titulo}</h3>
-            <p className="alm-sheet__sub">Escolha por quanto tempo esconder este alerta</p>
-            {OPCOES_ADIAR.map(o => (
-              <button
-                key={o.dias}
-                type="button"
-                className="alm-sheet__opt"
-                onClick={() => void handleAdiar(sheetAlerta.id, o.dias)}
-              >
-                Adiar por {o.rotulo}
-              </button>
-            ))}
-            <button
-              type="button"
-              className="alm-sheet__opt alm-sheet__opt--perigo"
-              onClick={() => void handleDispensar(sheetAlerta.id)}
-            >
-              Dispensar até resolver
-            </button>
-            <button type="button" className="alm-sheet__cancel" onClick={() => setSheetAlerta(null)}>
-              Cancelar
-            </button>
-          </div>
-        </div>,
-        document.body,
+      {/* Sheet: adiar ou dispensar */}
+      {sheetAlerta && (
+        <ActionSheet
+          title={sheetAlerta.titulo}
+          description="Escolha por quanto tempo esconder este alerta"
+          onClose={() => setSheetAlerta(null)}
+          actions={[
+            ...OPCOES_ADIAR.map(o => ({
+              label: `Adiar por ${o.rotulo}`,
+              icon: Icons.clock,
+              onSelect: () => { void handleAdiar(sheetAlerta.id, o.dias); },
+            })),
+            { label: 'Dispensar até resolver', icon: Icons.eyeOff, tone: 'danger' as const, onSelect: () => { void handleDispensar(sheetAlerta.id); } },
+          ]}
+        />
       )}
 
       {/* Toast desfazer */}
@@ -813,13 +633,8 @@ export function AlertasMobile({
         />
       )}
 
-      {modalPagamento && categoriasFin && (
-        <TransacaoModal
-          categorias={categoriasFin}
-          transacao={modalPagamento.transacao}
-          onFechar={() => setModalPagamento(null)}
-          onSalvar={handleSalvarPagamento}
-        />
+      {modalPagamento && (
+        <ModalPagamentoOS ordemId={modalPagamento.ordemId} onFechar={() => setModalPagamento(null)} onMudou={onRecarregar} />
       )}
     </div>
   );

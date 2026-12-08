@@ -63,6 +63,21 @@ function computeClienteStatus(
   return 'disponivel';
 }
 
+// ── Gasto total ───────────────────────────────────────────────────────────────
+
+/** Status em que o cliente já aprovou o orçamento. Orçamento só enviado ou recusado não é gasto. */
+const STATUS_COM_GASTO = new Set(['aprovada', 'em_execucao', 'aguardando', 'finalizada']);
+
+/** Soma o `valor_total` das OS aprovadas. null = nenhuma com valor (a tela mostra "—"). */
+export function calcularGastoTotal(ordens: OrdemRow[]): number | null {
+  const valores = ordens
+    .filter(o => STATUS_COM_GASTO.has(o.status) && o.valor_total != null)
+    .map(o => o.valor_total as number);
+  if (valores.length === 0) return null;
+  // Soma em centavos para não acumular erro de ponto flutuante.
+  return valores.reduce((soma, v) => soma + Math.round(v * 100), 0) / 100;
+}
+
 // ── Enriquecimento (cruzamento com Veículos / Agendamentos / Ordens) ─────────
 
 export function enrichClientes(
@@ -72,6 +87,12 @@ export function enrichClientes(
   ordens: OrdemRow[],
 ): ClienteComDados[] {
   const todayISO = toISODate(new Date());
+
+  const qtdPorNome = new Map<string, number>();
+  for (const c of clientes) {
+    const nome = normalizeName(c.nome);
+    qtdPorNome.set(nome, (qtdPorNome.get(nome) ?? 0) + 1);
+  }
 
   return clientes.map(c => {
     const alvo = normalizeName(c.nome);
@@ -84,7 +105,11 @@ export function enrichClientes(
       return normalizeName(v.proprietario.nome) === alvo;
     });
     const agendamentosDoCliente = agendamentos.filter(a => normalizeName(a.cliente) === alvo);
-    const ordensDoCliente = ordens.filter(o => normalizeName(o.cliente) === alvo);
+    // OS ligada à carteira casa só pelo id. Sem vínculo, cai no nome, desde que não haja homônimo
+    // (senão a mesma OS, e o valor dela, contaria para mais de um cliente).
+    const ordensDoCliente = ordens.filter(o => (o.customer_id
+      ? o.customer_id === c.id
+      : qtdPorNome.get(alvo) === 1 && normalizeName(o.cliente) === alvo));
 
     const futuros = agendamentosDoCliente
       .filter(a => a.data >= todayISO && a.status !== 'cancelado' && a.status !== 'concluido')
@@ -114,6 +139,7 @@ export function enrichClientes(
       agendamentosFuturos: futuros,
       agendamentosPassados: passados,
       ordens: ordensDoCliente,
+      gastoTotal: calcularGastoTotal(ordensDoCliente),
       status,
     };
   });

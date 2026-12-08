@@ -238,12 +238,13 @@ body.dark .rel-page {
 }
 
 .rel-btn--primario {
-  background: var(--rel-marca);
-  color: #FFFFFF;
+  background: var(--rel-surface);
+  border: 1.5px solid var(--rel-borda-forte);
+  color: var(--rel-texto);
 }
 
 .rel-btn--primario:hover:not(:disabled) {
-  background: var(--rel-marca-hover);
+  background: var(--rel-surface-high);
 }
 
 .rel-btn--secundario {

@@ -73,12 +73,16 @@ type InputProps = {
   /** Passthrough nativo — usado por type="date"/"number" para limitar intervalo. */
   min?: string | number;
   max?: string | number;
+  /** Passo nativo (ex.: 900 = 15 min em type="time"). */
+  step?: string | number;
   /** Regex dos caracteres a REMOVER enquanto digita/cola (ver `FILTRO` em masks.ts). Também colapsa
    * espaços repetidos e respeita `maxLength`. Não vale para os tipos especiais (eles já têm regra própria). */
   filter?: RegExp;
   /** Validação de formato do valor pronto — roda só depois que a pessoa sai do campo (como as
    * regras de CPF/e-mail) e nunca com o campo vazio. Devolve a mensagem de erro ou `undefined`. */
   validate?: (value: string) => string | undefined;
+  /** Teclado do celular (ex.: "decimal" para quantidade com vírgula). Por padrão vem do `type`. */
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
 };
 
 const NATIVE_TYPE: Partial<Record<string, string>> = {
@@ -174,8 +178,10 @@ export function Input({
   datalistOptions,
   min,
   max,
+  step,
   filter,
   validate,
+  inputMode,
 }: InputProps) {
   const [pwVisible, setPwVisible] = useState(false);
   const [blurred, setBlurred] = useState(false);
@@ -291,11 +297,12 @@ export function Input({
       required={required}
       autoFocus={autoFocus}
       autoComplete={autoComplete ?? AUTOCOMPLETE[type]}
-      inputMode={INPUT_MODE[type]}
+      inputMode={inputMode ?? INPUT_MODE[type]}
       style={style}
       list={datalistOptions ? `${fieldId}-list` : undefined}
       min={min}
       max={max}
+      step={step}
       lang={type === "date" || type === "time" ? "pt-BR" : undefined}
       aria-invalid={!!effectiveError}
       aria-describedby={errorId ?? hintId}

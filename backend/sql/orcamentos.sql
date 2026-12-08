@@ -4,6 +4,10 @@
 -- Rode este script inteiro no SQL Editor do Supabase. É idempotente: pode
 -- rodar de novo sem quebrar nada nem apagar dado.
 --
+-- ATENÇÃO: se a migration 0012 já foi aplicada e você rodar este arquivo de novo,
+-- rode migrations/0012_os_pagamento_entrega.sql logo em seguida (este arquivo
+-- recria as versões antigas de orcamento_aplicar_efeitos e orcamento_desfazer_efeitos).
+--
 -- Pré-requisitos: public.admins, public.ordens (rode ordens_oficina.sql antes,
 -- pra `ordens.oficina_doc` existir), public.estoque_itens (estoque.sql) e
 -- public.financeiro_transacoes (financeiro.sql) — a Fase 4 mexe nessas duas.

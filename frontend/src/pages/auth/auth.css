@@ -567,17 +567,30 @@
   .auth-step { min-height: 112px; }
 }
 
-/* Celular: o painel vira um cabeçalho arredondado em cima do formulário.
-   Sem deslize lateral (não há "lado") — só o gradiente e o texto trocam com fade. */
+/* ── Celular ──────────────────────────────────────────────────────────────
+   O painel vira um cabeçalho compacto em cima do formulário (sem deslize
+   lateral — só o gradiente e o texto trocam com fade). Decisões de UX mobile:
+   • cabeçalho enxuto, mas COM texto: título + frase de apoio sempre visíveis;
+   • o formulário aparece quase inteiro na primeira tela (botão "Entrar" sem rolar);
+   • alvos de toque ≥ 44px e campos com fonte de 16px (o iOS dá zoom abaixo disso);
+   • etapas: só a ativa mostra o texto, as demais viram bolinhas (✓ nas concluídas);
+   • blur menor nos blobs → mais leve em aparelhos fracos.
+   Tudo aqui vale só até 860px: o desktop não muda. */
 @media (max-width: 860px) {
-  .auth-page { padding: 0; align-items: stretch; }
+  .auth-page { padding: 0; align-items: stretch; justify-content: center; }
   .auth-card {
     width: 100%;
+    max-width: 560px;           /* tablet em pé: coluna centralizada, não esticada */
+    margin: 0 auto;
     height: auto;
     min-height: 100dvh;
     border-radius: 0;
     box-shadow: none;
-    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    padding:
+      max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
   }
   .auth-stage { height: auto; display: flex; flex-direction: column; gap: 6px; }
 
@@ -597,37 +610,162 @@
     transform: none;
     transition: none;
   }
-  .auth-form-scroll { height: auto; overflow: visible; padding: 22px 14px 28px; }
+  .auth-blob { filter: blur(32px); }
 
-  .auth-brand-inner { padding: 20px 18px 18px; gap: 18px; }
-  .auth-brand-bottom { gap: 16px; }
+  /* ── Cabeçalho (painel da marca) ── */
+  .auth-brand-inner {
+    height: auto;
+    margin-left: 0;             /* a margem do desktop empurrava o conteúdo */
+    padding: 16px 18px 18px;
+    gap: 14px;
+  }
+  .auth-brand-top { gap: 10px; }
+  .auth-logo { font-size: 1.05rem; }
   .auth-logo span { display: inline; }
-  .auth-pill, .auth-copy p { display: none; }
-  .auth-copy h2 { margin: 0; font-size: 1.7rem; }
+  .auth-logo img { width: 72px; height: 72px; margin: -22px -18px -22px -22px; }
 
-  /* Quadrados compactos: só a etapa ativa mostra o texto */
-  .auth-steps { display: flex; gap: 8px; }
+  /* Seletor Dono / Funcionário: alvos de toque de 38px dentro de uma trilha de 46px */
+  .auth-switch button {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 0.8rem;
+  }
+
+  .auth-brand-bottom { gap: 14px; }
+  .auth-copy { margin: 0; }
+  .auth-pill { display: none; }
+  .auth-copy h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 6.6vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .auth-copy p {
+    display: block;
+    max-width: 46ch;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  /* ── Etapas: compactas e alinhadas (nada de quadrados esticados) ── */
+  .auth-steps {
+    display: flex;
+    align-self: stretch;
+    width: 100%;
+    gap: 8px;
+  }
   .auth-step {
-    min-height: 0;
+    position: relative;
+    min-width: 0;
+    max-width: none;
+    min-height: 48px;
     flex: 1 1 0;
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
     gap: 10px;
-    padding: 10px;
+    padding: 8px 10px;
     border-radius: 18px;
     transition: flex-grow 0.4s var(--auth-ease), background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
-  .auth-step.is-active { flex-grow: 3.2; }
-  .auth-step:not(.is-active) .auth-step-label { display: none; }
-  .auth-step-label { font-size: 0.78rem; }
+  .auth-step.is-active { flex-grow: 3.2; box-shadow: 0 8px 20px rgba(70, 4, 0, 0.22); }
+  .auth-step-num { width: 30px; height: 30px; flex-shrink: 0; font-size: 0.9rem; }
+  .auth-step-label { font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
+  /* Some só visualmente: leitor de tela continua lendo todas as etapas */
+  .auth-step:not(.is-active) .auth-step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .auth-step:not(.is-active) { justify-content: center; padding-inline: 8px; }
 
-  .auth-title { font-size: 1.7rem; }
+  /* ── Formulário ── */
+  .auth-form-scroll { height: auto; overflow: visible; padding: 22px 18px 28px; }
+  .auth-form-inner { max-width: 440px; }
+
+  .auth-title { margin-bottom: 8px; text-align: left; font-size: 1.65rem; }
+  .auth-subtitle { margin-bottom: 22px; text-align: left; font-size: 0.95rem; line-height: 1.5; }
+  .auth-center .auth-title,
+  .auth-center .auth-subtitle { text-align: center; }
+
+  .auth-fields { gap: 18px; }
+  .auth-form-inner .inp-wrap { gap: 8px; }
+  .auth-form-inner .inp-label { font-size: 0.88rem; }
+  .auth-form-inner .inp {
+    height: 52px;
+    padding: 0 16px;
+    font-size: 16px;            /* ≥16px evita o zoom automático do iOS ao focar */
+  }
+  .auth-form-inner .inp-pad-right { padding-right: 48px; }
+  /* Campos com contorno visível: no celular a pessoa precisa enxergar onde tocar */
+  .auth-form-inner .inp:not(.error) { border-color: var(--color-border); }
+  .auth-form-inner .inp:not(.error):focus-visible { border-color: var(--color-ferrari); }
+  .auth-form-inner .inp-error-text,
+  .auth-form-inner .inp-hint-text { font-size: 0.8rem; }
+
+  .auth-btn { height: 54px; margin-top: 20px; font-size: 1.05rem; touch-action: manipulation; }
+
+  /* Links com área de toque de 44px (antes ~20px) */
+  .auth-link {
+    min-height: 44px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.92rem;
+    touch-action: manipulation;
+  }
+  .auth-row-end { margin-top: 4px; margin-right: -6px; }
+  .auth-foot {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 2px;
+    font-size: 0.92rem;
+  }
+  .auth-foot .auth-link { margin-left: 0; }
+  .auth-alert { font-size: 0.9rem; }
+  .auth-inline-error { font-size: 0.88rem; }
+
+  /* ── Login de funcionário (mesmo painel): seletor e PIN confortáveis ao toque ── */
+  .auth-picker-trigger { min-height: 60px; border-color: var(--color-border); }
+  .auth-picker-placeholder { font-size: 1rem; }
+  .auth-picker-menu { max-height: min(320px, 42dvh); }
+  .auth-picker-item { min-height: 56px; padding: 10px 14px; }
+  .auth-person-name { font-size: 0.95rem; }
+  .auth-person-role { font-size: 0.8rem; }
+  .auth-pin-boxes { gap: 10px; }
+  .auth-pin-box { width: 46px; height: 54px; font-size: 1.4rem; border-color: var(--color-border); }
+  .auth-pin-box.is-filled { border-color: var(--color-ferrari); }
+  .auth-pin-pad { max-width: 300px; gap: 12px; }
+  .auth-pin-key { height: 56px; font-size: 1.3rem; touch-action: manipulation; }
 }
 
-@media (max-width: 400px) {
+/* Telas altas: sobra espaço, então o selo do painel volta */
+@media (max-width: 860px) and (min-height: 860px) {
+  .auth-pill {
+    display: inline-flex;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+  .auth-brand-inner { padding-block: 20px 20px; gap: 18px; }
+}
+
+/* Celulares estreitos (≤ 374px): a marca fica só no símbolo para o seletor caber */
+@media (max-width: 374px) {
   .auth-logo span { display: none; }
-  .auth-pin-box { width: 40px; height: 48px; }
+  .auth-brand-inner { padding-inline: 14px; }
+  .auth-form-scroll { padding-inline: 14px; }
+  .auth-switch button { padding: 0 11px; font-size: 0.78rem; }
+  .auth-pin-boxes { gap: 8px; }
+  .auth-pin-box { width: 42px; height: 50px; }
+  .auth-pin-pad { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

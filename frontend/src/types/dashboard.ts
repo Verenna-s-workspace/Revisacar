@@ -4,6 +4,9 @@ export type NavPage =
   | 'relatorios' | 'configuracoes' | 'atendimento' | 'alertas' | 'dicas' | 'mais';
 
 export interface OrdemRow {
+  /** Entrega registrada (migration 0012). OS antigas guardam a saída em payload.tecnico. */
+  entrega_data?: string | null;
+  entrega_km?: string | null;
   id: string;
   os_num: string;
   cliente: string;
@@ -14,10 +17,11 @@ export interface OrdemRow {
   updated_at: string;
   fotos_paths?: string[];
   payload?: any;
-  /** Ainda não existe no backend (OrdemServicoSerializer / tabela ordens no Supabase).
-   *  Quando existir, os relatórios passam a usar o valor real automaticamente
-   *  via valorOS() em utils/relatorios.ts. */
+  /** Total do orçamento que vale hoje, calculado pelo GET /ordens (não é coluna).
+   *  null = OS sem orçamento enviado; a tela mostra "—". */
   valor_total?: number | null;
+  /** Cliente da carteira ligado à OS (coluna do banco). null/ausente = OS sem vínculo. */
+  customer_id?: string | null;
   /** Cliente já foi avisado de que o serviço terminou (banco; só existe depois do script alertas.sql). */
   cliente_avisado?: boolean;
   cliente_avisado_em?: string | null;

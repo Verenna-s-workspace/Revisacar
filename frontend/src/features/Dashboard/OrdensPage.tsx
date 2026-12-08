@@ -1,22 +1,27 @@
-import { mensagemDoErro } from '../../utils/api_erro';
-import { useState, useEffect } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { tokens } from '../../constants';
 import { Icons } from './Icons';
-import { StatusBadge, Skeleton } from './Primitives';
-import { Sidebar, MobileNav, MobileSafeTop } from './Navigation';
-import { DesktopTopBar } from '../../components/DesktopTopBar';
+import { StatusBadge, OS_STATUS_TOM, rotuloStatusOS } from './Primitives';
+import { MobileNav, MobileSafeTop } from './Navigation';
+import { DesktopShell } from '../../components/DesktopShell';
+import { useAbrirRegistro } from '../../hooks/useAbrirRegistro';
 import { api } from '../../utils/api';
-import { Input } from '../../components/inputs/input';
-import { formatCpfCnpj, formatPhoneBR, formatKm } from '../../components/inputs/masks';
-import type { OrdemRow, NavPage } from '../../types/dashboard';
-import type { Orcamento } from '../../types/orcamento';
-import { usePermissions } from '../../hooks/usePermissions';
+import { mensagemDoErro } from '../../utils/api_erro';
+import {
+  Button, Modal, ModalBadge, ModalBody, ModalDetail, ModalDetails, ModalFooter, ModalHeader, ModalRow, ModalRows,
+  ModalSection,
+} from '../../components/system';
 import { Valor } from '../../components/Privacidade';
+import { usePermissions } from '../../hooks/usePermissions';
 import { formatBRL } from '../../utils/dashboard';
+import { ROTULO_STATUS_ORCAMENTO, fusoDoNavegador, versaoAtual } from '../../utils/orcamento_utils';
+import type { Orcamento } from '../../types/orcamento';
+import { formatCpfCnpj, formatPhoneBR, formatKm } from '../../components/inputs/masks';
+import type { AbrirRegistro } from '../../types/busca';
+import type { OrdemRow, NavPage } from '../../types/dashboard';
 import { OrdensDesktop } from './Ordens/OrdensDesktop';
 import { OrdensMobile } from './Ordens/OrdensMobile';
 import type { FiltroStatus } from './Ordens/ordensUtils';
-
 // ── Date formatter ────────────────────────────────────────────────────────────
 
 function formatDate(isoStr: string) {
@@ -67,79 +72,68 @@ export function OSRow({ ordem, onClick }: { ordem: OrdemRow; onClick: () => void
 
 // ── OSModal ───────────────────────────────────────────────────────────────────
 
-const ROTULO_ORCAMENTO: Record<Orcamento['status'], string> = {
-  rascunho: 'Em montagem', enviado: 'Enviado ao cliente', aprovado: 'Aprovado',
-  recusado: 'Recusado', substituido: 'Substituído',
-};
-
-/** Versão que vale: a aprovada; senão a mais recente que não foi substituída. */
-function orcamentoVigente(lista: Orcamento[]): Orcamento | null {
-  return lista.find(o => o.status === 'aprovado')
-    ?? [...lista].sort((a, b) => b.versao - a.versao).find(o => o.status !== 'substituido')
-    ?? null;
-}
-
-/** Serviços, peças e total do orçamento da OS (antes o detalhe mostrava só identificação). */
+/**
+ * Serviços, peças e total do orçamento da OS (o detalhe mostrava só identificação). A versão mostrada é a
+ * mesma que a tela de Orçamento abre (`versaoAtual`). Valores só com `financeiro.ver`.
+ */
 function ResumoOrcamento({ ordemId }: { ordemId: string }) {
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
-  const [estado, setEstado] = useState<{ carregando: boolean; orcamento: Orcamento | null; erro: boolean }>(
-    { carregando: true, orcamento: null, erro: false });
+  const [estado, setEstado] = useState<{ carregando: boolean; orcamento: Orcamento | null; erro: string | null }>(
+    { carregando: true, orcamento: null, erro: null });
 
   useEffect(() => {
     let vivo = true;
-    api.listarOrcamentos(ordemId, Intl.DateTimeFormat().resolvedOptions().timeZone)
-      .then((lista: Orcamento[]) => { if (vivo) setEstado({ carregando: false, orcamento: orcamentoVigente(Array.isArray(lista) ? lista : []), erro: false }); })
-      .catch(() => { if (vivo) setEstado({ carregando: false, orcamento: null, erro: true }); });
+    setEstado({ carregando: true, orcamento: null, erro: null });
+    api.listarOrcamentos(ordemId, fusoDoNavegador())
+      .then((lista: Orcamento[]) => {
+        if (vivo) setEstado({ carregando: false, orcamento: versaoAtual(Array.isArray(lista) ? lista : []), erro: null });
+      })
+      .catch((e: unknown) => {
+        if (vivo) setEstado({ carregando: false, orcamento: null, erro: mensagemDoErro(e, 'Não foi possível carregar o orçamento.') });
+      });
     return () => { vivo = false; };
   }, [ordemId]);
 
   const { carregando, orcamento, erro } = estado;
-  const titulo = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-      <span style={{ width: 18, height: 2, background: '#CC1400', borderRadius: 1, display: 'inline-block', flexShrink: 0 }} aria-hidden="true" />
-      <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: tokens.color.muted }}>
-        Orçamento{orcamento ? ` · v${orcamento.versao} · ${ROTULO_ORCAMENTO[orcamento.status]}` : ''}
-      </span>
-    </div>
-  );
+  const descricao = orcamento ? `Versão ${orcamento.versao} · ${ROTULO_STATUS_ORCAMENTO[orcamento.status]}` : undefined;
+  const nota = (texto: string) => <p style={{ margin: 0, color: tokens.color.muted, fontSize: '0.875rem' }}>{texto}</p>;
 
-  let corpo: React.ReactNode;
-  if (carregando) corpo = <Skeleton w="100%" h={56} />;
-  else if (erro) corpo = <p style={{ margin: 0, color: tokens.color.muted, fontSize: '0.85rem' }}>Não foi possível carregar o orçamento.</p>;
-  else if (!orcamento || orcamento.itens.length === 0) corpo = <p style={{ margin: 0, color: tokens.color.muted, fontSize: '0.85rem' }}>Nenhum serviço ou peça lançado ainda.</p>;
+  let corpo: ReactNode;
+  if (carregando) corpo = nota('Carregando…');
+  else if (erro) corpo = nota(erro);
+  else if (!orcamento || orcamento.itens.length === 0) corpo = nota('Nenhum serviço ou peça lançado ainda.');
   else {
-    const grupos: { tipo: 'servico' | 'peca'; rotulo: string }[] = [{ tipo: 'servico', rotulo: 'Serviços' }, { tipo: 'peca', rotulo: 'Peças' }];
+    const grupos = [{ tipo: 'servico', rotulo: 'Serviços' }, { tipo: 'peca', rotulo: 'Peças' }] as const;
     corpo = (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <>
         {grupos.map(({ tipo, rotulo }) => {
           const itens = orcamento.itens.filter(i => i.tipo === tipo);
           if (!itens.length) return null;
           return (
-            <div key={tipo}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: tokens.color.muted, marginBottom: 4 }}>{rotulo}</div>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                {itens.map(i => (
-                  <li key={i.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '6px 0', borderBottom: `1px solid ${tokens.color.border}`, fontSize: '0.875rem' }}>
-                    <span>{i.quantidade !== 1 && <span style={{ color: tokens.color.muted }}>{i.quantidade.toLocaleString('pt-BR')}× </span>}{i.descricao}{i.marca ? <span style={{ color: tokens.color.muted }}> · {i.marca}</span> : null}</span>
-                    {verValor && <span className="os-orc-valor"><Valor texto={formatBRL(i.subtotal)} /></span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ModalRows key={tipo} label={rotulo}>
+              {itens.map(i => (
+                <ModalRow
+                  key={i.id}
+                  title={<>{i.quantidade !== 1 && `${i.quantidade.toLocaleString('pt-BR')}× `}{i.descricao}</>}
+                  subtitle={[rotulo.slice(0, -1), i.marca].filter(Boolean).join(' · ')}
+                  aside={verValor ? <span className="os-orc-valor"><Valor texto={formatBRL(i.subtotal)} /></span> : undefined}
+                />
+              ))}
+            </ModalRows>
           );
         })}
         {verValor && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: '0.95rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, marginTop: 8 }}>
             <span>Total</span>
             <span className="os-orc-valor"><Valor texto={formatBRL(orcamento.total)} /></span>
           </div>
         )}
-      </div>
+      </>
     );
   }
 
-  return <div>{titulo}{corpo}</div>;
+  return <ModalSection icon={Icons.money} title="Orçamento" description={descricao}>{corpo}</ModalSection>;
 }
 
 interface OSModalProps {
@@ -152,97 +146,66 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
   const raw = ordem.payload;
   const pl = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch { return {}; } })() : (raw ?? {});
   const h = pl.os_header ?? {}, cli = pl.cliente ?? {}, vei = pl.veiculo ?? {}, tec = pl.tecnico ?? {};
-
-  useEffect(() => {
-    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', fn);
-    return () => window.removeEventListener('keydown', fn);
-  }, [onClose]);
-
-  const Field = ({ label, val }: { label: string; val: string }) => (
-    <div>
-      <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.07em', color: tokens.color.subtle }}>{label}</div>
-      <div style={{ fontSize: '0.875rem', fontWeight: 600, color: tokens.color.text, marginTop: 1 }}>{val || '—'}</div>
-    </div>
-  );
-
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <span style={{ width: 18, height: 2, background: '#CC1400', borderRadius: 1, display: 'inline-block', flexShrink: 0 }} />
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: tokens.color.muted }}>{title}</span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 20px' }}>{children}</div>
-    </div>
-  );
+  const dataBR = (iso?: string) => (iso ? iso.split('-').reverse().join('/') : '');
 
   return (
-    <div className="dashboard-modal-backdrop" onClick={onClose}>
-      <div className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="os-modal-titulo" onClick={e => e.stopPropagation()}>
-        <div className="dashboard-modal__header">
-          <div>
-            <div className="dashboard-modal__title" id="os-modal-titulo">OS #{ordem.os_num}</div>
-            <div className="dashboard-modal__subtitle">
-              {new Date(ordem.created_at).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
-            </div>
-          </div>
-          <div className="dashboard-modal__actions">
-            <StatusBadge status={ordem.status} />
-            <button
-              onClick={onEdit}
-              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 9, background: '#CC1400', color: 'white', border: 'none', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}
-            >
-              {Icons.edit} Editar
-            </button>
-            <button
-              onClick={onClose}
-              aria-label="Fechar"
-              className="dashboard-button--close tap-area"
-              style={{ width: 32, height: 32, border: `1px solid ${tokens.color.border}`, borderRadius: 8, background: 'transparent', cursor: 'pointer', color: tokens.color.muted, fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            >
-              ×
-            </button>
-          </div>
-        </div>
+    <Modal size="lg" onClose={onClose}>
+      <ModalHeader
+        icon={Icons.orders}
+        title={`OS #${ordem.os_num}`}
+        description={new Date(ordem.created_at).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
+        meta={<ModalBadge tone={OS_STATUS_TOM[ordem.status] ?? 'info'}>{rotuloStatusOS(ordem.status)}</ModalBadge>}
+      />
 
-        <div className="dashboard-modal__body">
-          <Section title="Identificação">
-            <Field label="Nº OS" val={h.os_num || ordem.os_num} />
-            <Field label="Data" val={h.os_date ? h.os_date.split('-').reverse().join('/') : ''} />
-            <Field label="Hora" val={h.os_time} />
-            <Field label="KM" val={formatKm(h.os_km)} />
-          </Section>
-          <ResumoOrcamento ordemId={ordem.id} />
-          <Section title="Cliente">
-            <Field label="Nome" val={cli.nome || ordem.cliente} />
-            <Field label="Documento" val={formatCpfCnpj(cli.doc)} />
-            <Field label="Telefone" val={formatPhoneBR(cli.tel)} />
-            <Field label="E-mail" val={cli.email} />
-          </Section>
-          <Section title="Veículo">
-            <Field label="Placa" val={vei.placa || ordem.placa} />
-            <Field label="Modelo" val={vei.modelo || ordem.modelo} />
-            <Field label="Ano" val={vei.ano} />
-            <Field label="Cor" val={vei.cor} />
-            <Field label="Combustível" val={vei.combustivel} />
-          </Section>
-          {tec.nome && (
-            <Section title="Técnico">
-              <Field label="Nome" val={tec.nome} />
-              <Field label="Registro" val={tec.registro} />
-              <Field label="Data Saída" val={tec.data_saida ? tec.data_saida.split('-').reverse().join('/') : ''} />
-              <Field label="KM Saída" val={formatKm(tec.km_saida)} />
-              {tec.parecer_geral && (
-                <div className="dashboard-modal__remark" style={{ gridColumn: 'span 2' }}>
-                  <div className="dashboard-modal__remark-label">Parecer Geral</div>
-                  <div className="dashboard-modal__remark-text">{tec.parecer_geral}</div>
-                </div>
-              )}
-            </Section>
-          )}
-        </div>
-      </div>
-    </div>
+      <ModalBody>
+        <ModalSection icon={Icons.clipboardCheck} title="Identificação">
+          <ModalDetails>
+            <ModalDetail label="Nº OS">{h.os_num || ordem.os_num}</ModalDetail>
+            <ModalDetail label="Data">{dataBR(h.os_date)}</ModalDetail>
+            <ModalDetail label="Hora">{h.os_time}</ModalDetail>
+            <ModalDetail label="KM">{formatKm(h.os_km)}</ModalDetail>
+          </ModalDetails>
+        </ModalSection>
+
+        <ResumoOrcamento ordemId={ordem.id} />
+
+        <ModalSection icon={Icons.user} title="Cliente">
+          <ModalDetails>
+            <ModalDetail label="Nome">{cli.nome || ordem.cliente}</ModalDetail>
+            <ModalDetail label="Documento" mono>{formatCpfCnpj(cli.doc)}</ModalDetail>
+            <ModalDetail label="Telefone">{formatPhoneBR(cli.tel)}</ModalDetail>
+            <ModalDetail label="E-mail">{cli.email}</ModalDetail>
+          </ModalDetails>
+        </ModalSection>
+
+        <ModalSection icon={Icons.car} title="Veículo">
+          <ModalDetails>
+            <ModalDetail label="Placa" mono>{vei.placa || ordem.placa}</ModalDetail>
+            <ModalDetail label="Modelo">{vei.modelo || ordem.modelo}</ModalDetail>
+            <ModalDetail label="Ano">{vei.ano}</ModalDetail>
+            <ModalDetail label="Cor">{vei.cor}</ModalDetail>
+            <ModalDetail label="Combustível">{vei.combustivel}</ModalDetail>
+          </ModalDetails>
+        </ModalSection>
+
+        {(tec.nome || ordem.entrega_data) && (
+          <ModalSection icon={Icons.wrench} title="Técnico">
+            <ModalDetails>
+              <ModalDetail label="Nome">{tec.nome}</ModalDetail>
+              <ModalDetail label="Registro">{tec.registro}</ModalDetail>
+              <ModalDetail label="Data de saída">{dataBR(ordem.entrega_data || tec.data_saida)}</ModalDetail>
+              <ModalDetail label="KM de saída">{formatKm(ordem.entrega_data ? ordem.entrega_km ?? '' : tec.km_saida)}</ModalDetail>
+              {tec.parecer_geral && <ModalDetail label="Parecer geral" wide>{tec.parecer_geral}</ModalDetail>}
+            </ModalDetails>
+          </ModalSection>
+        )}
+      </ModalBody>
+
+      <ModalFooter>
+        <Button variant="ghost" onClick={onClose}>Fechar</Button>
+        <Button variant="primary" icon={Icons.edit} onClick={onEdit}>Editar</Button>
+      </ModalFooter>
+    </Modal>
   );
 }
 
@@ -257,13 +220,18 @@ interface OrdensPageProps {
   onLoadOS?: (id: string) => void;
   onNav: (p: NavPage) => void;
   isMobile: boolean;
+  /** Busca global (⌘K): abre o modal de resumo desta OS assim que a lista carregar. */
+  abrirRegistro?: AbrirRegistro | null;
+  onRegistroAberto?: () => void;
 }
 
-export function OrdensPage({ ordens, loading, onNewOS, onLoadOS, onNav, isMobile }: OrdensPageProps) {
+export function OrdensPage({ ordens, loading, onNewOS, onLoadOS, onNav, isMobile, abrirRegistro, onRegistroAberto }: OrdensPageProps) {
   const [filter, setFilter] = useState<FiltroStatus>('todas');
   const [search, setSearch] = useState('');
   const [sel, setSel] = useState<OrdemRow | null>(null);
   const [del, setDel] = useState<string | null>(null);
+
+  useAbrirRegistro({ pedido: abrirRegistro, tipo: 'ordem', pronto: !loading, itens: ordens, idDe: o => o.id, abrir: setSel, consumido: onRegistroAberto });
 
   const handleDel = async (id: string) => {
     if (!window.confirm('Excluir esta OS permanentemente?')) return;
@@ -277,10 +245,8 @@ export function OrdensPage({ ordens, loading, onNewOS, onLoadOS, onNav, isMobile
 
   if (!isMobile) {
     return (
-      <div style={{ display: 'flex', minHeight: '100dvh' }}>
-        <Sidebar active="ordens" onNav={onNav} onNewOS={onNewOS} />
-        <main style={{ flex: 1, minWidth: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-          <DesktopTopBar page="ordens" onNav={onNav} />
+      <>
+        <DesktopShell page="ordens" onNav={onNav} onNewOS={onNewOS}>
           <OrdensDesktop
             ordens={ordens}
             loading={loading}
@@ -294,9 +260,9 @@ export function OrdensPage({ ordens, loading, onNewOS, onLoadOS, onNav, isMobile
             onExcluir={handleDel}
             excluindoId={del}
           />
-        </main>
+        </DesktopShell>
         {modal}
-      </div>
+      </>
     );
   }
 

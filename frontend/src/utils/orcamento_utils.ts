@@ -417,7 +417,7 @@ export function resumoEfeitos(efeitos: EfeitosOrcamento | undefined | null): { l
     linhas.push(`Estoque insuficiente de "${f.nome}": reservado ${unidades(f.reservado)}, disponível ${unidades(f.disponivel)} — será preciso comprar o restante.`);
   }
   for (const a of efeitos.avisos) {
-    linhas.push(`O lançamento de ${ROTULO_CATEGORIA[a.categoria].toLowerCase()} já está pago e não foi alterado — ajuste no Financeiro, se precisar.`);
+    linhas.push(`O lançamento de ${ROTULO_CATEGORIA[a.categoria].toLowerCase()} tem valor já recebido, que não foi alterado. Se for preciso devolver, desfaça o recebimento na OS ou lance a devolução no Financeiro.`);
   }
   if (linhas.length === 0) return null;
   return { linhas, tom: efeitos.faltas.length > 0 || efeitos.avisos.length > 0 ? 'warn' : 'ok' };

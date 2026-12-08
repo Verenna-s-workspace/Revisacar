@@ -8,3 +8,4 @@ psycopg2-binary>=2.9
 tzdata
 reportlab>=4.0
 pillow>=10.0
+resend>=0.12.0

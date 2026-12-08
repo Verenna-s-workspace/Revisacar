@@ -131,6 +131,25 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
     }
   }, [enviarBlob]);
 
+  /** Foto escolhida pelo gerenciador de arquivos: comprime e envia, igual à da câmera. */
+  const escolherArquivo = useCallback(async (slot: SlotFoto, arquivo: File): Promise<boolean> => {
+    if (!arquivo.type.startsWith('image/')) {
+      marcar(setErros, slot, 'Escolha um arquivo de imagem (JPG, PNG ou similar).');
+      return false;
+    }
+    marcar(setOcupados, slot, true);
+    marcar(setErros, slot, undefined);
+    try {
+      const { blob, dataUrl } = await comprimirImagem(arquivo);
+      return await enviarBlob(slot, blob, dataUrl);
+    } catch (e) {
+      marcar(setErros, slot, mensagemDoErro(e, 'Não foi possível preparar a foto. Ela pode estar corrompida ou em formato não aceito: escolha outra ou tire a foto.'));
+      return false;
+    } finally {
+      marcar(setOcupados, slot, undefined);
+    }
+  }, [enviarBlob]);
+
   const reenviar = useCallback(async (slot: SlotFoto): Promise<boolean> => {
     const falha = falhasRef.current[slot];
     if (!falha) return false;
@@ -159,6 +178,28 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
     }
   }, [orderId, aplicar]);
 
+  /** "Dispensar todas as pendentes": mesmo motivo para cada foto ainda pendente (as já tiradas ou puladas não mudam). Uma por vez; para na primeira que falhar. */
+  const pularPendentes = useCallback(async (slots: SlotFoto[], motivoBruto: string): Promise<{ ok: boolean; erro?: string }> => {
+    if (!orderId) return { ok: false, erro: 'A OS ainda está sendo preparada. Tente de novo em instantes.' };
+    const valido = validarMotivo(motivoBruto);
+    if (!valido.ok) return { ok: false, erro: valido.erro };
+    for (const slot of slots) {
+      marcar(setOcupados, slot, true);
+      try {
+        const resposta = (await api.pularFotoObrigatoria(orderId, slot, valido.motivo)) as FotosObrigatorias;
+        aplicar(resposta);
+        marcar(setMiniaturas, slot, undefined);
+        marcar(setFalhas, slot, undefined);
+        setFonte('ok');
+      } catch (e) {
+        return { ok: false, erro: mensagemDoErro(e, 'Não foi possível registrar o motivo de todas as fotos. As que deram certo já foram dispensadas; tente de novo.') };
+      } finally {
+        marcar(setOcupados, slot, undefined);
+      }
+    }
+    return { ok: true };
+  }, [orderId, aplicar]);
+
   const exigida = exigeFotosObrigatorias(ordemStatus);
   const somenteLeitura = !fotosEditaveis(ordemStatus);
   const resumo = dados ?? fotosObrigatoriasVazias();
@@ -176,7 +217,7 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
   return {
     resumo, fonte, erroGeral, miniaturas, ocupados, erros, falhas,
     exigida, somenteLeitura, liberado, fotosParaPdf,
-    carregar, tirarFoto, reenviar, pular,
+    carregar, tirarFoto, escolherArquivo, reenviar, pular, pularPendentes,
   };
 }
 

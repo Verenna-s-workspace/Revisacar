@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { tokens } from '../../../constants';
-import { Sidebar, MobileNav, MobileSafeTop } from '../Navigation';
-import { DesktopTopBar } from '../../../components/DesktopTopBar';
+import { MobileNav, MobileSafeTop } from '../Navigation';
+import { DesktopShell } from '../../../components/DesktopShell';
 import { useClientes } from '../../../hooks/useClientes';
 import { useVeiculos } from '../../../hooks/useVeiculos';
 import { useAgendamentos } from '../../../hooks/useAgendamentos';
@@ -20,13 +20,14 @@ import { ClientesMobile } from './ClientesMobile';
 import { ClientFilterModal } from './ClientFilterModal';
 import { ClientDetailsModal } from './ClientDetailsModal';
 import { ClientFormModal } from './ClientFormModal';
-import { DeleteConfirmModal } from './DeleteConfirmModal';
+import { ConfirmDeleteDialog } from '../../../components/system';
 
 import { VehicleDetailsModal } from '../Veiculos/VehicleDetailsModal';
 import { VehicleFormModal } from '../Veiculos/VehicleFormModal';
-import { DeleteConfirmModal as VehicleDeleteConfirmModal } from '../Veiculos/DeleteConfirmModal';
 import { NewAppointmentModal } from '../Agendamentos/NewAppointmentModal';
 import { OSModal } from '../OrdensPage';
+import { useAbrirRegistro } from '../../../hooks/useAbrirRegistro';
+import type { AbrirRegistro } from '../../../types/busca';
 
 interface ClientesPageProps {
   onNav: (p: NavPage) => void;
@@ -37,6 +38,9 @@ interface ClientesPageProps {
   onLoadOS?: (id: string) => void;
   /** Navega para a tela de Agendamentos já filtrada/focada em um agendamento específico. */
   onGoToAgendamentos: (focus: { search?: string; highlightId?: string }) => void;
+  /** Busca global (⌘K): abre o perfil deste cliente assim que a lista carregar. */
+  abrirRegistro?: AbrirRegistro | null;
+  onRegistroAberto?: () => void;
 }
 
 function applyFilters(list: ClienteComDados[], search: string, f: ClienteFiltros): ClienteComDados[] {
@@ -62,7 +66,7 @@ function applyFilters(list: ClienteComDados[], search: string, f: ClienteFiltros
   });
 }
 
-export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLoadOS, onGoToAgendamentos }: ClientesPageProps) {
+export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLoadOS, onGoToAgendamentos, abrirRegistro, onRegistroAberto }: ClientesPageProps) {
   const { clientes, loading: clientesLoading, erro: clientesErro, reload, addCliente, updateCliente, deleteCliente } = useClientes();
   const { veiculos, loading: veiculosLoading, addVeiculo, updateVeiculo, deleteVeiculo } = useVeiculos();
   const { agendamentos, loading: agendamentosLoading, addAgendamento, getOcupados } = useAgendamentos();
@@ -92,6 +96,8 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
   const [viewingOrdem,    setViewingOrdem]    = useState<OrdemRow | null>(null);
 
   const filtered = useMemo(() => applyFilters(clientesEnriquecidos, search, filtros), [clientesEnriquecidos, search, filtros]);
+
+  useAbrirRegistro({ pedido: abrirRegistro, tipo: 'cliente', pronto: !loading, itens: clientesEnriquecidos, idDe: c => c.id, abrir: setSelected, consumido: onRegistroAberto });
 
   // ── handlers: cliente ─────────────────────────────────────────────────────────
 
@@ -194,8 +200,12 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
       )}
 
       {deleteTarget && (
-        <DeleteConfirmModal
-          cliente={deleteTarget}
+        <ConfirmDeleteDialog
+          entidade="cliente"
+          nome={deleteTarget.nome}
+          notice={deleteTarget.veiculos.length > 0
+            ? `Os ${deleteTarget.veiculos.length} veículo${deleteTarget.veiculos.length > 1 ? 's' : ''} vinculado${deleteTarget.veiculos.length > 1 ? 's' : ''} continuam cadastrados na tela de Veículos — apenas o registro de cliente é removido.`
+            : undefined}
           onConfirm={handleConfirmDelete}
           onClose={() => setDeleteTarget(null)}
         />
@@ -230,8 +240,9 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
         />
       )}
       {deletingVeiculo && (
-        <VehicleDeleteConfirmModal
-          veiculo={deletingVeiculo}
+        <ConfirmDeleteDialog
+          entidade="veículo"
+          nome={`${deletingVeiculo.marca} ${deletingVeiculo.modelo} (${deletingVeiculo.placa})`}
           onConfirm={() => deleteVeiculo(deletingVeiculo.id).catch(avisarErro)}
           onClose={() => setDeletingVeiculo(null)}
         />
@@ -282,10 +293,8 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
   // ── layout desktop ──────────────────────────────────────────────────────────
 
   return (
-    <div style={{ display: 'flex', minHeight: '100dvh' }}>
-      <Sidebar active="clientes" onNav={onNav} onNewOS={onNewOS} />
-      <main style={{ flex: 1, minWidth: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-        <DesktopTopBar page="clientes" onNav={onNav} />
+    <>
+      <DesktopShell page="clientes" onNav={onNav} onNewOS={onNewOS}>
         <ClientesDesktop
           clientes={filtered}
           totalClientes={clientes.length}
@@ -305,8 +314,8 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
           onSchedule={openAgendar}
           onDelete={c => { setSelected(null); setDeleteTarget(c); }}
         />
-      </main>
+      </DesktopShell>
       {modals}
-    </div>
+    </>
   );
 }
