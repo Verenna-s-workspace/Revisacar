@@ -122,17 +122,17 @@ export function useAtendimento() {
     [atualizarOverlay]
   );
 
-  // Tira a OS do estado 'aguardando', devolvendo pra 'rascunho' — reaparece em
-  // "Em Execução" se iniciadoEm já existia (retomando o trabalho), ou em
-  // "Fila" se nunca chegou a começar. Otimista: atualiza a lista local antes
+  // Tira a OS do estado 'aguardando' e volta para 'em_execucao' — o mesmo que o "Retomar" da
+  // tela de Execução (aguardando só é alcançável a partir da execução: a peça chegou, o trabalho
+  // continua). Antes voltava para 'rascunho' e o carro caía na Fila. Otimista: atualiza a lista local antes
   // da resposta da API; se a chamada falhar, recarrega pra não deixar a tela
   // mentindo que desbloqueou quando não desbloqueou de verdade.
   const desbloquear = useCallback(
     async (ordemId: string) => {
-      setOrdensRaw(prev => prev.map(o => (o.id === ordemId ? { ...o, status: 'rascunho' } : o)));
+      setOrdensRaw(prev => prev.map(o => (o.id === ordemId ? { ...o, status: 'em_execucao' } : o)));
       atualizarOverlay(ordemId, { motivoBloqueio: undefined });
       try {
-        await api.definirStatusOrdem(ordemId, 'rascunho');
+        await api.definirStatusOrdem(ordemId, 'em_execucao');
       } catch {
         carregarOrdens();
       }

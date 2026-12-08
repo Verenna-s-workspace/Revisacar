@@ -1022,3 +1022,31 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 **Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 14 -> 10 arquivos sem uso, nenhum novo órfão.
 
 **NÃO validado:** no navegador (desktop e < 980 px): a tela de Clientes continua igual.
+
+## PR #76 atualizado com a main (2026-12-08, branch `fix/consistencia-status-clientes`)
+
+O PR é de 24/11 (base 1c13425a). Depois dele, a main ganhou o gasto total dos clientes (d553b2ce) e a tela de Execução com Iniciar/Pausar/Retomar. A main foi juntada na branch e cada item foi conferido contra o código atual.
+
+**Mantidos:**
+- Regra única de "carro na oficina" (`naOficina` em `utils/ordem_status.ts`): toda OS aberta mais as concluídas hoje. Ordens e Veículos passam a contar igual à Visão Geral.
+- Atendimento: as colunas saem só do status gravado no banco. O `iniciadoEm` do localStorage fazia cada aparelho mostrar um "Em execução" diferente. A OS aprovada fica na Fila até alguém tocar em **Iniciar** na Execução.
+- "Peça chegou" / Desbloquear volta a OS para `em_execucao` (igual ao Retomar da Execução). Antes ia para `rascunho` e o carro caía na Fila.
+- Rótulos iguais em todas as telas: `rascunho` = "Entrada", "Aguardando peça"; em Veículos, `na_oficina` passa a se chamar "Em serviço" e o subtítulo conta todos os carros na oficina.
+- Ordens no celular: abre em "Todas" (antes abria em "No pátio", às vezes vazio); "No pátio" virou "Na oficina".
+- Backend: veículo cuja última OS foi concluída hoje (fuso de São Paulo) aparece como "pronto p/ entrega" (`status_do_veiculo`, com teste).
+
+**Descartados:**
+- `totalOS`/`gastoTotal` dos clientes vindos do backend (`clientes_views.py`, tipos, telas de Clientes, `useClientes`, testes). A main já mostra o gasto total pela soma das OS aprovadas e casa as OS por `customer_id`. Duas definições de "gasto" na mesma tela confundiriam.
+- Abrir uma OS aprovada gravando `em_execucao` sozinho (`garantirIniciado`): a main agora tem o botão Iniciar explícito.
+- `OSKanbanCard.tsx` e `VehicleStats.tsx`: sem uso, saem no item G.
+
+**Validado:**
+- `npx tsc --noEmit`, `npm run build` e `eslint` nos arquivos alterados passaram (sobraram só 2 avisos que já existiam);
+- knip continua com 10 arquivos sem uso;
+- `pytest tests/test_carteira.py -k status_do_veiculo` passou (os testes que precisam de Postgres foram pulados aqui).
+
+**NÃO validado:** no navegador:
+- "na oficina" com o mesmo número na Visão Geral, em Ordens e em Veículos;
+- Atendimento: OS aprovada na Fila até o Iniciar, e "Peça chegou" voltando para Em execução;
+- Ordens no celular abrindo em "Todas";
+- Veículos com "Pronto p/ entrega" no dia da conclusão.

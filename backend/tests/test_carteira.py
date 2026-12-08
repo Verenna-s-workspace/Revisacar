@@ -882,3 +882,21 @@ def test_confirmar_pedido_pendente_define_a_duracao(api, db):
     assert r.status_code == 200, r.content
     corpo = r.json()
     assert corpo["status"] == "agendado" and corpo["horaFim"] == "10:15"
+
+
+# ── Situação do veículo: pronta hoje = ainda na oficina ───────────────────────
+
+def test_status_do_veiculo_pronto_no_dia_da_conclusao():
+    from datetime import date
+    hoje = date(2026, 11, 24)
+    # 23/11 23:30 em São Paulo = 24/11 02:30 UTC → ainda é "ontem" na oficina
+    assert veiculos_views.status_do_veiculo(
+        {"status": "finalizada", "concluida_em": "2026-11-24T02:30:00Z"}, hoje) == "disponivel"
+    assert veiculos_views.status_do_veiculo(
+        {"status": "finalizada", "concluida_em": "2026-11-24T15:00:00Z"}, hoje) == "pronto_entrega"
+    assert veiculos_views.status_do_veiculo(
+        {"status": "finalizada", "concluida_em": None, "updated_at": "2026-11-24T12:00:00+00:00"}, hoje) == "pronto_entrega"
+    assert veiculos_views.status_do_veiculo({"status": "pendente_aprovacao"}, hoje) == "aguardando_aprovacao"
+    assert veiculos_views.status_do_veiculo({"status": "rascunho"}, hoje) == "na_oficina"
+    assert veiculos_views.status_do_veiculo({"status": "recusada"}, hoje) == "disponivel"
+    assert veiculos_views.status_do_veiculo(None, hoje) == "disponivel"
