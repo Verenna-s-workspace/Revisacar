@@ -973,3 +973,38 @@ O cadastro do dono tem 3 etapas no painel da marca (`authFlows.ts`): 1 Registre 
 - Passo novo no job do frontend: "Knip (arquivos sem uso, só aviso)", com `--no-exit-code`. A lista aparece no log e não reprova o PR. Quando a Fase 1 acabar, dá para tirar o `--no-exit-code` e passar a barrar código morto novo.
 
 **Validado:** `npm ci` limpo, `npm run knip` (27 arquivos, todos os previstos acima, nenhuma dica de configuração), `npx tsc --noEmit`, `npm run build`, `npm run lint`. **NÃO validado:** o passo no GitHub Actions (só roda no PR).
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr7)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Relatorios/FaturamentoComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/MediaDiariaInfo.tsx`
+- `src/features/Dashboard/Relatorios/OrdensComparativoChart.tsx`
+- `src/features/Dashboard/Relatorios/PeriodoSelector.tsx`
+- `src/features/Dashboard/Relatorios/TopItensEstoqueDestaque.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Relatórios continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr6)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Agendamentos/AppointmentFilters.tsx`
+- `src/features/Dashboard/Agendamentos/AppointmentStats.tsx`
+- `src/features/Dashboard/Agendamentos/DailyView.tsx`
+- `src/features/Dashboard/Agendamentos/WeeklyView.tsx`
+- `src/features/Dashboard/Agendamentos/MonthlyView.tsx`
+- `src/features/Dashboard/Agendamentos/index.css`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 24 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Agendamentos continua igual.
+## Fase 1: código morto (2026-12-07, branch chore/codigo-morto-pr5)
+
+**Removidos** (sem importador na main e sem branch aberta que os altere ou importe):
+- `src/features/Dashboard/Veiculos/VehicleCard.tsx`
+- `src/features/Dashboard/Veiculos/VehicleFilters.tsx`
+- `src/features/Dashboard/Veiculos/VehicleGrid.tsx`
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip 29 -> 26 arquivos sem uso, nenhum novo órfão.
+
+**NÃO validado:** no navegador (desktop e < 980 px): a tela de Veículos continua igual.
