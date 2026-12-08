@@ -81,7 +81,7 @@ function applyFilters(
 
 export function AgendamentosPage({ onNav, isMobile, onNewOS, initialSearch, initialHighlightId, initialNovo }: AgendamentosPageProps) {
   const {
-    agendamentos, loading, usingApi, erro,
+    agendamentos, loading, erro,
     addAgendamento, updateAgendamento, updateStatus, cancelAgendamento,
     rescheduleAgendamento, getOcupados,
   } = useAgendamentos();
@@ -136,7 +136,7 @@ export function AgendamentosPage({ onNav, isMobile, onNewOS, initialSearch, init
   const handleNewConfirm = useCallback(async (input: NovoAgendamentoInput) => {
     try {
       if (rescheduleId) {
-        rescheduleAgendamento(rescheduleId, input.data, input.horaInicio, duracaoEmMinutos(input.horaInicio, input.horaFim));
+        await rescheduleAgendamento(rescheduleId, input.data, input.horaInicio, duracaoEmMinutos(input.horaInicio, input.horaFim));
         setRescheduleId(null);
       } else {
         await addAgendamento(input);
