@@ -1089,3 +1089,5 @@ O commit f4b002cb (envio de e-mail pelo Resend) deixou a `main` com o backend ve
 **Validado:** `flake8 .` sem erros; `pytest` local com 168 passando (os testes que precisam de Postgres só rodam no CI).
 
 **NÃO validado:** o envio real pelo Resend (precisa de `RESEND_API_KEY` no Render).
+
+**Teste instável corrigido no mesmo PR:** `test_publico_nao_vaza_custo_margem_nem_dados_internos` procurava o texto "61" (o custo da peça) em todo o JSON público e falhava quando um id ou data continha esses dígitos. Agora confere que o custo não aparece como valor numérico. Validado: flake8; o teste precisa de Postgres e roda no CI. NÃO validado localmente.
