@@ -1073,3 +1073,10 @@ O PR é de 24/11 (base 1c13425a). Depois dele, a main ganhou o gasto total dos c
 - Atendimento: OS aprovada na Fila até o Iniciar, e "Peça chegou" voltando para Em execução;
 - Ordens no celular abrindo em "Todas";
 - Veículos com "Pronto p/ entrega" no dia da conclusão.
+
+## Código morto, PR 8 (2026-12-09, branch `chore/codigo-morto-pr8`)
+
+Removidos `Veiculos/VehicleStats.tsx` e `Atendimento/OSKanbanCard.tsx`: nenhum arquivo os importava, e os PRs #76 e #77 já entraram na main (eles estavam bloqueando a remoção).
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip foi de 10 para 8 arquivos sem uso (nenhum novo); nenhum CSS ficou órfão (nenhuma classe própria dos dois).
+**Restam 8 no knip:** todos do checklist antigo e seus apoios, que são o item I (não feito).
