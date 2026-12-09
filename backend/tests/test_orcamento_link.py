@@ -203,6 +203,17 @@ def _chaves(o):
             yield from _chaves(v)
 
 
+def _valores_numericos(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _valores_numericos(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _valores_numericos(v)
+    elif isinstance(o, (int, float)) and not isinstance(o, bool):
+        yield o
+
+
 def test_publico_mostra_o_orcamento(dono, db):
     _, orc, link = _enviado_com_link(dono, [_peca("Pastilha", 2, 100, marca="Cobreq"), _servico("Troca", 1, 80)])
     r = _publico().get(_url(link["token"]))
@@ -231,9 +242,12 @@ def test_publico_nao_vaza_custo_margem_nem_dados_internos(dono, db):
     assert r.status_code == 200
     texto = r.content.decode()
     for proibido in ("custoUnitario", "custoTotal", "margem", "estoqueItemId", "servicoId", "ordemId", "oficina_doc",
-                     OFICINA_A, "11988887777", "123.456.789-09", "criadoPorNome", item_id, orc["id"], str(link["id"]), "61"):
+                     OFICINA_A, "11988887777", "123.456.789-09", "criadoPorNome", item_id, orc["id"], str(link["id"])):
         assert proibido not in texto, proibido
     assert {"id", "tel", "doc"}.isdisjoint(_chaves(r.json()))
+    # O custo (61) não pode aparecer como valor numérico. Procurar "61" no texto dava falso positivo
+    # quando um id ou uma data do orçamento continha esses dois dígitos.
+    assert 61 not in _valores_numericos(r.json())
 
 
 def test_publico_tem_cabecalhos_de_privacidade(dono, db):

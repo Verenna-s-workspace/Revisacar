@@ -12,7 +12,6 @@ from datetime import datetime
 logger = logging.getLogger(__name__)
 
 from django.conf import settings
-from django.core.mail import send_mail
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
@@ -29,6 +28,7 @@ from .serializers import (
 from .rbac import permissoes_do_cargo, FUNCIONARIO_CARGOS
 from . import ordem_status as os_status
 from .auth_store import SupabaseAuthStore
+from .email import send_email
 
 # ── Supabase client (singleton) ───────────────────────────────────────────────
 
@@ -212,8 +212,6 @@ def _invalidate_refresh_tokens_for_doc(doc: str):
 
 def _send_reset_email(email: str, token: str) -> bool:
     """Envia o link de redefinição via Resend. Retorna True se o e-mail saiu."""
-    from .email import send_email
-
     frontend_url = (getattr(settings, 'FRONTEND_URL', '') or '').rstrip('/')
     if not frontend_url:
         logger.error("[PASSWORD RESET] FRONTEND_URL não configurada — e-mail NÃO enviado.")
@@ -251,7 +249,6 @@ def _send_reset_email(email: str, token: str) -> bool:
 
 def _send_pin_email(email: str, nome: str, pin: str) -> bool:
     """Envia novo PIN via Resend. Retorna True se enviado."""
-    from .email import send_email
 
     subject = 'Seu PIN de acesso Revisacar'
 
@@ -270,7 +267,7 @@ def _send_pin_email(email: str, nome: str, pin: str) -> bool:
         f'Seu novo PIN é: {pin}\n\n'
         'Esse PIN substitui o anterior — use-o na tela de login.\n\n'
         'Se você não solicitou isso, avise o responsável pela oficina.\n\n'
-        'Atenciososamente,\nRevisacar'
+        'Atenciosamente,\nRevisacar'
     )
 
     return send_email(
