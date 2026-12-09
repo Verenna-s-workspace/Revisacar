@@ -1091,3 +1091,9 @@ O commit f4b002cb (envio de e-mail pelo Resend) deixou a `main` com o backend ve
 **NÃO validado:** o envio real pelo Resend (precisa de `RESEND_API_KEY` no Render).
 
 **Teste instável corrigido no mesmo PR:** `test_publico_nao_vaza_custo_margem_nem_dados_internos` procurava o texto "61" (o custo da peça) em todo o JSON público e falhava quando um id ou data continha esses dígitos. Agora confere que o custo não aparece como valor numérico. Validado: flake8; o teste precisa de Postgres e roda no CI. NÃO validado localmente.
+## Código morto, PR 8 (2026-12-09, branch `chore/codigo-morto-pr8`)
+
+Removidos `Veiculos/VehicleStats.tsx` e `Atendimento/OSKanbanCard.tsx`: nenhum arquivo os importava, e os PRs #76 e #77 já entraram na main (eles estavam bloqueando a remoção).
+
+**Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip foi de 10 para 8 arquivos sem uso (nenhum novo); nenhum CSS ficou órfão (nenhuma classe própria dos dois).
+**Restam 8 no knip:** todos do checklist antigo e seus apoios, que são o item I (não feito).
