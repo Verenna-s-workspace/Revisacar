@@ -55,7 +55,9 @@ def env(monkeypatch):
                         lambda e: {"doc": DOC, "email": EMAIL, "nome": "Ana"} if e == EMAIL else None)
     monkeypatch.setattr(views, "_get_admin_by_doc",
                         lambda d: {"doc": DOC, "email": EMAIL, "nome": "Ana"} if d == DOC else None)
-    monkeypatch.setattr(views, "send_mail", lambda assunto, msg, de, para, **k: emails.append((para, msg)))
+    # O envio é pelo Resend (orders.email.send_email); aqui só guarda (destinatário, texto) e diz que saiu.
+    monkeypatch.setattr(views, "send_email",
+                        lambda to, subject, html, text=None, **k: emails.append((to, text)) or True)
     monkeypatch.setattr(views.settings, "FRONTEND_URL", "https://app.exemplo.com.br", raising=False)
 
     class Env:
@@ -76,7 +78,7 @@ def test_pedido_envia_link_com_a_url_do_frontend(env):
     r = env.api.post("/admin/forgot-password", {"email": EMAIL}, format="json")
     assert r.status_code == 200
     assert len(env.emails) == 1
-    assert env.emails[0][0] == [EMAIL]
+    assert env.emails[0][0] == EMAIL
     assert "https://app.exemplo.com.br/reset-password?token=" in env.emails[0][1]
 
 

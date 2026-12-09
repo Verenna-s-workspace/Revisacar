@@ -1073,3 +1073,19 @@ O PR é de 24/11 (base 1c13425a). Depois dele, a main ganhou o gasto total dos c
 - Atendimento: OS aprovada na Fila até o Iniciar, e "Peça chegou" voltando para Em execução;
 - Ordens no celular abrindo em "Todas";
 - Veículos com "Pronto p/ entrega" no dia da conclusão.
+
+## CI vermelho depois do reset de senha por e-mail (2026-12-08, branch `fix/ci-email-resend`)
+
+O commit f4b002cb (envio de e-mail pelo Resend) deixou a `main` com o backend vermelho no CI:
+- **pytest:** 7 falhas em `tests/test_redefinir_senha.py`. O `views.py` passou a enviar por `orders.email.send_email`, mas o teste ainda substituía o `send_mail` do Django. O e-mail de verdade era chamado sem `RESEND_API_KEY`, nada era capturado e todos os testes que leem o link quebravam.
+- **flake8:** `send_mail` importado e sem uso (`views.py`), `exc` sem uso (`email.py`) e falta de quebra de linha no fim de `email.py` e `setting.py`.
+
+**Correção:**
+- `views.py` importa `send_email` no topo do módulo (antes era dentro de cada função), para o teste conseguir substituí-lo; o import antigo do `send_mail` sai.
+- O teste agora substitui `send_email` e espera o destinatário como texto.
+- Ajustes do flake8 em `email.py` e `setting.py`.
+- Erro de digitação "Atenciososamente" no e-mail do PIN.
+
+**Validado:** `flake8 .` sem erros; `pytest` local com 168 passando (os testes que precisam de Postgres só rodam no CI).
+
+**NÃO validado:** o envio real pelo Resend (precisa de `RESEND_API_KEY` no Render).

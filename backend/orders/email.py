@@ -73,6 +73,6 @@ def send_email(
     except ResendError as exc:
         logger.error("[EMAIL] Falha ao enviar via Resend: %s", exc)
         return False
-    except Exception as exc:
+    except Exception:
         logger.exception("[EMAIL] Erro inesperado ao enviar e-mail")
         return False
