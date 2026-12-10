@@ -67,7 +67,7 @@ export default function Check2({ os, onBackToStart, onNextChecklist, onPrevCheck
   // Salva ao trocar de sub-etapa sem mexer no status da OS (igual à Entrada). O botão "Salvar" é o salvamento explícito de sempre.
   const irPara = (id: number) => {
     if (os.orderId) void os.saveOrder({ manter: true });
-    os.goStep(id, step);
+    os.goStep(id);
   };
   const voltar = () => { if (step > 1) irPara(step - 1); else (onPrevChecklist ?? onBackToStart)?.(); };
 

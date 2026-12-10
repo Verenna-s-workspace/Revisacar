@@ -115,18 +115,18 @@ export default function App() {
 
   // As etapas começam sempre na primeira aba: o `step` é do hook compartilhado.
   const handleGoToCheck2 = () => {
-    os.goStep(1, 1);
+    os.goStep(1);
     setView('os2');           // chamado pelo botão "Próxima etapa" do Step3
   };
 
   const handleGoToEntrada = () => {
-    os.goStep(1, 1);
+    os.goStep(1);
     setView('os');
   };
 
   // "Voltar" na primeira etapa do diagnóstico: cai na última etapa da Entrada (Encerramento).
   const handleBackToEntradaFim = () => {
-    os.goStep(4, 5);       // última sub-etapa da Entrada (Assinatura)
+    os.goStep(4);       // última sub-etapa da Entrada (Assinatura)
     setView('os');
   };
 

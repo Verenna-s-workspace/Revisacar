@@ -135,9 +135,9 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
   // ── Navegação entre sub-etapas ─────────────────────────────────────────────
   const irPara = (id: number) => {
     // Não dá para pular as 5 fotos (nem pelo resumo): volta para a tela de fotos e realça o que falta.
-    if (id > ETAPA.fotos && !liberado) { os.goStep(ETAPA.fotos, step); setDestacarFaltas(true); return; }
+    if (id > ETAPA.fotos && !liberado) { os.goStep(ETAPA.fotos); setDestacarFaltas(true); return; }
     if (os.orderId) void os.saveOrder({ manter: true });
-    os.goStep(id, step);
+    os.goStep(id);
   };
   useEffect(() => { if (liberado) setDestacarFaltas(false); }, [liberado]);
 
@@ -166,7 +166,7 @@ export default function Check({ os, prefill, onBackToStart, onNextChecklist }: C
     os.setCliente({ nome: '', doc: '', tel: '', email: '' });
     os.setVeiculo((p) => ({ ...p, id: undefined, placa: '', modelo: '', ano: '', cor: '', combustivel: '', chassi: '' }));
     setIdentificado(false);
-    os.goStep(ETAPA.cliente, step);
+    os.goStep(ETAPA.cliente);
   };
 
   const limparOS = async () => {

@@ -62,40 +62,7 @@ export function useResponsive() {
 }
 
 
-// ── Shared input styles ───────────────────────────────────────────────────────
-
-export const inp: CSSProperties = {
-  fontFamily: tokens.fontSans,
-  fontSize: '0.9rem',
-  color: tokens.color.text,
-  background: tokens.color.bgAlt,
-  border: `1px solid ${tokens.color.border}`,
-  borderRadius: tokens.radius.md,
-  padding: '9px 13px',
-  outline: 'none',
-  width: '100%',
-  WebkitAppearance: 'none',
-  transition: 'border-color 0.18s, box-shadow 0.18s',
-  boxSizing: 'border-box',
-};
-
-export const inpError: CSSProperties = {
-  ...inp,
-  borderColor: tokens.color.crit,
-  background: tokens.color.critBg,
-};
-
-export const inpStyle = (hasError: boolean): CSSProperties =>
-  hasError ? inpError : inp;
-
 // ── Responsive grid helpers ───────────────────────────────────────────────────
-
-// min(100%, …) evita estourar a largura em telas de 320px (antes: minmax(300px, …)).
-export const grid3: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
-  gap: '14px 18px',
-};
 
 // Antes: 'auto-fill, minmax(250px, 1fr))' — faltava `repeat(`, o navegador
 // descartava a regra e o formulário virava uma coluna só.
@@ -307,37 +274,6 @@ export function Lightbox({ src, onClose }: LightboxProps) {
         }}
         onClick={(e) => e.stopPropagation()}
       />
-    </div>
-  );
-}
-
-// ── StatBadge ─────────────────────────────────────────────────────────────────
-
-interface StatBadgeProps { value: number; label: string; color: string; }
-
-export function StatBadge({ value, label, color }: StatBadgeProps) {
-  return (
-    <div style={{ textAlign: 'center', minWidth: 44 }}>
-      <span style={{
-        fontFamily: tokens.fontMono,
-        fontSize: '1.5rem',
-        fontWeight: 300,
-        lineHeight: 1,
-        display: 'block',
-        color,
-        letterSpacing: '-0.02em',
-      }}>
-        {value}
-      </span>
-      <span style={{
-        fontFamily: tokens.fontSans,
-        fontSize: '0.75rem',
-        color: tokens.color.subtle,
-        marginTop: 4,
-        display: 'block',
-      }}>
-        {label}
-      </span>
     </div>
   );
 }
