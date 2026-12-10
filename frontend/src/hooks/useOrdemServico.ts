@@ -1,10 +1,10 @@
-import type { CadastroInfo } from '../features/Checklist/Steps/Initial/CadastroExistente';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import type { CadastroInfo } from '../features/Checklist/Entrada/CadastroExistente';
+import { useState, useCallback, useRef } from 'react';
 import { SECTIONS } from '../constants';
 import {
   nowDate, nowTime, randomOsNum,
   initChecklist,
-  validateStep1, validateStep5,
+
   getChecklistStats, getCritItems,
 } from '../utils';
 import { LIM, sanitizarCampoPeca, sanitizarItemAdicional } from '../utils/campos_checklist';
@@ -14,7 +14,7 @@ import { comprimirImagem } from '../utils/imagem';
 import { useFotosObrigatorias } from './useFotosObrigatorias';
 import type {
   OSHeader, Cliente, Veiculo, Tecnico, Photo,
-  SaveStatus, ValidationErrors, TabelaPeca,
+  SaveStatus, TabelaPeca,
 } from '../types';
 
 // ── Initial state ─────────────────────────────────────────────────────────────
@@ -45,8 +45,6 @@ export interface OpcoesSalvar { manter?: boolean }
 
 // ── Hook ──────────────────────────────────────────────────────────────────────
 
-// Sem parâmetros: o hook não conhece qual step tem assinatura.
-// Cada step que precisar de canvas chama os.initSig() no seu próprio useEffect.
 export function useOrdemServico() {
   const [step, setStep]             = useState(1);
   const [stepDir, setStepDir]       = useState<'forward' | 'back'>('forward');
@@ -60,8 +58,6 @@ export function useOrdemServico() {
   const [saveError, setSaveError] = useState<string | null>(null);
   // O que o servidor fez com cliente/veículo ao salvar (cadastrou, avisos). Só informativo.
   const [cadastroInfo, setCadastroInfo] = useState<CadastroInfo | null>(null);
-  const [errors, setErrors]         = useState<ValidationErrors>({});
-  const [showErrors, setShowErrors] = useState(false);
 
   const [osHeader, setOsHeader] = useState<OSHeader>(INITIAL_OS_HEADER);
   const [cliente,  setCliente]  = useState<Cliente>(INITIAL_CLIENTE);
@@ -86,33 +82,6 @@ export function useOrdemServico() {
   // ── Partes / Trocar state ─────────────────────────────────────────────────
   const [trocaSet,    setTrocaSet]    = useState<Set<string>>(new Set());
   const [tabelaPecas, setTabelaPecas] = useState<TabelaPeca[]>([]);
-
-  // ── Signature canvas ──────────────────────────────────────────────────────
-  const sigRef     = useRef<HTMLCanvasElement>(null);
-  const sigCtxRef  = useRef<CanvasRenderingContext2D | null>(null);
-  const sigDrawing = useRef(false);
-
-  // Chamado pelo step component que contém o canvas, no seu próprio useEffect.
-  // Funciona em qualquer fluxo com qualquer número de steps — o hook não precisa
-  // saber em qual step a assinatura fica.
-  const initSig = useCallback(() => {
-    const canvas = sigRef.current;
-    if (!canvas || (canvas as HTMLCanvasElement & { _init?: boolean })._init) return;
-    (canvas as HTMLCanvasElement & { _init?: boolean })._init = true;
-
-    const dpr  = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width  = rect.width  * dpr;
-    canvas.height = rect.height * dpr;
-
-    const ctx = canvas.getContext('2d')!;
-    ctx.scale(dpr, dpr);
-    ctx.strokeStyle = '#1A1A1A';
-    ctx.lineWidth   = 1.8;
-    ctx.lineCap     = 'round';
-    ctx.lineJoin    = 'round';
-    sigCtxRef.current = ctx;
-  }, []);
 
   // ── Photos ────────────────────────────────────────────────────────────────
 
@@ -282,49 +251,6 @@ export function useOrdemServico() {
     });
   }, []);
 
-  // ── Signature ─────────────────────────────────────────────────────────────
-
-  const getSigPos = (e: React.PointerEvent, canvas: HTMLCanvasElement) => {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  };
-
-  const clearSig = useCallback(() => {
-    const canvas = sigRef.current;
-    if (canvas && sigCtxRef.current) {
-      sigCtxRef.current.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }, []);
-
-  const getSigImage = useCallback((): string | null => {
-    const canvas = sigRef.current;
-    if (!canvas) return null;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const hasContent = data.some((v, i) => i % 4 === 3 && v > 0);
-    return hasContent ? canvas.toDataURL('image/png') : null;
-  }, []);
-
-  const sigHandlers = {
-    onPointerDown: (e: React.PointerEvent<HTMLCanvasElement>) => {
-      sigDrawing.current = true;
-      const p = getSigPos(e, sigRef.current!);
-      sigCtxRef.current?.beginPath();
-      sigCtxRef.current?.moveTo(p.x, p.y);
-      e.preventDefault();
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLCanvasElement>) => {
-      if (!sigDrawing.current || !sigCtxRef.current) return;
-      const p = getSigPos(e, sigRef.current!);
-      sigCtxRef.current.lineTo(p.x, p.y);
-      sigCtxRef.current.stroke();
-      e.preventDefault();
-    },
-    onPointerUp:    () => { sigDrawing.current = false; },
-    onPointerLeave: () => { sigDrawing.current = false; },
-  };
-
   // ── Navigation ────────────────────────────────────────────────────────────
 
   const goStep = useCallback((n: number, currentStep?: number) => {
@@ -436,56 +362,6 @@ export function useOrdemServico() {
     return p;
   }, [salvarAgora]);
 
-  // ── Step handlers ─────────────────────────────────────────────────────────
-
-  // Validação do step 1 (identificação) — comum a todos os fluxos.
-  const handleNextStep1 = useCallback(() => {
-    const errs = validateStep1(osHeader, cliente, veiculo);
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs);
-      setShowErrors(true);
-      return;
-    }
-    setErrors({});
-    setShowErrors(false);
-    goStep(2, 1);
-  }, [osHeader, cliente, veiculo, goStep]);
-
-  // Validação do step de encerramento — genérica, só exige nome do técnico.
-  // Cada fluxo pode ter esse step em posições diferentes (3, 4, 5...).
-  const handleExport = useCallback((onExport: () => void) => {
-    const errs = validateStep5(tecnico, osHeader);
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs);
-      setShowErrors(true);
-      return;
-    }
-    setErrors({});
-    setShowErrors(false);
-    saveOrder();
-    onExport();
-  }, [tecnico, osHeader, saveOrder]);
-
-  // Sem o nome do técnico responsável a OS nunca sai de rascunho (o salvamento só promove para
-  // "em orçamento" com ele preenchido) — por isso o diagnóstico fica bloqueado até preencher.
-  // Devolve true quando pode seguir; senão mostra o erro no campo e devolve false.
-  const exigirTecnico = useCallback((): boolean => {
-    if (tecnico.nome?.trim()) return true;
-    setErrors((prev) => ({ ...prev, tec_nome: 'Campo obrigatório' }));
-    setShowErrors(true);
-    return false;
-  }, [tecnico.nome]);
-
-  // Preencheu o nome: o aviso de campo obrigatório some sozinho.
-  useEffect(() => {
-    if (!tecnico.nome?.trim()) return;
-    setErrors((prev) => {
-      if (!prev.tec_nome) return prev;
-      const { tec_nome: _ok, ...resto } = prev;
-      return resto;
-    });
-  }, [tecnico.nome]);
-
   // ── Load / Reset ──────────────────────────────────────────────────────────
 
   const loadOrder = useCallback(async (ordem: any) => {
@@ -510,19 +386,8 @@ export function useOrdemServico() {
     setTabelaPecas(payload.tabela_pecas || []);
 
     setSavedAt(nowTime());
-    setErrors({});
-    setShowErrors(false);
-
-    // Limpa a flag _init do canvas para que initSig() possa re-inicializar
-    // corretamente quando o step com assinatura for montado novamente.
-    const canvas = sigRef.current;
-    if (canvas) {
-      (canvas as HTMLCanvasElement & { _init?: boolean })._init = false;
-      sigCtxRef.current = null;
-    }
 
     setStep(1);
-    clearSig();
 
     if (ordem.fotos_paths?.length > 0) {
       try {
@@ -550,7 +415,7 @@ export function useOrdemServico() {
       setPhotos([]);
       setNewPhotos([]);
     }
-  }, [clearSig]);
+  }, []);
 
   // Zera tudo sem perguntar — usado ao começar uma OS nova (o estado vive no App
   // e sobrevive à ida e volta pro painel, então precisa ser limpo explicitamente).
@@ -571,19 +436,9 @@ export function useOrdemServico() {
     setOrdemStatus(null);
     setSavedAt(null);
     setSaveStatus('');
-    setErrors({});
-    setShowErrors(false);
-
-    // Reseta canvas da mesma forma que loadOrder
-    const canvas = sigRef.current;
-    if (canvas) {
-      (canvas as HTMLCanvasElement & { _init?: boolean })._init = false;
-      sigCtxRef.current = null;
-    }
 
     setStep(1);
-    clearSig();
-  }, [clearSig]);
+  }, []);
 
   const resetAll = useCallback(() => {
     if (!window.confirm('Limpar toda a OS e começar do zero?')) return;
@@ -594,7 +449,6 @@ export function useOrdemServico() {
 
   const stats     = getChecklistStats(selected, checklist, itensAdicionais);
   const critItems = getCritItems(selected, checklist, itensAdicionais);
-  const hasErr    = (k: string) => showErrors && !!errors[k];
 
   // ── Return ────────────────────────────────────────────────────────────────
 
@@ -602,7 +456,6 @@ export function useOrdemServico() {
     // Core OS
     step, stepDir, orderId, ordemStatus, setOrdemStatus, savedAt, saveStatus,
     cadastroInfo, setCadastroInfo,
-    errors, showErrors, hasErr,
     osHeader, setOsHeader,
     cliente,  setCliente,
     veiculo,  setVeiculo,
@@ -620,10 +473,6 @@ export function useOrdemServico() {
     handlePhotos,
     removePhoto,
     addPhotoFromCamera,
-
-    // Signature — initSig é chamado pelo step component que tem o canvas
-    sigRef, sigCtxRef, sigHandlers,
-    initSig, clearSig, getSigImage,
 
     // Navigation
     goStep,
@@ -651,9 +500,6 @@ export function useOrdemServico() {
 
     // Actions
     saveOrder,
-    handleNextStep1,
-    handleExport,
-    exigirTecnico,
     loadOrder,
     novaOrdem,
     resetAll,

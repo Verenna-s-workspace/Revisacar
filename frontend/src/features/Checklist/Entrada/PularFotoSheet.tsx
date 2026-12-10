@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Input } from '../../../../../components/inputs/input';
+import { Input } from '../../../components/inputs/input';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalNotice, ModalSection,
-} from '../../../../../components/system';
+} from '../../../components/system';
 import {
   MOTIVO_MAX, MOTIVOS_PADRAO, validarMotivo,
-} from '../../../../../utils/fotos_obrigatorias';
+} from '../../../utils/fotos_obrigatorias';
 
 interface PularFotoSheetProps {
   rotulo: string;

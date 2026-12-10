@@ -22,7 +22,7 @@ export function cabecalhoOSCompleto(h: Pick<OSHeader, 'os_num' | 'os_date' | 'os
   return !!h.os_num.trim() && !!h.os_date.trim() && !!h.os_time.trim();
 }
 
-/** O que `validateStep1` exige: nome e telefone do cliente, modelo e placa do veículo (+ cabeçalho da OS, se informado). */
+/** O mínimo para a OS existir: nome e telefone do cliente, modelo e placa do veículo (+ cabeçalho da OS, se informado). */
 export function clienteVeiculoCompleto(c: Cliente, v: Veiculo, h?: Pick<OSHeader, 'os_num' | 'os_date' | 'os_time'>): boolean {
   return !!c.nome.trim() && !!c.tel.trim() && !validarTel(c.tel) && !!v.modelo.trim() && !!v.placa.trim()
     && (h ? cabecalhoOSCompleto(h) : true);

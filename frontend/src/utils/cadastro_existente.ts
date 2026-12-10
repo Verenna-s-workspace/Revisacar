@@ -33,17 +33,6 @@ export function normalizarTelefone(valor: string): string {
 
 export type MotivoCliente = 'cpf' | 'email' | 'telefone_e_nome' | 'telefone' | 'nome';
 
-export const ROTULO_MOTIVO: Record<MotivoCliente, string> = {
-  cpf: 'mesmo CPF/CNPJ',
-  email: 'mesmo e-mail',
-  telefone_e_nome: 'mesmo nome e telefone',
-  telefone: 'mesmo telefone',
-  nome: 'nome parecido',
-};
-
-/** O servidor junta sozinho nestes casos; nos outros a pessoa precisa confirmar. */
-export const MOTIVOS_FORTES: ReadonlySet<MotivoCliente> = new Set<MotivoCliente>(['cpf', 'email', 'telefone_e_nome']);
-
 const PESO: Record<MotivoCliente, number> = { cpf: 100, email: 90, telefone_e_nome: 80, telefone: 50, nome: 30 };
 
 export interface CandidatoCliente {

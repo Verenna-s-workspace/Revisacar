@@ -130,7 +130,6 @@ export interface Funcionario {
   created_at: string;
 }
 
-export type ValidationErrors = Record<string, string>;
 
 // ── Tabela de Peças (Step 3 & 4) ─────────────────────────────────────────────
 

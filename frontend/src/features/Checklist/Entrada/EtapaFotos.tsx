@@ -4,8 +4,8 @@ import type { useOrdemServico } from '../../../hooks/useOrdemServico';
 import { Button } from '../../../components/system';
 import { CameraCapture } from '../../../components/Camera/CameraCapture';
 import { PhotoGrid } from '../../../components/ui';
-import { PularFotoSheet } from '../Steps/Initial/FotosObrigatorias/PularFotoSheet';
-import { IconeCamera } from '../Steps/Initial/FotosObrigatorias/IconesFoto';
+import { PularFotoSheet } from './PularFotoSheet';
+import { IconeCamera } from './IconesFoto';
 import { SLOTS_FOTO, formatarQuando, type SlotFoto } from '../../../utils/fotos_obrigatorias';
 import '../../../components/os/os-fase.css';
 

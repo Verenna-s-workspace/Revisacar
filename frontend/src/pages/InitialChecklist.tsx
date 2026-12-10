@@ -20,7 +20,7 @@ import { salvarOverlay } from '../utils/atendimento_utils';
 import type { OSPrefillInput } from '../types/atendimento';
 import { sanitizarPrefill } from '../utils/campos_checklist';
 import { nomeSugeridoParaTecnico } from '../utils/tecnico_sugerido';
-import { AvisoCadastro } from '../features/Checklist/Steps/Initial/CadastroExistente';
+import { AvisoCadastro } from '../features/Checklist/Entrada/CadastroExistente';
 import { ETAPA, clienteVeiculoCompleto, etapasDaEntrada, resumoDaEntrada } from '../utils/entrada_os';
 import { eventosDaOS } from '../utils/historico_os';
 import { montarCabecalhoOS } from '../utils/cabecalho_os';
