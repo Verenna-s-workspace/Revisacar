@@ -1124,3 +1124,10 @@ Um PR só, dividido em commits: as partes dependem umas das outras (as validaç�
 **Pendências (fora do escopo, não mexidas):**
 - Com o knip zerado, dá para tirar o `--no-exit-code` e fazer o CI barrar arquivo órfão.
 - Ainda há código e CSS sem uso anteriores a este PR (ex.: `inpStyle`, `grid3`, `StatBadge` no `ui.tsx`; `.sheet-panel` no `index.css`; `stepDir` no hook).
+
+## Knip passa a barrar arquivo sem uso no CI (2026-12-10, branch `ci/knip-barra-arquivo-orfao`)
+
+Com o knip zerado desde o #108, o passo do CI deixou de ser só aviso: `npm run knip -- --no-exit-code` virou `npm run knip`. Um PR que deixe arquivo sem importador agora fica vermelho no job do frontend. Se um arquivo for carregado de um jeito que o knip não vê (caminho dinâmico), a saída é listá-lo em `frontend/knip.json`, como já é feito com `public/sw.js` e `src/hooks/useTheme.ts`.
+
+**Validado:** `npx knip --include files` na main atual sai com código 0 (nenhum arquivo sem uso).
+**NÃO validado:** o passo rodando no GitHub (vai rodar neste próprio PR). O knip não enxerga CSS: classe CSS órfã continua passando.
