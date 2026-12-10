@@ -1124,3 +1124,13 @@ Um PR só, dividido em commits: as partes dependem umas das outras (as validaç�
 **Pendências (fora do escopo, não mexidas):**
 - Com o knip zerado, dá para tirar o `--no-exit-code` e fazer o CI barrar arquivo órfão.
 - Ainda há código e CSS sem uso anteriores a este PR (ex.: `inpStyle`, `grid3`, `StatBadge` no `ui.tsx`; `.sheet-panel` no `index.css`; `stepDir` no hook).
+
+## Limpeza de código sem uso que sobrou do item I (2026-12-10, branch `chore/limpeza-ui-css-stepdir`)
+
+Itens que o PR #108 anotou como pendência, todos confirmados por `git grep` como sem nenhuma referência:
+- `components/ui.tsx`: `inp`, `inpError`, `inpStyle` (os inputs usam as classes de `inputs/input.css`), `grid3` e `StatBadge`.
+- `index.css`: o bloco "bottom sheet" inteiro (`.sheet-backdrop`, `.sheet-panel`, `body:has(.sheet-backdrop)` e o `@keyframes dashboard-sheet-up` repetido). Nenhum `.tsx` usa as classes `sheet-backdrop`/`sheet-panel`; o keyframe de verdade continua em `styles/dashboard.css`.
+- `hooks/useOrdemServico.ts`: `stepDir`/`setStepDir` (ninguém lia). Com isso o `goStep` perdeu o 2º parâmetro (`currentStep`), que só servia para calcular a direção; os 7 chamadores em `App.tsx`, `InitialChecklist.tsx` e `InspectionChecklist.tsx` foram ajustados.
+
+**Validado:** `npx tsc --noEmit`, `npm run build`, `eslint` (0 erros; avisos já existentes) e knip com 0 arquivos sem uso.
+**NÃO validado:** no navegador, a navegação entre as etapas da Entrada e da Inspeção (`goStep`) e a aparência dos modais no celular (o bloco removido não tinha nenhum uso, conferido só por busca).

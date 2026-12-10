@@ -47,7 +47,6 @@ export interface OpcoesSalvar { manter?: boolean }
 
 export function useOrdemServico() {
   const [step, setStep]             = useState(1);
-  const [stepDir, setStepDir]       = useState<'forward' | 'back'>('forward');
   const [orderId, setOrderId]       = useState<string | null>(null);
   // Status da OS no servidor (null = OS ainda não salva). Quem decide é o backend:
   // salvar o checklist só alterna rascunho/em_orcamento; o resto vem do orçamento.
@@ -253,12 +252,10 @@ export function useOrdemServico() {
 
   // ── Navigation ────────────────────────────────────────────────────────────
 
-  const goStep = useCallback((n: number, currentStep?: number) => {
-    const from = currentStep ?? step;
-    setStepDir(n > from ? 'forward' : 'back');
+  const goStep = useCallback((n: number) => {
     setStep(n);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [step]);
+  }, []);
 
   // ── Persistence ───────────────────────────────────────────────────────────
 
@@ -454,7 +451,7 @@ export function useOrdemServico() {
 
   return {
     // Core OS
-    step, stepDir, orderId, ordemStatus, setOrdemStatus, savedAt, saveStatus,
+    step, orderId, ordemStatus, setOrdemStatus, savedAt, saveStatus,
     cadastroInfo, setCadastroInfo,
     osHeader, setOsHeader,
     cliente,  setCliente,
