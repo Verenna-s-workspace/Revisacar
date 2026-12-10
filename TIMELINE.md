@@ -1097,3 +1097,30 @@ Removidos `Veiculos/VehicleStats.tsx` e `Atendimento/OSKanbanCard.tsx`: nenhum a
 
 **Validado:** `npx tsc --noEmit` e `npm run build` passaram; knip foi de 10 para 8 arquivos sem uso (nenhum novo); nenhum CSS ficou órfão (nenhuma classe própria dos dois).
 **Restam 8 no knip:** todos do checklist antigo e seus apoios, que são o item I (não feito).
+
+## Checklist de entrada legado removido, item I (2026-12-10, branch `chore/remover-checklist-legado`, parte de `main`)
+
+Um PR só, dividido em commits: as partes dependem umas das outras (as validações só saem depois dos Steps antigos).
+
+**Removido:**
+- Os 8 arquivos que o knip listava (`StepTabs`, `configs/initial`, os 4 Steps antigos, `FotoObrigatoriaItem`, `Utils/icons`).
+- CSS: `styles/{steptabs,closure-mobile,screens,ui}.css` e, no `index.css`, `.step-enter`, `.step-enter-left`, `.step-badge`, `.sig-canvas` e os keyframes `slideInRight`/`slideInLeft`. O `ui.css` ainda era importado por `components/ui.tsx`, mas sem o `PanelFooter` nenhuma classe dele era usada.
+- Em arquivos que ficam, o que só o legado consumia: componentes de formulário do `ui.tsx`, os dois painéis do `CadastroExistente` (e `ROTULO_MOTIVO`/`MOTIVOS_FORTES`), `IconeSlot`/`IconeCheck`.
+- No `useOrdemServico`: `handleNextStep1`, `handleExport`, o canvas de assinatura antigo (`initSig`, `sigRef`, `sigHandlers`, `clearSig`, `getSigImage`), o estado de erros (`errors`, `showErrors`, `hasErr`) e `exigirTecnico`. A Entrada nova usa o `AssinaturaPad` e já exige o responsável (`utils/entrada_os`).
+- Validações: `validateStep1`, `validateStep5`, `validarFormatosEntrada`, `validarFormatosTecnico` (com o `tec_km`). `validarKm` e `validarData` ficam.
+
+**Movido:** `CadastroExistente`, `PularFotoSheet` e `IconesFoto` foram para `features/Checklist/Entrada/`; a pasta `Steps/` deixou de existir.
+
+**Validado:**
+- Nenhum PR aberto; as branches remotas com histórico em comum com a `main` não têm commit fora dela (`appCli` e `appMec` não têm histórico em comum e não foram comparadas).
+- `npx tsc --noEmit`, `npm run build`, `eslint` sem erros (58 → 57 avisos em `src`), knip de 8 para 0 arquivos sem uso.
+- Chromium headless com a **API simulada**, a 390 e 1280 px: cadastro de cliente novo, aviso de cadastro automático, etapa de fotos, "Não consigo tirar" e "Escolher arquivo", sem erro de JavaScript. Antes das últimas remoções no hook, as capturas foram comparadas com as da `main`: mudam o número sorteado da OS e 9 pixels em uma captura a 1280 px. Depois delas o fluxo foi repetido na branch.
+
+**NÃO validado:**
+- Nada contra o backend ou o Supabase reais.
+- Câmera num celular de verdade.
+- No navegador: assinatura e conclusão da Entrada, abrir uma OS já salva, e as telas de Diagnóstico, Orçamento e Fechamento (o `ui.css` saiu; conferido só por busca de classes).
+
+**Pendências (fora do escopo, não mexidas):**
+- Com o knip zerado, dá para tirar o `--no-exit-code` e fazer o CI barrar arquivo órfão.
+- Ainda há código e CSS sem uso anteriores a este PR (ex.: `inpStyle`, `grid3`, `StatBadge` no `ui.tsx`; `.sheet-panel` no `index.css`; `stepDir` no hook).
