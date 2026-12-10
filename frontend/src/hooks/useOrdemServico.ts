@@ -1,4 +1,4 @@
-import type { CadastroInfo } from '../features/Checklist/Steps/Initial/CadastroExistente';
+import type { CadastroInfo } from '../features/Checklist/Entrada/CadastroExistente';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { SECTIONS } from '../constants';
 import {
