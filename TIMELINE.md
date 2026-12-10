@@ -1131,3 +1131,12 @@ Com o knip zerado desde o #108, o passo do CI deixou de ser só aviso: `npm run 
 
 **Validado:** `npx knip --include files` na main atual sai com código 0 (nenhum arquivo sem uso).
 **NÃO validado:** o passo rodando no GitHub (vai rodar neste próprio PR). O knip não enxerga CSS: classe CSS órfã continua passando.
+## Limpeza de código sem uso que sobrou do item I (2026-12-10, branch `chore/limpeza-ui-css-stepdir`)
+
+Itens que o PR #108 anotou como pendência, todos confirmados por `git grep` como sem nenhuma referência:
+- `components/ui.tsx`: `inp`, `inpError`, `inpStyle` (os inputs usam as classes de `inputs/input.css`), `grid3` e `StatBadge`.
+- `index.css`: o bloco "bottom sheet" inteiro (`.sheet-backdrop`, `.sheet-panel`, `body:has(.sheet-backdrop)` e o `@keyframes dashboard-sheet-up` repetido). Nenhum `.tsx` usa as classes `sheet-backdrop`/`sheet-panel`; o keyframe de verdade continua em `styles/dashboard.css`.
+- `hooks/useOrdemServico.ts`: `stepDir`/`setStepDir` (ninguém lia). Com isso o `goStep` perdeu o 2º parâmetro (`currentStep`), que só servia para calcular a direção; os 7 chamadores em `App.tsx`, `InitialChecklist.tsx` e `InspectionChecklist.tsx` foram ajustados.
+
+**Validado:** `npx tsc --noEmit`, `npm run build`, `eslint` (0 erros; avisos já existentes) e knip com 0 arquivos sem uso.
+**NÃO validado:** no navegador, a navegação entre as etapas da Entrada e da Inspeção (`goStep`) e a aparência dos modais no celular (o bloco removido não tinha nenhum uso, conferido só por busca).

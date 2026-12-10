@@ -363,23 +363,3 @@ input[type="time"]::-webkit-date-and-time-value {
 a, button, input, select, textarea, label, summary, [role="button"], [role="tab"] {
   touch-action: manipulation;
 }
-
-/* Modais montados com estilo inline (Orçamento, Fechamento, Financeiro,
- * Funcionários) viram bottom sheet no celular, igual ao .dashboard-modal. */
-@media (max-width: 639px) {
-  .sheet-backdrop { align-items: flex-end !important; padding: 0 !important; }
-  .sheet-panel {
-    max-width: none !important;
-    max-height: 92dvh !important;
-    border-radius: 20px 20px 0 0 !important;
-    padding-bottom: env(safe-area-inset-bottom);
-    overscroll-behavior: contain;
-    animation: dashboard-sheet-up 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-}
-body:has(.sheet-backdrop) { overflow: hidden; }
-
-@keyframes dashboard-sheet-up {
-  from { transform: translateY(28px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
-}
