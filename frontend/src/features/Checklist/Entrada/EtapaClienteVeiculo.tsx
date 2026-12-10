@@ -32,7 +32,7 @@ const iniciais = (nome: string) => {
   return (p.length >= 2 ? p[0][0] + p[1][0] : (p[0] ?? '?').slice(0, 2)).toUpperCase();
 };
 
-/** Dados que o servidor exige para a OS existir (o que `validateStep1` pedia quando não vem de cadastro). */
+/** Dados que o servidor exige para a OS existir quando não vem de cadastro. */
 function CamposDoCadastro({ os, comPlaca, mostrarErros }: { os: Props['os']; comPlaca: boolean; mostrarErros: boolean }) {
   const { cliente, setCliente, veiculo, setVeiculo } = os;
   const erro = (v: string, extra?: (x: string) => string | undefined) => (mostrarErros ? obrigatorio(v) ?? extra?.(v) : undefined);

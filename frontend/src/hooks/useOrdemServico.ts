@@ -4,7 +4,7 @@ import { SECTIONS } from '../constants';
 import {
   nowDate, nowTime, randomOsNum,
   initChecklist,
-  validateStep1, validateStep5,
+
   getChecklistStats, getCritItems,
 } from '../utils';
 import { LIM, sanitizarCampoPeca, sanitizarItemAdicional } from '../utils/campos_checklist';
@@ -436,36 +436,6 @@ export function useOrdemServico() {
     return p;
   }, [salvarAgora]);
 
-  // ── Step handlers ─────────────────────────────────────────────────────────
-
-  // Validação do step 1 (identificação) — comum a todos os fluxos.
-  const handleNextStep1 = useCallback(() => {
-    const errs = validateStep1(osHeader, cliente, veiculo);
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs);
-      setShowErrors(true);
-      return;
-    }
-    setErrors({});
-    setShowErrors(false);
-    goStep(2, 1);
-  }, [osHeader, cliente, veiculo, goStep]);
-
-  // Validação do step de encerramento — genérica, só exige nome do técnico.
-  // Cada fluxo pode ter esse step em posições diferentes (3, 4, 5...).
-  const handleExport = useCallback((onExport: () => void) => {
-    const errs = validateStep5(tecnico, osHeader);
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs);
-      setShowErrors(true);
-      return;
-    }
-    setErrors({});
-    setShowErrors(false);
-    saveOrder();
-    onExport();
-  }, [tecnico, osHeader, saveOrder]);
-
   // Sem o nome do técnico responsável a OS nunca sai de rascunho (o salvamento só promove para
   // "em orçamento" com ele preenchido) — por isso o diagnóstico fica bloqueado até preencher.
   // Devolve true quando pode seguir; senão mostra o erro no campo e devolve false.
@@ -651,8 +621,6 @@ export function useOrdemServico() {
 
     // Actions
     saveOrder,
-    handleNextStep1,
-    handleExport,
     exigirTecnico,
     loadOrder,
     novaOrdem,

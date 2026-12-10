@@ -5,14 +5,13 @@
 //   2) validadores daqui: conferem o formato do valor pronto (mostrados ao sair do campo e ao avançar).
 // O backend repete as mesmas regras em backend/orders/campos_os.py — ao mudar uma, mude a outra.
 // Todo validador devolve `undefined` quando o valor é aceitável OU vazio: "obrigatório" é outra
-// regra (validateStep1 / handleExport) — campo opcional vazio nunca acusa erro.
+// regra, cobrada por cada tela — campo opcional vazio nunca acusa erro.
 
 import {
   FILTRO, NOME_MAX, KM_MAX_DIGITOS, onlyDigits, limparTexto,
   formatNome, formatPlaca, formatChassi,
   isValidCpfCnpj, isValidPlaca, isValidEmail,
 } from '../components/inputs/masks';
-import type { OSHeader, Cliente, Veiculo, Tecnico, ValidationErrors } from '../types';
 import type { OSPrefillInput } from '../types/atendimento';
 
 /** Limites de tamanho (caracteres). */
@@ -153,47 +152,6 @@ export function validarRegistro(v: string): string | undefined {
   const t = (v ?? '').trim();
   if (!t) return undefined;
   return !/[^A-Za-z0-9 ./\-]/.test(t) && t.length <= LIM.registro ? undefined : 'Registro inválido: use só letras, números, espaço, ponto, barra e hífen';
-}
-
-// ── Validação por bloco do formulário ─────────────────────────────────────────
-// Formato de todos os campos preenchidos (campo vazio passa). As chaves são as mesmas de
-// `validateStep1`/`validateStep5` (utils/index.ts), que somam isto às regras de "obrigatório"
-// — a tela liga cada mensagem ao seu campo.
-
-const montar = (pares: [string, string | undefined][]): ValidationErrors => {
-  const e: ValidationErrors = {};
-  for (const [chave, msg] of pares) if (msg) e[chave] = msg;
-  return e;
-};
-
-/** Etapa 1 — cabeçalho da OS, cliente e veículo. */
-export function validarFormatosEntrada(osHeader: OSHeader, cliente: Cliente, veiculo: Veiculo): ValidationErrors {
-  return montar([
-    ['os_num', validarOsNum(osHeader.os_num)],
-    ['os_date', validarData(osHeader.os_date)],
-    ['os_km', validarKm(osHeader.os_km)],
-    ['os_previsao', validarPrevisaoData(osHeader.previsao_entrega ?? '', osHeader.os_date)],
-    ['os_previsao_hora', validarPrevisaoHora(osHeader.previsao_hora ?? '', osHeader.previsao_entrega ?? '')],
-    ['cli_nome', validarNome(cliente.nome)],
-    ['cli_doc', validarDoc(cliente.doc)],
-    ['cli_tel', validarTel(cliente.tel)],
-    ['cli_email', validarEmail(cliente.email)],
-    ['vei_placa', validarPlaca(veiculo.placa)],
-    ['vei_ano', validarAno(veiculo.ano)],
-    ['vei_chassi', validarChassi(veiculo.chassi)],
-  ]);
-}
-
-/** Encerramento — dados do técnico (a saída não pode ser anterior à entrada). */
-export function validarFormatosTecnico(osHeader: OSHeader, tecnico: Tecnico): ValidationErrors {
-  const antes = tecnico.data_saida && osHeader.os_date && tecnico.data_saida < osHeader.os_date
-    ? 'Anterior à data de entrada' : undefined;
-  return montar([
-    ['tec_nome', validarNome(tecnico.nome)],
-    ['tec_registro', validarRegistro(tecnico.registro)],
-    ['tec_km', validarKm(tecnico.km_saida)],
-    ['tec_data', validarData(tecnico.data_saida) ?? antes],
-  ]);
 }
 
 // ── Tabela de peças (inspeção) ────────────────────────────────────────────────
