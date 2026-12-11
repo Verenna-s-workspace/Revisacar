@@ -1,4 +1,4 @@
-import { Placa } from '../../Placa';
+import { Placa } from '../../../../components/placa/Placa';
 import type { Agendamento } from '../../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from '../StatusBadge';
 import { CLASSE_STATUS, dataCurta } from '../agendamentosDesktopUtils';

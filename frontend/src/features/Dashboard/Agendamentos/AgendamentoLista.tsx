@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '../Primitives';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
 import { CLASSE_STATUS, dataCurta, ordenarParaLista } from './agendamentosDesktopUtils';

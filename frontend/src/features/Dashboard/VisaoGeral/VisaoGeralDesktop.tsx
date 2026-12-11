@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Skeleton } from '../Primitives';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../Ordens/StatusOS';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { Valor, MASCARA_NUMERO } from '../../../components/Privacidade';

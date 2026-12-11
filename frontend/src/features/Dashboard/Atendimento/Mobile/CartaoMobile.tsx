@@ -3,7 +3,7 @@ import { statusEmExecucao } from '../../../../utils/ordem_status';
 import { momentoConclusao } from '../../../../utils/atendimento_utils';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
-import { Placa } from '../../Placa';
+import { Placa } from '../../../../components/placa/Placa';
 import { mecanicoDoItem } from '../Desktop/CartaoOS';
 import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from '../Desktop/icones';
 import { statusDoCartao } from '../Desktop/statusCartao';

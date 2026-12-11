@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../Primitives';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
 import { CATEGORIA_LABEL, filtrosAtivos, formatKm } from '../../../utils/veiculos_utils';
 import { formatPlaca } from '../../../components/inputs/masks';
