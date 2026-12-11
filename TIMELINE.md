@@ -1159,3 +1159,16 @@ Itens que o PR #108 anotou como pendência, todos confirmados por `git grep` com
 - `isoLocal` (`utils/financeiro_utils.ts`) ficou sem uso depois do #111; sai junto com a decisão acima ou no próximo lote.
 - Fase 0: decidir quais regras do ESLint sobem de aviso para erro (contagem por regra; só as com zero) e passar a usar o alias `@/` em arquivo novo. Não feito.
 - CSS órfão: o knip não enxerga; conferido por busca nos arquivos tocados.
+
+## Fase 2.1 — formatadores em `utils/` (2026-12-11, branches `refactor/utils-{fuso,formato-data,texto}`)
+
+Um helper por PR, a partir da `main`, sem mudança visual.
+
+- **#116 `utils/fuso.ts`:** `fusoDoNavegador` tinha 5 cópias com corpo idêntico; agora há uma. Saída igual por construção.
+- **#117 `utils/formato.ts`:** `formatarData(iso, 'completa' | 'curta' | 'dia-mes')` substitui `dataCompleta`, `diaMes`, `formatDateBR` e as duas `formatDataCurta` (a de `clientes_utils` era a completa; a de `contasUtils`, a curta). 28 comparações com a versão antiga (hoje, ontem, virada de ano, bissexto, ISO com hora, vazio): 0 diferenças. Ficam de fora `dataBR` (orcamento_utils, trata vazio), as `dataCurta` baseadas em `Date`/`toLocaleDateString` e o `formatDataCurta` local do `FinanceiroPage`, que sai com o ramo morto (#111).
+- **#118 `utils/texto.ts`:** `semAcento` (minúsculas, sem acento, `trim`, `null` vira `""`) substitui 6 cópias. Diferença decidida: espaços nas pontas deixam de contar (Atendimento, Contas) e `null` deixa de lançar erro. `normalizarNome`/`normalizeName`/`normalizar` (orçamento) ficam, pois também tiram pontuação/partículas.
+- **Moeda: não unificada.** `formatBRL` (`utils/dashboard.ts`, 49 arquivos) devolve `"R$ 1.234,50"` com espaço comum e `"R$ -1.234,50"` para negativo; `brl` (`orcamento_utils`) devolve espaço não separável (U+00A0) e `"-R$ 1.234,50"`; `reais` da Visão Geral mobile não tem centavos (`R$ 1.235`); `reais` do CSV não tem `R$`. Só as duas primeiras seriam candidatas, e a saída delas difere (negativo e tipo de espaço). Recomendação: manter `formatBRL` como padrão e decidir depois se `brl` passa a usá-lo; mover `formatBRL` para `formato.ts` mexeria em 49 arquivos, fica para quando os PRs abertos tiverem sido mesclados. Os outros dois são formatos de propósito.
+
+**Validado:** `tsc`, build, `npm run knip` e eslint nos arquivos tocados em cada PR; comparação por script entre as implementações antigas e novas (entradas listadas acima).
+**NÃO validado:** no navegador (Agendamentos, Clientes, Financeiro, Atendimento, Veículos); backend e Supabase reais.
+
