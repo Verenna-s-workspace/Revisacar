@@ -7,6 +7,7 @@ import { AlertaClientesNaoAvisados } from '../AlertaClientesNaoAvisados';
 import './atendimento.css';
 import { ColunaAtendimento } from './ColunaAtendimento';
 import { IcCalendario } from './icones';
+import { semAcento } from '../../../../utils/texto';
 
 interface Props {
   colunas: ColunasKanban;
@@ -33,7 +34,6 @@ const COLUNAS: { id: KanbanColunaId; titulo: string; cor: string; vazio: string 
 
 type Escopo = 'todos' | 'meus';
 
-const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export function AtendimentoDesktop({
   colunas, agendamentos, loading, erro, clientesNaoAvisados, proximoAgendamento,

@@ -14,7 +14,6 @@ import {
   fluxoDeCaixa,
   intervaloCurto,
   lancamentosParaCsv,
-  normalizarTexto,
 } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoId } from '../../../utils/financeiro_utils';
 import { IcBuscar, IcCalendario, IcEditar, IcFechar, IcFiltros, IcLixeira, IcMais, IcReticencias } from '../Clientes/icones';
@@ -35,6 +34,7 @@ import '../Ordens/Status.css';
 import './financeiroDesktop.css';
 import './FinanceiroMobile.css';
 import { formatarData } from '../../../utils/formato';
+import { semAcento } from '../../../utils/texto';
 
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
@@ -145,9 +145,9 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   const contasAVencer = useMemo(() => contasOrdenadas.filter(t => !t.vencido), [contasOrdenadas]);
   const contasVisiveis = useMemo(() => {
     const base = contasFiltro === 'vencidas' ? contasVencidas : contasFiltro === 'a-vencer' ? contasAVencer : contasOrdenadas;
-    const termo = normalizarTexto(contasBusca.trim());
+    const termo = semAcento(contasBusca.trim());
     if (!termo) return base;
-    return base.filter(t => normalizarTexto(`${t.descricao} ${labelCategoria(t.tipo, t.categoria)} ${t.cliente_nome}`).includes(termo));
+    return base.filter(t => semAcento(`${t.descricao} ${labelCategoria(t.tipo, t.categoria)} ${t.cliente_nome}`).includes(termo));
   }, [contasFiltro, contasBusca, contasOrdenadas, contasVencidas, contasAVencer]);
 
   const nFiltros = contarFiltrosAtivos(filtros);

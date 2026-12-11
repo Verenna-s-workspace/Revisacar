@@ -3,6 +3,7 @@
 import { COMBUSTIVEL_OPTIONS } from '../constants';
 import { onlyDigits } from '../components/inputs/masks';
 import type { OSPrefillInput } from '../types/atendimento';
+import { semAcento } from './texto';
 import type {
   VeiculoCadastrado,
   VeiculoCategoria,
@@ -74,7 +75,6 @@ export function filtrosAtivos(f: VeiculoFiltros): boolean {
 
 // ── "Nova OS" a partir do veículo ─────────────────────────────────────────────
 
-const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 
 /** Casa o combustível do cadastro ("flex", "Gasolina") com uma opção do checklist; sem casar, vazio. */
 function combustivelDoChecklist(valor: string | undefined): string {

@@ -5,6 +5,7 @@ import { formatCpfCnpj, formatPhoneBR } from '../../../components/inputs/masks';
 import { VeiculoIcons } from './icons';
 import type { Cliente } from '../../../types/cliente';
 import type { VeiculoProprietario } from '../../../types/veiculo';
+import { semAcento } from '../../../utils/texto';
 
 // ── Seleção do proprietário (vínculo veículo ↔ cliente) ───────────────────────
 // Dois caminhos, ambos aceitos pelo backend (POST/PATCH /veiculos, campo `proprietario`):
@@ -27,17 +28,15 @@ interface OwnerPickerProps {
 type Modo = 'cadastrado' | 'novo';
 
 const so = (s: string | undefined) => (s ?? '').replace(/\D/g, '');
-const norm = (s: string | undefined) =>
-  (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
 /** Filtra por nome, e-mail, ou documento/telefone (só dígitos). Busca vazia = todos. */
 function filtrarClientes(clientes: Cliente[], busca: string): Cliente[] {
-  const q = norm(busca);
+  const q = semAcento(busca);
   const d = so(busca);
   if (!q) return clientes;
   return clientes.filter(c =>
-    norm(c.nome).includes(q) ||
-    norm(c.email).includes(q) ||
+    semAcento(c.nome).includes(q) ||
+    semAcento(c.email).includes(q) ||
     (d.length >= 3 && (so(c.cpfCnpj).includes(d) || so(c.telefone).includes(d))),
   );
 }

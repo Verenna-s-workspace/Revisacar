@@ -1,4 +1,5 @@
 import { formatarData } from './formato';
+import { semAcento } from './texto';
 // ── Datas no calendário local ───────────────────────────────────────────────
 
 /** "YYYY-MM-DD" no calendário LOCAL. `toISOString()` converte para UTC e, à
@@ -234,16 +235,11 @@ export function contarFiltrosAtivos(f: FiltrosLancamentos): number {
   return n;
 }
 
-/** Minúsculas e sem acento, pra "ola" achar "Olá". */
-export function normalizarTexto(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
-
 export function filtrarLancamentos<T extends {
   tipo: 'entrada' | 'saida'; categoria: string; descricao: string; cliente_nome: string; valor: number;
   status: string; vencido: boolean; forma_pagamento: string | null; data_competencia: string; ordem_servico_id: string | null;
 }>(lista: T[], f: FiltrosLancamentos, busca: string, rotuloCategoria: (tipo: 'entrada' | 'saida', categoria: string) => string): T[] {
-  const termo = normalizarTexto(busca.trim());
+  const termo = semAcento(busca.trim());
   const min = f.valorMin !== '' ? Number(f.valorMin) : null;
   const max = f.valorMax !== '' ? Number(f.valorMax) : null;
   return lista.filter(t => {
@@ -259,7 +255,7 @@ export function filtrarLancamentos<T extends {
     if (f.ate && t.data_competencia > f.ate) return false;
     if (min !== null && Number.isFinite(min) && t.valor < min) return false;
     if (max !== null && Number.isFinite(max) && t.valor > max) return false;
-    if (termo && !normalizarTexto(`${t.descricao} ${t.cliente_nome} ${rotuloCategoria(t.tipo, t.categoria)}`).includes(termo)) return false;
+    if (termo && !semAcento(`${t.descricao} ${t.cliente_nome} ${rotuloCategoria(t.tipo, t.categoria)}`).includes(termo)) return false;
     return true;
   });
 }
