@@ -9,6 +9,7 @@ import { IcCalendario } from '../Desktop/icones';
 import { CartaoMobile } from './CartaoMobile';
 import '../Desktop/atendimento.css';
 import './atendimentoMobile.css';
+import { semAcento } from '../../../../utils/texto';
 
 interface Props {
   colunas: ColunasKanban;
@@ -39,7 +40,6 @@ const LIMITE_POR_SECAO = 5;
 
 type Escopo = 'todos' | 'meus';
 
-const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const IcVoltar = (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

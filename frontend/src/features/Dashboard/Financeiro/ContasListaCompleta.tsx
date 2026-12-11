@@ -10,6 +10,7 @@ import { labelCategoria } from './categoriaLabels';
 import { ordenarPorUrgencia, somaValores } from './contasUtils';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
+import { semAcento } from '../../../utils/texto';
 
 type Filtro = 'todas' | 'vencidas' | 'a-vencer';
 
@@ -27,11 +28,6 @@ const TEXTOS: Record<TipoContas, { titulo: string; subtitulo: string; vazio: str
     cor: tokens.color.crit,
   },
 };
-
-/** Minúsculas e sem acento, pra "ola" achar "Olá". */
-function normalizar(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
 
 function Resumo({ rotulo, valor, detalhe, cor }: { rotulo: string; valor: number; detalhe: string; cor?: string }) {
   return (
@@ -70,9 +66,9 @@ export function ContasListaCompleta({ tipo, itens, isMobile, podeEditar, onVolta
 
   const visiveis = useMemo(() => {
     const base = filtro === 'vencidas' ? vencidas : filtro === 'a-vencer' ? aVencer : ordenados;
-    const termo = normalizar(busca.trim());
+    const termo = semAcento(busca.trim());
     if (!termo) return base;
-    return base.filter(t => normalizar(`${t.descricao} ${labelCategoria(t.tipo, t.categoria)} ${t.cliente_nome}`).includes(termo));
+    return base.filter(t => semAcento(`${t.descricao} ${labelCategoria(t.tipo, t.categoria)} ${t.cliente_nome}`).includes(termo));
   }, [filtro, busca, ordenados, vencidas, aVencer]);
 
   const chips: { id: Filtro; rotulo: string; qtd: number }[] = [
