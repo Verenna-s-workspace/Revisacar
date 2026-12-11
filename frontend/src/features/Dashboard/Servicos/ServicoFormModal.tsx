@@ -6,7 +6,7 @@ import {
   Button, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
   ModalNotice, ModalSection, ModalSwitch,
 } from '../../../components/system';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import type { NovoServicoInput, ServicoItem } from '../../../types/servico';
 
 const FORM_VAZIO: NovoServicoInput = { nome: '', categoria: '', preco: 0, duracao: '', descricao: '', ativo: true };

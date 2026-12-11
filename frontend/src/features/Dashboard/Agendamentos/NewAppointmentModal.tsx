@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import type { FormEvent } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icons';
 import { Input } from '../../../components/inputs/input';
 import { Textarea } from '../../../components/inputs/textarea';

@@ -280,7 +280,7 @@ export function KpiCard({ icon, title, value, pct, spark, loading, comparisonLab
 
 // ── MetaCard ──────────────────────────────────────────────────────────────────
 
-import { Icons } from './Icons';
+import { Icons } from '../../components/icons/Icons';
 import { formatBRL } from '../../utils/dashboard';
 
 interface MetaCardProps {

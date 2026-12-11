@@ -4,7 +4,7 @@ import { formatarIntervalo, resolverIntervalo } from '../../../utils/relatorios'
 import type { FiltroPeriodo, IntervaloDatas, PeriodoPreset } from '../../../types/relatorios';
 import { PeriodoModal } from '../Financeiro/PeriodoModal';
 import type { OpcaoPeriodoModal, PeriodoModalValor } from '../Financeiro/PeriodoModal';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { IcCalendario } from './relatoriosIcones';
 
 const PRESETS: { id: PeriodoPreset; titulo: string }[] = [

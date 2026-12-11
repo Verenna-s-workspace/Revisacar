@@ -3,7 +3,7 @@ import {
   ModalBadge, ModalNotice, ModalFooter,
 } from '../../../components/system';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { EstoqueFoto } from './EstoqueFoto';
 import { formatarQuantidade } from './estoqueFormat';
 import { IcEditar, IcImagem } from './icones';

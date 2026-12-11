@@ -1,5 +1,5 @@
 import { tokens } from '../../../constants';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { StatusBadge, APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
 import { AgendaIcons } from './icons';
 import type { Agendamento } from '../../../types/agendamento';

@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import { tokens } from '../../../constants';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { VeiculoIcons } from './icons';
 import type { VeiculoStatus } from '../../../types/veiculo';
 

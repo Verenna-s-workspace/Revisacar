@@ -1,6 +1,6 @@
 // Ícones usados apenas na tela de Clientes. Seguem o mesmo estilo dos demais
 // conjuntos de ícones do dashboard (stroke currentColor, viewBox 24x24) —
-// ver `features/Dashboard/Icons.tsx` e `features/Dashboard/Veiculos/icons.tsx`.
+// ver `components/icons/Icons.tsx` e `features/Dashboard/Veiculos/icons.tsx`.
 
 export const ClienteIcons = {
   filter: (

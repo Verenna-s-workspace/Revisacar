@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { ClienteIcons } from './icons';
 import { CLIENTE_STATUS_CONFIG, CLIENTE_STATUS_TOM } from './StatusBadge';
 import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from '../Veiculos/StatusBadge';

@@ -1,5 +1,5 @@
 // Ícones de interface usados apenas na tela de Veículos. Seguem o mesmo estilo
-// de `features/Dashboard/Icons.tsx` (stroke currentColor, viewBox 24x24).
+// de `components/icons/Icons.tsx` (stroke currentColor, viewBox 24x24).
 // As ilustrações dos carros por categoria ficam em `./ilustracoes`.
 
 export const VeiculoIcons = {

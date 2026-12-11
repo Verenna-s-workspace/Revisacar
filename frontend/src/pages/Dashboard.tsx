@@ -27,7 +27,7 @@ import type { Destaque, DestinoCard } from '../utils/destaque';
 import { MobileSafeTop, MobileNav, NAV_ITEMS, TELAS_COM_PRIVACIDADE } from '../features/Dashboard/Navigation';
 import { DesktopShell } from '../components/DesktopShell';
 import { KpiCard, MetaCard, Card, Skeleton, ProgressBar, HeatmapRow } from '../features/Dashboard/Primitives';
-import { Icons, SVC_ICON } from '../features/Dashboard/Icons';
+import { Icons, SVC_ICON } from '../components/icons/Icons';
 import { FaturamentoChart } from '../features/Dashboard/FaturamentoChart';
 import { Select } from '../components/inputs/select';
 import { OSRow, OSModal, OrdensPage } from '../features/Dashboard/OrdensPage';

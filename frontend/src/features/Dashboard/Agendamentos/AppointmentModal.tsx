@@ -1,4 +1,4 @@
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icons';
 import { APPOINTMENT_STATUS_CONFIG, APPOINTMENT_STATUS_ORDER, APPOINTMENT_STATUS_TOM } from './StatusBadge';
 import {

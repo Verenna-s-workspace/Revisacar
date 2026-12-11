@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { useServicos } from '../../../hooks/useServicos';
 import { Input } from '../../../components/inputs/input';

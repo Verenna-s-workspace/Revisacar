@@ -4,7 +4,7 @@ import { Input } from '../../../components/inputs/input';
 import {
   Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights, ModalNotice, ModalSection, ModalValue,
 } from '../../../components/system';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import type { EstoqueItem } from '../../../types/estoque';
 
 interface RegistrarCompraModalProps {

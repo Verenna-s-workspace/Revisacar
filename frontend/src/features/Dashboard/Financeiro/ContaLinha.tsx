@@ -1,5 +1,5 @@
 import { tokens } from '../../../constants';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { formatBRL } from '../../../utils/dashboard';
 import { Valor } from '../../../components/Privacidade';
 import { labelCategoria } from './categoriaLabels';

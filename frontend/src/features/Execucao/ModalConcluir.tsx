@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Textarea } from '../../components/inputs/textarea';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalNotice, ModalSection } from '../../components/system';
-import { Icons } from '../Dashboard/Icons';
+import { Icons } from '../../components/icons/Icons';
 import { textoFalta } from '../../utils/execucao_os';
 import type { FaltaAoConcluir } from '../../types/fechamento';
 

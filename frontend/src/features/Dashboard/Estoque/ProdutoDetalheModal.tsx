@@ -6,7 +6,7 @@ import {
 import { formatBRL } from '../../../utils/dashboard';
 import { itemEstaBaixo } from '../../../utils/estoque_utils';
 import type { EstoqueItem } from '../../../types/estoque';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { formatarDataBR, formatarQuantidade } from './estoqueFormat';
 import { IcEditar, IcImagem, IcInfo, IcTexto } from './icones';
 import { ProdutoFotoPreview } from './ProdutoFotoPreview';

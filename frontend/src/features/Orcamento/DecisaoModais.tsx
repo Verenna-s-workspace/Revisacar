@@ -6,7 +6,7 @@ import { Textarea } from '../../components/inputs/textarea';
 import {
   Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../components/system';
-import { Icons } from '../Dashboard/Icons';
+import { Icons } from '../../components/icons/Icons';
 import { CANAIS, ROTULO_CANAL, LIMITES } from '../../utils/orcamento_utils';
 import type { CanalAprovacao } from '../../types/orcamento';
 

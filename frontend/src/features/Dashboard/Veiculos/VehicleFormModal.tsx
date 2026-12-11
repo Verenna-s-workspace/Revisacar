@@ -5,7 +5,7 @@ import { Lightbox } from '../../../components/ui';
 import { CATEGORIA_OPTIONS, CAMBIO_OPTIONS, PORTAS_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { VeiculoIcons } from './icons';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { OwnerPicker, mesmoProprietario } from './OwnerPicker';
 import { Input } from '../../../components/inputs/input';
 import { Select } from '../../../components/inputs/select';

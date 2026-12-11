@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { tokens } from '../../constants';
-import { Icons } from './Icons';
+import { Icons } from '../../components/icons/Icons';
 import { StatusBadge, OS_STATUS_TOM, rotuloStatusOS } from './Primitives';
 import { MobileNav, MobileSafeTop } from './Navigation';
 import { DesktopShell } from '../../components/DesktopShell';

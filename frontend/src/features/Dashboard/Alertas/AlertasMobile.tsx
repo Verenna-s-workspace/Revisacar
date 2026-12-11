@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../Primitives';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { ActionSheet } from '../../../components/system';
 import { ProdutoModal } from '../Estoque/ProdutoModal';
 import { ModalPagamentoOS } from '../../Pagamento/ModalPagamentoOS';
