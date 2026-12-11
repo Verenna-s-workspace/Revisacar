@@ -3,7 +3,7 @@
 
 import { DEVICE_OFICINA_KEY } from './acesso_equipe_utils';
 
-export const NOME_CONTA_MIN = 2;
+const NOME_CONTA_MIN = 2;
 export const NOME_CONTA_MAX = 80;
 
 /** A palavra que a pessoa digita para confirmar a exclusão (o servidor confere de novo). */

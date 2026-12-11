@@ -13,7 +13,7 @@ import type { VeiculoCadastrado } from '../types/veiculo';
 const PARTICULAS = new Set(['da', 'de', 'do', 'das', 'dos', 'e']);
 
 /** Nome comparável: sem acento, minúsculo, sem pontuação, sem "da/de/do/das/dos/e", espaços únicos. */
-export function normalizarNome(valor: string): string {
+function normalizarNome(valor: string): string {
   return (valor || '')
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase()
@@ -24,14 +24,14 @@ export function normalizarNome(valor: string): string {
 }
 
 /** Telefone comparável: só dígitos, sem o 55 do país e com o 9 do celular. Inválido = ''. */
-export function normalizarTelefone(valor: string): string {
+function normalizarTelefone(valor: string): string {
   let d = onlyDigits(valor || '');
   if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
   if (d.length === 10 && '6789'.includes(d[2])) d = `${d.slice(0, 2)}9${d.slice(2)}`;
   return d.length === 10 || d.length === 11 ? d : '';
 }
 
-export type MotivoCliente = 'cpf' | 'email' | 'telefone_e_nome' | 'telefone' | 'nome';
+type MotivoCliente = 'cpf' | 'email' | 'telefone_e_nome' | 'telefone' | 'nome';
 
 const PESO: Record<MotivoCliente, number> = { cpf: 100, email: 90, telefone_e_nome: 80, telefone: 50, nome: 30 };
 

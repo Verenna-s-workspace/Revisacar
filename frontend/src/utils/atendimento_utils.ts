@@ -64,11 +64,6 @@ export function lerTodosOverlays(): OverlayMap {
   return lerTodosOverlaysBruto();
 }
 
-/** Lê o overlay de uma única OS. */
-export function lerOverlay(ordemId: string): OverlayOS | undefined {
-  return lerTodosOverlaysBruto()[ordemId];
-}
-
 /** Mescla `patch` no overlay existente da OS (criando se ainda não houver) e persiste. */
 export function salvarOverlay(ordemId: string, patch: Partial<Omit<OverlayOS, 'ordemId'>>): OverlayOS {
   const todos = lerTodosOverlaysBruto();

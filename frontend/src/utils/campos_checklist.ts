@@ -36,15 +36,15 @@ export const LIM = {
   relatorioCopia: 10000,
 } as const;
 
-export const ANO_MIN = 1900;
+const ANO_MIN = 1900;
 export const DATA_MIN = '2000-01-01';
 
 // ── Padrões ───────────────────────────────────────────────────────────────────
 
 /** Telefone BR só com dígitos: DDD (11–99) + celular (9 + 8 dígitos) ou fixo (8 dígitos, não começa com 0/1). */
-export const TEL_RE = /^[1-9][1-9](?:9\d{8}|[2-9]\d{7})$/;
-export const CHASSI_RE = /^[A-HJ-NPR-Z0-9]{17}$/;
-export const OS_NUM_RE = /^\d{1,10}$/;
+const TEL_RE = /^[1-9][1-9](?:9\d{8}|[2-9]\d{7})$/;
+const CHASSI_RE = /^[A-HJ-NPR-Z0-9]{17}$/;
+const OS_NUM_RE = /^\d{1,10}$/;
 
 // ── Hoje (local) ──────────────────────────────────────────────────────────────
 

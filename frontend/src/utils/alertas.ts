@@ -36,7 +36,7 @@ export type FonteAlertaId =
   | 'estoque_quarentena';
 
 /** Pra onde o clique leva: uma tela do painel (opcionalmente já com busca) ou uma OS. */
-export type DestinoAlerta =
+type DestinoAlerta =
   | { tipo: 'pagina'; page: NavPage; busca?: string }
   | { tipo: 'ordem'; ordemId: string };
 
@@ -87,7 +87,7 @@ export interface GrupoAlertas {
 }
 
 /** Dias sem receber a partir dos quais o alerta de pagamento passa a ser urgente. */
-export const DIAS_PAGAMENTO_URGENTE = 7;
+const DIAS_PAGAMENTO_URGENTE = 7;
 
 const umOuVarios = (um: string, varios: string) => (n: number) => `${n} ${n === 1 ? um : varios}`;
 const rotuloOS = (o: { os_num?: string; osNum?: string }) => o.os_num || o.osNum || 'OS';
@@ -99,7 +99,7 @@ const diasTxt = (n: number) => (n === 1 ? '1 dia' : `${n} dias`);
 const abrirOS = (ordemId: string, rotulo = 'Abrir OS'): AcaoAlerta => ({ rotulo, destino: { tipo: 'ordem', ordemId } });
 const irPara = (page: NavPage, rotulo: string, busca?: string): AcaoAlerta => ({ rotulo, destino: { tipo: 'pagina', page, busca } });
 
-export const FONTES_ALERTA: FonteAlerta[] = [
+const FONTES_ALERTA: FonteAlerta[] = [
   {
     id: 'os_bloqueada',
     titulo: 'Ordens bloqueadas',
@@ -303,10 +303,6 @@ export function agruparAlertas(alertas: AlertaItem[], fontes: FonteAlerta[] = FO
     .filter(g => g.itens.length > 0);
 }
 
-export function contarPorFonte(alertas: AlertaItem[], id: FonteAlertaId): number {
-  return alertas.filter(a => a.fonte === id).length;
-}
-
 // ── Adiar / dispensar (por usuário; vem de GET /alertas → `dispensados`) ─────────────────
 
 /** Um alerta que o usuário escondeu e que ainda existe: `ate` = adiado até lá; null = dispensado. */
@@ -354,7 +350,7 @@ export function formatarAte(ate: string): string {
 }
 
 /** Bloco de GET /alertas (e origem de script) de que cada fonte do banco depende. */
-export const BLOCO_DA_FONTE: Partial<Record<FonteAlertaId, { bloco: keyof AlertasBackend; origem: string }>> = {
+const BLOCO_DA_FONTE: Partial<Record<FonteAlertaId, { bloco: keyof AlertasBackend; origem: string }>> = {
   reserva_sem_estoque: { bloco: 'reservasSemEstoque', origem: 'estoque_reservas' },
   os_sem_pagamento: { bloco: 'semPagamento', origem: 'financeiro' },
   orcamento_sem_resposta: { bloco: 'orcamentosSemResposta', origem: 'orcamentos' },

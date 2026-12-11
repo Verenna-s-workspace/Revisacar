@@ -26,7 +26,7 @@ export class ApiError extends Error {
 
 const MSG_REDE = 'Sem conexão com a internet. Confira o Wi-Fi ou os dados móveis do aparelho e tente de novo.';
 
-export function mensagemPorStatus(status: number): string {
+function mensagemPorStatus(status: number): string {
   if (status === 0) return MSG_REDE;
   if (status === 400) return 'Alguma informação enviada não pôde ser lida. Revise os campos preenchidos e tente de novo; se continuar, atualize a página.';
   if (status === 401) return 'Sua sessão expirou por segurança. Entre de novo para continuar.';
@@ -125,7 +125,7 @@ function traduzir(texto: string, chave?: string): string | null {
 }
 
 /** Junta as mensagens do corpo ({detail}, {campo: "msg"}, {campo: ["msg"]}) numa frase só, sem repetir. */
-export function textoDoCorpo(corpo: unknown): string | null {
+function textoDoCorpo(corpo: unknown): string | null {
   const textos: string[] = [];
   const coletar = (v: unknown, chave?: string) => {
     if (typeof v === 'string') {
