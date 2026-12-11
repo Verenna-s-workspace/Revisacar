@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { usePrivacidade } from '../context/PrivacidadeContext';
 import { Icons } from '../features/Dashboard/Icons';
 
-export const MASCARA_MOEDA = 'R$ ••••••';
+const MASCARA_MOEDA = 'R$ ••••••';
 export const MASCARA_NUMERO = '••••••';
 export const MASCARA_PERCENTUAL = '••%';
 

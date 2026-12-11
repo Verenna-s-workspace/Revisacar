@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Button } from '../system';
 import './os-fase.css';
 
-export interface LinhaTotal { rotulo: string; valor: ReactNode; tom?: 'ok' | 'warn' | 'crit' }
+interface LinhaTotal { rotulo: string; valor: ReactNode; tom?: 'ok' | 'warn' | 'crit' }
 
 interface PainelTotalProps {
   titulo: string;

@@ -113,5 +113,3 @@ export function useClientes() {
     deleteCliente,
   };
 }
-
-export type UseClientesReturn = ReturnType<typeof useClientes>;
