@@ -1,4 +1,3 @@
-import type { OrdemRow } from '../types/dashboard';
 import type {
   DiaRelatorio,
   Granularidade,
@@ -10,57 +9,6 @@ import type {
   ServicoRealizado,
   TotaisPeriodo,
 } from '../types/relatorios';
-
-/* ────────────────────────────────────────────────────────────────────────── */
-/* Valorização da OS                                                          */
-/* ────────────────────────────────────────────────────────────────────────── */
-
-/**
- * Ticket usado como fallback quando a OS não tem nenhum serviço reconhecido
- * na tabela de preços abaixo. Visão Geral e Relatórios agora calculam isso no
- * servidor (relatorios_views.py usa o mesmo valor); aqui sobra para o modo
- * demo.
- */
-const TICKET = 480;
-
-/** Tabela de preços por nome de serviço — espelho da tabela do servidor (relatorios_views.py). */
-const SVC_PRECO: Record<string, number> = {
-  'Troca de Óleo': 180,
-  Freios: 320,
-  Suspensão: 450,
-  Alinhamento: 150,
-  'Ar Condicionado': 280,
-  Elétrica: 200,
-  Motor: 800,
-  Transmissão: 600,
-  Pneus: 120,
-  Funilaria: 900,
-};
-
-/**
- * `payload` é coluna `text` no banco: do backend chega como STRING JSON, não
- * como objeto. Ler `payload.servicos_selecionados` direto dava sempre
- * `undefined` fora do modo demo — por isso o parse aqui.
- */
-function servicosDaOrdem(ordem: OrdemRow): string[] {
-  let payload: unknown = ordem.payload;
-  if (typeof payload === 'string') {
-    try {
-      payload = JSON.parse(payload);
-    } catch {
-      return [];
-    }
-  }
-  const lista = (payload as { servicos_selecionados?: unknown } | null | undefined)?.servicos_selecionados;
-  return Array.isArray(lista) ? lista.filter((n): n is string => typeof n === 'string' && n.trim() !== '') : [];
-}
-
-function estimativaAtual(ordem: OrdemRow): number {
-  const servicos = servicosDaOrdem(ordem);
-  if (servicos.length === 0) return TICKET;
-  const total = servicos.reduce((soma, nome) => soma + (SVC_PRECO[nome] ?? 0), 0);
-  return total > 0 ? total : TICKET;
-}
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* Datas e períodos                                                           */

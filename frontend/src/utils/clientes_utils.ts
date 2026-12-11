@@ -175,8 +175,6 @@ export function formatAgendadoBadge(ag: Agendamento): string {
   return `${d}/${m} às ${hora}`;
 }
 
-const MESES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-
 export function formatDataCurta(iso: string): string {
   const [y, m, d] = iso.split('-');
   return `${d}/${m}/${y}`;

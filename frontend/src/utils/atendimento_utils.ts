@@ -165,7 +165,7 @@ export function agendamentoParaPrefill(agendamento: Agendamento): OSPrefillInput
 // Reaproveita 100% a integração Kit↔Catálogo já construída em Estoque — nenhum
 // modelo de dado novo aqui. `servicos_selecionados` na OS guarda ids de seção
 // do checklist (motor/freios/...), não nomes do Catálogo — mesma ambiguidade
-// que já existe em extractTopServicos/SVC_PRECO (utils/relatorios.ts). O
+// que já existe no Top Serviços dos Relatórios. O
 // casamento abaixo é o mesmo "melhor esforço" por nome: pode não achar nada —
 // comportamento aceito pela Seção 6 ("não é obrigatório").
 export function kitsVinculadosNaOrdem(ordem: OSAtendimento, kits: EstoqueKit[], servicos: ServicoItem[]): EstoqueKit[] {
