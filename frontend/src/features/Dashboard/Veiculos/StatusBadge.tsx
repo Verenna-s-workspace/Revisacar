@@ -65,31 +65,3 @@ interface StatusBadgeProps {
   withIcon?: boolean;
   style?: React.CSSProperties;
 }
-
-export function StatusBadge({ status, size = 'md', withIcon = true, style }: StatusBadgeProps) {
-  const cfg = VEICULO_STATUS_CONFIG[status];
-  const isSm = size === 'sm';
-  return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 5,
-        padding: isSm ? '2px 8px' : '4px 11px',
-        borderRadius: 99,
-        fontSize: isSm ? '0.64rem' : '0.72rem',
-        fontWeight: 700,
-        color: cfg.color,
-        background: cfg.bg,
-        border: `1px solid ${cfg.border}`,
-        whiteSpace: 'nowrap',
-        lineHeight: 1.4,
-        fontFamily: tokens.fontSans,
-        ...style,
-      }}
-    >
-      {withIcon && <span style={{ display: 'flex', flexShrink: 0, transform: 'scale(0.85)' }}>{cfg.icon}</span>}
-      {cfg.label}
-    </span>
-  );
-}

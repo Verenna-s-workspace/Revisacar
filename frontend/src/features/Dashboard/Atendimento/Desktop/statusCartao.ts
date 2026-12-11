@@ -1,5 +1,5 @@
 /** Selo do status no cartão: rótulo + tom de cor (definido em atendimento.css). */
-export const STATUS_CARTAO: Record<string, { rotulo: string; tom: string }> = {
+const STATUS_CARTAO: Record<string, { rotulo: string; tom: string }> = {
   rascunho:           { rotulo: 'Entrada',              tom: 'entrada' },
   em_orcamento:       { rotulo: 'Em orçamento',         tom: 'orcamento' },
   pendente_aprovacao: { rotulo: 'Aguardando aprovação', tom: 'aprovacao' },

@@ -95,23 +95,3 @@ export const SVC_ICON: Record<string, JSX.Element> = {
   'Alinhamento': Icons.alinhamento,
   'Ar Condicionado': Icons.ar,
 };
-
-// Estoque: mapa categoria (texto livre, ver CATEGORIA_GRUPOS em utils/estoque_utils.ts) -> icone.
-// Categorias sem icone especifico caem em Icons.wrench (mecanica/servico) ou Icons.box (peca/insumo generico).
-export const CATEGORIA_ICON: Record<string, JSX.Element> = {
-  'Pneus': Icons.tire,
-  'Calotas': Icons.wheel,
-  'Rodas': Icons.wheel,
-  'Volante': Icons.steeringWheel,
-  'Bancos': Icons.seat,
-  'Motor': Icons.wrench,
-  'Correias': Icons.wrench,
-  'Freios': Icons.wrench,
-  'Suspensão': Icons.wrench,
-  'Elétrica': Icons.wrench,
-  'Lubrificantes': Icons.box,
-  'Filtros': Icons.box,
-  'Fluidos': Icons.box,
-  'Acessórios': Icons.box,
-  'Funilaria': Icons.wrench,
-};

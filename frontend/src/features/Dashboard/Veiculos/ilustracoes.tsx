@@ -11,7 +11,7 @@ import type { VeiculoCategoria } from '../../../types/veiculo';
  * (ver `.ve-foto`). Todos os carros usam a mesma escala.
  */
 
-export function CarroHatchSvg({ className }: { className?: string }) {
+function CarroHatchSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -57,7 +57,7 @@ export function CarroHatchSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroSedanSvg({ className }: { className?: string }) {
+function CarroSedanSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -103,7 +103,7 @@ export function CarroSedanSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroSuvSvg({ className }: { className?: string }) {
+function CarroSuvSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -150,7 +150,7 @@ export function CarroSuvSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroPicapeSvg({ className }: { className?: string }) {
+function CarroPicapeSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -204,7 +204,7 @@ export function CarroPicapeSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroVanSvg({ className }: { className?: string }) {
+function CarroVanSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -249,7 +249,7 @@ export function CarroVanSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroUtilitarioSvg({ className }: { className?: string }) {
+function CarroUtilitarioSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}
@@ -295,7 +295,7 @@ export function CarroUtilitarioSvg({ className }: { className?: string }) {
   );
 }
 
-export function CarroEsportivoSvg({ className }: { className?: string }) {
+function CarroEsportivoSvg({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="44 8 244 244" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       {/* carroceria: frente, capô, teto */}

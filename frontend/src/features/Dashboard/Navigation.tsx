@@ -262,45 +262,6 @@ export function Sidebar({ active, onNav, onNewOS }: { active: NavPage; onNav: (p
 
 // ── Desktop Header ─────────────────────────────────────────────────────────────
 
-export function DesktopHeader({ onNav, active }: { onNav?: (p: NavPage) => void; active?: NavPage } = {}) {
-  const { user, logout } = useAuth();
-  const { total: totalAlertas } = useAlertasResumo();
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="dashboard-header">
-      <div>
-        <h1 className="dashboard-header__title">Olá, {user?.nome ?? 'Usuário'} 👋</h1>
-        <p className="dashboard-header__subtitle">Aqui está o desempenho da sua oficina hoje.</p>
-      </div>
-      <div className="dashboard-header__actions" style={{ position: 'relative' }}>
-
-        {active && TELAS_COM_PRIVACIDADE.includes(active) && <BotaoPrivacidade variante="desktop" />}
-        <div className="dashboard-header__indicator">
-          <button className="dashboard-button" onClick={() => onNav?.('alertas')} title="Alertas" aria-label={totalAlertas > 0 ? `Ver alertas (${totalAlertas})` : 'Ver alertas'}>{Icons.bell}</button>
-          {totalAlertas > 0 && <span className="dashboard-header__badge">{totalAlertas}</span>}
-        </div>
-        <button className="dashboard-button" onClick={() => onNav?.('agendamentos')} title="Agendamentos" aria-label="Ver agendamentos">{Icons.cal}</button>
-        <div className="dashboard-header__separator" />
-        <div
-          className="dashboard-header__profile"
-          role="button"
-          tabIndex={0}
-          onClick={() => setOpen(!open)}
-          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); } }}
-          style={{ cursor: 'pointer' }}
-        >
-          <div className="dashboard-header__avatar">{Icons.user}</div>
-          <div>
-            <div className="dashboard-header__name">{user?.nome ?? 'Usuário'}</div>
-            <div className="dashboard-header__role">{rotuloDoCargo(user)}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ── Mobile: sem top-bar ───────────────────────────────────────────────────────
 // O celular não tem mais barra superior no painel. Resta só este respiro para o entalhe /
 // barra de status (viewport-fit=cover). Nome da oficina, olhinho e sino moram na própria
