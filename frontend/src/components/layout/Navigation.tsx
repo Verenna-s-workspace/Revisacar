@@ -1,12 +1,12 @@
 import { tokens } from '../../constants';
-import { Icons } from '../../components/icons/Icons';
+import { Icons } from '../icons/Icons';
 import type { NavPage } from '../../types/dashboard';
 import '../../styles/dashboard.css';
 import { useAuth } from '../../context/AuthContext';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useEffect, useRef, useState } from 'react';
 import { rotuloDoCargo } from '../../utils/cargo';
-import { AppTopBar } from '../../components/AppTopBar';
+import { AppTopBar } from '../AppTopBar';
 import { useNomeOficina } from '../../hooks/UseNomeOficina';
 import { semAnimacaoDeLargura, useSidebarColapsada } from '../../hooks/useSidebarColapsada';
 import '../../styles/sidebar.css';

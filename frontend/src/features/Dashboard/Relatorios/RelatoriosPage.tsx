@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { MobileNav, MobileSafeTop } from '../Navigation';
+import { MobileNav, MobileSafeTop } from '../../../components/layout/Navigation';
 import { DesktopShell } from '../../../components/DesktopShell';
 import { useDestaqueAoChegar } from '../../../hooks/useDestaqueAoChegar';
 import type { Destaque } from '../../../utils/destaque';

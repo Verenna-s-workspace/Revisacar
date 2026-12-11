@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Sidebar } from '../features/Dashboard/Navigation';
+import { Sidebar } from './layout/Navigation';
 import { DesktopTopBar } from './DesktopTopBar';
 import type { NavPage } from '../types/dashboard';
 

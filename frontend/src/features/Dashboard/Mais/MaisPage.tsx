@@ -8,7 +8,7 @@ import { useAtendimento } from '../../../hooks/useAtendimento';
 import { useEstoque } from '../../../hooks/useEstoque';
 import { rotuloDoCargo } from '../../../utils/cargo';
 import { Icons } from '../../../components/icons/Icons';
-import { ICONES_PAGINA, ICONES_SIDEBAR } from '../SidebarIcons';
+import { ICONES_PAGINA, ICONES_SIDEBAR } from '../../../components/layout/SidebarIcons';
 import { AgendaIcons } from '../Agendamentos/icons';
 import { IcInstalar } from '../Configuracoes/icones';
 import type { NavPage } from '../../../types/dashboard';
