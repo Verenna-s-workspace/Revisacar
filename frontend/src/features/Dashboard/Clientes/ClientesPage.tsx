@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { tokens } from '../../../constants';
-import { MobileNav, MobileSafeTop } from '../Navigation';
+import { MobileNav, MobileSafeTop } from '../../../components/layout/Navigation';
 import { DesktopShell } from '../../../components/DesktopShell';
 import { useClientes } from '../../../hooks/useClientes';
 import { useVeiculos } from '../../../hooks/useVeiculos';
