@@ -21,10 +21,10 @@ import type {
  * servidor (relatorios_views.py usa o mesmo valor); aqui sobra para o modo
  * demo.
  */
-export const TICKET = 480;
+const TICKET = 480;
 
 /** Tabela de preços por nome de serviço — espelho da tabela do servidor (relatorios_views.py). */
-export const SVC_PRECO: Record<string, number> = {
+const SVC_PRECO: Record<string, number> = {
   'Troca de Óleo': 180,
   Freios: 320,
   Suspensão: 450,
@@ -60,25 +60,6 @@ function estimativaAtual(ordem: OrdemRow): number {
   if (servicos.length === 0) return TICKET;
   const total = servicos.reduce((soma, nome) => soma + (SVC_PRECO[nome] ?? 0), 0);
   return total > 0 ? total : TICKET;
-}
-
-/**
- * Valor estimado de uma OS (soma por serviço selecionado, ou o ticket padrão
- * quando nenhum serviço é reconhecido na tabela).
- *
- * Na tela de Relatórios, quem calcula faturamento agora é o servidor
- * (GET /relatorios: entradas do Financeiro, ou esta mesma estimativa quando a
- * oficina ainda não lança entradas — a tabela do servidor é espelho desta, em
- * relatorios_views.py). Esta função só sobrevive para o modo demo (DEV com a
- * API fora do ar) e para quem usa `valor_total` de OS.
- *
- * Nota: esta estimativa (soma por serviço) é mais granular do que a usada
- * hoje na Visão Geral (nº de OS finalizadas × R$480 fixo). A Visão Geral
- * continua com a conta simples de propósito, para não mudar um número que
- * o usuário já vê hoje.
- */
-export function valorOS(ordem: OrdemRow): number {
-  return ordem.valor_total ?? estimativaAtual(ordem);
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -202,7 +183,7 @@ export function formatarMes(data: Date): string {
 /* Granularidade e buckets                                                    */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-export function determinarGranularidade(intervalo: IntervaloDatas): Granularidade {
+function determinarGranularidade(intervalo: IntervaloDatas): Granularidade {
   const dias = contarDias(intervalo.inicio, intervalo.fim);
   if (dias <= 7) return 'dia';
   if (dias <= 90) return 'semana';
@@ -364,11 +345,6 @@ export function calcularVariacao(atual: number, anterior: number | null): number
 /* ────────────────────────────────────────────────────────────────────────── */
 /* Formatação                                                                 */
 /* ────────────────────────────────────────────────────────────────────────── */
-
-export function formatarPercentual(valor: number): string {
-  const sinal = valor > 0 ? '+' : '';
-  return `${sinal}${valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
-}
 
 export function formatarNumero(valor: number): string {
   return valor.toLocaleString('pt-BR');

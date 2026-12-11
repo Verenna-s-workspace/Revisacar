@@ -42,9 +42,6 @@ export function naOficina(o: { status?: string | null; concluida_em?: string | n
   return !Number.isNaN(fim.getTime()) && fim.toDateString() === agora.toDateString();
 }
 
-/** Encerrada sem execução: não é trabalho pendente em nenhuma coluna. */
-export const statusRecusada = (s: string | null | undefined) => s === 'recusada';
-
 export const ROTULO_STATUS: Record<StatusOrdem, string> = {
   rascunho: 'Entrada',
   em_orcamento: 'Em orçamento',

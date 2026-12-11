@@ -8,7 +8,7 @@ export const ORDEM_TOP_SERVICOS = ['Por faturamento', 'Por quantidade'] as const
 export type OrdemTopServicos = (typeof ORDEM_TOP_SERVICOS)[number];
 
 /** 'YYYY-MM-DD' → Date local (new Date('YYYY-MM-DD') seria UTC e podia cair no dia anterior). */
-export function dataLocal(dia: string): Date {
+function dataLocal(dia: string): Date {
   const [a, m, d] = dia.split('-').map(Number);
   return new Date(a, m - 1, d);
 }
