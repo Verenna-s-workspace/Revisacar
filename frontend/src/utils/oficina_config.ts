@@ -47,7 +47,7 @@ export type OficinaFormErrors = Partial<Record<keyof OficinaFormValues, string>>
 
 /** Fechamento precisa ser depois da abertura (mesma regra de Configurações).
  * 'HH:MM' compara certo como texto. */
-export function horarioValido(abertura: string, fechamento: string): boolean {
+function horarioValido(abertura: string, fechamento: string): boolean {
   return /^\d{2}:\d{2}$/.test(abertura) && /^\d{2}:\d{2}$/.test(fechamento) && fechamento > abertura;
 }
 

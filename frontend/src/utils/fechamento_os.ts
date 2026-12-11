@@ -6,7 +6,7 @@ import { validarData, validarKm } from './campos_checklist';
 import type { Entrega, Pagamento } from '../types/pagamento';
 
 export const ETAPA_FEC = { resumo: 1, pagamento: 2, entrega: 3 } as const;
-export const ROTULOS_FEC = ['Resumo', 'Pagamento', 'Entrega'] as const;
+const ROTULOS_FEC = ['Resumo', 'Pagamento', 'Entrega'] as const;
 
 export interface EntradaFechamento {
   concluida: boolean;

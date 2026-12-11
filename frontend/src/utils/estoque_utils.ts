@@ -68,11 +68,6 @@ export function ordenarPorCriticidade(itens: EstoqueItem[]): EstoqueItem[] {
   });
 }
 
-/** Todos os itens em baixo estoque, já ordenados por criticidade. */
-export function itensCriticos(itens: EstoqueItem[]): EstoqueItem[] {
-  return ordenarPorCriticidade(itens.filter(itemEstaBaixo));
-}
-
 /** Valor total em estoque — itens em quarentena não contam. */
 export function valorTotalEstoque(itens: EstoqueItem[]): number {
   return itens

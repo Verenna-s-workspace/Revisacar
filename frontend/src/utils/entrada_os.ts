@@ -5,7 +5,7 @@ import type { EtapaFase } from './os_fases';
 import { validarTel } from './campos_checklist';
 
 export const ETAPA = { cliente: 1, relato: 2, fotos: 3, assinatura: 4 } as const;
-export const ROTULOS_ENTRADA = ['Cliente e veículo', 'Relato e avarias', 'Fotos', 'Assinatura'] as const;
+const ROTULOS_ENTRADA = ['Cliente e veículo', 'Relato e avarias', 'Fotos', 'Assinatura'] as const;
 
 export interface EntradaInput {
   /** O veículo foi identificado (cadastro encontrado ou dados do novo cliente/veículo confirmados). */

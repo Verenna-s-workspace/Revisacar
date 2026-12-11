@@ -18,14 +18,6 @@ export const nowTime = (): string => {
 export const randomOsNum = (): string =>
   String(Math.floor(Math.random() * 900000) + 100000);
 
-export const formatDate = (dateStr: string): string => {
-  if (!dateStr) return '—';
-  const [y, m, d] = dateStr.split('-');
-  return `${d}/${m}/${y}`;
-};
-
-export const formatTime = (timeStr: string): string => timeStr || '—';
-
 // ── Checklist ─────────────────────────────────────────────────────────────────
 
 export const initChecklist = (): Record<string, { status: string | null; obs: string }> => {
@@ -109,6 +101,3 @@ export const escapeHtml = (str: string): string => {
 };
 
 // ── Format placa ──────────────────────────────────────────────────────────────
-
-export const formatPlaca = (v: string): string =>
-  v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
