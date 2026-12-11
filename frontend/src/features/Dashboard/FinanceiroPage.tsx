@@ -16,7 +16,15 @@ import { FinanceiroMobile } from './Financeiro/FinanceiroMobile';
 import { useDestaqueAoChegar } from '../../hooks/useDestaqueAoChegar';
 import type { Destaque } from '../../utils/destaque';
 
-export function FinanceiroPage({ isMobile, destaque, onDestaqueConcluido }: { isMobile: boolean; destaque?: Destaque | null; onDestaqueConcluido?: () => void }) {
+export function FinanceiroPage({
+  isMobile,
+  destaque,
+  onDestaqueConcluido,
+}: {
+  isMobile: boolean;
+  destaque?: Destaque | null;
+  onDestaqueConcluido?: () => void;
+}) {
   const { can } = usePermissions();
   const podeVer = can('financeiro.ver');
   const podeEditar = can('financeiro.editar');
@@ -35,10 +43,8 @@ export function FinanceiroPage({ isMobile, destaque, onDestaqueConcluido }: { is
 
   // Datas no calendário LOCAL (ver resolverPeriodo).
   const { de, ate } = useMemo(() => resolverPeriodo(periodo), [periodo]);
-  const {
-    resumo, transacoes, pendentesReceber, pendentesPagar, categorias,
-    carregando, erro, recarregar, criar, atualizar, cancelar,
-  } = useFinanceiro({ de, ate, podeVer, podeVerMargem });
+  const { resumo, transacoes, pendentesReceber, pendentesPagar, categorias, carregando, erro, recarregar, criar, atualizar, cancelar } =
+    useFinanceiro({ de, ate, podeVer, podeVerMargem });
   // A reserva é um extra: se não carregar, o restante do Financeiro segue normal.
   const { reserva, erro: erroReserva, recarregar: recarregarReserva, retirar, desfazerRetirada } = useReserva({ podeVer });
 
@@ -119,11 +125,14 @@ export function FinanceiroPage({ isMobile, destaque, onDestaqueConcluido }: { is
     };
     return (
       <>
-        {isMobile
-          ? <FinanceiroMobile {...telaProps} />
-          : <FinanceiroDesktop {...telaProps} onVerTodasContas={setVisaoContas} />}
+        {isMobile ? <FinanceiroMobile {...telaProps} /> : <FinanceiroDesktop {...telaProps} onVerTodasContas={setVisaoContas} />}
         {modal !== undefined && (
-          <TransacaoModal categorias={categorias} transacao={modal ?? undefined} onFechar={() => setModal(undefined)} onSalvar={handleSalvarTransacao} />
+          <TransacaoModal
+            categorias={categorias}
+            transacao={modal ?? undefined}
+            onFechar={() => setModal(undefined)}
+            onSalvar={handleSalvarTransacao}
+          />
         )}
         <ConfirmDialog
           open={!!cancelando}
@@ -145,7 +154,17 @@ export function FinanceiroPage({ isMobile, destaque, onDestaqueConcluido }: { is
     // (lista completa de contas) ou se a janela encolher com ela aberta — daí o recuo próprio.
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20, padding: isMobile ? '8px 14px 32px' : '18px 28px 32px' }}>
       {(erro || erroAcao) && (
-        <div style={{ padding: '10px 16px', background: 'var(--color-crit-bg)', color: 'var(--color-crit)', border: '1px solid var(--color-crit-border)', borderRadius: 10, fontSize: '0.82rem', fontWeight: 600 }}>
+        <div
+          style={{
+            padding: '10px 16px',
+            background: 'var(--color-crit-bg)',
+            color: 'var(--color-crit)',
+            border: '1px solid var(--color-crit-border)',
+            borderRadius: 10,
+            fontSize: '0.82rem',
+            fontWeight: 600,
+          }}
+        >
           {erro || erroAcao}
         </div>
       )}
