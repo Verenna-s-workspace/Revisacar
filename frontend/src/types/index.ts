@@ -33,13 +33,6 @@ export interface Veiculo {
   obs_cliente: string;
 }
 
-interface ChecklistItemData {
-  status: ChecklistStatus | null;
-  obs: string;
-}
-
-type ChecklistStatus = 'ok' | 'warn' | 'crit' | 'na';
-
 export interface Tecnico {
   nome: string;
   registro: string;
