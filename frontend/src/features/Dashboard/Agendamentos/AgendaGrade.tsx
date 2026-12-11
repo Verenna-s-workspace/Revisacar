@@ -10,7 +10,7 @@ import {
   LINHAS_POR_HORA,
   plural,
   posicionarEventosDoDia,
-} from './agendamentosDesktopUtils';
+} from './agendamentosComum';
 
 interface AgendaGradeProps {
   /** 1 dia (visão Dia) ou os dias da semana (visão Semana). */

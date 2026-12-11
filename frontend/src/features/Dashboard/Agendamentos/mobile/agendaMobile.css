@@ -7,7 +7,7 @@
  * as medidas pontuais (alvos de toque, espaçamentos, tamanhos de fonte). O layout
  * é Flexbox/Grid: a grade de horários usa grid-row / grid-column, como AgendaGrade
  * (desktop). Cores de status vêm das variáveis --st-* das classes os-status--*
- * (Ordens/Status.css) — veja CLASSE_STATUS em agendamentosDesktopUtils.ts.
+ * (Ordens/Status.css) — veja CLASSE_STATUS em agendamentosComum.ts.
  * Pesos 400/500/700 (o 600 do Figma vira 700, como no resto do redesign).
  * ═══════════════════════════════════════════════════════════════════════════ */
 

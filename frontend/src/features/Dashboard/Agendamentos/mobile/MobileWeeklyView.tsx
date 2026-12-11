@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { addDays, toISODate } from '../../../../utils/agenda';
 import type { Agendamento } from '../../../../types/agendamento';
 import { IcCalendario, IcSetaDir } from '../icones';
-import { diasDaSemana, rotuloIntervalo } from '../agendamentosDesktopUtils';
+import { diasDaSemana, rotuloIntervalo } from '../agendamentosComum';
 import { agruparPorDia, contagem, diasDaTira, rotuloSecaoDia } from './agendaMobileUtils';
 import { MobileAppointmentCard } from './MobileAppointmentCard';
 import { MobileDiasTira } from './MobileDiasTira';

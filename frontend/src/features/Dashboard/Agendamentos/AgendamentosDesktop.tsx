@@ -13,7 +13,7 @@ import {
   rotuloDia,
   rotuloIntervalo,
   rotuloMes,
-} from './agendamentosDesktopUtils';
+} from './agendamentosComum';
 import { IcAlerta, IcBuscar, IcFechar, IcFiltros, IcMais, IcSetaDir, IcSetaEsq } from './icones';
 import '../Ordens/Status.css';
 import './agendamentosDesktop.css';

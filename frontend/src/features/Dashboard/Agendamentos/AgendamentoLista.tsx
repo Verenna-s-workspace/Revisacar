@@ -3,7 +3,7 @@ import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
-import { CLASSE_STATUS, dataCurta, ordenarParaLista } from './agendamentosDesktopUtils';
+import { CLASSE_STATUS, dataCurta, ordenarParaLista } from './agendamentosComum';
 import { IcCalendario, IcCarro, IcMais, IcRelogio, IcSetaDir, IcSetaEsq, IcUsuario } from './icones';
 
 const ITENS_POR_PAGINA = 10;
