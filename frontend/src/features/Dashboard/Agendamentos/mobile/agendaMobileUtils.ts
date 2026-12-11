@@ -6,7 +6,7 @@ import { diasDaSemana, plural } from '../agendamentosDesktopUtils';
 export const capitalizar = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
 
 /** "Terça", "Sábado" — nome do dia sem "-feira", como no Figma ("Terça, 17"). */
-export const nomeDiaCurto = (d: Date) => WEEKDAYS_LONG[d.getDay()].split('-')[0];
+const nomeDiaCurto = (d: Date) => WEEKDAYS_LONG[d.getDay()].split('-')[0];
 
 /** "3 agendamentos" · "1 agendamento" · "0 agendamentos". */
 export const contagem = (n: number) => `${n} ${plural(n, 'agendamento', 'agendamentos')}`;

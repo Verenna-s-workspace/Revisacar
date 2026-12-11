@@ -8,7 +8,7 @@ import { mensagemDoErro } from '../../utils/api_erro';
 import { baixarBlob, nomeSeguro } from '../../utils/baixar_arquivo';
 
 /** Mesma mensagem do backend (409 `os_nao_finalizada`): quem tenta antes da hora vê o mesmo texto. */
-export const MSG_OS_NAO_FINALIZADA = 'A OS precisa estar finalizada para gerar este documento.';
+const MSG_OS_NAO_FINALIZADA = 'A OS precisa estar finalizada para gerar este documento.';
 
 interface Props {
   ordemId?: string | null;

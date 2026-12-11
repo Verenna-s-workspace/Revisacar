@@ -6,9 +6,7 @@ import { curvaBezier } from './linhaDoTempo';
  * Todos os tempos em milissegundos, contados do início da animação.
  */
 
-export const COR_VERMELHO = '#D64C48'; // vermelho do SVG enviado (Estrela.svg)
 export const COR_FUNDO = '#191512'; // cor média do background.jpg (aparece enquanto a imagem carrega)
-export const FUNDO_SRC = '/ignicao/background.jpg';
 export const LOGO_SRC = '/Logorevisavermelha.svg'; // a mesma do painel de auth
 export const NOME_MARCA = 'RevisaCar';
 export const FRASE_PADRAO = 'Luz onde antes havia dúvida.';
@@ -18,13 +16,13 @@ export const ROTULO_ACESSIVEL = 'Seja bem-vindo ao Revisacar';
  * Velocidade geral: multiplica TODOS os tempos (1 = ritmo atual, ~9 s no total; a versão anterior
  * durava 5,6 s). Para deixar mais rápida, use 0.85; para mais lenta, 1.15.
  */
-export const ESCALA_TEMPO = 1;
+const ESCALA_TEMPO = 1;
 
 /**
  * Onde a barra invertida salta e vira a letra: posição 3 de "Rev\isacar" (o "i"). Use
  * NOME_MARCA.length - 1 para a barra caminhar a palavra inteira e saltar na última letra.
  */
-export const PIVO_BARRA = 3;
+const PIVO_BARRA = 3;
 
 export const PLANO_DECODE = planoDecodificacao(NOME_MARCA, PIVO_BARRA, ESCALA_TEMPO);
 
@@ -54,7 +52,7 @@ export const T = {
 } as const;
 
 /** Curva da expansão da estrela central: acelera no meio e suaviza no fim (progresso do crescimento). */
-export const EASE_EXPANSAO_PONTOS = [0.65, 0, 0.35, 1] as const;
+const EASE_EXPANSAO_PONTOS = [0.65, 0, 0.35, 1] as const;
 export const curvaExpansao = curvaBezier(...EASE_EXPANSAO_PONTOS);
 
 /** Decodificação: os símbolos trocam a no máximo 30 fps (por tempo, não a cada frame). */
@@ -76,7 +74,7 @@ export const ESTRELA_ASPECTO = 520.2 / 500; // altura / largura
  * cubra os cantos da viewport — a estrela tem lados côncavos e precisa crescer muito além da diagonal.
  */
 export const ESTRELA_RAIO_INSCRITO = 0.3807;
-export const MARGEM_COBERTURA = 1.05;
+const MARGEM_COBERTURA = 1.05;
 
 /** Largura da estrela central: espelha o clamp(150px, 32vmin, 280px) do CSS (--ig-w). */
 export function larguraEstrelaCentral(menorLado: number): number {

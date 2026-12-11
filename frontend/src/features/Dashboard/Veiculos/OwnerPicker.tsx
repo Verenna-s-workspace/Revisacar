@@ -31,7 +31,7 @@ const norm = (s: string | undefined) =>
   (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
 /** Filtra por nome, e-mail, ou documento/telefone (só dígitos). Busca vazia = todos. */
-export function filtrarClientes(clientes: Cliente[], busca: string): Cliente[] {
+function filtrarClientes(clientes: Cliente[], busca: string): Cliente[] {
   const q = norm(busca);
   const d = so(busca);
   if (!q) return clientes;
@@ -43,7 +43,7 @@ export function filtrarClientes(clientes: Cliente[], busca: string): Cliente[] {
 }
 
 /** Converte um cliente da carteira no formato enviado ao backend. */
-export function clienteParaProprietario(c: Cliente): VeiculoProprietario {
+function clienteParaProprietario(c: Cliente): VeiculoProprietario {
   return {
     clienteId: c.id,
     nome: c.nome,
