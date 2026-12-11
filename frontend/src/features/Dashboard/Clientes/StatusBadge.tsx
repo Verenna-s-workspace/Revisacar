@@ -1,5 +1,5 @@
 import { tokens } from '../../../constants';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { ClienteIcons } from './icons';
 import type { ClienteStatus } from '../../../types/cliente';
 

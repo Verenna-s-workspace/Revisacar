@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 
 // Lucide (24px, traço 1,75), desenhados em 16px como no Figma — mesmo padrão
 // de Ordens/icones.tsx.
@@ -41,7 +41,7 @@ export const IcLixeira: ReactNode = (
   <svg {...base}><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" /></svg>
 );
 
-// Ícones que JÁ EXISTEM no sistema (Dashboard/Icons.tsx): caixa, alerta e "$".
+// Ícones que JÁ EXISTEM no sistema (components/icons/Icons.tsx): caixa, alerta e "$".
 // Só são redimensionados/afinados pelo CSS (.es-ic) pra bater com o traço de
 // 1,75 do Figma — o desenho continua sendo o do sistema.
 export const IcCaixa: ReactNode = <span className="es-ic">{Icons.box}</span>;

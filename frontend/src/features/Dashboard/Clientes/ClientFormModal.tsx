@@ -4,7 +4,7 @@ import { COMBUSTIVEL_OPTIONS } from '../../../constants';
 import { CATEGORIA_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { ClienteIcons } from './icons';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { Input } from '../../../components/inputs/input';
 import { Select } from '../../../components/inputs/select';
 import { Textarea } from '../../../components/inputs/textarea';

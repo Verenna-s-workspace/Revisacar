@@ -7,7 +7,7 @@ import { useAlertasResumo } from '../../../hooks/useAlertasResumo';
 import { useAtendimento } from '../../../hooks/useAtendimento';
 import { useEstoque } from '../../../hooks/useEstoque';
 import { rotuloDoCargo } from '../../../utils/cargo';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { ICONES_PAGINA, ICONES_SIDEBAR } from '../SidebarIcons';
 import { AgendaIcons } from '../Agendamentos/icons';
 import { IcInstalar } from '../Configuracoes/icones';

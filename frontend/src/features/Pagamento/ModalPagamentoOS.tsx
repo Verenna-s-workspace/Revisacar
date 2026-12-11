@@ -1,7 +1,7 @@
 import { usePagamento } from '../../hooks/usePagamento';
 import { usePermissions } from '../../hooks/usePermissions';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from '../../components/system';
-import { Icons } from '../Dashboard/Icons';
+import { Icons } from '../../components/icons/Icons';
 import { BlocoPagamento } from './BlocoPagamento';
 import { useRecebimentoForm } from './useRecebimentoForm';
 

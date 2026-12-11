@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import {
   Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalRow, ModalRows, ModalSection, ModalTabs,
 } from '../../../components/system';

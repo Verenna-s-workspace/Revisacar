@@ -11,7 +11,7 @@ import {
   Button, Modal, ModalBody, ModalChoices, ModalFields, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
   ModalNotice, ModalSection,
 } from '../../../components/system';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 
 /** Meios em que a maquininha (ou o app de pagamento) costuma descontar taxa. */
 const MEIOS_COM_TAXA = new Set(['debito', 'credito', 'pix']);

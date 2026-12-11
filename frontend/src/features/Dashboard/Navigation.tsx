@@ -1,5 +1,5 @@
 import { tokens } from '../../constants';
-import { Icons } from './Icons';
+import { Icons } from '../../components/icons/Icons';
 import type { NavPage } from '../../types/dashboard';
 import '../../styles/dashboard.css';
 import { useAuth } from '../../context/AuthContext';

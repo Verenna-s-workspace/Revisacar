@@ -3,7 +3,7 @@ import { Input } from '../../../components/inputs/input';
 import {
   Button, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { lerHorarioFuncionamento } from '../../../utils/horario_funcionamento';
 import {
   toISODate,

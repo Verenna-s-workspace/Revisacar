@@ -1,5 +1,5 @@
 import { tokens } from '../../../constants';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { StatusBadge } from '../Primitives';
 import { diasDesde, historicoExpressDaOrdem, possivelRetornoNaOrdem } from '../../../utils/atendimento_utils';
 import type { OSAtendimento } from '../../../types/atendimento';

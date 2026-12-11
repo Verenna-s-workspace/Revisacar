@@ -6,7 +6,7 @@ import {
 } from '../../../components/system';
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { formatBRL } from '../../../utils/dashboard';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 
 interface Props {
   saldo: number;

@@ -1,4 +1,4 @@
-import { Icons } from '../../features/Dashboard/Icons';
+import { Icons } from '../../components/icons/Icons';
 
 export interface FuncionarioPublico {
   id: string;

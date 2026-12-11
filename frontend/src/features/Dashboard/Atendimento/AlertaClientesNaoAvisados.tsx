@@ -1,5 +1,5 @@
 import { Card } from '../Primitives';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { tokens } from '../../../constants';
 import type { OSAtendimento } from '../../../types/atendimento';
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { CATEGORIA_GRUPOS, comprimirImagem } from '../../../utils/estoque_utils';
 import { Input } from '../../../components/inputs/input';
 import { Select } from '../../../components/inputs/select';

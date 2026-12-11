@@ -1,7 +1,7 @@
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { useRef, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
-import { Icons } from '../Icons';
+import { Icons } from '../../../components/icons/Icons';
 import { OS_STATUS_TOM, rotuloStatusOS } from '../Primitives';
 import { api } from '../../../utils/api';
 import { parseOrdemPayload } from '../../../utils/atendimento_utils';

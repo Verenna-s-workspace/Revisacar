@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { usePrivacidade } from '../context/PrivacidadeContext';
-import { Icons } from '../features/Dashboard/Icons';
+import { Icons } from './icons/Icons';
 
 const MASCARA_MOEDA = 'R$ ••••••';
 export const MASCARA_NUMERO = '••••••';

@@ -1,5 +1,5 @@
 // Conjunto de ícones complementares usados apenas na tela de Agendamentos.
-// Seguem o mesmo estilo de `features/Dashboard/Icons.tsx` (stroke currentColor,
+// Seguem o mesmo estilo de `components/icons/Icons.tsx` (stroke currentColor,
 // viewBox 24x24) para manter consistência visual com o restante do dashboard.
 
 export const AgendaIcons = {
