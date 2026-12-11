@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Valor } from '../../../components/Privacidade';
 import { formatBRL } from '../../../utils/dashboard';
-import { dataCompleta } from '../../../utils/financeiro_utils';
 import { IcEditar, IcLixeira } from '../Clientes/icones';
 import { IcConfirmar } from './icones';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';
 import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import type { Transacao } from './types';
+import { formatarData } from '../../../utils/formato';
 
 interface Props {
   t: Transacao;
@@ -33,10 +33,10 @@ export function LancamentoSheet({ t, podeEditar, onFechar, onPagar, onEditar, on
   const linhas: { rotulo: string; valor: React.ReactNode }[] = [
     { rotulo: 'Tipo', valor: entrada ? 'Entrada' : 'Saída' },
     { rotulo: 'Categoria', valor: labelCategoria(t.tipo, t.categoria) },
-    { rotulo: 'Data', valor: dataCompleta(t.data_competencia) },
+    { rotulo: 'Data', valor: formatarData(t.data_competencia, 'completa') },
   ];
-  if (t.data_vencimento) linhas.push({ rotulo: 'Vencimento', valor: dataCompleta(t.data_vencimento) });
-  if (t.data_pagamento) linhas.push({ rotulo: 'Pagamento', valor: dataCompleta(t.data_pagamento) });
+  if (t.data_vencimento) linhas.push({ rotulo: 'Vencimento', valor: formatarData(t.data_vencimento, 'completa') });
+  if (t.data_pagamento) linhas.push({ rotulo: 'Pagamento', valor: formatarData(t.data_pagamento, 'completa') });
   if (t.forma_pagamento) linhas.push({ rotulo: 'Forma de pagamento', valor: LABEL_FORMA_PAGAMENTO[t.forma_pagamento] ?? t.forma_pagamento });
   if (t.cliente_nome) linhas.push({ rotulo: 'Cliente', valor: t.cliente_nome });
   linhas.push({ rotulo: 'Origem', valor: t.ordem_servico_id ? 'Ordem de serviço' : 'Lançamento manual' });

@@ -6,14 +6,21 @@ import { Valor, GraficoPrivado, BotaoPrivacidade } from '../../../components/Pri
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { formatBRL } from '../../../utils/dashboard';
 import {
-  FILTROS_VAZIOS, ROTULO_PERIODO, contarFiltrosAtivos, descreverPeriodo, filtrarLancamentos, fluxoDeCaixa,
-  intervaloCurto, lancamentosParaCsv, normalizarTexto, dataCompleta, diaMes,
+  FILTROS_VAZIOS,
+  ROTULO_PERIODO,
+  contarFiltrosAtivos,
+  descreverPeriodo,
+  filtrarLancamentos,
+  fluxoDeCaixa,
+  intervaloCurto,
+  lancamentosParaCsv,
+  normalizarTexto,
 } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoId } from '../../../utils/financeiro_utils';
 import { IcBuscar, IcCalendario, IcEditar, IcFechar, IcFiltros, IcLixeira, IcMais, IcReticencias } from '../Clientes/icones';
 import { IcConfirmar, IcExportar, IcPagar, IcReceber, IcVazio } from './icones';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO, LABEL_STATUS, PALETA_DONUT } from './categoriaLabels';
-import { dataLimiteConta, formatDataCurta, ordenarPorUrgencia, somaValores } from './contasUtils';
+import { dataLimiteConta, ordenarPorUrgencia, somaValores } from './contasUtils';
 import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import { FluxoCaixaBarras } from './FluxoCaixaBarras';
 import { ReservaMobile } from './ReservaMobile';
@@ -27,6 +34,7 @@ import '../Ordens/Status.css';
 // Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg / .fin-chip, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
 import './FinanceiroMobile.css';
+import { formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
@@ -175,7 +183,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   }
   if (filtros.formas.length) pilulas.push({ chave: 'formas', texto: `Pagamento: ${filtros.formas.map(x => LABEL_FORMA_PAGAMENTO[x] ?? x).join(', ')}`, remover: () => setFiltros(f => ({ ...f, formas: [] })) });
   if (filtros.de || filtros.ate) {
-    const texto = filtros.de && filtros.ate ? `${diaMes(filtros.de)} a ${diaMes(filtros.ate)}` : filtros.de ? `a partir de ${dataCompleta(filtros.de)}` : `até ${dataCompleta(filtros.ate)}`;
+    const texto = filtros.de && filtros.ate ? `${formatarData(filtros.de, 'dia-mes')} a ${formatarData(filtros.ate, 'dia-mes')}` : filtros.de ? `a partir de ${formatarData(filtros.de, 'completa')}` : `até ${formatarData(filtros.ate, 'completa')}`;
     pilulas.push({ chave: 'data', texto: `Data: ${texto}`, remover: () => setFiltros(f => ({ ...f, de: '', ate: '' })) });
   }
   if (filtros.valorMin || filtros.valorMax) {
@@ -516,7 +524,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                                   <span className="os-status__dot" aria-hidden="true" />
                                   {rotuloStatus(t)}
                                 </span>
-                                <span className="finm-meta-topo">{labelCategoria(t.tipo, t.categoria)} · {formatDataCurta(t.data_competencia)}</span>
+                                <span className="finm-meta-topo">{labelCategoria(t.tipo, t.categoria)} · {formatarData(t.data_competencia, 'curta')}</span>
                                 <button
                                   type="button"
                                   className="finm-mais-btn"
@@ -618,7 +626,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                           <button type="button" className="finm-conta__corpo" onClick={() => setItemSheet(t)} aria-label={`Ver conta ${nomeDoLancamento(t)}`}>
                             <span className="finm-conta__nome">{nomeDoLancamento(t)}{t.cliente_nome ? ` — ${t.cliente_nome}` : ''}</span>
                             <span className={`finm-conta__venc${t.vencido ? ' finm-conta__venc--vencida' : ''}`}>
-                              {t.vencido ? 'Venceu em ' : t.data_vencimento ? 'Vence em ' : 'Competência '}{formatDataCurta(dataLimiteConta(t))}
+                              {t.vencido ? 'Venceu em ' : t.data_vencimento ? 'Vence em ' : 'Competência '}{formatarData(dataLimiteConta(t), 'curta')}
                             </span>
                           </button>
                           <span className="finm-conta__valor"><Valor texto={formatBRL(t.valor)} /></span>

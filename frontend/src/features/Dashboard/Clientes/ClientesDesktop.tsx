@@ -4,7 +4,7 @@ import { Skeleton } from '../Primitives';
 import { Placa } from '../Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
-import { filtrosAtivos, formatDataCurta } from '../../../utils/clientes_utils';
+import { filtrosAtivos } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
@@ -28,6 +28,7 @@ import {
 } from './icones';
 import '../Ordens/Status.css';
 import './clientesDesktop.css';
+import { formatarData } from '../../../utils/formato';
 
 const ITENS_POR_PAGINA = 12;
 
@@ -347,7 +348,7 @@ export function ClientesDesktop({
                       </div>
 
                       <div role="cell" className="cl-cel cl-cel-data">
-                        {c.ultimaVisita ? formatDataCurta(c.ultimaVisita) : <span className="cl-vazio">—</span>}
+                        {c.ultimaVisita ? formatarData(c.ultimaVisita, 'completa') : <span className="cl-vazio">—</span>}
                       </div>
 
                       <div role="cell" className="cl-cel cl-cel-num">

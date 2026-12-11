@@ -3,8 +3,9 @@ import { Icons } from '../Icons';
 import { formatBRL } from '../../../utils/dashboard';
 import { Valor } from '../../../components/Privacidade';
 import { labelCategoria } from './categoriaLabels';
-import { dataLimiteConta, formatDataCurta } from './contasUtils';
+import { dataLimiteConta } from './contasUtils';
 import type { Transacao } from './types';
+import { formatarData } from '../../../utils/formato';
 
 /** Uma conta a pagar/receber: descrição, vencimento, valor e as ações. */
 export function ContaLinha({ t, corValor, podeEditar, onMarcarPago, onEditar }: {
@@ -23,7 +24,7 @@ export function ContaLinha({ t, corValor, podeEditar, onMarcarPago, onEditar }: 
           {nome}
         </div>
         <div style={{ fontSize: '0.75rem', color: t.vencido ? tokens.color.crit : tokens.color.muted, fontWeight: t.vencido ? 700 : 400 }}>
-          {t.vencido ? 'Venceu em ' : 'Vence em '}{formatDataCurta(dataLimiteConta(t))}
+          {t.vencido ? 'Venceu em ' : 'Vence em '}{formatarData(dataLimiteConta(t), 'curta')}
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>

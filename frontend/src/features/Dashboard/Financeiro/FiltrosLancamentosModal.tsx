@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Modal, ModalHeader, ModalBody, ModalSection, ModalFields, ModalFooter } from '../../../components/system/Modal';
 import { Button } from '../../../components/system/Button';
 import { Input } from '../../../components/inputs/input';
-import { FILTROS_VAZIOS, chaveCategoria, contarFiltrosAtivos, dataCompleta } from '../../../utils/financeiro_utils';
+import { FILTROS_VAZIOS, chaveCategoria, contarFiltrosAtivos } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos } from '../../../utils/financeiro_utils';
 import { LABEL_CATEGORIA_ENTRADA, LABEL_CATEGORIA_SAIDA, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';
 import type { Categorias } from './types';
 import { IcFiltros } from '../Estoque/icones';
+import { formatarData } from '../../../utils/formato';
 
 interface Props {
   filtros: FiltrosLancamentos;
@@ -78,7 +79,7 @@ export function FiltrosLancamentosModal({ filtros, categorias, periodo, onAplica
       <ModalHeader
         icon={IcFiltros}
         title="Filtros dos lançamentos"
-        description={`Refinam os lançamentos de ${dataCompleta(periodo.de)} a ${dataCompleta(periodo.ate)}.`}
+        description={`Refinam os lançamentos de ${formatarData(periodo.de, 'completa')} a ${formatarData(periodo.ate, 'completa')}.`}
       />
       <ModalBody>
         <ModalSection title="Tipo e situação">

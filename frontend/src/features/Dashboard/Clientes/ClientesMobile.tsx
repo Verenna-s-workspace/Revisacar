@@ -5,7 +5,7 @@ import { Skeleton } from '../Primitives';
 import { Placa } from '../Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
-import { filtrosAtivos, formatDataCurta } from '../../../utils/clientes_utils';
+import { filtrosAtivos } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
@@ -25,6 +25,7 @@ import {
 } from './icones';
 import '../Ordens/Status.css';
 import './ClientesMobile.css';
+import { formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 const LARGURA_ACOES = 144;
@@ -322,7 +323,7 @@ export function ClientesMobile({
                 const extras = Math.max(0, c.veiculos.length - 1);
                 const qtdOS = c.ordens.length;
                 const osLabel = `${qtdOS} OS`;
-                const visitaLabel = c.ultimaVisita ? formatDataCurta(c.ultimaVisita) : null;
+                const visitaLabel = c.ultimaVisita ? formatarData(c.ultimaVisita, 'completa') : null;
                 const metaTopo = [osLabel, visitaLabel].filter(Boolean).join(' · ');
                 const statusLabel = CLIENTE_STATUS_CONFIG[c.status].label;
 
