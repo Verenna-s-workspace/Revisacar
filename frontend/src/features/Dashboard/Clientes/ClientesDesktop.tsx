@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../Primitives';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { filtrosAtivos } from '../../../utils/clientes_utils';

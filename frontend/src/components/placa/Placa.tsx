@@ -1,4 +1,4 @@
-import { tipoPlaca } from '../../components/inputs/masks';
+import { tipoPlaca } from '../inputs/masks';
 import { PlacaCinza } from './PlacaCinza';
 import { PlacaMercosul } from './PlacaMercosul';
 

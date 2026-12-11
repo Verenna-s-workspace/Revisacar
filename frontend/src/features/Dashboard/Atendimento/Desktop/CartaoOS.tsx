@@ -3,7 +3,7 @@ import { momentoConclusao } from '../../../../utils/atendimento_utils';
 import type { ReactNode } from 'react';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
-import { Placa } from '../../Placa';
+import { Placa } from '../../../../components/placa/Placa';
 import { mecanicoDaOrdem } from '../../Ordens/ordensUtils';
 import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from './icones';
 import { statusDoCartao } from './statusCartao';

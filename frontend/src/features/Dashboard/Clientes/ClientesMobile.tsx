@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../Primitives';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { filtrosAtivos } from '../../../utils/clientes_utils';

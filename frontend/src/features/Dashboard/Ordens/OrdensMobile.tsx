@@ -5,7 +5,7 @@ import { Valor } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
 import type { OrdemRow } from '../../../types/dashboard';
-import { Placa } from '../Placa';
+import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from './StatusOS';
 import { IcBuscar, IcEditar, IcLixeira } from './icones';
 import {

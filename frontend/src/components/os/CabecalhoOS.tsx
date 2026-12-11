@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Placa } from '../../features/Dashboard/Placa';
+import { Placa } from '../placa/Placa';
 import { StatusOSBadge } from '../system';
 import './os-fase.css';
 
