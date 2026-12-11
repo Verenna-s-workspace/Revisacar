@@ -58,10 +58,3 @@ export const VEICULO_STATUS_ORDER: VeiculoStatus[] = [
   'pronto_entrega',
   'disponivel',
 ];
-
-interface StatusBadgeProps {
-  status: VeiculoStatus;
-  size?: 'sm' | 'md';
-  withIcon?: boolean;
-  style?: React.CSSProperties;
-}

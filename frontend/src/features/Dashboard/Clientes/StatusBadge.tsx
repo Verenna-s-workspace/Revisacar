@@ -85,13 +85,3 @@ export const CLIENTE_STATUS_ORDER: ClienteStatus[] = [
   'agendado',
   'disponivel',
 ];
-
-interface StatusBadgeProps {
-  status: ClienteStatus;
-  size?: 'sm' | 'md';
-  withIcon?: boolean;
-  /** Sobrepõe o texto padrão — usado para "Agendado • 15/07 às 14h". */
-  dynamicLabel?: string;
-  onClick?: (e: React.MouseEvent) => void;
-  style?: React.CSSProperties;
-}

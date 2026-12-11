@@ -3,11 +3,9 @@ import { Icons } from './Icons';
 import type { NavPage } from '../../types/dashboard';
 import '../../styles/dashboard.css';
 import { useAuth } from '../../context/AuthContext';
-import { useAlertasResumo } from '../../hooks/useAlertasResumo';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useEffect, useRef, useState } from 'react';
 import { rotuloDoCargo } from '../../utils/cargo';
-import { BotaoPrivacidade } from '../../components/Privacidade';
 import { AppTopBar } from '../../components/AppTopBar';
 import { useNomeOficina } from '../../hooks/UseNomeOficina';
 import { semAnimacaoDeLargura, useSidebarColapsada } from '../../hooks/useSidebarColapsada';
@@ -259,8 +257,6 @@ export function Sidebar({ active, onNav, onNewOS }: { active: NavPage; onNav: (p
     </aside>
   );
 }
-
-// ── Desktop Header ─────────────────────────────────────────────────────────────
 
 // ── Mobile: sem top-bar ───────────────────────────────────────────────────────
 // O celular não tem mais barra superior no painel. Resta só este respiro para o entalhe /

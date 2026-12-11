@@ -843,101 +843,6 @@ body.dark .status-badge--recusada   { background: rgba(239,68,68,0.16);  color: 
   margin: 0 0 2px;
 }
 
-.dashboard-header {
-  padding: 20px 28px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.dashboard-header__title {
-  font-family: var(--font-sans);
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-text);
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.dashboard-header__subtitle {
-  color: var(--color-text-second);
-  font-size: 1rem;
-  margin: 4px 0 0;
-}
-
-.dashboard-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.dashboard-header__indicator {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.dashboard-header__badge {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  background: var(--color-ferrari);
-  color: white;
-  border-radius: 99px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-}
-
-.dashboard-header__separator {
-  width: 1px;
-  height: 28px;
-  background: var(--color-border);
-}
-
-.dashboard-header__profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.dashboard-header__avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--color-surface-high);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-muted);
-}
-
-.dashboard-header__name {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.dashboard-header__role {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--color-muted);
-}
-
-.dashboard-header__chevron {
-  color: var(--color-muted);
-  display: flex;
-}
-
 .dashboard-mobile-topbar {
   display: flex;
   align-items: center;
@@ -1250,7 +1155,6 @@ body.dark .dashboard-mobile-bottom-nav {
   .dashboard-body { padding: 16px 14px 32px; }
   .dashboard-grid-2, .dashboard-grid-3 { grid-template-columns: 1fr; }
   .dashboard-card--padded, .dashboard-card--chart { padding: 16px; }
-  .dashboard-header { padding: 16px 14px 0; }
   .dashboard-card__toolbar { flex-wrap: wrap; }
   .dashboard-sidebar-nav { padding: 0 8px; }
   .dashboard-sidebar__footer { padding: 12px 8px 0; }
