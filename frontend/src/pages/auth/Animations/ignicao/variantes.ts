@@ -11,7 +11,7 @@ export interface VarianteIgnicao {
  * Lista de variantes de animação. Hoje tem uma só; para criar outra, basta adicionar uma entrada
  * aqui — o sorteio abaixo já está pronto e evita repetir a última exibida neste aparelho.
  */
-export const VARIANTES: VarianteIgnicao[] = [{ id: 'estrela-ignicao', Componente: IgnicaoEstrela }];
+const VARIANTES: VarianteIgnicao[] = [{ id: 'estrela-ignicao', Componente: IgnicaoEstrela }];
 
 const CHAVE_ULTIMA = 'revisacar:ignicao:ultima';
 

@@ -13,7 +13,7 @@ interface Glifo {
   corpo: ReactNode;
 }
 
-export const GLIFOS: Glifo[] = [
+const GLIFOS: Glifo[] = [
   {
     nome: 'chave-inglesa', // ícone `wrench` do site
     corpo: (
