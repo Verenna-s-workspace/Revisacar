@@ -33,12 +33,12 @@ export interface Veiculo {
   obs_cliente: string;
 }
 
-export interface ChecklistItemData {
+interface ChecklistItemData {
   status: ChecklistStatus | null;
   obs: string;
 }
 
-export type ChecklistStatus = 'ok' | 'warn' | 'crit' | 'na';
+type ChecklistStatus = 'ok' | 'warn' | 'crit' | 'na';
 
 export interface Tecnico {
   nome: string;
@@ -88,24 +88,6 @@ export interface CritItem {
 }
 
 export type SaveStatus = '' | 'saving' | 'saved' | 'error';
-
-export interface OrdemServico {
-  os_header: OSHeader;
-  cliente: Cliente;
-  veiculo: Veiculo;
-  servicos_selecionados: string[];
-  checklist: Record<string, ChecklistItemData>;
-  itens_adicionais: string[];
-  fotos_base64: string[];
-  fotos_paths: string[];
-  tecnico?: Tecnico;
-  status: string;
-}
-
-export interface AdminUser {
-  nome: string;
-  doc: string;
-}
 
 export interface AuthResult {
   nome: string;

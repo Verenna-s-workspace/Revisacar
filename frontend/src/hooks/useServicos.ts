@@ -3,7 +3,7 @@ import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
 import type { NovoServicoInput, ServicoItem } from '../types/servico';
 
-export interface ServicoStats {
+interface ServicoStats {
   total: number;
   ativos: number;
   categorias: number;
@@ -100,5 +100,3 @@ export function useServicos() {
     toggleAtivo,
   };
 }
-
-export type UseServicosReturn = ReturnType<typeof useServicos>;

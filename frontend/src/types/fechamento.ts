@@ -2,7 +2,7 @@
 import type { Orcamento } from './orcamento';
 import type { Entrega } from './pagamento';
 
-export interface ReservaFechamento {
+interface ReservaFechamento {
   itemId: string;
   nome: string;
   reservado: number;
@@ -12,14 +12,14 @@ export interface ReservaFechamento {
   falta: boolean;
 }
 
-export interface BaixaFechamento {
+interface BaixaFechamento {
   itemId: string;
   nome: string;
   quantidade: number;
   criadoEm: string;
 }
 
-export interface LancamentoFechamento {
+interface LancamentoFechamento {
   id: string;
   categoria: string;
   descricao: string;

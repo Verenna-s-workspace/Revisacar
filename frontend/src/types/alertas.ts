@@ -8,7 +8,7 @@ interface IdentificacaoOS {
   modelo: string;
 }
 
-export interface OrcamentoSemResposta extends IdentificacaoOS {
+interface OrcamentoSemResposta extends IdentificacaoOS {
   orcamentoId: string;
   /** Há um link ativo mandado pro cliente (Fase 6). */
   linkEnviado?: boolean;
@@ -25,7 +25,7 @@ export interface OrcamentoSemResposta extends IdentificacaoOS {
 }
 
 /** O cliente aprovou ou recusou pelo link nos últimos dias e a OS ainda está nesse estado. */
-export interface RespostaDoCliente extends IdentificacaoOS {
+interface RespostaDoCliente extends IdentificacaoOS {
   orcamentoId: string;
   versao: number;
   total: number;
@@ -35,13 +35,13 @@ export interface RespostaDoCliente extends IdentificacaoOS {
   motivo: string;
 }
 
-export interface AprovadaParada extends IdentificacaoOS {
+interface AprovadaParada extends IdentificacaoOS {
   aprovadoEm?: string | null;
   dias: number;
   total: number | null;
 }
 
-export interface ReservaSemEstoque {
+interface ReservaSemEstoque {
   itemId: string;
   nome: string;
   reservado: number;
@@ -50,7 +50,7 @@ export interface ReservaSemEstoque {
   ordens: { ordemId: string; osNum: string; quantidade: number }[];
 }
 
-export interface SemPagamento extends IdentificacaoOS {
+interface SemPagamento extends IdentificacaoOS {
   valorPendente: number;
   concluidaEm?: string | null;
   dias: number;

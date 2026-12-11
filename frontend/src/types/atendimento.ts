@@ -86,10 +86,3 @@ export interface OSPrefillInput {
    *  "Iniciar Atendimento" precisa, mas não quem só abriu a OS pelo veículo e pode desistir. */
   apenasPreencher?: boolean;
 }
-
-export const KANBAN_COLUNAS: { id: KanbanColunaId; titulo: string }[] = [
-  { id: 'fila', titulo: 'Fila' },
-  { id: 'em_execucao', titulo: 'Em Execução' },
-  { id: 'bloqueado', titulo: 'Bloqueado' },
-  { id: 'concluido', titulo: 'Concluído' },
-];

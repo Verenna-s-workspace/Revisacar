@@ -19,7 +19,7 @@ export interface LinkOrcamento {
   decisaoNome?: string;
 }
 
-export type BloqueioPublico = 'aprovado' | 'recusado' | 'substituido' | 'vencido' | null;
+type BloqueioPublico = 'aprovado' | 'recusado' | 'substituido' | 'vencido' | null;
 
 /** O que o CLIENTE vê (GET /publico/orcamentos/<token>) — nunca traz custo, margem nem dados internos. */
 export interface OrcamentoPublico {
