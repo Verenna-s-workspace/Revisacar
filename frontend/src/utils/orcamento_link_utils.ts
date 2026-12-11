@@ -31,7 +31,7 @@ export function telefoneParaWhatsApp(tel: string | null | undefined): string | n
   return `55${d}`;
 }
 
-export function primeiroNome(nome: string | null | undefined): string {
+function primeiroNome(nome: string | null | undefined): string {
   return (nome ?? '').trim().split(/\s+/)[0] ?? '';
 }
 

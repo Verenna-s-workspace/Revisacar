@@ -4,7 +4,7 @@ import { ROTULO_STATUS, type StatusOrdem } from './ordem_status';
 import type { Fechamento } from '../types/fechamento';
 
 export const ETAPA_EXE = { andamento: 1, pecas: 2 } as const;
-export const ROTULOS_EXE = ['Andamento', 'Peças'] as const;
+const ROTULOS_EXE = ['Andamento', 'Peças'] as const;
 
 const un = (n: number) => String(n).replace('.', ',');
 

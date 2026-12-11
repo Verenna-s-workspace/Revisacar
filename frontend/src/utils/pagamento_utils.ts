@@ -9,7 +9,7 @@ export const ROTULO_FORMA: Record<FormaPagamento, string> = {
 };
 
 /** Taxa de maquininha/instituição: só nestas formas (o servidor também confere). */
-export const FORMAS_COM_TAXA: readonly FormaPagamento[] = ['pix', 'debito', 'credito'];
+const FORMAS_COM_TAXA: readonly FormaPagamento[] = ['pix', 'debito', 'credito'];
 export const aceitaTaxa = (f: FormaPagamento) => FORMAS_COM_TAXA.includes(f);
 
 /** "890.00" (valor cru do <Input type="currency">) → 890. Vazio ou inválido → 0. */

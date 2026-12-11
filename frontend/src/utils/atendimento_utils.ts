@@ -64,11 +64,6 @@ export function lerTodosOverlays(): OverlayMap {
   return lerTodosOverlaysBruto();
 }
 
-/** Lê o overlay de uma única OS. */
-export function lerOverlay(ordemId: string): OverlayOS | undefined {
-  return lerTodosOverlaysBruto()[ordemId];
-}
-
 /** Mescla `patch` no overlay existente da OS (criando se ainda não houver) e persiste. */
 export function salvarOverlay(ordemId: string, patch: Partial<Omit<OverlayOS, 'ordemId'>>): OverlayOS {
   const todos = lerTodosOverlaysBruto();
@@ -170,7 +165,7 @@ export function agendamentoParaPrefill(agendamento: Agendamento): OSPrefillInput
 // Reaproveita 100% a integração Kit↔Catálogo já construída em Estoque — nenhum
 // modelo de dado novo aqui. `servicos_selecionados` na OS guarda ids de seção
 // do checklist (motor/freios/...), não nomes do Catálogo — mesma ambiguidade
-// que já existe em extractTopServicos/SVC_PRECO (utils/relatorios.ts). O
+// que já existe no Top Serviços dos Relatórios. O
 // casamento abaixo é o mesmo "melhor esforço" por nome: pode não achar nada —
 // comportamento aceito pela Seção 6 ("não é obrigatório").
 export function kitsVinculadosNaOrdem(ordem: OSAtendimento, kits: EstoqueKit[], servicos: ServicoItem[]): EstoqueKit[] {

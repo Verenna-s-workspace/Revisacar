@@ -2,7 +2,7 @@
 
 import type { AuthResult } from '../types';
 
-export const CARGO_LABEL: Record<string, string> = {
+const CARGO_LABEL: Record<string, string> = {
   dono: 'Dono',
   gerente: 'Gerente',
   mecanico: 'Mecânico',

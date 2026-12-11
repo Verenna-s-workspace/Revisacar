@@ -1,4 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignore": ["public/sw.js", "src/hooks/useTheme.ts"]
+  "ignore": ["public/sw.js", "src/hooks/useTheme.ts"],
+  "ignoreIssues": {
+    "src/components/system/**": ["exports", "types"]
+  }
 }

@@ -24,8 +24,6 @@ export const isSameDay = (a: Date, b: Date): boolean =>
 export const isSameMonth = (a: Date, b: Date): boolean =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 
-export const isToday = (date: Date): boolean => isSameDay(date, new Date());
-
 export const addDays = (date: Date, n: number): Date => {
   const d = new Date(date);
   d.setDate(d.getDate() + n);
@@ -37,21 +35,12 @@ export const addMonths = (date: Date, n: number): Date => {
   return d;
 };
 
-export const addYears = (date: Date, n: number): Date =>
-  new Date(date.getFullYear() + n, date.getMonth(), 1);
-
 /** Domingo da semana que contém `date`. */
-export const startOfWeek = (date: Date): Date => {
+const startOfWeek = (date: Date): Date => {
   const d = new Date(date);
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() - d.getDay());
   return d;
-};
-
-/** Os 7 dias (Dom–Sáb) da semana que contém `date`. */
-export const getWeekDates = (date: Date): Date[] => {
-  const start = startOfWeek(date);
-  return Array.from({ length: 7 }, (_, i) => addDays(start, i));
 };
 
 /**
@@ -84,11 +73,6 @@ export const MONTHS = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
 ];
-export const MONTHS_SHORT = [
-  'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
-];
-
 /** Ex.: "Terça-feira, 15 de Outubro de 2024" */
 export const formatLongDate = (iso: string): string => {
   const d = parseISODate(iso);
@@ -146,7 +130,7 @@ export function formatDuracao(min: number): string {
 }
 
 /** Dois intervalos se sobrepõem? Encostar (um termina quando o outro começa) não conta. */
-export function intervalosSobrepostos(aIni: string, aFim: string, bIni: string, bFim: string): boolean {
+function intervalosSobrepostos(aIni: string, aFim: string, bIni: string, bFim: string): boolean {
   return timeToMinutes(aIni) < timeToMinutes(bFim) && timeToMinutes(aFim) > timeToMinutes(bIni);
 }
 

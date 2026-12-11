@@ -9,8 +9,6 @@ export const ETAPA_DIAG = { servicos: 1, diagnostico: 2, pecas: 3, texto: 4 } as
 
 export type ChecklistMap = Record<string, { status: string | null; obs: string }>;
 
-export const ID_PERSONALIZADA = 'adicionais';
-
 /** Itens de um sistema: os da lista fixa, ou os que o usuário digitou (sistema personalizado). */
 export const itensDoSistema = (sec: Section, itensAdicionais: string[]): string[] =>
   sec.isDynamic ? itensAdicionais : sec.items;

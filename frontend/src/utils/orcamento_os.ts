@@ -5,7 +5,7 @@ import type { ItemRascunho, Orcamento, OrcamentoItem } from '../types/orcamento'
 import { lerNumero, subtotalDoItem } from './orcamento_utils';
 
 export const ETAPA_ORC = { itens: 1, condicoes: 2, revisar: 3 } as const;
-export const ROTULOS_ORC = ['Itens', 'Condições', 'Revisar'] as const;
+const ROTULOS_ORC = ['Itens', 'Condições', 'Revisar'] as const;
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 

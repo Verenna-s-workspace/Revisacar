@@ -21,7 +21,7 @@ import { toISODate } from './agenda';
 /** Remove acentos, espaços extras e caixa — usado para comparar nomes entre
  *  Cliente, VeiculoProprietario e Agendamento.cliente com tolerância a
  *  pequenas diferenças de digitação/acentuação. */
-export function normalizeName(nome: string): string {
+function normalizeName(nome: string): string {
   return nome
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -69,7 +69,7 @@ function computeClienteStatus(
 const STATUS_COM_GASTO = new Set(['aprovada', 'em_execucao', 'aguardando', 'finalizada']);
 
 /** Soma o `valor_total` das OS aprovadas. null = nenhuma com valor (a tela mostra "—"). */
-export function calcularGastoTotal(ordens: OrdemRow[]): number | null {
+function calcularGastoTotal(ordens: OrdemRow[]): number | null {
   const valores = ordens
     .filter(o => STATUS_COM_GASTO.has(o.status) && o.valor_total != null)
     .map(o => o.valor_total as number);
@@ -175,19 +175,7 @@ export function formatAgendadoBadge(ag: Agendamento): string {
   return `${d}/${m} às ${hora}`;
 }
 
-const MESES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-
-/** Ex.: "cliente desde jan/2024" — usado na linha de informações rápidas do card. */
-export function formatMesAno(iso: string): string {
-  const d = new Date(iso);
-  return `${MESES_ABREV[d.getMonth()]}/${d.getFullYear()}`;
-}
-
 export function formatDataCurta(iso: string): string {
   const [y, m, d] = iso.split('-');
   return `${d}/${m}/${y}`;
-}
-
-export function formatTelefone(tel?: string): string {
-  return tel?.trim() || '—';
 }

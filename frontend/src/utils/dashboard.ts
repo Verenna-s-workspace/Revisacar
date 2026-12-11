@@ -14,9 +14,6 @@ const BRL_COMPACTO = new Intl.NumberFormat('pt-BR', {
 export const formatBRLCompacto = (v: number) =>
   Math.abs(v) >= 100_000 ? BRL_COMPACTO.format(v).replace(/\s/g, ' ') : formatBRL(v);
 
-/** Rótulos do mapa de calor — 7 colunas, segunda a domingo (mesma ordem de `semana` da API). */
-export const HEAT_DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-
 /**
  * Iniciais dos dias (mesma ordem de HEAT_DAYS) usadas no cabeçalho do mapa de
  * calor: com 18px por coluna, "Seg/Ter/Qua…" ficavam colados uns nos outros.
@@ -28,9 +25,3 @@ export const HEAT_DAYS_INICIAIS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 export const HEAT_DAYS_COMPLETO = [
   'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo',
 ];
-
-/** Service name → price mapping */
-export const SVC_PRECO: Record<string, number> = {
-  'Troca de Óleo': 180, 'Freios': 320, 'Suspensão': 450,
-  'Alinhamento': 150, 'Ar Condicionado': 280,
-};

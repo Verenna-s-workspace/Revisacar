@@ -47,7 +47,7 @@ const MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 's
 const DIAS_SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
 /** "YYYY-MM-DD" → Date à meia-noite LOCAL (new Date("YYYY-MM-DD") seria UTC e voltaria um dia no Brasil). */
-export function dataDeIso(iso: string): Date {
+function dataDeIso(iso: string): Date {
   const [a, m, d] = iso.split('-').map(Number);
   return new Date(a, m - 1, d);
 }
@@ -61,7 +61,7 @@ function inicioDaSemana(d: Date): Date {
 }
 
 /** Dias entre duas datas ISO, contando as duas pontas (mesmo dia = 1). */
-export function diasNoPeriodo(de: string, ate: string): number {
+function diasNoPeriodo(de: string, ate: string): number {
   return Math.round((dataDeIso(ate).getTime() - dataDeIso(de).getTime()) / 86_400_000) + 1;
 }
 
@@ -153,7 +153,7 @@ interface LinhaFluxo {
 }
 
 /** Até 8 dias → por dia; até 45 → por semana; mais que isso → por mês. */
-export function granularidadeDoPeriodo(de: string, ate: string): Granularidade {
+function granularidadeDoPeriodo(de: string, ate: string): Granularidade {
   const dias = diasNoPeriodo(de, ate);
   if (dias <= 8) return 'dia';
   if (dias <= 45) return 'semana';

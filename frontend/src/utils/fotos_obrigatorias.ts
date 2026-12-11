@@ -17,13 +17,13 @@ export const SLOTS_FOTO: readonly SlotConfig[] = [
   { id: 'lateral_esquerda', rotulo: 'Lateral esquerda' },
 ];
 
-export const MOTIVO_MIN = 3;
+const MOTIVO_MIN = 3;
 export const MOTIVO_MAX = 120;
 
 /** Atalhos de "Não consigo tirar esta foto". O motivo também pode ser texto livre curto. */
 export const MOTIVOS_PADRAO: readonly string[] = ['Carro trancado', 'Sem energia', 'Chuva'];
 
-export type SituacaoFoto = 'pendente' | 'foto' | 'pulada';
+type SituacaoFoto = 'pendente' | 'foto' | 'pulada';
 
 export interface ItemFoto {
   slot: SlotFoto;
@@ -64,11 +64,6 @@ export const exigeFotosObrigatorias = (status: string | null | undefined) => !st
 /** O servidor só aceita mudar o registro antes de o orçamento ser enviado. */
 export const fotosEditaveis = (status: string | null | undefined) =>
   !status || status === 'rascunho' || status === 'em_orcamento';
-
-export function textoFaltam(n: number): string {
-  if (n <= 0) return 'Fotos obrigatórias completas';
-  return n === 1 ? 'Falta 1 foto obrigatória' : `Faltam ${n} fotos obrigatórias`;
-}
 
 /** Limpa espaços e confere o tamanho (mesmas regras do servidor). */
 export function validarMotivo(texto: string): { ok: true; motivo: string } | { ok: false; erro: string } {

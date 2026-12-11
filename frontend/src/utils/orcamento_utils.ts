@@ -60,7 +60,7 @@ export function numeroParaCampo(n: number | null | undefined): string {
  * Em inteiros (BigInt): 1,5 × 10,01 = 15,015 tem que dar 15,02, e em ponto
  * flutuante daria 15,01.
  */
-export function subtotalEmCentavos(quantidade: number, preco: number): number {
+function subtotalEmCentavos(quantidade: number, preco: number): number {
   const milesimos = BigInt(Math.round(quantidade * 1000));
   const centavos = BigInt(Math.round(preco * 100));
   return Number((milesimos * centavos + 500n) / 1000n);
@@ -97,7 +97,7 @@ export function custoDosItens(itens: Pick<ItemRascunho, 'quantidade' | 'custoUni
 // ── Itens em edição ───────────────────────────────────────────────────────────
 
 let contador = 0;
-export function novaChave(): string {
+function novaChave(): string {
   contador += 1;
   return `i${Date.now().toString(36)}${contador}`;
 }
@@ -110,7 +110,7 @@ export function itemVazio(tipo: TipoItemOrcamento): ItemRascunho {
 }
 
 /** Item gravado no servidor → item de edição. */
-export function itemDoServidor(item: OrcamentoItem): ItemRascunho {
+function itemDoServidor(item: OrcamentoItem): ItemRascunho {
   return {
     chave: item.id || novaChave(),
     id: item.id,
@@ -194,7 +194,7 @@ export function mesmosItens(a: ItemRascunho[], b: ItemRascunho[]): boolean {
 // ── Casamento de nomes (diagnóstico × Estoque × Catálogo) ─────────────────────
 
 /** minúsculas, sem acento, espaços e pontuação colapsados. */
-export function normalizar(texto: string): string {
+function normalizar(texto: string): string {
   return (texto ?? '')
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase()
@@ -212,7 +212,7 @@ const TAMANHO_MIN_PARCIAL = 4;
  * ("Óleo" no estoque casando com "Filtro de óleo") é proibido de propósito:
  * nome genérico do cadastro engoliria peças diferentes.
  */
-export function casarPorNome<T>(nome: string, candidatos: T[], nomeDe: (c: T) => string): T | null {
+function casarPorNome<T>(nome: string, candidatos: T[], nomeDe: (c: T) => string): T | null {
   const alvo = normalizar(nome);
   if (!alvo) return null;
   const iguais = candidatos.filter(c => normalizar(nomeDe(c)) === alvo);
@@ -225,11 +225,11 @@ export function casarPorNome<T>(nome: string, candidatos: T[], nomeDe: (c: T) =>
   return parciais.length === 1 ? parciais[0] : null;
 }
 
-export function casarComEstoque(nome: string, estoque: EstoqueItem[]): EstoqueItem | null {
+function casarComEstoque(nome: string, estoque: EstoqueItem[]): EstoqueItem | null {
   return casarPorNome(nome, estoque.filter(e => e.status === 'ativo'), e => e.nome);
 }
 
-export function casarComCatalogo(nome: string, catalogo: ServicoItem[]): ServicoItem | null {
+function casarComCatalogo(nome: string, catalogo: ServicoItem[]): ServicoItem | null {
   return casarPorNome(nome, catalogo.filter(s => s.ativo), s => s.nome);
 }
 
@@ -422,4 +422,3 @@ export function resumoEfeitos(efeitos: EfeitosOrcamento | undefined | null): { l
   if (linhas.length === 0) return null;
   return { linhas, tom: efeitos.faltas.length > 0 || efeitos.avisos.length > 0 ? 'warn' : 'ok' };
 }
-
