@@ -78,7 +78,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: ESLint
-        # Regras em frontend/eslint.config.js. Na Fase 0 todas são aviso (não derrubam o CI).
+        # Regras em frontend/eslint.config.js. Regra com contagem zero é erro (derruba o CI); as que ainda têm ocorrências só avisam.
         run: npm run lint
 
       # Arquivos que nenhuma tela usa (código morto). Zerado desde o PR do checklist legado:

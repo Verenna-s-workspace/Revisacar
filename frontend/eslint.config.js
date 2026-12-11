@@ -1,7 +1,8 @@
 // ESLint (flat config) — Fase 0 das travas do frontend (branch chore/travas-lint).
 //
-// TODAS as regras começam como AVISO: o lint roda no CI, mas não derruba o build.
-// Conforme as fases de migração terminam, regras sobem para 'error' (ver TIMELINE.md).
+// Regra com contagem ZERO de avisos em `src/` é ERRO (o CI derruba o build se alguém reintroduzir).
+// As 6 regras que ainda têm ocorrências ficam como AVISO em `AINDA_AVISO`; quando a contagem
+// de uma chegar a zero, tire-a da lista (ver TIMELINE.md, Fase 0).
 // Só analisa `src/`; arquivos de configuração na raiz ficam de fora.
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
@@ -22,8 +23,20 @@ export const comoAviso = (rules = {}) =>
 const base = [js.configs.recommended, ...tseslint.configs.recommended].map((cfg) => ({
   ...cfg,
   files: ARQUIVOS,
-  rules: comoAviso(cfg.rules),
+  rules: cfg.rules ?? {},
 }));
+
+const regrasBase = Object.assign({}, ...base.map((cfg) => cfg.rules));
+
+/** Contagem em 11/12/2026: no-unused-vars 24, no-explicit-any 21, no-useless-escape 4, exhaustive-deps 3, no-unused-expressions 1, no-control-regex 1. */
+const AINDA_AVISO = [
+  '@typescript-eslint/no-unused-vars',
+  '@typescript-eslint/no-explicit-any',
+  'no-useless-escape',
+  'react-hooks/exhaustive-deps',
+  '@typescript-eslint/no-unused-expressions',
+  'no-control-regex',
+];
 
 export default [
   { ignores: ['dist/**', 'node_modules/**'] },
@@ -35,10 +48,10 @@ export default [
     plugins: { 'react-hooks': reactHooks },
     // O código já tem `eslint-disable-next-line react-hooks/exhaustive-deps`; sem o plugin
     // carregado, o ESLint reclamaria de "regra não encontrada" nesses comentários.
-    linterOptions: { reportUnusedDisableDirectives: 'warn' },
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
       // Ordem dos hooks: quebrar isso gera o React error #300 (citado em pages/Dashboard.tsx).
-      'react-hooks/rules-of-hooks': 'warn',
+      'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
 
       // Variáveis e parâmetros sem uso. Prefixe com `_` para marcar como intencional.
@@ -47,5 +60,11 @@ export default [
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' },
       ],
     },
+  },
+
+  // Por último, para valer sobre as regras recomendadas: as que ainda têm ocorrências só avisam.
+  {
+    files: ARQUIVOS,
+    rules: comoAviso(Object.fromEntries(AINDA_AVISO.filter((r) => r in regrasBase).map((r) => [r, regrasBase[r]]))),
   },
 ];

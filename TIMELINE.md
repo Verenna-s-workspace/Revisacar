@@ -1159,3 +1159,15 @@ Itens que o PR #108 anotou como pendência, todos confirmados por `git grep` com
 - `isoLocal` (`utils/financeiro_utils.ts`) ficou sem uso depois do #111; sai junto com a decisão acima ou no próximo lote.
 - Fase 0: decidir quais regras do ESLint sobem de aviso para erro (contagem por regra; só as com zero) e passar a usar o alias `@/` em arquivo novo. Não feito.
 - CSS órfão: o knip não enxerga; conferido por busca nos arquivos tocados.
+
+## Fase 0 — regras do ESLint sobem para erro (2026-12-11, branch `chore/eslint-regras-para-erro`)
+
+Contagem de avisos por regra na `main` (54 no total): `@typescript-eslint/no-unused-vars` 24, `@typescript-eslint/no-explicit-any` 21, `no-useless-escape` 4, `react-hooks/exhaustive-deps` 3, `@typescript-eslint/no-unused-expressions` 1, `no-control-regex` 1.
+
+**Decisão aplicada:** só sobem as de contagem zero. Todas as demais regras das configs `recommended` (ESLint e typescript-eslint), incluindo `react-hooks/rules-of-hooks` e `reportUnusedDisableDirectives`, passam de aviso para **erro**; as 6 acima ficam em `AINDA_AVISO` (`eslint.config.js`) e saem da lista quando a contagem chegar a zero. O `npm run lint` já roda no CI, então um PR que reintroduza `debugger`, `no-undef` etc. fica vermelho.
+
+**Alias `@/`:** já existe (`vite.config.ts` e `paths` do `tsconfig.json`); regra daqui em diante: arquivo **novo** importa com `@/…` em vez de `../../…`. Arquivo antigo não é reescrito em massa.
+
+**Validado:** `npx eslint src` sai com código 0 e os mesmos 54 avisos de antes, nenhum erro; um arquivo de teste com `debugger` (regra com contagem zero) dá erro com código 1 e foi apagado depois.
+**NÃO validado:** o passo rodando no GitHub (roda neste próprio PR).
+
