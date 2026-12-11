@@ -11,7 +11,7 @@ import {
   ModalHighlight, ModalHighlights, ModalRow, ModalRows, ModalSection, ModalTabs, ModalValue,
 } from '../../../components/system';
 import { ownerInitial, formatKm } from '../../../utils/veiculos_utils';
-import { formatAgendadoBadge, formatDataCurta } from '../../../utils/clientes_utils';
+import { formatAgendadoBadge } from '../../../utils/clientes_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Valor } from '../../../components/Privacidade';
@@ -19,6 +19,7 @@ import type { ClienteComDados } from '../../../types/cliente';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 import type { Agendamento } from '../../../types/agendamento';
 import type { OrdemRow } from '../../../types/dashboard';
+import { formatarData } from '../../../utils/formato';
 
 interface ClientDetailsModalProps {
   cliente: ClienteComDados;
@@ -45,7 +46,7 @@ function formatDateLong(iso: string): string {
 function GrupoAgendamento({ ag, onGo }: { ag: Agendamento; onGo: (a: Agendamento) => void }): ReactNode {
   return (
     <div className="sys-modal__group">
-      <span className="sys-modal__group-label">{formatDataCurta(ag.data)}</span>
+      <span className="sys-modal__group-label">{formatarData(ag.data, 'completa')}</span>
       <AppointmentCard agendamento={ag} onClick={() => onGo(ag)} />
     </div>
   );
@@ -110,7 +111,7 @@ export function ClientDetailsModal({ cliente: c, onClose, onEdit, onDelete, onVi
             <ModalSection icon={Icons.cal} title="Relacionamento">
               <ModalDetails>
                 <ModalDetail label="Cliente desde">{formatDateLong(c.createdAt)}</ModalDetail>
-                <ModalDetail label="Última visita">{c.ultimaVisita ? formatDataCurta(c.ultimaVisita) : 'Ainda sem visitas'}</ModalDetail>
+                <ModalDetail label="Última visita">{c.ultimaVisita ? formatarData(c.ultimaVisita, 'completa') : 'Ainda sem visitas'}</ModalDetail>
               </ModalDetails>
             </ModalSection>
 

@@ -83,12 +83,6 @@ export const formatLongDate = (iso: string): string => {
 export const formatDayMonth = (date: Date): string =>
   `${date.getDate()} de ${MONTHS[date.getMonth()]}`;
 
-/** Ex.: "15/10/2024" */
-export const formatDateBR = (iso: string): string => {
-  const [y, m, d] = iso.split('-');
-  return `${d}/${m}/${y}`;
-};
-
 // ── Horário ───────────────────────────────────────────────────────────────────
 
 export const timeToMinutes = (hhmm: string): number => {

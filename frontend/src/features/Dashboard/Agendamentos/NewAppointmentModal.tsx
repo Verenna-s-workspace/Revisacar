@@ -27,11 +27,11 @@ import {
   MAX_DURATION_MINUTES,
   MONTHS,
   WEEKDAYS_SHORT,
-  formatDateBR,
   parseISODate,
   formatDayMonth,
 } from '../../../utils/agenda';
 import type { Agendamento, NovoAgendamentoInput } from '../../../types/agendamento';
+import { formatarData } from '../../../utils/formato';
 
 interface OcupadoSlot { horaInicio: string; horaFim: string; id: string; }
 
@@ -154,7 +154,7 @@ export function NewAppointmentModal({ initialDate, getOcupados, onConfirm, onClo
             {reagendando && (
               <ModalNotice tone="info">
                 <strong>{reagendando.cliente}</strong> · {reagendando.veiculo} · {reagendando.placa}
-                {' '}— atual: {formatDateBR(reagendando.data)} às {reagendando.horaInicio}
+                {' '}— atual: {formatarData(reagendando.data, 'completa')} às {reagendando.horaInicio}
               </ModalNotice>
             )}
 
@@ -189,7 +189,7 @@ export function NewAppointmentModal({ initialDate, getOcupados, onConfirm, onClo
                                 type="button"
                                 className={`na-dia${iso === todayISO ? ' na-dia--hoje' : ''}`}
                                 aria-pressed={iso === selectedDate}
-                                aria-label={doMes ? formatDateBR(iso) : undefined}
+                                aria-label={doMes ? formatarData(iso, 'completa') : undefined}
                                 disabled={!doMes || passado}
                                 onClick={() => { setSelectedDate(iso); setSelectedSlot(null); }}
                               >
@@ -246,7 +246,7 @@ export function NewAppointmentModal({ initialDate, getOcupados, onConfirm, onClo
               aside={<Button variant="ghost" size="sm" onClick={() => setStep(1)}>Alterar</Button>}
             >
               <p className="na-resumo">
-                {formatDateBR(selectedDate)} · {selectedSlot} – {fimDoSlot(selectedSlot)} ({formatDuracao(duracao)})
+                {formatarData(selectedDate, 'completa')} · {selectedSlot} – {fimDoSlot(selectedSlot)} ({formatDuracao(duracao)})
               </p>
             </ModalSection>
 

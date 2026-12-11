@@ -5,8 +5,9 @@ import {
   Button, Modal, ModalBadge, ModalBody, ModalChoices, ModalDetail, ModalDetails, ModalFooter, ModalHeader,
   ModalHighlight, ModalHighlights, ModalSection, ModalValue, useConfirm,
 } from '../../../components/system';
-import { formatLongDate, formatDateBR, formatTimeRange } from '../../../utils/agenda';
+import { formatLongDate, formatTimeRange } from '../../../utils/agenda';
 import type { Agendamento, AppointmentStatus } from '../../../types/agendamento';
+import { formatarData } from '../../../utils/formato';
 
 interface AppointmentModalProps {
   agendamento: Agendamento;
@@ -38,7 +39,7 @@ export function AppointmentModal({
   const handleCancelar = async () => {
     const ok = await confirmar({
       title: 'Cancelar agendamento?',
-      description: `O agendamento de ${ag.cliente} em ${formatDateBR(ag.data)} será marcado como cancelado.`,
+      description: `O agendamento de ${ag.cliente} em ${formatarData(ag.data, 'completa')} será marcado como cancelado.`,
       confirmLabel: 'Cancelar agendamento',
       cancelLabel: 'Voltar',
       tone: 'danger',
@@ -60,10 +61,10 @@ export function AppointmentModal({
           <ModalSection icon={AgendaIcons.sync} title="Agendamento remarcado" tone="attention">
             <ModalDetails>
               <ModalDetail label="Data anterior">
-                {formatDateBR(re.dataAnterior)}{re.horaAnterior && ` ${re.horaAnterior}`}
+                {formatarData(re.dataAnterior, 'completa')}{re.horaAnterior && ` ${re.horaAnterior}`}
               </ModalDetail>
               <ModalDetail label="Nova data">
-                {formatDateBR(re.novaData)}{re.novaHora && ` ${re.novaHora}`}
+                {formatarData(re.novaData, 'completa')}{re.novaHora && ` ${re.novaHora}`}
               </ModalDetail>
               <ModalDetail label="Motivo" wide>{re.motivo}</ModalDetail>
             </ModalDetails>
@@ -72,7 +73,7 @@ export function AppointmentModal({
 
         <ModalHighlights>
           <ModalHighlight label="Data" icon={Icons.cal}>
-            <ModalValue>{formatDateBR(ag.data)}</ModalValue>
+            <ModalValue>{formatarData(ag.data, 'completa')}</ModalValue>
           </ModalHighlight>
           <ModalHighlight label="Horário" icon={Icons.clock}>
             <ModalValue>{formatTimeRange(ag.horaInicio, ag.horaFim)}</ModalValue>

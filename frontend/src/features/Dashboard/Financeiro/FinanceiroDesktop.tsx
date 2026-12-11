@@ -4,14 +4,18 @@ import { Valor, GraficoPrivado } from '../../../components/Privacidade';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { formatBRL } from '../../../utils/dashboard';
 import {
-  FILTROS_VAZIOS, contarFiltrosAtivos, descreverPeriodo, filtrarLancamentos, fluxoDeCaixa, lancamentosParaCsv,
-  dataCompleta, diaMes,
+  FILTROS_VAZIOS,
+  contarFiltrosAtivos,
+  descreverPeriodo,
+  filtrarLancamentos,
+  fluxoDeCaixa,
+  lancamentosParaCsv,
 } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoSel } from '../../../utils/financeiro_utils';
 import { IcBuscar, IcFiltros, IcMais, IcEditar, IcLixeira, IcSetaEsq, IcSetaDir, IcFechar } from '../Estoque/icones';
 import { IcExportar, IcCalendario, IcConfirmar, IcReceber, IcPagar, IcVazio } from './icones';
 import { labelCategoria, LABEL_STATUS, LABEL_FORMA_PAGAMENTO, PALETA_DONUT } from './categoriaLabels';
-import { LIMITE_WIDGET_CONTAS, ordenarPorUrgencia, dataLimiteConta, formatDataCurta, somaValores } from './contasUtils';
+import { LIMITE_WIDGET_CONTAS, ordenarPorUrgencia, dataLimiteConta, somaValores } from './contasUtils';
 import { FluxoCaixaBarras } from './FluxoCaixaBarras';
 import { ReservaDesktop } from './ReservaDesktop';
 import { PeriodoModal } from './PeriodoModal';
@@ -21,6 +25,7 @@ import type { TipoContas } from './ContasWidget';
 import type { Categorias, ReservaResumo, Transacao } from './types';
 import '../Ordens/Status.css';
 import './financeiroDesktop.css';
+import { formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 
@@ -119,7 +124,7 @@ export function FinanceiroDesktop(p: FinanceiroDesktopProps) {
   }
   if (filtros.formas.length) pilulas.push({ chave: 'formas', texto: `Pagamento: ${filtros.formas.map(x => LABEL_FORMA_PAGAMENTO[x] ?? x).join(', ')}`, remover: () => setFiltros(f => ({ ...f, formas: [] })) });
   if (filtros.de || filtros.ate) {
-    const texto = filtros.de && filtros.ate ? `${diaMes(filtros.de)} a ${diaMes(filtros.ate)}` : filtros.de ? `a partir de ${dataCompleta(filtros.de)}` : `até ${dataCompleta(filtros.ate)}`;
+    const texto = filtros.de && filtros.ate ? `${formatarData(filtros.de, 'dia-mes')} a ${formatarData(filtros.ate, 'dia-mes')}` : filtros.de ? `a partir de ${formatarData(filtros.de, 'completa')}` : `até ${formatarData(filtros.ate, 'completa')}`;
     pilulas.push({ chave: 'data', texto: `Data: ${texto}`, remover: () => setFiltros(f => ({ ...f, de: '', ate: '' })) });
   }
   if (filtros.valorMin || filtros.valorMax) {
@@ -170,7 +175,7 @@ export function FinanceiroDesktop(p: FinanceiroDesktopProps) {
                 <div className="fin-conta__texto">
                   <span className="fin-conta__nome">{nomeDoLancamento(t)}{t.cliente_nome ? ` — ${t.cliente_nome}` : ''}</span>
                   <span className={`fin-conta__venc${t.vencido ? ' fin-conta__venc--vencida' : ''}`}>
-                    {t.vencido ? 'Venceu em ' : t.data_vencimento ? 'Vence em ' : 'Competência '}{formatDataCurta(dataLimiteConta(t))}
+                    {t.vencido ? 'Venceu em ' : t.data_vencimento ? 'Vence em ' : 'Competência '}{formatarData(dataLimiteConta(t), 'curta')}
                   </span>
                 </div>
                 <span className="fin-conta__valor"><Valor texto={formatBRL(t.valor)} /></span>
@@ -378,7 +383,7 @@ export function FinanceiroDesktop(p: FinanceiroDesktopProps) {
                         )}
                       </div>
                       <div className="fin-cel fin-cel--categoria" role="cell">{labelCategoria(t.tipo, t.categoria)}</div>
-                      <div className="fin-cel" role="cell">{formatDataCurta(t.data_competencia)}</div>
+                      <div className="fin-cel" role="cell">{formatarData(t.data_competencia, 'curta')}</div>
                       <div className="fin-cel" role="cell">
                         <span className={`fin-selo ${classeStatus(t)}`}><span className="fin-selo__ponto" />{rotuloStatus(t)}</span>
                       </div>

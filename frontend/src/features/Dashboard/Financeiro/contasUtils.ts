@@ -28,8 +28,3 @@ export function somaValores(itens: Transacao[]): number {
   return itens.reduce((acc, t) => acc + t.valor, 0);
 }
 
-/** "2026-11-05" → "05/11/26". */
-export function formatDataCurta(iso: string): string {
-  const [ano, mes, dia] = iso.split('-');
-  return `${dia}/${mes}/${ano.slice(2)}`;
-}

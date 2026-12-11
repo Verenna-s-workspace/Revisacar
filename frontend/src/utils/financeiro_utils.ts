@@ -1,3 +1,4 @@
+import { formatarData } from './formato';
 // ── Datas no calendário local ───────────────────────────────────────────────
 
 /** "YYYY-MM-DD" no calendário LOCAL. `toISOString()` converte para UTC e, à
@@ -102,22 +103,10 @@ export function validarIntervalo(de: string, ate: string): string | null {
   return null;
 }
 
-/** "2026-11-05" → "05/11/2026". */
-export function dataCompleta(iso: string): string {
-  const [a, m, d] = iso.split('-');
-  return `${d}/${m}/${a}`;
-}
-
-/** "2026-11-05" → "05/11". */
-export function diaMes(iso: string): string {
-  const [, m, d] = iso.split('-');
-  return `${d}/${m}`;
-}
-
 /** "17/11 a 23/11" (ou com o ano, se cruzar anos / se `comAno`). */
 export function intervaloCurto(de: string, ate: string, comAno = false): string {
   const cruza = de.slice(0, 4) !== ate.slice(0, 4);
-  return comAno || cruza ? `${dataCompleta(de)} a ${dataCompleta(ate)}` : `${diaMes(de)} a ${diaMes(ate)}`;
+  return comAno || cruza ? `${formatarData(de, 'completa')} a ${formatarData(ate, 'completa')}` : `${formatarData(de, 'dia-mes')} a ${formatarData(ate, 'dia-mes')}`;
 }
 
 /** "Novembro de 2026" para um mês inteiro; senão o intervalo "01/10 a 31/12". */
@@ -175,14 +164,14 @@ export function fluxoDeCaixa(linhas: LinhaFluxo[], de: string, ate: string): { g
   if (gran === 'dia') {
     for (let d = inicio; d <= fim; d = somarDias(d, 1)) {
       const iso = isoLocal(d);
-      pontos.push({ chave: iso, rotulo: diaMes(iso), detalhe: `${DIAS_SEMANA[d.getDay()]}, ${dataCompleta(iso)}`, entradas: 0, saidas: 0 });
+      pontos.push({ chave: iso, rotulo: formatarData(iso, 'dia-mes'), detalhe: `${DIAS_SEMANA[d.getDay()]}, ${formatarData(iso, 'completa')}`, entradas: 0, saidas: 0 });
     }
   } else if (gran === 'semana') {
     for (let ini = inicioDaSemana(inicio); ini <= fim; ini = somarDias(ini, 7)) {
       const ponta = somarDias(ini, 6);
       const a = isoLocal(ini < inicio ? inicio : ini);
       const b = isoLocal(ponta > fim ? fim : ponta);
-      pontos.push({ chave: isoLocal(ini), rotulo: diaMes(a), detalhe: intervaloCurto(a, b), entradas: 0, saidas: 0 });
+      pontos.push({ chave: isoLocal(ini), rotulo: formatarData(a, 'dia-mes'), detalhe: intervaloCurto(a, b), entradas: 0, saidas: 0 });
     }
   } else {
     for (let d = new Date(inicio.getFullYear(), inicio.getMonth(), 1); d <= fim; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
@@ -300,7 +289,7 @@ export function lancamentosParaCsv(
 ): string {
   const cab = ['Data', 'Descrição', 'Cliente', 'Tipo', 'Categoria', 'Status', 'Forma de pagamento', 'Valor', 'Taxa', 'Líquido', 'Vencimento', 'Pagamento'];
   const linhas = lista.map(t => [
-    dataCompleta(t.data_competencia),
+    formatarData(t.data_competencia, 'completa'),
     t.descricao,
     t.cliente_nome,
     t.tipo === 'entrada' ? 'Entrada' : 'Saída',
@@ -310,8 +299,8 @@ export function lancamentosParaCsv(
     reais(t.valor),
     t.tipo === 'entrada' ? reais(t.taxa) : '',
     t.tipo === 'entrada' ? reais(t.valor_liquido) : '',
-    t.data_vencimento ? dataCompleta(t.data_vencimento) : '',
-    t.data_pagamento ? dataCompleta(t.data_pagamento) : '',
+    t.data_vencimento ? formatarData(t.data_vencimento, 'completa') : '',
+    t.data_pagamento ? formatarData(t.data_pagamento, 'completa') : '',
   ].map(c => celula(String(c))).join(';'));
   return '﻿' + [cab.join(';'), ...linhas].join('\r\n');
 }

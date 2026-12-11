@@ -12,13 +12,13 @@ import {
   duracaoEmMinutos,
   acharConflito,
   formatDuracao,
-  formatDateBR,
   DEFAULT_DURATION_MINUTES,
   MIN_DURATION_MINUTES,
   MAX_DURATION_MINUTES,
 } from '../../../utils/agenda';
 import { DuracaoSelector } from './DuracaoSelector';
 import type { Agendamento } from '../../../types/agendamento';
+import { formatarData } from '../../../utils/formato';
 
 interface AjustarHorarioModalProps {
   agendamento: Agendamento;
@@ -92,7 +92,7 @@ export function AjustarHorarioModal({ agendamento: ag, modo, getOcupados, onSave
       <ModalBody>
         {confirmar && (
           <ModalNotice tone="info">
-            O cliente pediu {formatDateBR(ag.data)} às {ag.horaInicio}. Defina quanto tempo o serviço vai levar
+            O cliente pediu {formatarData(ag.data, 'completa')} às {ag.horaInicio}. Defina quanto tempo o serviço vai levar
             e confirme — o cliente será avisado.
           </ModalNotice>
         )}

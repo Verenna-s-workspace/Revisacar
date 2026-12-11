@@ -175,7 +175,3 @@ export function formatAgendadoBadge(ag: Agendamento): string {
   return `${d}/${m} às ${hora}`;
 }
 
-export function formatDataCurta(iso: string): string {
-  const [y, m, d] = iso.split('-');
-  return `${d}/${m}/${y}`;
-}
