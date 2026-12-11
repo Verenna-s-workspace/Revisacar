@@ -220,5 +220,3 @@ export function useFotosObrigatorias(orderId: string | null, ordemStatus: string
     carregar, tirarFoto, escolherArquivo, reenviar, pular, pularPendentes,
   };
 }
-
-export type FotosObrigatoriasEstado = ReturnType<typeof useFotosObrigatorias>;

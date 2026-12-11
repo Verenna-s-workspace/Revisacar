@@ -15,7 +15,7 @@ import type {
   ResultadoAplicarKit,
 } from '../types/estoque';
 
-export interface EstoqueStats {
+interface EstoqueStats {
   totalItens: number;
   valorTotal: number;
   itensBaixoEstoque: number;
@@ -194,5 +194,3 @@ export function useEstoque() {
     disponibilidadeKit,
   };
 }
-
-export type UseEstoqueReturn = ReturnType<typeof useEstoque>;

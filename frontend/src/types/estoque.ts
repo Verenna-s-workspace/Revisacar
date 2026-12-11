@@ -1,6 +1,6 @@
 // ── Estoque: tipos ────────────────────────────────────────────────────────────
 
-export type StatusEstoqueItem = 'ativo' | 'quarentena';
+type StatusEstoqueItem = 'ativo' | 'quarentena';
 
 export interface EstoqueItemQuarentena {
   motivo: string;
@@ -78,7 +78,7 @@ export interface NovoEstoqueKitInput {
   fotoDataUrl?: string;
 }
 
-export type TipoMovimentoEstoque = 'entrada' | 'saida' | 'ajuste';
+type TipoMovimentoEstoque = 'entrada' | 'saida' | 'ajuste';
 
 export interface MovimentoEstoque {
   id: string;
@@ -90,9 +90,6 @@ export interface MovimentoEstoque {
   ordemId?: string;
   criadoEm: string;
 }
-
-/** Filtro de baixo estoque já usado na tela — 'todos' | 'baixo'. */
-export type FiltroEstoqueTipo = 'todos' | 'baixo';
 
 /** Resultado da aplicação de um kit — nunca aplica parcial. */
 export type ResultadoAplicarKit =

@@ -30,7 +30,7 @@ import {
  * NATIVE_TYPE/INPUT_MODE/AUTOCOMPLETE. Não crie um tipo novo pra uma tela só
  * — veja se `mask` (escape-hatch genérico) já resolve.
  */
-export type InputType =
+type InputType =
   | "text" | "number" | "email" | "password" | "search" | "date" | "time"
   | "currency" | "phone" | "cpf_cnpj" | "cep" | "placa" | "digits"
   | "nome" | "ano" | "km" | "chassi"

@@ -13,14 +13,14 @@ export function onlyDigits(value: string): string {
 
 // ── CPF / CNPJ ──────────────────────────────────────────────────────────────
 
-export function formatCPF(digits: string): string {
+function formatCPF(digits: string): string {
   return digits
     .replace(/(\d{3})(\d)/, '$1.$2')
     .replace(/(\d{3})(\d)/, '$1.$2')
     .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
 }
 
-export function formatCNPJ(digits: string): string {
+function formatCNPJ(digits: string): string {
   return digits
     .replace(/^(\d{2})(\d)/, '$1.$2')
     .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
@@ -41,7 +41,7 @@ function calcDigitoCPF(digits: string, len: number): number {
   return resto === 10 ? 0 : resto;
 }
 
-export function isValidCPF(digits: string): boolean {
+function isValidCPF(digits: string): boolean {
   if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) return false;
   return (
     calcDigitoCPF(digits, 9) === parseInt(digits[9], 10) &&

@@ -146,5 +146,3 @@ export function useVeiculos() {
     changeStatus,
   };
 }
-
-export type UseVeiculosReturn = ReturnType<typeof useVeiculos>;

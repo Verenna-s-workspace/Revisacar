@@ -14,7 +14,7 @@ import { useAgendamentos } from './useAgendamentos';
 import type { ColunasKanban, OSAtendimento, OverlayOS } from '../types/atendimento';
 import type { OrdemRow } from '../types/dashboard';
 
-export interface ResumoOperacional {
+interface ResumoOperacional {
   emExecucao: number;
   bloqueados: number;
   finalizadosHoje: number;

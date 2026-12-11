@@ -90,9 +90,3 @@ export interface ItemRascunho {
   /** Veio das etapas 1/2 (só pra mostrar o selo "do diagnóstico"). */
   doDiagnostico?: boolean;
 }
-
-export interface OrcamentoSalvarInput {
-  validadeDias?: number;
-  observacoes?: string;
-  itens?: Record<string, unknown>[];
-}

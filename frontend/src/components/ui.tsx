@@ -5,7 +5,7 @@ import { tokens } from '../constants';
 
 /** Breakpoints do app (px). Mantenha em sincronia com os @media dos .css:
  *  639/640 (celular), 979/980 (desktop). */
-export const BREAKPOINTS = { sm: 480, md: 640, lg: 980 } as const;
+const BREAKPOINTS = { sm: 480, md: 640, lg: 980 } as const;
 
 type Breakpoint = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -63,14 +63,6 @@ export function useResponsive() {
 
 
 // ── Responsive grid helpers ───────────────────────────────────────────────────
-
-// Antes: 'auto-fill, minmax(250px, 1fr))' — faltava `repeat(`, o navegador
-// descartava a regra e o formulário virava uma coluna só.
-export const grid4: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
-  gap: '14px 18px',
-};
 
 // ── Button styles ─────────────────────────────────────────────────────────────
 

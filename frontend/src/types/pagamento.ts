@@ -5,7 +5,7 @@
 
 export type FormaPagamento = 'pix' | 'dinheiro' | 'debito' | 'credito' | 'boleto' | 'transferencia';
 
-export interface Recebimento {
+interface Recebimento {
   id: string;
   valor: number;
   taxa: number;
@@ -52,6 +52,3 @@ export interface EntregaInput {
   kmSaida: string;
   confirmarSaldoAberto: boolean;
 }
-
-/** Corpo do 409 `saldo_em_aberto` ao registrar a entrega. A mensagem não pressupõe que o usuário veja valores. */
-export interface ConflitoSaldoAberto { codigo: 'saldo_em_aberto'; detail?: string }

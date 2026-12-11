@@ -1,10 +1,10 @@
 import "./input.css";
 
-export type SelectOption = string | { value: string; label: string; disabled?: boolean };
+type SelectOption = string | { value: string; label: string; disabled?: boolean };
 /** Um grupo nomeado de opções — vira um <optgroup>. Misture livremente com
  * SelectOption soltas no mesmo array quando só parte da lista for agrupada. */
 export type SelectOptionGroup = { group: string; options: readonly SelectOption[] };
-export type SelectEntry = SelectOption | SelectOptionGroup;
+type SelectEntry = SelectOption | SelectOptionGroup;
 
 type SelectProps = {
   name: string;
