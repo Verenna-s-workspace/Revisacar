@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
+import { fusoDoNavegador } from '../utils/fuso';
 import type {
   FaturamentoOrigem,
   FiltroPeriodo,
@@ -26,14 +27,6 @@ const SEM_DADOS: RelatorioResposta = {
   dias: [],
   servicos: [],
 };
-
-function fusoDoNavegador(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 export function useRelatorios() {
   const [dados, setDados] = useState<RelatorioResposta>(SEM_DADOS);

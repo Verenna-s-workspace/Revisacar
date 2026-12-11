@@ -1,15 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
+import { fusoDoNavegador } from '../utils/fuso';
 import type { VisaoGeral } from '../types/visao_geral';
-
-function fusoDoNavegador(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 /**
  * Números da Visão Geral — calculados no servidor (GET /visao-geral).

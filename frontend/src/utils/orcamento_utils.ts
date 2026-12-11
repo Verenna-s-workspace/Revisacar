@@ -374,15 +374,6 @@ export function dataBR(iso: string | undefined): string {
   return a && m && d ? `${d}/${m}/${a}` : '';
 }
 
-/** Fuso do navegador (a validade do orçamento conta em dias nesse fuso). */
-export function fusoDoNavegador(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 // ── Efeitos no Financeiro e no Estoque ────────────────────────────────────────
 
 const ROTULO_CATEGORIA = { pecas: 'Peças', servicos: 'Serviços' } as const;

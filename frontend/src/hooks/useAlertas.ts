@@ -6,16 +6,9 @@ import { agruparAlertas, aplicarEscondidos, dispensadosResolvidos, fontesComplet
 import type { AlertaEscondidoApi, AlertasBackend } from '../types/alertas';
 import type { OrdemRow } from '../types/dashboard';
 import type { EstoqueItem } from '../types/estoque';
+import { fusoDoNavegador } from '../utils/fuso';
 
 type Dados = { ordens: OrdemRow[]; estoque: EstoqueItem[]; backend: AlertasBackend | null; backendFalhou: boolean };
-
-function fusoDoNavegador(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 // O que o usuário escondeu (adiar/dispensar) é um estado só pra todos os usos do hook:
 // esconder na tela de Alertas já tira o alerta da contagem da sidebar, do sino e do painel.

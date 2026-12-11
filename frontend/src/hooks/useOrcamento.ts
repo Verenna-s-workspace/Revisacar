@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
+import { fusoDoNavegador } from '../utils/fuso';
 import {
-  fusoDoNavegador, itemVazio, itensDoOrcamento, itensParaPayload, lerNumero, LIMITES,
+  itemVazio, itensDoOrcamento, itensParaPayload, lerNumero, LIMITES,
   mesmosItens, numeroParaCampo, validarItens, versaoAtual, type ErrosItens,
 } from '../utils/orcamento_utils';
 import type { EstoqueItem } from '../types/estoque';
