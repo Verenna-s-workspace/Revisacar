@@ -21,7 +21,7 @@ export interface VisaoGeralServico {
   valorEstimado?: number;
 }
 
-export interface VisaoGeralFinanceiro {
+interface VisaoGeralFinanceiro {
   receitas: number;
   despesas: number;
   /** false = nenhum lançamento nos dois meses → a tela pede para lançar, em vez de mostrar zeros. */

@@ -34,7 +34,7 @@ export interface ServicoRealizado {
   percentual: number;
 }
 
-export interface ComparacaoValor {
+interface ComparacaoValor {
   atual: number;
   /** null quando não há período anterior com dados para comparar. */
   anterior: number | null;
@@ -48,7 +48,7 @@ export interface KpisRelatorio {
   ticketMedio: ComparacaoValor;
 }
 
-export interface MediaDiariaPeriodo {
+interface MediaDiariaPeriodo {
   total: number;
   dias: number;
   media: number;
