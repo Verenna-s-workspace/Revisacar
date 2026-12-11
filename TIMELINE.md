@@ -32,7 +32,7 @@ Fluxo: analisar → planejar → backend → banco → APIs → frontend → int
 | Veículos, Agendamentos | 🔴 não iniciados |
 | Relatórios | 🟡 Backend + SQL + testes + hook prontos (tsc + build ok). Falta: rodar `ordens_oficina.sql`, relogar, validar no navegador |
 | Travas do frontend (Fase 0) | ✅ Na `main` (#63): ESLint, Prettier, alias `@/` e lint no CI, todas as regras como aviso; dependências instaladas e `package-lock.json` commitado |
-| Código morto do frontend (Fase 1) | 🟡 Mesclados #91, #93, #94, #95, #96; #101–#103 abertos; knip no CI como aviso. Falta: `Clientes/Client*` (depois de arquivar `feat/convites-clientes`), `VehicleStats`/`OSKanbanCard` (depois do #76), checklist legado e CSS órfão |
+| Código morto do frontend (Fase 1) | 🟡 Fechada em arquivos: #91, #93–#96, #101–#105, #107–#110 na `main`; knip barra arquivo sem uso no CI (0 arquivos). Abertos: #111 (ramo morto do Financeiro) e #112–#114 (exports e tipos sem uso). Falta: `Clientes/Client*` (depois de arquivar `feat/convites-clientes`, adiado) e decidir `KpiCards`/`ContasWidget` (ver seção de fechamento) |
 | Busca global (⌘K / Ctrl+K) | 🟡 Backend + front + testes prontos (1092 testes; tsc + build ok; paleta exercitada no navegador com API simulada, 44 verificações em Windows/Linux e Mac). Sem migração. Falta: validar contra o Supabase real e conferir à mão a abertura do registro em cada tela |
 | OS — pagamento, entrega e redesign do Orçamento ao Fechamento | 🟡 SQL + API + front + testes prontos (1183 testes; flake8 nos arquivos Python tocados, tsc + build ok; navegador com o backend real sobre Postgres de teste). Falta: rodar `0012_os_pagamento_entrega.sql` e validar contra o Supabase real |
 
@@ -1140,3 +1140,22 @@ Itens que o PR #108 anotou como pendência, todos confirmados por `git grep` com
 
 **Validado:** `npx tsc --noEmit`, `npm run build`, `eslint` (0 erros; avisos já existentes) e knip com 0 arquivos sem uso.
 **NÃO validado:** no navegador, a navegação entre as etapas da Entrada e da Inspeção (`goStep`) e a aparência dos modais no celular (o bloco removido não tinha nenhum uso, conferido só por busca).
+
+## Fase 1 (código morto) — fechamento (2026-12-11, branch `docs/timeline-fecha-fase-1`)
+
+**Mesclados na `main`:** #91, #93–#96, #101–#105, #107 (VehicleStats/OSKanbanCard), #108 (checklist legado), #109 (restos do `ui.tsx`/`index.css`/`stepDir`) e #110 (knip barra arquivo sem uso no CI). `npx knip --include files` dá 0.
+
+**Abertos nesta sessão (um assunto por PR, a partir da `main`):**
+- #111 `chore/financeiro-ramo-morto`: resíduo (b). Em `FinanceiroPage.tsx` saiu o último ramo do ternário e o cabeçalho do segundo `return` (sempre escondido), mais `fluxoDiario`, `despesasPorCategoria`, `formatDataCurta`, `handleCancelar`, estilos de tabela e imports. Apagados `ReservaCard`, `FluxoCaixaChart` e `CategoriaDonut` (conferido de novo com `git grep`). Nenhum usava classe CSS.
+- #112–#114 `chore/exports-sem-uso{,-2,-3}`: resíduo (a). `knip.json` ganhou `ignoreIssues` para `exports`/`types` em `src/components/system/**` (API do kit da Fase 2; `Badge`, `StatCard`, `PageHeader`, `ConfirmDialog` intactos). Usado só no próprio arquivo: tirou-se o `export`; sem uso: apagado, em lotes de até 10 arquivos com `tsc` e build. #112 = `utils/` (+ knip.json), #113 = `types/`, `hooks/`, `components/`, #114 = `features/`, `pages/` (+ CSS `.dashboard-header*` do `DesktopHeader`).
+- Resíduo (c): `formatPlaca` de `utils/index.ts` e `utils/veiculos_utils.ts` ainda existiam e saíram no #112; só resta a de `masks.ts`.
+- Resíduo (d): este registro.
+
+**Validado:** `tsc`, `npm run build` e `npm run knip` em cada PR e na integração dos quatro; eslint em `src` sem aviso novo (57 → 56); Chromium com API simulada (1280 e 390 px), capturas do Financeiro (tela principal, "Ver todas" a receber e a pagar, editar, marcar como pago) iguais às da `main` pixel a pixel, exceto a animação do gráfico de rosca na tela principal (removido o componente de rosca do ramo morto; a tela viva não o usa).
+**NÃO validado:** backend e Supabase reais; aparelho de verdade; no navegador, Clientes, Veículos, Relatórios e a animação do login (mudanças só de `export`/tipos/arquivos sem referência).
+
+**Pendências:**
+- Decisão sua: `KpiCards` e `ContasWidget` ficaram sem quem os renderize (só os tipos `ResumoFinanceiro`/`TipoContas` são importados) e o knip os lista como exports sem uso. Não foram apagados, conforme o pedido.
+- `isoLocal` (`utils/financeiro_utils.ts`) ficou sem uso depois do #111; sai junto com a decisão acima ou no próximo lote.
+- Fase 0: decidir quais regras do ESLint sobem de aviso para erro (contagem por regra; só as com zero) e passar a usar o alias `@/` em arquivo novo. Não feito.
+- CSS órfão: o knip não enxerga; conferido por busca nos arquivos tocados.
