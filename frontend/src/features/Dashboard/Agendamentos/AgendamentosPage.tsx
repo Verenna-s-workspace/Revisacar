@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { MobileNav, MobileSafeTop } from '../Navigation';
+import { MobileNav, MobileSafeTop } from '../../../components/layout/Navigation';
 import { DesktopShell } from '../../../components/DesktopShell';
 import { useAgendamentos } from '../../../hooks/useAgendamentos';
 import type { NavPage } from '../../../types/dashboard';

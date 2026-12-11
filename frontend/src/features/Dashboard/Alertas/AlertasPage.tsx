@@ -1,7 +1,7 @@
 /* --- START OF FILE src/features/Dashboard/Alertas/AlertasPage.tsx --- */
 
 import { tokens } from '../../../constants';
-import { MobileNav, MobileSafeTop } from '../Navigation';
+import { MobileNav, MobileSafeTop } from '../../../components/layout/Navigation';
 import { DesktopShell } from '../../../components/DesktopShell';
 import { useAlertas } from '../../../hooks/useAlertas';
 import { useDestaqueAoChegar } from '../../../hooks/useDestaqueAoChegar';
