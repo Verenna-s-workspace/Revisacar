@@ -1236,3 +1236,15 @@ Em `Ordens/` o recorte já vivia em `ordensUtils.ts`, mas o Desktop e o Mobile r
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (40 OS, 8 status, 3 mecânicos), `main` × branch: a 1280 px lista, chip "Em execução", busca por "#11" e por "gol", popover de Filtros, mecânico e próxima página; a 390 px lista, busca por "#11" e por "gol" e "ver mais". 11 capturas iguais pixel a pixel; `main` × `main` também iguais.
 **NÃO validado:** a 390 px os chips de status e o filtro (o script não achou os botões), gesto de arrastar (aparelho real), abrir/editar/excluir OS, atalho "/", backend real.
+
+## Fase 3.2 — Visão Geral: lógica compartilhada entre Desktop e Mobile (2026-12-12, branch `refactor/visao-geral-comum`)
+
+Última tela da 3.2. Sem mudança visual ou de comportamento.
+
+- Novo `VisaoGeral/visaoGeralComum.ts`: `VisaoGeralProps` (props base das duas telas) e hook `usePatioDaOficina` (atendimento, linhas e contagem do pátio, pendentes de aprovação, `naOficina`).
+- `VisaoGeralDesktop` (`Props extends VisaoGeralProps`, com `onSalvarMeta`/`onAgendar`) e `VisaoGeralMobile` passam a usar o hook; imports sem uso removidos.
+- Mantidos em cada lado de propósito: KPIs e textos de contexto (redação abreviada no mobile), `LIMITE_LINHAS` (8 × 6), filtro de pátio, agenda e edição de meta (só desktop).
+- Com este PR a 3.2 está completa (todas as telas).
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Capturas Playwright main × branch a 1280 e 390 px (Hoje, filtros do pátio, editar meta, privacidade, alerta no mobile): idênticas, ruído main × main nulo.
+**NÃO validado:** navegador real com dados reais (API simulada); "Ver todos" de alertas e fluxos dependentes do backend.
