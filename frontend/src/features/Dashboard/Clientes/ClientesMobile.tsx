@@ -3,15 +3,12 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
-import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
-import { filtrosAtivos } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Valor } from '../../../components/Privacidade';
-import type { ClienteStats } from '../../../utils/clientes_utils';
-import type { ClienteComDados, ClienteFiltros, ClienteStatus, ClienteStatusFiltro } from '../../../types/cliente';
+import type { ClienteComDados, ClienteStatus, ClienteStatusFiltro } from '../../../types/cliente';
 import {
   IcBuscar,
   IcCalendario,
@@ -23,6 +20,8 @@ import {
   IcOlho,
   IcReticencias,
 } from './icones';
+import { formatarTelefone, resumoFiltros } from './clientesComum';
+import type { ClientesProps } from './clientesComum';
 import '../Ordens/Status.css';
 import './ClientesMobile.css';
 import { formatarData } from '../../../utils/formato';
@@ -48,39 +47,6 @@ interface Gesto {
   moveu: boolean;
 }
 
-interface ClientesMobileProps {
-  clientes: ClienteComDados[];
-  totalClientes: number;
-  stats: ClienteStats;
-  loading: boolean;
-  erro: string | null;
-  search: string;
-  filtros: ClienteFiltros;
-  onSearch: (v: string) => void;
-  onFiltros: (f: ClienteFiltros) => void;
-  onOpenFilters: () => void;
-  onClearFilters: () => void;
-  onRecarregar: () => void;
-  onNovoCliente: () => void;
-  onView: (c: ClienteComDados) => void;
-  onEdit: (c: ClienteComDados) => void;
-  onSchedule: (c: ClienteComDados) => void;
-  onDelete: (c: ClienteComDados) => void;
-}
-
-function contarFiltrosAvancados(f: ClienteFiltros): number {
-  let n = 0;
-  if (f.status !== 'todos') n++;
-  if (f.semVeiculos) n++;
-  return n;
-}
-
-function formatarTelefone(tel?: string): string | null {
-  const bruto = (tel ?? '').trim();
-  if (!bruto) return null;
-  return formatPhoneBR(bruto) || bruto;
-}
-
 export function ClientesMobile({
   clientes,
   totalClientes,
@@ -99,7 +65,7 @@ export function ClientesMobile({
   onEdit,
   onSchedule,
   onDelete,
-}: ClientesMobileProps) {
+}: ClientesProps) {
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
   const [limite, setLimite] = useState(POR_PAGINA);
@@ -110,8 +76,7 @@ export function ClientesMobile({
   const gesto = useRef<Gesto | null>(null);
   const suprimirClique = useRef(false);
 
-  const hasActiveFilters = filtrosAtivos(filtros) || search.trim().length > 0;
-  const qtdFiltros = contarFiltrosAvancados(filtros);
+  const { hasActiveFilters, qtdFiltros } = resumoFiltros(filtros, search);
 
   useEffect(() => {
     setLimite(POR_PAGINA);

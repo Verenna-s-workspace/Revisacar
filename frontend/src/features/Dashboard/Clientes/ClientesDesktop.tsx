@@ -2,15 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
-import { formatPhoneBR } from '../../../components/inputs/masks';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
-import { filtrosAtivos } from '../../../utils/clientes_utils';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Valor } from '../../../components/Privacidade';
-import type { ClienteStats } from '../../../utils/clientes_utils';
-import type { ClienteComDados, ClienteFiltros, ClienteStatusFiltro } from '../../../types/cliente';
+import type { ClienteStatusFiltro } from '../../../types/cliente';
 import {
   IcAlerta,
   IcBuscar,
@@ -26,6 +23,8 @@ import {
   IcSetaEsq,
   IcUsuario,
 } from './icones';
+import { formatarTelefone, resumoFiltros } from './clientesComum';
+import type { ClientesProps } from './clientesComum';
 import '../Ordens/Status.css';
 import './clientesDesktop.css';
 import { formatarData } from '../../../utils/formato';
@@ -36,39 +35,6 @@ interface MenuAberto {
   id: string;
   top: number;
   right: number;
-}
-
-interface ClientesDesktopProps {
-  clientes: ClienteComDados[];
-  totalClientes: number;
-  stats: ClienteStats;
-  loading: boolean;
-  erro: string | null;
-  search: string;
-  filtros: ClienteFiltros;
-  onSearch: (v: string) => void;
-  onFiltros: (f: ClienteFiltros) => void;
-  onOpenFilters: () => void;
-  onClearFilters: () => void;
-  onRecarregar: () => void;
-  onNovoCliente: () => void;
-  onView: (c: ClienteComDados) => void;
-  onEdit: (c: ClienteComDados) => void;
-  onSchedule: (c: ClienteComDados) => void;
-  onDelete: (c: ClienteComDados) => void;
-}
-
-function contarFiltrosAvancados(f: ClienteFiltros): number {
-  let n = 0;
-  if (f.status !== 'todos') n++;
-  if (f.semVeiculos) n++;
-  return n;
-}
-
-function formatarTelefone(tel?: string): string | null {
-  const bruto = (tel ?? '').trim();
-  if (!bruto) return null;
-  return formatPhoneBR(bruto) || bruto;
 }
 
 export function ClientesDesktop({
@@ -89,7 +55,7 @@ export function ClientesDesktop({
   onEdit,
   onSchedule,
   onDelete,
-}: ClientesDesktopProps) {
+}: ClientesProps) {
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
   const [pagina, setPagina] = useState(1);
@@ -98,8 +64,7 @@ export function ClientesDesktop({
   const buscaRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const hasActiveFilters = filtrosAtivos(filtros) || search.trim().length > 0;
-  const qtdFiltros = contarFiltrosAvancados(filtros);
+  const { hasActiveFilters, qtdFiltros } = resumoFiltros(filtros, search);
 
   const totalPaginas = Math.max(1, Math.ceil(clientes.length / ITENS_POR_PAGINA));
   const paginaAtual = Math.min(pagina, totalPaginas);
