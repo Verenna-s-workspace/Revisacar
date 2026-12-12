@@ -4,10 +4,10 @@ import { Skeleton } from '../../Primitives';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
 import { AlertaClientesNaoAvisados } from '../AlertaClientesNaoAvisados';
-import { mecanicoDoItem, primeiroNome } from '../Desktop/CartaoOS';
-import { IcCalendario } from '../Desktop/icones';
+import { mecanicoDoItem, primeiroNome } from '../shared/atendimentoComum';
+import { IcCalendario } from '../shared/icones';
 import { CartaoMobile } from './CartaoMobile';
-import '../Desktop/atendimento.css';
+import '../shared/atendimento.css';
 import './atendimentoMobile.css';
 import { semAcento } from '../../../../utils/texto';
 

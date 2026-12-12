@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../../../context/AuthContext';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
-import { CartaoOS, mecanicoDoItem, primeiroNome } from './CartaoOS';
+import { CartaoOS } from './CartaoOS';
+import { mecanicoDoItem, primeiroNome } from '../shared/atendimentoComum';
 import { AlertaClientesNaoAvisados } from '../AlertaClientesNaoAvisados';
-import './atendimento.css';
+import '../shared/atendimento.css';
 import { ColunaAtendimento } from './ColunaAtendimento';
-import { IcCalendario } from './icones';
+import { IcCalendario } from '../shared/icones';
 import { semAcento } from '../../../../utils/texto';
 
 interface Props {

@@ -4,7 +4,7 @@
  * organização do Figma mobile "Pátio" (seções empilhadas, placa Mercosul no
  * topo, botões de 44px).
  * Os tokens (--at-*) e as classes de selo/chip/meta/progresso vêm do
- * ../Desktop/atendimento.css. Fontes do projeto: DM Sans / DM Mono.
+ * ../shared/atendimento.css. Fontes do projeto: DM Sans / DM Mono.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .atm-page {
