@@ -1,24 +1,15 @@
 
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Skeleton } from '../Primitives';
 import { ProdutoModal } from '../Estoque/ProdutoModal';
 import { ModalPagamentoOS } from '../../Pagamento/ModalPagamentoOS';
-import { api } from '../../../utils/api';
-import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
-import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
 import { OPCOES_ADIAR, formatarAte, maisGrave } from '../../../utils/alertas';
-import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
-import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
-import type { OrdemRow } from '../../../types/dashboard';
+import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
 import { RegistrarCompraModal } from './RegistrarCompraModal';
-import { useMapasAlertas } from './alertasComum';
+import { LIMITE_POR_GRUPO, textoVerMais, useVistaAlertas } from './alertasComum';
 import './alertas.css';
-
-type Filtro = 'todos' | SeveridadeAlerta;
-
-const LIMITE_POR_GRUPO = 2;
 
 const svgBase = {
   width: 20,
@@ -105,11 +96,6 @@ function iconeDaFonte(fonte: FonteAlertaId) {
   }
 }
 
-function idObjetoDoAlerta(alertaId: string): string {
-  const pos = alertaId.indexOf(':');
-  return pos >= 0 ? alertaId.slice(pos + 1) : alertaId;
-}
-
 function textoSubtituloResumo(grupos: GrupoAlertas[], total: number): string {
   if (total === 0) return 'Nenhum alerta pendente no momento';
   const partes = grupos.map(g => {
@@ -128,29 +114,6 @@ function textoSubtituloResumo(grupos: GrupoAlertas[], total: number): string {
   });
   const base = `${grupos.length} ${grupos.length === 1 ? 'tipo de alerta' : 'tipos de alerta'} · ${total} ${total === 1 ? 'item' : 'itens'}`;
   return partes.length > 0 ? `${base} (${partes.join(', ')})` : base;
-}
-
-function textoVerMais(fonte: FonteAlertaId, ocultos: AlertaItem[]): string {
-  const n = ocultos.length;
-  const exemplos = ocultos
-    .slice(0, 2)
-    .map(i => i.titulo.split(' · ')[0].split(' — ')[0].toLowerCase())
-    .join(', ');
-  const substantivo =
-    fonte === 'estoque_baixo' || fonte === 'reserva_sem_estoque' || fonte === 'estoque_quarentena'
-      ? n === 1 ? 'peça' : 'peças'
-      : n === 1 ? 'alerta' : 'alertas';
-  return exemplos ? `Ver mais ${n} ${substantivo} (${exemplos})` : `Ver mais ${n} ${substantivo}`;
-}
-
-function telefoneDaOrdem(ordem?: OrdemRow): string | null {
-  if (!ordem) return null;
-  let pl: any = ordem.payload;
-  if (typeof pl === 'string') {
-    try { pl = JSON.parse(pl); } catch { pl = {}; }
-  }
-  const tel = pl?.cliente?.tel;
-  return typeof tel === 'string' ? telefoneParaWhatsApp(tel) : null;
 }
 
 export interface AlertasDesktopProps {
@@ -184,25 +147,18 @@ export function AlertasDesktop({
   onDispensar,
   onRestaurar,
 }: AlertasDesktopProps) {
-  const [filtro, setFiltro] = useState<Filtro>('todos');
-  const [expandidos, setExpandidos] = useState<Record<string, boolean>>({});
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
-  const [mostrarEscondidos, setMostrarEscondidos] = useState(false);
-  const [desfazer, setDesfazer] = useState<{ id: string; texto: string } | null>(null);
 
-  // Dados auxiliares para abrir modais específicos e redirecionar WhatsApp sem bloquear popup
-  const { ordensMapa, estoqueMapa, erroOrdens } = useMapasAlertas(alertas);
-
-  // Estado dos modais específicos
-  const [modalAjustarMinimo, setModalAjustarMinimo] = useState<EstoqueItem | null>(null);
-  const [modalCompra, setModalCompra] = useState<EstoqueItem | null>(null);
-  const [modalPagamento, setModalPagamento] = useState<{ ordemId: string } | null>(null);
-  const [salvandoModal, setSalvandoModal] = useState(false);
-  const [erroModal, setErroModal] = useState<string | null>(null);
-  const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
-
-  const timerDesfazer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timerDesfazer.current) clearTimeout(timerDesfazer.current); }, []);
+  const {
+    filtro, setFiltro, expandidos, setExpandidos, mostrarEscondidos, setMostrarEscondidos,
+    desfazer,
+    modalAjustarMinimo, setModalAjustarMinimo, modalCompra, setModalCompra, modalPagamento, setModalPagamento,
+    salvandoModal, erroModal, setErroModal, avisoLocal, setAvisoLocal,
+    gruposVisiveis, totalVisiveis, filtros,
+    handleAdiar: adiarBase, handleDispensar: dispensarBase, handleRestaurar,
+    abrirAjustarMinimo, abrirRegistrarCompra, abrirRegistrarPagamento, abrirWhatsApp,
+    handleSalvarProdutoMinimo, handleConfirmarCompra,
+  } = useVistaAlertas({ grupos, alertas, onRecarregar, onAdiar, onDispensar, onRestaurar });
 
   // Fecha popover de "Adiar / Dispensar" ao clicar fora ou apertar Esc
   useEffect(() => {
@@ -221,144 +177,14 @@ export function AlertasDesktop({
     };
   }, [menuAbertoId]);
 
-  const qtd = useMemo(() => ({
-    todos: alertas.length,
-    crit: alertas.filter(a => a.severidade === 'crit').length,
-    warn: alertas.filter(a => a.severidade === 'warn').length,
-    info: alertas.filter(a => a.severidade === 'info').length,
-  }), [alertas]);
-
-  const gruposVisiveis = useMemo(
-    () =>
-      grupos
-        .map(g => ({
-          ...g,
-          itens: filtro === 'todos' ? g.itens : g.itens.filter(i => i.severidade === filtro),
-        }))
-        .filter(g => g.itens.length > 0),
-    [grupos, filtro],
-  );
-
-  const totalVisiveis = useMemo(
-    () => gruposVisiveis.reduce((s, g) => s + g.itens.length, 0),
-    [gruposVisiveis],
-  );
-
-  const filtros: { id: Filtro; rotulo: string; n: number }[] = [
-    { id: 'todos', rotulo: 'Todos', n: qtd.todos },
-    { id: 'crit', rotulo: 'Urgentes', n: qtd.crit },
-    { id: 'warn', rotulo: 'Atenção', n: qtd.warn },
-    ...(qtd.info > 0 ? [{ id: 'info' as const, rotulo: 'Informativos', n: qtd.info }] : []),
-  ];
-
-  const avisarDesfazer = (id: string, texto: string) => {
-    setDesfazer({ id, texto });
-    if (timerDesfazer.current) clearTimeout(timerDesfazer.current);
-    timerDesfazer.current = setTimeout(() => setDesfazer(null), 8000);
-  };
-
-  const handleAdiar = async (alertaId: string, dias: number) => {
+  const handleAdiar = (alertaId: string, dias: number) => {
     setMenuAbertoId(null);
-    if (await onAdiar(alertaId, dias)) {
-      avisarDesfazer(alertaId, `Alerta adiado por ${dias === 1 ? '1 dia' : `${dias} dias`}.`);
-    }
+    return adiarBase(alertaId, dias);
   };
 
-  const handleDispensar = async (alertaId: string) => {
+  const handleDispensar = (alertaId: string) => {
     setMenuAbertoId(null);
-    if (await onDispensar(alertaId)) {
-      avisarDesfazer(alertaId, 'Alerta dispensado.');
-    }
-  };
-
-  const handleRestaurar = async (alertaId: string) => {
-    setDesfazer(null);
-    await onRestaurar(alertaId);
-  };
-
-  // ── Ações específicas dos modais / WhatsApp ─────────────────────────────────
-
-  const abrirAjustarMinimo = async (alerta: AlertaItem) => {
-    const itemId = idObjetoDoAlerta(alerta.id);
-    setErroModal(null);
-    setAvisoLocal(null);
-    const local = estoqueMapa.get(itemId);
-    if (local) {
-      setModalAjustarMinimo(local);
-      return;
-    }
-    try {
-      const item = (await api.obterItemEstoque(itemId)) as EstoqueItem;
-      setModalAjustarMinimo(item);
-    } catch (e) {
-      setAvisoLocal(mensagemDoErro(e, 'Não foi possível carregar o item do estoque.'));
-    }
-  };
-
-  const abrirRegistrarCompra = async (alerta: AlertaItem) => {
-    const itemId = idObjetoDoAlerta(alerta.id);
-    setErroModal(null);
-    setAvisoLocal(null);
-    const local = estoqueMapa.get(itemId);
-    if (local) {
-      setModalCompra(local);
-      return;
-    }
-    try {
-      const item = (await api.obterItemEstoque(itemId)) as EstoqueItem;
-      setModalCompra(item);
-    } catch (e) {
-      setAvisoLocal(mensagemDoErro(e, 'Não foi possível carregar o item do estoque.'));
-    }
-  };
-
-  // O pagamento é lançado no bloco de Pagamento da OS (mesmo das fases Execução e Fechamento).
-  const abrirRegistrarPagamento = (alerta: AlertaItem) => {
-    setErroModal(null);
-    setAvisoLocal(null);
-    setModalPagamento({ ordemId: idObjetoDoAlerta(alerta.id) });
-  };
-
-  const abrirWhatsApp = (alerta: AlertaItem) => {
-    const ordemId = alerta.acao.destino.tipo === 'ordem' ? alerta.acao.destino.ordemId : idObjetoDoAlerta(alerta.id);
-    const ordem = ordensMapa.get(ordemId);
-    if (!ordem && erroOrdens) { setAvisoLocal(`${erroOrdens} Sem ela não dá para saber o telefone do cliente.`); return; }
-    const numero = telefoneDaOrdem(ordem);
-    const url = numero ? `https://wa.me/${numero}` : 'https://wa.me/';
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleSalvarProdutoMinimo = async (input: NovoEstoqueItemInput) => {
-    if (!modalAjustarMinimo) return;
-    setSalvandoModal(true);
-    setErroModal(null);
-    try {
-      await api.atualizarItemEstoque(modalAjustarMinimo.id, limparOpcionais(input, ['fotoDataUrl']));
-      setModalAjustarMinimo(null);
-      onRecarregar();
-    } catch (e) {
-      setErroModal(mensagemDoErro(e, 'Não foi possível atualizar o item no estoque.'));
-    } finally {
-      setSalvandoModal(false);
-    }
-  };
-
-  const handleConfirmarCompra = async (quantidadeComprada: number, novoPreco?: number) => {
-    if (!modalCompra) return;
-    setSalvandoModal(true);
-    setErroModal(null);
-    try {
-      await api.atualizarItemEstoque(modalCompra.id, {
-        quantidade: modalCompra.quantidade + quantidadeComprada,
-        ...(novoPreco !== undefined ? { preco: novoPreco } : {}),
-      });
-      setModalCompra(null);
-      onRecarregar();
-    } catch (e) {
-      setErroModal(mensagemDoErro(e, 'Não foi possível registrar a entrada no estoque.'));
-    } finally {
-      setSalvandoModal(false);
-    }
+    return dispensarBase(alertaId);
   };
 
   // ── Render de ações por linha ───────────────────────────────────────────────
