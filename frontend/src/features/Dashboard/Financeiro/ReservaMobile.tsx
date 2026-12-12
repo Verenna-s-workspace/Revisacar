@@ -1,50 +1,24 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Valor } from '../../../components/Privacidade';
-import { useConfirm } from '../../../components/system/ConfirmDialog';
 import { formatBRL } from '../../../utils/dashboard';
-import { mensagemDoErro } from '../../../utils/api_erro';
-import { LABEL_CATEGORIA_RESERVA, LABEL_ESCOPO } from '../../../utils/reserva_utils';
+import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { IcSetaDir } from '../Clientes/icones';
 import { RetiradaReservaModal } from './RetiradaReservaModal';
-import type { MovimentoReserva, ReservaResumo } from './types';
+import { dataCurta, textoDoMovimento, useDesfazerRetirada } from './reservaComum';
+import type { ReservaProps } from './reservaComum';
 
 const MOSTRAR_INICIAL = 8;
-
-interface Props {
-  reserva: ReservaResumo;
-  /** Erro da última atualização: os números na tela podem estar desatualizados. */
-  erro: string | null;
-  podeRetirar: boolean;
-  onRetirar: (valor: number, descricao: string) => Promise<void>;
-  onDesfazer: (id: string) => Promise<void>;
-}
-
-function dataCurta(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
-}
-
-function textoDoMovimento(m: MovimentoReserva): string {
-  if (m.tipo === 'retirada') return m.descricao || 'Retirada da reserva';
-  const origem = LABEL_CATEGORIA_RESERVA[m.categoria ?? ''] ?? 'Pagamento';
-  const regra = m.percentual !== undefined && m.baseValor !== undefined
-    ? `${m.percentual}% de ${formatBRL(m.baseValor)}`
-    : m.percentual !== undefined ? `${m.percentual}%` : '';
-  return [origem, regra, m.ordemServicoId].filter(Boolean).join(' · ');
-}
 
 /**
  * Caixa de reserva no celular: uma linha com o saldo (sempre visível sob os indicadores) que abre uma folha
  * com o resumo, "Retirar da reserva" e o histórico de movimentos. O dinheiro continua dentro do Saldo do caixa.
  */
-export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfazer }: Props) {
-  const confirmar = useConfirm();
+export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfazer }: ReservaProps) {
   const [aberta, setAberta] = useState(false);
   const [retirando, setRetirando] = useState(false);
   const [verTodos, setVerTodos] = useState(false);
-  const [erroAcao, setErroAcao] = useState('');
-  const [desfazendo, setDesfazendo] = useState<string | null>(null);
+  const { desfazer, desfazendo, erroAcao } = useDesfazerRetirada(onDesfazer);
 
   const negativo = reserva.saldo < 0;
   const movimentos = verTodos ? reserva.movimentos : reserva.movimentos.slice(0, MOSTRAR_INICIAL);
@@ -58,24 +32,6 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
     document.addEventListener('keydown', aoTeclar);
     return () => document.removeEventListener('keydown', aoTeclar);
   }, [aberta]);
-
-  const desfazer = async (m: MovimentoReserva) => {
-    const ok = await confirmar({
-      title: 'Desfazer a retirada?',
-      description: `A retirada de ${formatBRL(m.valor)} é desfeita e o valor volta para o saldo da reserva.`,
-      confirmLabel: 'Desfazer retirada',
-    });
-    if (!ok) return;
-    setErroAcao('');
-    setDesfazendo(m.id);
-    try {
-      await onDesfazer(m.id);
-    } catch (e) {
-      setErroAcao(mensagemDoErro(e, 'Não foi possível desfazer a retirada. Tente de novo.'));
-    } finally {
-      setDesfazendo(null);
-    }
-  };
 
   return (
     <>
