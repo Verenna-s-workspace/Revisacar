@@ -188,11 +188,6 @@ body.dark .svm-page {
   opacity: 1;
 }
 
-.svm-busca input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  display: none;
-}
-
 .svm-filtros-btn {
   flex: none;
   display: inline-flex;

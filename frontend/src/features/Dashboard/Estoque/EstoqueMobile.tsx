@@ -88,7 +88,7 @@ export function EstoqueMobile({
         {!erro && (
           <>
             <div className="esm-busca-linha">
-              <label className="esm-busca">
+              <label className="rc-busca esm-busca">
                 {IcBuscar}
                 <input
                   ref={buscaRef}

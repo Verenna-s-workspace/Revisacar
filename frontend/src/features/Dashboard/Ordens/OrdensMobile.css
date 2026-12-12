@@ -71,7 +71,6 @@ body.dark .osm-page {
   -webkit-appearance: none; appearance: none;
 }
 .osm-busca input::placeholder { color: var(--osm-mudo); opacity: 1; }
-.osm-busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 /* Chips: uma linha que desliza */
 .osm-filtros {

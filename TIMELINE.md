@@ -1248,3 +1248,15 @@ Em `Ordens/` o recorte já vivia em `ordensUtils.ts`, mas o Desktop e o Mobile r
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Capturas Playwright main × branch a 1280 e 390 px (Hoje, filtros do pátio, editar meta, privacidade, alerta no mobile): idênticas, ruído main × main nulo.
 **NÃO validado:** navegador real com dados reais (API simulada); "Ver todos" de alertas e fluxos dependentes do backend.
+
+## Fase 3.3 — CSS comum: utilitários (2026-12-12, branch `refactor/css-comum-utilitarios`)
+
+Primeiro PR da 3.3. **O PDF manda unir as regras repetidas entre `<tela>Desktop.css` e `<tela>Mobile.css`, mas o código não tem nenhuma regra idêntica nos pares (os prefixos são diferentes).** A repetição é entre telas, então o recorte é por assunto: utilitários (este), botão desktop, cabeçalho desktop, estrutura mobile e estados.
+
+- Novo `styles/comum.css` (classes `rc-*`), importado no `main.tsx` antes dos CSS das telas.
+- `rc-sr` substitui `ve-sr`, `fin-sr`, `os-sr`, `ag-sr`, `sv-sr`, `cl-sr` e `es-sr` (7 cópias, 11 usos). As classes antigas saíram do TSX porque só tinham essa regra.
+- `rc-busca` foi somada a 15 campos de busca; as 14 cópias da regra que esconde o "limpar" nativo saíram dos CSS das telas. As classes `*-busca` continuam (têm outras regras).
+- Ficaram de fora por não serem textualmente idênticas ou não serem do painel: `osd-sr` (menos declarações), `privacidade-sr` (`clip` com vírgulas) e `ig-sr` (animação do login).
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS gerado no build: regras `-sr` 7 → 1 e de busca 14 → 1; total 413.808 → 411.933 bytes. Chromium com API simulada, `main` × branch a 1280 e 390 px, no dev **e** no `vite preview`: Ordens, Veículos, Clientes, Estoque, Serviços, Financeiro e Agenda, com e sem texto na busca; 28 capturas iguais pixel a pixel em cada modo (`main` × `main` também), e os estilos computados dos textos `-sr` iguais. Controle negativo: sem o `comum.css`, 15 capturas mudam.
+**NÃO validado:** a regra de busca não aparece em captura (sem ela nenhuma imagem muda, provavelmente porque o `input.css` global já tira a aparência do botão), então vale só a conferência do CSS e das classes. Também não: aba Contas do Financeiro a 390 px (segundo campo de busca), leitor de tela, Safari/Firefox, aparelho, backend real. Fontes do Google bloqueadas no container (capturas com fonte substituta nos dois lados).

@@ -201,7 +201,7 @@ export function EstoqueDesktop({
             </div>
 
             <div className="es-toolbar__ferramentas">
-              <label className="es-busca">
+              <label className="rc-busca es-busca">
                 {IcBuscar}
                 <input
                   ref={buscaRef}
@@ -270,7 +270,7 @@ export function EstoqueDesktop({
                       <div role="columnheader">Kit</div>
                       <div role="columnheader">Componentes</div>
                       <div role="columnheader">Disponibilidade</div>
-                      <div role="columnheader"><span className="es-sr">Ações</span></div>
+                      <div role="columnheader"><span className="rc-sr">Ações</span></div>
                     </div>
                   </div>
                   {!carregando && kitsVisiveis.length > 0 && (
@@ -306,7 +306,7 @@ export function EstoqueDesktop({
                       <div role="columnheader" className="es-num">Quantidade</div>
                       {mostrarCusto && <div role="columnheader" className="es-num">Custo un.</div>}
                       <div role="columnheader" className="es-num">Preço un.</div>
-                      <div role="columnheader"><span className="es-sr">Ações</span></div>
+                      <div role="columnheader"><span className="rc-sr">Ações</span></div>
                     </div>
                   </div>
                   {!carregando && itensVisiveis.length > 0 && (

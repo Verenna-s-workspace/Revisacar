@@ -223,7 +223,7 @@ export function VeiculosDesktop({
         </div>
 
         <div className="ve-toolbar__ferramentas">
-          <label className="ve-busca">
+          <label className="rc-busca ve-busca">
             {IcBuscar}
             <input
               ref={buscaRef}
@@ -263,7 +263,7 @@ export function VeiculosDesktop({
                 <div role="columnheader">Situação</div>
                 <div role="columnheader">Última OS</div>
                 <div role="columnheader">
-                  <span className="ve-sr">Ações</span>
+                  <span className="rc-sr">Ações</span>
                 </div>
               </div>
             </div>

@@ -114,7 +114,6 @@ body.dark .agm {
   -webkit-appearance: none; appearance: none;
 }
 .agm-busca input::placeholder { color: var(--agm-mudo); opacity: 1; }
-.agm-busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 .agm-filtros-btn {
   flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px;

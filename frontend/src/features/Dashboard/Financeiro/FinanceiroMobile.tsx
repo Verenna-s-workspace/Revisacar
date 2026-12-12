@@ -373,7 +373,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
           {aba === 'lancamentos' && (
             <div role="tabpanel" id="finm-painel-lancamentos" aria-labelledby="finm-aba-lancamentos">
               <div className="finm-busca-linha">
-                <label className="finm-busca">
+                <label className="rc-busca finm-busca">
                   {IcBuscar}
                   <input
                     name="busca_lancamentos_mobile"
@@ -539,7 +539,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
               </div>
 
               <div className="finm-busca-linha">
-                <label className="finm-busca">
+                <label className="rc-busca finm-busca">
                   {IcBuscar}
                   <input
                     name="busca_contas_mobile"

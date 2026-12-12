@@ -174,11 +174,6 @@ body.dark .clm-sheet-backdrop {
   opacity: 1;
 }
 
-.clm-busca input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  display: none;
-}
-
 .clm-filtros-btn {
   flex: none;
   display: inline-flex;

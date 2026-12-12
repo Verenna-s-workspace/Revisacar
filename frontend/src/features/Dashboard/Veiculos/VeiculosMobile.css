@@ -187,11 +187,6 @@ body.dark .vem-page {
   opacity: 1;
 }
 
-.vem-busca input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  display: none;
-}
-
 .vem-filtros-btn {
   flex: none;
   display: inline-flex;

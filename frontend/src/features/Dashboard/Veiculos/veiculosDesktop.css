@@ -58,18 +58,6 @@ body.dark .ve-page {
   --ve-sombra-menu: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-.ve-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* ── Cabeçalho ───────────────────────────────────────────────────────────── */
 .ve-header {
   display: flex;
@@ -348,11 +336,6 @@ body.dark .ve-page {
 .ve-busca input::placeholder {
   color: var(--ve-mudo);
   opacity: 1;
-}
-
-.ve-busca input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  display: none;
 }
 
 /* ── Cartão da tabela ────────────────────────────────────────────────────── */

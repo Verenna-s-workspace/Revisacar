@@ -13,7 +13,7 @@ function Preco({ valor }: { valor?: number }) {
   return (
     <span className="es-preco">
       {IcDinheiro}
-      <span className="es-sr">R$ </span>
+      <span className="rc-sr">R$ </span>
       <Valor texto={formatBRL(valor).replace(/^R\$\s*/, '')} mascara={MASCARA_NUMERO} />
     </span>
   );
@@ -74,7 +74,7 @@ export function EstoqueLinha({ item, mostrarCusto, menuAberto, onAbrir, onMenu }
       <div role="cell" className="es-cel es-cel-qtd">
         <span className="es-qtd">
           {baixo ? IcAlerta : IcCaixa}
-          {baixo && <span className="es-sr">Estoque baixo: </span>}
+          {baixo && <span className="rc-sr">Estoque baixo: </span>}
           <span className="es-qtd__valor">{formatarQuantidade(item.quantidade)}</span>
         </span>
         {reservado > 0 && (

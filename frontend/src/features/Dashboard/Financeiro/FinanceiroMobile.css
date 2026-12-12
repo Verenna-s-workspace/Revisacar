@@ -545,11 +545,6 @@ body.dark .finm-sheet-backdrop {
   opacity: 1;
 }
 
-.finm-busca input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  display: none;
-}
-
 .finm-filtros-btn {
   flex: none;
   display: inline-flex;

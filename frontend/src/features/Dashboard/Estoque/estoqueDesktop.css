@@ -68,11 +68,6 @@ body.dark .es-page {
   --es-sombra-menu: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-.es-sr {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-
 /* Ícones do sistema (Icons.box / alert / dollar), afinados pro traço de 1,75 do Figma */
 .es-ic { display: inline-flex; flex: none; }
 .es-ic svg { width: 16px; height: 16px; stroke-width: 1.75; }
@@ -177,7 +172,6 @@ body.dark .es-page {
   -webkit-appearance: none; appearance: none;
 }
 .es-busca input::placeholder { color: var(--es-mudo); opacity: 1; }
-.es-busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 /* Popover de filtros */
 .es-filtros { position: relative; }

@@ -96,7 +96,7 @@ export function AgendaMobile({
         </div>
 
         <div className="agm-busca-linha">
-          <label className="agm-busca">
+          <label className="rc-busca agm-busca">
             {IcBuscar}
             <input
               name="busca_agendamentos"
