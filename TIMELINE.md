@@ -1200,3 +1200,10 @@ Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo; a dependência `setFiltrosAbertos` entrou no `useEffect` dos popovers porque o lint não reconhece o setter que vem do hook, é estável e não muda o comportamento). Chromium com API simulada (30 itens, 3 kits, 1 em quarentena), `main` × branch a 1280 e 390 px: lista, Estoque baixo, Kits, Todos, Filtros, busca e (desktop) próxima página, 13 de 13 capturas iguais pixel a pixel, e `main` × `main` também iguais (sem ruído).
 **NÃO validado:** "ver mais" do mobile (o botão não foi achado pelo script), criar/editar/excluir produto e kit, aplicar kit, atalho "/", backend real, aparelho.
+
+## Fase 3.2 — Veículos: props, status e última OS compartilhados (2026-12-12, branch `refactor/veiculos-comum`)
+
+`VeiculosDesktop` e `VeiculosMobile` repetiam as props (20 campos), `CLASSE_STATUS`, `ROTULO_STATUS`, `contarFiltrosAvancados`, `formatarDataOS` e a busca da última OS de cada veículo. Foram para o novo `Veiculos/veiculosComum.ts`: `VeiculosProps` (o Mobile estende com `onVoltar`), `CLASSE_STATUS`, `ROTULO_STATUS`, `formatarDataOS`, `resumoFiltros` (filtros ativos e quantos são avançados) e o hook `useUltimaOSPorVeiculo`. Ficam em cada tela: paginação (12 por página × "ver mais" de 20), menu flutuante e atalho "/" do desktop, gesto de arrastar e ActionSheet do mobile, e os chips (rótulos diferentes: "Aguardando aprovação" × "Aguardando"). Linhas: Desktop 584 → 505, Mobile 480 → 405.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (25 veículos, 12 OS), `main` × branch a 1280 e 390 px: lista, chip "Em serviço", busca, modal de filtros, menu de ações e "mais"/próxima página, 12 de 12 capturas iguais pixel a pixel; `main` × `main` também iguais.
+**NÃO validado:** gesto de arrastar no mobile (só aparelho real), criar/editar/excluir, trocar ou desvincular proprietário, nova OS, atalho "/", backend real.

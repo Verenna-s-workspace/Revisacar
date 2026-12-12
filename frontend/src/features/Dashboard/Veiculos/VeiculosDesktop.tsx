@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
-import { CATEGORIA_LABEL, filtrosAtivos, formatKm } from '../../../utils/veiculos_utils';
-import { formatPlaca } from '../../../components/inputs/masks';
-import type { VeiculoStats } from '../../../hooks/useVeiculos';
-import type { OrdemRow } from '../../../types/dashboard';
-import type { VeiculoCadastrado, VeiculoFiltros, VeiculoStatus } from '../../../types/veiculo';
+import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
+import type { VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';
+import { CLASSE_STATUS, ROTULO_STATUS, formatarDataOS, resumoFiltros, useUltimaOSPorVeiculo } from './veiculosComum';
+import type { VeiculosProps } from './veiculosComum';
 import {
   IcAlerta,
   IcBuscar,
@@ -30,68 +29,10 @@ import './veiculosDesktop.css';
 
 const ITENS_POR_PAGINA = 12;
 
-/** Mapeia o status operacional do veículo para a paleta de Status.css. */
-const CLASSE_STATUS: Record<VeiculoStatus, string> = {
-  disponivel: '',
-  na_oficina: 'os-status--em_execucao',
-  aguardando_aprovacao: 'os-status--pendente_aprovacao',
-  pronto_entrega: 'os-status--finalizada',
-};
-
-const ROTULO_STATUS: Record<VeiculoStatus, string> = {
-  disponivel: 'Disponível',
-  na_oficina: 'Em serviço',
-  aguardando_aprovacao: 'Aguardando aprovação',
-  pronto_entrega: 'Pronto p/ entrega',
-};
-
 interface MenuAberto {
   id: string;
   top: number;
   right: number;
-}
-
-interface VeiculosDesktopProps {
-  veiculos: VeiculoCadastrado[];
-  totalVeiculos: number;
-  stats: VeiculoStats;
-  ordens: OrdemRow[];
-  loading: boolean;
-  erro: string | null;
-  search: string;
-  filtros: VeiculoFiltros;
-  onSearch: (v: string) => void;
-  onFiltros: (f: VeiculoFiltros) => void;
-  onOpenFilters: () => void;
-  onClearFilters: () => void;
-  onRecarregar: () => void;
-  onNovoVeiculo: () => void;
-  onView: (v: VeiculoCadastrado) => void;
-  onEdit: (v: VeiculoCadastrado) => void;
-  onChangeOwner: (v: VeiculoCadastrado) => void;
-  onUnlinkOwner: (v: VeiculoCadastrado) => void;
-  onDelete: (v: VeiculoCadastrado) => void;
-  onNovaOS: (v: VeiculoCadastrado) => void;
-}
-
-function contarFiltrosAvancados(f: VeiculoFiltros): number {
-  let n = 0;
-  if (f.marca) n++;
-  if (f.modelo) n++;
-  if (f.categoria !== 'todas') n++;
-  if (f.anoDe || f.anoAte) n++;
-  if (f.cor) n++;
-  if (f.proprietario) n++;
-  if (f.status !== 'todos') n++;
-  if (f.vinculo !== 'todos') n++;
-  return n;
-}
-
-function formatarDataOS(iso: string | undefined): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('pt-BR');
 }
 
 export function VeiculosDesktop({
@@ -115,37 +56,17 @@ export function VeiculosDesktop({
   onUnlinkOwner,
   onDelete,
   onNovaOS,
-}: VeiculosDesktopProps) {
+}: VeiculosProps) {
   const [pagina, setPagina] = useState(1);
   const [menu, setMenu] = useState<MenuAberto | null>(null);
 
   const buscaRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const hasActiveFilters = filtrosAtivos(filtros) || search.trim().length > 0;
-  const qtdFiltros = contarFiltrosAvancados(filtros);
+  const { hasActiveFilters, qtdFiltros } = resumoFiltros(filtros, search);
 
   // Mapa rápido da última OS por id e por placa normalizada.
-  const ultimaOSPorVeiculo = useMemo(() => {
-    const porId = new Map<string, OrdemRow>();
-    const porPlaca = new Map<string, OrdemRow>();
-
-    for (const o of ordens) {
-      porId.set(o.id, o);
-      const placaNorm = formatPlaca(o.placa);
-      if (!placaNorm) continue;
-      const atual = porPlaca.get(placaNorm);
-      if (!atual || new Date(o.created_at).getTime() > new Date(atual.created_at).getTime()) {
-        porPlaca.set(placaNorm, o);
-      }
-    }
-
-    return (v: VeiculoCadastrado): OrdemRow | undefined => {
-      if (v.ultimaOSId && porId.has(v.ultimaOSId)) return porId.get(v.ultimaOSId);
-      const placaNorm = formatPlaca(v.placa);
-      return placaNorm ? porPlaca.get(placaNorm) : undefined;
-    };
-  }, [ordens]);
+  const ultimaOSPorVeiculo = useUltimaOSPorVeiculo(ordens);
 
   const totalPaginas = Math.max(1, Math.ceil(veiculos.length / ITENS_POR_PAGINA));
   const paginaAtual = Math.min(pagina, totalPaginas);
