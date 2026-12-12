@@ -1,49 +1,17 @@
-import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { GraficoPrivado, MASCARA_PERCENTUAL, Valor } from '../../../components/Privacidade';
 import { ALVO } from '../../../utils/destaque';
 import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
+import { derivadosRelatorio, formatarMedia, textoVariacao } from './relatoriosComum';
 import type { RelatoriosProps } from './relatoriosComum';
+import { Sparkline } from './relatoriosSparkline';
 import { RelatoriosHeader } from './relatoriosHeader';
 import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGraficos';
 import { DestaquesPeriodo } from './destaquesPeriodo';
 import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
 import '../Ordens/Status.css';
 import './relatoriosDesktop.css';
-
-function formatarMedia(valor: number): string {
-  return valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-}
-
-function Sparkline({ dados, oculto }: { dados: number[]; oculto: boolean }) {
-  const serie = dados.map((valor, indice) => ({ indice, valor }));
-  const maximo = Math.max(...dados, 1);
-
-  return (
-    <div
-      className={`rel-kpi__spark${oculto ? ' privacidade-blur' : ''}`}
-      aria-hidden={oculto || undefined}
-    >
-      <ResponsiveContainer width='100%' height='100%'>
-        <AreaChart data={serie} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}>
-          <XAxis dataKey='indice' hide />
-          <YAxis hide domain={[0, maximo]} />
-          <Area
-            type='monotone'
-            dataKey='valor'
-            stroke='var(--rel-serie-atual)'
-            strokeWidth={1.75}
-            fill='var(--rel-serie-atual)'
-            fillOpacity={0.12}
-            dot={false}
-            isAnimationActive={false}
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
 
 interface KpiBlocoProps {
   id?: string;
@@ -83,11 +51,11 @@ function KpiBloco({ id, rotulo, valor, variacao, spark, monetario = false, ocult
                 >
                   {monetario ? (
                     <Valor
-                      texto={`${positiva ? '↑' : '↓'} ${Math.abs(variacao).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`}
+                      texto={textoVariacao(variacao)}
                       mascara={MASCARA_PERCENTUAL}
                     />
                   ) : (
-                    `${positiva ? '↑' : '↓'} ${Math.abs(variacao).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`
+                    textoVariacao(variacao)
                   )}
                 </span>{' '}
                 vs. período anterior
@@ -95,7 +63,7 @@ function KpiBloco({ id, rotulo, valor, variacao, spark, monetario = false, ocult
             )}
           </span>
         </div>
-        <Sparkline dados={spark} oculto={mascarar} />
+        <Sparkline dados={spark} oculto={mascarar} classe='rel-kpi__spark' />
       </div>
     </div>
   );
@@ -121,16 +89,9 @@ export function RelatoriosDesktop({
 }: RelatoriosProps) {
   const { oculto } = usePrivacidade();
 
-  const sparkFaturamento = serieFaturamento.map((p) => p.atual ?? 0);
-  const sparkOrdens = serieOrdens.map((p) => p.atual ?? 0);
-  const sparkTicket = serieFaturamento.map((p, i) => {
-    const qtd = serieOrdens[i]?.atual ?? 0;
-    return qtd > 0 ? (p.atual ?? 0) / qtd : 0;
+  const { sparkFaturamento, sparkOrdens, sparkTicket, maiorServico, maiorEstoque, itensComId } = derivadosRelatorio({
+    serieFaturamento, serieOrdens, servicosMaisRealizados, itensEstoqueMovimentados,
   });
-
-  const maiorServico = Math.max(...servicosMaisRealizados.map((s) => s.quantidade), 1);
-  const maiorEstoque = Math.max(...itensEstoqueMovimentados.map((i) => i.quantidade), 1);
-  const itensComId = itensEstoqueMovimentados.filter((i) => i.id);
 
   return (
     <div className='rel-page'>
