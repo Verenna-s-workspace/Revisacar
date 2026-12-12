@@ -1214,3 +1214,11 @@ Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (20 serviços, 4 categorias, 4 inativos), `main` × branch: a 1280 px lista, atalhos Ativos/Inativos, busca, popover de Filtros, categoria, situação e menu da linha; a 390 px lista, Ativos, busca e folha de Filtros. 16 capturas iguais pixel a pixel; `main` × `main` também iguais.
 **NÃO validado:** a 390 px: menu de ações da linha (ActionSheet), seleção de categoria/situação na folha de filtros e "ver mais" (o script não achou os botões); ativar/inativar, criar, editar e excluir; atalho "/"; backend real; aparelho.
+
+## Fase 3.2 — Financeiro: funções compartilhadas (2026-12-12, branch `refactor/financeiro-vista`)
+
+`FinanceiroDesktop` e `FinanceiroMobile` repetiam, linha por linha, três blocos: o gasto por categoria (donut), o download do CSV de lançamentos e as pílulas dos filtros ativos. Foram para `Financeiro/financeiroComum.ts`: `despesasPorCategoria`, `exportarLancamentosCsv` e `pilulasDosFiltros` (mais o tipo `PilulaFiltro`). O Desktop também passou a importar `nomeDoLancamento` e `rotuloStatus` de `lancamentoUtils.ts`, que eram cópias idênticas locais. Linhas: Desktop 405 → 369, Mobile 737 → 702.
+
+**Divergência encontrada, não mexida:** `classeStatus` existe em duas versões. No desktop um lançamento cancelado ganha a cor de pendente (`os-status--pendente_aprovacao`); no mobile e em `lancamentoUtils.ts` ele fica neutro. Por isso o desktop continua com a sua cópia local. Decidir qual vale (provavelmente a neutra) é uma mudança visual, fica para outro PR.
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (15 lançamentos, entradas e saídas, pagos e vencidos), `main` × branch a 1280 e 390 px: tela inicial, modal de Filtros, lista com pílulas (Entradas + Pago), remoção da pílula, gráficos (mobile); 8 capturas iguais pixel a pixel, e o CSV exportado byte a byte igual nos dois tamanhos. `main` × `main` também iguais.
+**NÃO validado:** aba Contas a 390 px (o script não achou a aba), lançamentos cancelados, valores com privacidade desligada, CSV com filtros de data/valor, backend real, aparelho.

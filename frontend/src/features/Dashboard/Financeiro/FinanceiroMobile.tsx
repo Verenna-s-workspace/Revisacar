@@ -13,12 +13,11 @@ import {
   filtrarLancamentos,
   fluxoDeCaixa,
   intervaloCurto,
-  lancamentosParaCsv,
 } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoId } from '../../../utils/financeiro_utils';
 import { IcBuscar, IcCalendario, IcEditar, IcFechar, IcFiltros, IcLixeira, IcMais, IcReticencias } from '../Clientes/icones';
 import { IcConfirmar, IcExportar, IcPagar, IcReceber, IcVazio } from './icones';
-import { labelCategoria, LABEL_FORMA_PAGAMENTO, LABEL_STATUS, PALETA_DONUT } from './categoriaLabels';
+import { labelCategoria, PALETA_DONUT } from './categoriaLabels';
 import { dataLimiteConta, ordenarPorUrgencia, somaValores } from './contasUtils';
 import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import { FluxoCaixaBarras } from './FluxoCaixaBarras';
@@ -26,6 +25,7 @@ import { ReservaMobile } from './ReservaMobile';
 import { LancamentoSheet } from './LancamentoSheet';
 import { PeriodoModal } from './PeriodoModal';
 import { FiltrosLancamentosModal } from './FiltrosLancamentosModal';
+import { despesasPorCategoria, exportarLancamentosCsv, pilulasDosFiltros } from './financeiroComum';
 import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
@@ -132,12 +132,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
 
   const fluxo = useMemo(() => fluxoDeCaixa(p.transacoes, p.de, p.ate), [p.transacoes, p.de, p.ate]);
 
-  const despesas = useMemo(() => {
-    const porCat = new Map<string, number>();
-    for (const t of p.transacoes) if (t.tipo === 'saida') porCat.set(t.categoria, (porCat.get(t.categoria) ?? 0) + t.valor);
-    const lista = Array.from(porCat, ([categoria, valor]) => ({ categoria, valor })).sort((a, b) => b.valor - a.valor);
-    return { lista, total: lista.reduce((s, d) => s + d.valor, 0) };
-  }, [p.transacoes]);
+  const despesas = useMemo(() => despesasPorCategoria(p.transacoes), [p.transacoes]);
 
   const contasDoTipo = contasTipo === 'receber' ? p.pendentesReceber : p.pendentesPagar;
   const contasOrdenadas = useMemo(() => ordenarPorUrgencia(contasDoTipo), [contasDoTipo]);
@@ -157,40 +152,10 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   const vencidasTotal = p.pendentesReceber.filter(t => t.vencido).length + p.pendentesPagar.filter(t => t.vencido).length;
   const pendentesTotal = p.pendentesReceber.length + p.pendentesPagar.length;
 
-  const exportar = () => {
-    const csv = lancamentosParaCsv(
-      filtrados, labelCategoria, f => LABEL_FORMA_PAGAMENTO[f] ?? f,
-      s => LABEL_STATUS[s] ?? s,
-    );
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `lancamentos_${p.de}_${p.ate}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  };
+  const exportar = () => exportarLancamentosCsv(filtrados, p.de, p.ate);
 
   // Critérios ligados nos Filtros viram pílulas que se removem com um toque.
-  const pilulas: { chave: string; texto: string; remover: () => void }[] = [];
-  if (filtros.tipo !== 'todos') pilulas.push({ chave: 'tipo', texto: filtros.tipo === 'entrada' ? 'Entradas' : 'Saídas', remover: () => setFiltros(f => ({ ...f, tipo: 'todos' })) });
-  if (filtros.status !== 'todos') pilulas.push({ chave: 'status', texto: `Status: ${filtros.status === 'pago' ? 'Pago' : filtros.status === 'pendente' ? 'Pendente' : 'Vencido'}`, remover: () => setFiltros(f => ({ ...f, status: 'todos' })) });
-  if (filtros.origem !== 'todas') pilulas.push({ chave: 'origem', texto: filtros.origem === 'os' ? 'Ordem de serviço' : 'Lançamento manual', remover: () => setFiltros(f => ({ ...f, origem: 'todas' })) });
-  if (filtros.categorias.length) {
-    const nomes = filtros.categorias.map(c => { const [tipo, cat] = c.split(':'); return labelCategoria(tipo as 'entrada' | 'saida', cat); });
-    pilulas.push({ chave: 'categorias', texto: `Categoria: ${nomes.join(', ')}`, remover: () => setFiltros(f => ({ ...f, categorias: [] })) });
-  }
-  if (filtros.formas.length) pilulas.push({ chave: 'formas', texto: `Pagamento: ${filtros.formas.map(x => LABEL_FORMA_PAGAMENTO[x] ?? x).join(', ')}`, remover: () => setFiltros(f => ({ ...f, formas: [] })) });
-  if (filtros.de || filtros.ate) {
-    const texto = filtros.de && filtros.ate ? `${formatarData(filtros.de, 'dia-mes')} a ${formatarData(filtros.ate, 'dia-mes')}` : filtros.de ? `a partir de ${formatarData(filtros.de, 'completa')}` : `até ${formatarData(filtros.ate, 'completa')}`;
-    pilulas.push({ chave: 'data', texto: `Data: ${texto}`, remover: () => setFiltros(f => ({ ...f, de: '', ate: '' })) });
-  }
-  if (filtros.valorMin || filtros.valorMax) {
-    const min = filtros.valorMin ? formatBRL(Number(filtros.valorMin)) : '';
-    const max = filtros.valorMax ? formatBRL(Number(filtros.valorMax)) : '';
-    pilulas.push({ chave: 'valor', texto: `Valor: ${min && max ? `${min} a ${max}` : min ? `a partir de ${min}` : `até ${max}`}`, remover: () => setFiltros(f => ({ ...f, valorMin: '', valorMax: '' })) });
-  }
+  const pilulas = pilulasDosFiltros(filtros, setFiltros);
 
   // ── Ações de um lançamento (deslize e folha usam as mesmas regras) ─────────
   const acoesDe = (t: Transacao): AcaoLinha[] => {
