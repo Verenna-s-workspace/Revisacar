@@ -1171,3 +1171,11 @@ Contagem de avisos por regra na `main` (54 no total): `@typescript-eslint/no-unu
 **Validado:** `npx eslint src` sai com código 0 e os mesmos 54 avisos de antes, nenhum erro; um arquivo de teste com `debugger` (regra com contagem zero) dá erro com código 1 e foi apagado depois.
 **NÃO validado:** o passo rodando no GitHub (roda neste próprio PR).
 
+
+## Fase 3.2 — Alertas: estado e ações compartilhados (2026-12-12, branch `refactor/alertas-hook-vista`)
+
+`AlertasDesktop` e `AlertasMobile` repetiam o mesmo estado e as mesmas ações. Foram para `Alertas/alertasComum.ts`: o hook `useVistaAlertas` (filtro, expandidos, "adiados e dispensados", "desfazer" com timer, contagens, grupos visíveis, modais de ajustar mínimo / registrar compra / pagamento, WhatsApp, salvar produto e confirmar compra) e as funções `idObjetoDoAlerta`, `textoVerMais`, `telefoneDaOrdem`, mais `Filtro` e `LIMITE_POR_GRUPO`. Cada lado ficou só com a apresentação (popover no desktop, bottom sheet no mobile) e fecha o seu menu antes de chamar adiar/dispensar. Mantidos em cada arquivo, por serem diferentes: ícones (tamanhos distintos) e `textoSubtituloResumo` (o desktop detalha por tipo, o mobile não). `RegistrarCompraModal` já era um componente único. Linhas: Desktop 692 → 518, Mobile 640 → 471, `alertasComum.ts` 45 → 263.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`; `eslint src` sem erro (52 avisos, 2 a menos que antes, nenhum novo). Chromium com API simulada, `main` × branch, a 1280 e 390 px, 9 passos (lista, filtro Urgentes, "Ver mais", menu/sheet de adiar, adiar 3 dias, desfazer, adiados e dispensados, tudo expandido, modal de pagamento): 17 de 18 capturas iguais pixel a pixel; as chamadas de escrita (PUT adiar, DELETE desfazer) idênticas.
+**Diferença restante:** 390 px, passo "Ver mais": região de 170×44 px na barra de filtros/subtítulo, sub-pixel de texto; essa mesma região já variava entre duas execuções da `main`.
+**NÃO validado:** "Registrar compra" e "Ajustar mínimo" (modais do estoque; o botão não apareceu no cenário simulado), WhatsApp com OS real, backend/Supabase reais, aparelho de verdade. O modal de pagamento abriu, mas a API simulada não preenche o bloco de pagamento (erro só do mock, igual na `main`).
