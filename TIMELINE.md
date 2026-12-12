@@ -1180,6 +1180,12 @@ Contagem de avisos por regra na `main` (54 no total): `@typescript-eslint/no-unu
 **Diferença restante:** 390 px, passo "Ver mais": região de 170×44 px na barra de filtros/subtítulo, sub-pixel de texto; essa mesma região já variava entre duas execuções da `main`.
 **NÃO validado:** "Registrar compra" e "Ajustar mínimo" (modais do estoque; o botão não apareceu no cenário simulado), WhatsApp com OS real, backend/Supabase reais, aparelho de verdade. O modal de pagamento abriu, mas a API simulada não preenche o bloco de pagamento (erro só do mock, igual na `main`).
 
+## Fase 3.2 — Relatórios: peças compartilhadas (2026-12-12, branch `refactor/relatorios-comum`)
+
+Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx`, recebe a classe CSS da tela: `rel-kpi__spark` ou `relm-kpi__spark`) e, em `relatoriosComum.ts`, `formatarMedia`, `textoVariacao` (o "↑ 12,5%") e `derivadosRelatorio` (sparklines, maior serviço/estoque, itens com id). Linhas: Desktop 376 → 337, Mobile 388 → 355. Os dois lados continuam com seus KPIs e CSS próprios (classes `rel-` e `relm-`); fundir o CSS fica para a 3.3.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada, `main` × branch, 1280 e 390 px (tela inicial e com a privacidade alternada): 0 pixel diferente fora da região do gráfico desfocado, que já varia sozinha entre duas execuções da `main`.
+**NÃO validado:** troca de período (o botão do filtro não foi achado pelo script, só a tela inicial foi comparada), valores com privacidade desligada em 390 px, backend real, aparelho.
 ## Fase 3.2 — Reserva (Financeiro): peças compartilhadas (2026-12-12, branch `refactor/reserva-comum`)
 
 `ReservaDesktop` e `ReservaMobile` (a caixa de reserva do Financeiro) repetiam as props, `dataCurta`, `textoDoMovimento` e todo o fluxo "Desfazer retirada". Foram para o novo `Financeiro/reservaComum.ts`: `ReservaProps`, `dataCurta`, `textoDoMovimento` e o hook `useDesfazerRetirada` (confirmação, estado por movimento, erro da ação). Linhas: Desktop 137 → 93, Mobile 171 → 127. O `RetiradaReservaModal` já era único. `dataCurta` daqui (dd/mm/aa) segue local à reserva: não é igual ao `formatarData(iso, 'curta')` do Fase 2.1.
