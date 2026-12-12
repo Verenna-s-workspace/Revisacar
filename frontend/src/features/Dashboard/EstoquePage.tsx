@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MobileNav, MobileSafeTop } from './Navigation';
+import { MobileNav, MobileSafeTop } from '../../components/layout/Navigation';
 import { DesktopShell } from '../../components/DesktopShell';
 import { Card, Skeleton } from './Primitives';
 import { useEstoque } from '../../hooks/useEstoque';
