@@ -4,10 +4,10 @@ import { momentoConclusao } from '../../../../utils/atendimento_utils';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
 import { Placa } from '../../../../components/placa/Placa';
-import { mecanicoDoItem } from '../Desktop/CartaoOS';
-import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from '../Desktop/icones';
-import { statusDoCartao } from '../Desktop/statusCartao';
-import { decorridoMs, duracaoCurta, previsaoEmMinutos } from '../Desktop/tempo';
+import { mecanicoDoItem } from '../shared/atendimentoComum';
+import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from '../shared/icones';
+import { statusDoCartao } from '../shared/statusCartao';
+import { decorridoMs, duracaoCurta, previsaoEmMinutos } from '../shared/tempo';
 
 const DIA_MS = 86_400_000;
 const PRIORIDADE = { vip: 'VIP', garantia: 'Garantia' } as const;

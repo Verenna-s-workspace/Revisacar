@@ -4,23 +4,12 @@ import type { ReactNode } from 'react';
 import type { Agendamento } from '../../../../types/agendamento';
 import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
 import { Placa } from '../../../../components/placa/Placa';
-import { mecanicoDaOrdem } from '../../Ordens/ordensUtils';
-import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from './icones';
-import { statusDoCartao } from './statusCartao';
-import { decorridoMs, duracaoCurta, previsaoEmMinutos } from './tempo';
+import { mecanicoDoItem } from '../shared/atendimentoComum';
+import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from '../shared/icones';
+import { statusDoCartao } from '../shared/statusCartao';
+import { decorridoMs, duracaoCurta, previsaoEmMinutos } from '../shared/tempo';
 
 const DIA_MS = 86_400_000;
-
-export function primeiroNome(nome?: string | null): string | null {
-  const n = (nome ?? '').trim();
-  return n ? n.split(/\s+/)[0] : null;
-}
-
-/** Quem está com o carro: mecânico do agendamento ligado à OS, ou o técnico gravado na OS. */
-export function mecanicoDoItem(item: ItemKanban, vinculado?: Agendamento): string | null {
-  if (item.tipo === 'agendamento') return primeiroNome(item.agendamento.mecanico);
-  return primeiroNome(vinculado?.mecanico) ?? mecanicoDaOrdem(item.ordem);
-}
 
 interface CartaoProps {
   item: ItemKanban;
