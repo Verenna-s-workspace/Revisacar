@@ -1186,3 +1186,10 @@ Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada, `main` × branch, 1280 e 390 px (tela inicial e com a privacidade alternada): 0 pixel diferente fora da região do gráfico desfocado, que já varia sozinha entre duas execuções da `main`.
 **NÃO validado:** troca de período (o botão do filtro não foi achado pelo script, só a tela inicial foi comparada), valores com privacidade desligada em 390 px, backend real, aparelho.
+## Fase 3.2 — Reserva (Financeiro): peças compartilhadas (2026-12-12, branch `refactor/reserva-comum`)
+
+`ReservaDesktop` e `ReservaMobile` (a caixa de reserva do Financeiro) repetiam as props, `dataCurta`, `textoDoMovimento` e todo o fluxo "Desfazer retirada". Foram para o novo `Financeiro/reservaComum.ts`: `ReservaProps`, `dataCurta`, `textoDoMovimento` e o hook `useDesfazerRetirada` (confirmação, estado por movimento, erro da ação). Linhas: Desktop 137 → 93, Mobile 171 → 127. O `RetiradaReservaModal` já era único. `dataCurta` daqui (dd/mm/aa) segue local à reserva: não é igual ao `formatarData(iso, 'curta')` do Fase 2.1.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (11 movimentos, saldo, retirada e depósito), `main` × branch, executadas em sequência: Financeiro, lista de movimentos (modal no desktop, folha no mobile), "Ver todos" (mobile), confirmação e "Desfazer retirada" a 1280 e 390 px, todas iguais pixel a pixel; mesma escrita nas duas (`DELETE /financeiro/reserva/retiradas/m2`).
+**Atenção:** numa primeira rodada, com 6 navegadores ao mesmo tempo, a captura pós-desfazer a 1280 px divergiu (modal aberto na `main`, fechado na branch); refeita em sequência, ficou idêntica nas três execuções, então foi concorrência da captura.
+**NÃO validado:** modal "Retirar da reserva" (coberto pelo modal de movimentos no script), backend real, aparelho.
