@@ -11,7 +11,7 @@ import type {
   NovoAgendamentoInput,
 } from '../../../types/agendamento';
 import { toISODate, isSameMonth, parseISODate, addDays, duracaoEmMinutos } from '../../../utils/agenda';
-import { inicioDaSemana } from './agendamentosDesktopUtils';
+import { inicioDaSemana } from './agendamentosComum';
 
 // Sub-components
 import { AgendamentosDesktop } from './AgendamentosDesktop';

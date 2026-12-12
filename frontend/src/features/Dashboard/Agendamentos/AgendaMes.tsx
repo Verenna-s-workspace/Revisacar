@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Agendamento } from '../../../types/agendamento';
 import { toISODate } from '../../../utils/agenda';
-import { CLASSE_STATUS, matrizDoMes, SEMANA_CURTA_SEG } from './agendamentosDesktopUtils';
+import { CLASSE_STATUS, matrizDoMes, SEMANA_CURTA_SEG } from './agendamentosComum';
 
 const MAX_CHIPS = 3;
 

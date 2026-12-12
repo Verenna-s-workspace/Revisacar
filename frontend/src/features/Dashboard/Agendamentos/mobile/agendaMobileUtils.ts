@@ -1,6 +1,6 @@
 import type { Agendamento } from '../../../../types/agendamento';
 import { toISODate, WEEKDAYS_LONG } from '../../../../utils/agenda';
-import { diasDaSemana, plural } from '../agendamentosDesktopUtils';
+import { diasDaSemana, plural } from '../agendamentosComum';
 
 /** "novembro de 2026" → "Novembro de 2026" (o Figma mostra o mês com inicial maiúscula). */
 export const capitalizar = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);

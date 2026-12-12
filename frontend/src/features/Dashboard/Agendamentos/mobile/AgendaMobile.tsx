@@ -4,7 +4,7 @@ import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../../typ
 import { toISODate } from '../../../../utils/agenda';
 import { AgendamentoFiltrosModal, contarFiltros, FILTROS_PADRAO, PERIODOS } from '../AgendamentoFiltrosModal';
 import { APPOINTMENT_STATUS_CONFIG } from '../StatusBadge';
-import { ordenarParaLista, plural, rotuloMes } from '../agendamentosDesktopUtils';
+import { ordenarParaLista, plural, rotuloMes } from '../agendamentosComum';
 import { IcAlerta, IcBuscar, IcCalendario, IcCalendarioPlus, IcFechar, IcFiltros } from '../icones';
 import { capitalizar } from './agendaMobileUtils';
 import { MobileAppointmentCard } from './MobileAppointmentCard';

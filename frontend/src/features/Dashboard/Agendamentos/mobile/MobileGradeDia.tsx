@@ -9,7 +9,7 @@ import {
   LINHAS_POR_HORA,
   plural,
   posicionarEventosDoDia,
-} from '../agendamentosDesktopUtils';
+} from '../agendamentosComum';
 
 interface MobileGradeDiaProps {
   dia: Date;

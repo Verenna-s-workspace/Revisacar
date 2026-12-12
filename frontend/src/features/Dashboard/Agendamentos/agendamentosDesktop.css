@@ -7,7 +7,7 @@
  * os agendamentos entram na grade por linha/coluna (grid-row / grid-column).
  *
  * Cores de estado vêm das variáveis --st-* das classes os-status--*
- * (Ordens/Status.css); veja CLASSE_STATUS em agendamentosDesktopUtils.ts.
+ * (Ordens/Status.css); veja CLASSE_STATUS em agendamentosComum.ts.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .ag-page {
