@@ -4,41 +4,13 @@ import { GraficoPrivado, MASCARA_PERCENTUAL, Valor } from '../../../components/P
 import { ALVO } from '../../../utils/destaque';
 import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
-import type {
-  FaturamentoOrigem,
-  FiltroPeriodo,
-  IntervaloDatas,
-  KpisRelatorio,
-  MediaDiaria,
-  PontoSerieTemporal,
-  ServicoRealizado,
-} from '../../../types/relatorios';
-import type { ItemEstoqueMovimentado } from '../../../types/estoque';
+import type { RelatoriosProps } from './relatoriosComum';
 import { RelatoriosHeader } from './relatoriosHeader';
 import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGraficos';
 import { DestaquesPeriodo } from './destaquesPeriodo';
 import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
 import '../Ordens/Status.css';
 import './relatoriosDesktop.css';
-
-export interface RelatoriosDesktopProps {
-  carregando: boolean;
-  carregandoEstoque: boolean;
-  erro: string | null;
-  filtro: FiltroPeriodo;
-  onFiltroChange: (filtro: FiltroPeriodo) => void;
-  intervaloAtual: IntervaloDatas;
-  kpis: KpisRelatorio;
-  serieFaturamento: PontoSerieTemporal[];
-  serieOrdens: PontoSerieTemporal[];
-  servicosMaisRealizados: ServicoRealizado[];
-  itensEstoqueMovimentados: ItemEstoqueMovimentado[];
-  mediaDiaria: MediaDiaria | null;
-  faturamentoOrigem: FaturamentoOrigem;
-  temDadosNoPeriodo: boolean;
-  onRecarregar: () => void;
-  onGoToEstoque?: (focus: { search?: string }) => void;
-}
 
 function formatarMedia(valor: number): string {
   return valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -146,7 +118,7 @@ export function RelatoriosDesktop({
   temDadosNoPeriodo,
   onRecarregar,
   onGoToEstoque,
-}: RelatoriosDesktopProps) {
+}: RelatoriosProps) {
   const { oculto } = usePrivacidade();
 
   const sparkFaturamento = serieFaturamento.map((p) => p.atual ?? 0);

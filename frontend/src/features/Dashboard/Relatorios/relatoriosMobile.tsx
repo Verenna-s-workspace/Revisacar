@@ -4,7 +4,7 @@ import { GraficoPrivado, MASCARA_PERCENTUAL, Valor } from '../../../components/P
 import { ALVO } from '../../../utils/destaque';
 import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
-import type { RelatoriosDesktopProps } from './relatoriosDesktop';
+import type { RelatoriosProps } from './relatoriosComum';
 import { RelatoriosMobileHeader } from './relatoriosMobileHeader';
 import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGraficos';
 import { DestaquesPeriodo } from './destaquesPeriodo';
@@ -12,7 +12,7 @@ import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
 import '../Ordens/Status.css';
 import './relatoriosMobile.css';
 
-export interface RelatoriosMobileProps extends RelatoriosDesktopProps {
+export interface RelatoriosMobileProps extends RelatoriosProps {
   onVoltar: () => void;
 }
 

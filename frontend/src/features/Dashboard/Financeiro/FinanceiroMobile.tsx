@@ -26,7 +26,7 @@ import { ReservaMobile } from './ReservaMobile';
 import { LancamentoSheet } from './LancamentoSheet';
 import { PeriodoModal } from './PeriodoModal';
 import { FiltrosLancamentosModal } from './FiltrosLancamentosModal';
-import type { FinanceiroDesktopProps } from './FinanceiroDesktop';
+import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
 import '../Ordens/Status.css';
@@ -44,7 +44,7 @@ type Aba = 'lancamentos' | 'contas' | 'graficos';
 type FiltroConta = 'todas' | 'vencidas' | 'a-vencer';
 
 /** Mesmas props do desktop, menos "Ver todas": no celular a aba Contas já lista tudo. */
-export type FinanceiroMobileProps = Omit<FinanceiroDesktopProps, 'onVerTodasContas'>;
+export type FinanceiroMobileProps = Omit<FinanceiroProps, 'onVerTodasContas'>;
 
 interface Gesto {
   id: string;

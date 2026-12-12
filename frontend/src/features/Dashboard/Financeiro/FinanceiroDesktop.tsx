@@ -11,7 +11,7 @@ import {
   fluxoDeCaixa,
   lancamentosParaCsv,
 } from '../../../utils/financeiro_utils';
-import type { FiltrosLancamentos, PeriodoSel } from '../../../utils/financeiro_utils';
+import type { FiltrosLancamentos } from '../../../utils/financeiro_utils';
 import { IcBuscar, IcFiltros, IcMais, IcEditar, IcLixeira, IcSetaEsq, IcSetaDir, IcFechar } from '../Estoque/icones';
 import { IcExportar, IcCalendario, IcConfirmar, IcReceber, IcPagar, IcVazio } from './icones';
 import { labelCategoria, LABEL_STATUS, LABEL_FORMA_PAGAMENTO, PALETA_DONUT } from './categoriaLabels';
@@ -20,48 +20,20 @@ import { FluxoCaixaBarras } from './FluxoCaixaBarras';
 import { ReservaDesktop } from './ReservaDesktop';
 import { PeriodoModal } from './PeriodoModal';
 import { FiltrosLancamentosModal } from './FiltrosLancamentosModal';
-import type { ResumoFinanceiro } from './KpiCards';
+import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
-import type { Categorias, ReservaResumo, Transacao } from './types';
+import type { Transacao } from './types';
 import '../Ordens/Status.css';
 import './financeiroDesktop.css';
 import { formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 
-export interface FinanceiroDesktopProps {
-  periodo: PeriodoSel;
-  de: string;
-  ate: string;
-  onPeriodo: (sel: PeriodoSel) => void;
-  resumo: ResumoFinanceiro | null;
-  transacoes: Transacao[];
-  pendentesReceber: Transacao[];
-  pendentesPagar: Transacao[];
-  categorias: Categorias;
-  carregando: boolean;
-  /** Erro de carga ou de ação (mensagem pronta). */
-  erro: string | null;
-  onRecarregar: () => void;
-  reserva: ReservaResumo | null;
-  erroReserva: string | null;
-  podeEditar: boolean;
-  podeVerMargem: boolean;
-  podeRetirarReserva: boolean;
-  onNovo: () => void;
-  onEditar: (t: Transacao) => void;
-  onMarcarPago: (id: string) => void;
-  onCancelar: (t: Transacao) => void;
-  onVerTodasContas: (tipo: TipoContas) => void;
-  onRetirarReserva: (valor: number, descricao: string) => Promise<void>;
-  onDesfazerRetirada: (id: string) => Promise<void>;
-}
-
 const nomeDoLancamento = (t: Transacao) => t.descricao || labelCategoria(t.tipo, t.categoria);
 const rotuloStatus = (t: { status: string; vencido: boolean }) => (t.vencido ? 'Vencido' : LABEL_STATUS[t.status] ?? t.status);
 const classeStatus = (t: Transacao) => (t.vencido ? 'os-status--recusada' : t.status === 'pago' ? 'os-status--finalizada' : 'os-status--pendente_aprovacao');
 
-export function FinanceiroDesktop(p: FinanceiroDesktopProps) {
+export function FinanceiroDesktop(p: FinanceiroProps) {
   const { oculto } = usePrivacidade();
   const [modalPeriodo, setModalPeriodo] = useState(false);
   const [modalFiltros, setModalFiltros] = useState(false);
