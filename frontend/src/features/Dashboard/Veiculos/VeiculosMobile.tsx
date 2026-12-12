@@ -188,7 +188,7 @@ export function VeiculosMobile({
         </div>
 
         <div className="vem-busca-linha">
-          <label className="vem-busca">
+          <label className="rc-busca vem-busca">
             {IcBuscar}
             <input
               name="busca_veiculos_mobile"

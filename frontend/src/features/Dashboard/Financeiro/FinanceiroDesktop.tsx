@@ -266,9 +266,9 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                     : `${filtrados.length} de ${p.transacoes.length} lançamentos`}
                 </p>
               </div>
-              <label className="fin-busca">
+              <label className="rc-busca fin-busca">
                 {IcBuscar}
-                <span className="fin-sr">Buscar lançamentos</span>
+                <span className="rc-sr">Buscar lançamentos</span>
                 <input type="search" placeholder="Buscar por descrição ou cliente" value={busca} onChange={e => setBusca(e.target.value)} />
               </label>
               <button type="button" className="fin-btn fin-btn--secundario" onClick={() => setModalFiltros(true)} aria-haspopup="dialog">
@@ -308,7 +308,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                     <span role="columnheader">Data</span>
                     <span role="columnheader">Status</span>
                     <span role="columnheader" className="fin-num">Valor</span>
-                    {p.podeEditar && <span role="columnheader"><span className="fin-sr">Ações</span></span>}
+                    {p.podeEditar && <span role="columnheader"><span className="rc-sr">Ações</span></span>}
                   </div>
                   {visiveis.map(t => (
                     <div key={t.id} className="fin-linha" role="row">

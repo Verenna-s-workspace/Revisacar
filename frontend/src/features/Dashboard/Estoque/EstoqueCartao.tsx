@@ -38,7 +38,7 @@ export function ProdutoCartao({ item, onAbrir }: { item: EstoqueItem; onAbrir: (
         <span className="esm-numeros">
           <span className="esm-qtd">
             {baixo ? IcAlerta : IcCaixa}
-            {baixo && <span className="es-sr">Estoque baixo: </span>}
+            {baixo && <span className="rc-sr">Estoque baixo: </span>}
             {formatarQuantidade(item.quantidade)}
           </span>
           <span className="esm-preco"><Valor texto={formatBRL(item.preco)} /></span>

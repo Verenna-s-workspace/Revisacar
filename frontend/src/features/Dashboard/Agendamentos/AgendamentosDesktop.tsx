@@ -178,7 +178,7 @@ export function AgendamentosDesktop({
         </div>
 
         <div className="ag-toolbar__ferramentas">
-          <label className="ag-busca">
+          <label className="rc-busca ag-busca">
             {IcBuscar}
             <input
               ref={buscaRef}

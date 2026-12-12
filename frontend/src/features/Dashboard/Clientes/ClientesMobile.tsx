@@ -183,7 +183,7 @@ export function ClientesMobile({
         </div>
 
         <div className="clm-busca-linha">
-          <label className="clm-busca">
+          <label className="rc-busca clm-busca">
             {IcBuscar}
             <input
               name="busca_clientes_mobile"

@@ -144,7 +144,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
         </div>
 
         <div className="osm-busca-linha">
-          <label className="osm-busca">
+          <label className="rc-busca osm-busca">
             {IcBuscar}
             <input
               ref={buscaRef}

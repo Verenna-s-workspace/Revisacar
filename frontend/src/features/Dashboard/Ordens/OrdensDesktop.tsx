@@ -155,7 +155,7 @@ export function OrdensDesktop({
         </div>
 
         <div className="os-toolbar__ferramentas">
-          <label className="os-busca">
+          <label className="rc-busca os-busca">
             {IcBuscar}
             <input
               ref={buscaRef}
@@ -237,7 +237,7 @@ export function OrdensDesktop({
                 <th scope="col">Mecânico</th>
                 <th scope="col">Entrada</th>
                 {verValor && <th scope="col" className="os-num">Valor</th>}
-                <th scope="col"><span className="os-sr">Ações</span></th>
+                <th scope="col"><span className="rc-sr">Ações</span></th>
               </tr>
             </thead>
             {!loading && visiveis.length > 0 && (

@@ -212,7 +212,7 @@ export function ClientesDesktop({
         </div>
 
         <div className="cl-toolbar__ferramentas">
-          <label className="cl-busca">
+          <label className="rc-busca cl-busca">
             {IcBuscar}
             <input
               ref={buscaRef}
@@ -252,7 +252,7 @@ export function ClientesDesktop({
                 <div role="columnheader" className="cl-num">OS</div>
                 <div role="columnheader" className="cl-num">Gasto total</div>
                 <div role="columnheader">
-                  <span className="cl-sr">Ações</span>
+                  <span className="rc-sr">Ações</span>
                 </div>
               </div>
             </div>

@@ -93,7 +93,7 @@ export function ServicosMobile({
         </div>
 
         <div className="svm-busca-linha">
-          <label className="svm-busca">
+          <label className="rc-busca svm-busca">
             {IcBuscar}
             <input
               name="busca_servicos_mobile"

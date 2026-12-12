@@ -93,7 +93,6 @@ body.dark .esm-page {
   -webkit-appearance: none; appearance: none;
 }
 .esm-busca input::placeholder { color: var(--esm-mudo); opacity: 1; }
-.esm-busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 /* Chips: uma linha que desliza */
 .esm-filtros {

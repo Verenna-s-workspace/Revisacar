@@ -169,7 +169,7 @@ export function ServicosDesktop({
         </div>
 
         <div className="sv-toolbar__ferramentas">
-          <label className="sv-busca">
+          <label className="rc-busca sv-busca">
             {IcBuscar}
             <input
               ref={buscaRef}
@@ -261,7 +261,7 @@ export function ServicosDesktop({
                 <th scope="col" className="sv-num">Preço</th>
                 <th scope="col">Situação</th>
                 <th scope="col">
-                  <span className="sv-sr">Ações</span>
+                  <span className="rc-sr">Ações</span>
                 </th>
               </tr>
             </thead>

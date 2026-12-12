@@ -80,11 +80,6 @@ body.dark .ag-page {
 .ag-tom-neutro { --st-bg: #EEF0F3; --st-borda: #E2E5EA; --st-ponto: #868D98; --st-texto: #3B4049; }
 body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255,255,255,0.12); --st-ponto: #9ca3af; --st-texto: #d4d4d8; }
 
-.ag-sr {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-
 /* ── Cabeçalho ───────────────────────────────────────────────────────────── */
 .ag-header { display: flex; align-items: center; gap: 8px; min-height: 60px; }
 
@@ -176,7 +171,6 @@ body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda
   -webkit-appearance: none; appearance: none;
 }
 .ag-busca input::placeholder { color: var(--ag-mudo); opacity: 1; }
-.ag-busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 /* ── Cartão (calendário e lista) ─────────────────────────────────────────── */
 .ag-card {

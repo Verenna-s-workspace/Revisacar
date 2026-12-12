@@ -1,0 +1,24 @@
+/*
+ * Regras idênticas que se repetiam entre telas (Fase 3.3), com o prefixo `rc-`.
+ * Importado no main.tsx antes dos CSS das telas, para que uma regra de tela
+ * com a mesma especificidade continue ganhando.
+ */
+
+/* Texto só para leitor de tela */
+.rc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Campo de busca: esconde o "limpar" nativo do navegador */
+.rc-busca input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
