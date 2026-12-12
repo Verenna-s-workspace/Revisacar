@@ -4,9 +4,9 @@ import { Valor } from '../../../components/Privacidade';
 import { Select } from '../../../components/inputs/select';
 import { Button, Modal, ModalHeader, ModalBody, ModalSection, ModalFooter } from '../../../components/system';
 import { formatBRL } from '../../../utils/dashboard';
-import { filtrarItensPorBusca, itemEstaBaixo, ordenarPorCriticidade } from '../../../utils/estoque_utils';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
-import { agruparCategorias } from './categorias';
+import { FILTROS, ROTULO_FILTRO, useVistaEstoque } from './estoqueComum';
+import type { EstoqueProps } from './estoqueComum';
 import { KitCartao, ProdutoCartao } from './EstoqueCartao';
 import { QuarentenaAviso } from './QuarentenaAviso';
 import { IcAlerta, IcBuscar, IcCaixa, IcFechar, IcFiltros, IcMais } from './icones';
@@ -17,28 +17,10 @@ import './estoqueMobile.css';
 
 const POR_PAGINA = 20;
 
-type FiltroRapido = 'todos' | 'baixo' | 'kits';
-const FILTROS: FiltroRapido[] = ['todos', 'baixo', 'kits'];
-const ROTULO_FILTRO: Record<FiltroRapido, string> = { todos: 'Todos', baixo: 'Estoque baixo', kits: 'Kits' };
-
-interface EstoqueMobileProps {
-  itens: EstoqueItem[];
-  kits: EstoqueKit[];
-  carregando: boolean;
-  erro: string | null;
-  valorTotal: number;
-  busca: string;
-  onBusca: (texto: string) => void;
-  erroExcluir: string | null;
-  onFecharErroExcluir: () => void;
-  onRecarregar: () => void;
-  /** `categoria`: categoria filtrada no momento, pra já vir selecionada no modal. */
-  onNovoProduto: (categoria?: string) => void;
-  onNovoKit: () => void;
+interface EstoqueMobileProps extends EstoqueProps {
   /** Tocar num cartão abre o modal de detalhes (de lá se edita/exclui). */
   onAbrirProduto: (item: EstoqueItem) => void;
   onAbrirKit: (kit: EstoqueKit) => void;
-  disponibilidadeKit: (kit: EstoqueKit) => number;
 }
 
 export function EstoqueMobile({
@@ -46,30 +28,14 @@ export function EstoqueMobile({
   erroExcluir, onFecharErroExcluir, onRecarregar,
   onNovoProduto, onNovoKit, onAbrirProduto, onAbrirKit, disponibilidadeKit,
 }: EstoqueMobileProps) {
-  const [filtro, setFiltro] = useState<FiltroRapido>('todos');
-  const [categoria, setCategoria] = useState('');
+  const {
+    filtro, categoria, setCategoria, filtrosAbertos, setFiltrosAbertos,
+    emKits, grupos, itensFiltrados, kitsFiltrados, contagem, escolherFiltro,
+  } = useVistaEstoque({ itens, kits, busca });
   const [limite, setLimite] = useState(POR_PAGINA);
-  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const buscaRef = useRef<HTMLInputElement>(null);
 
-  const emKits = filtro === 'kits';
   const buscando = busca.trim().length > 0;
-
-  const qtdBaixos = useMemo(() => itens.filter(itemEstaBaixo).length, [itens]);
-  const grupos = useMemo(() => agruparCategorias(itens), [itens]);
-
-  const itensFiltrados = useMemo(() => {
-    // "Estoque baixo": mais crítico primeiro. Busca e categoria combinam com qualquer filtro rápido.
-    const base = filtro === 'baixo' ? ordenarPorCriticidade(itens.filter(itemEstaBaixo)) : itens;
-    const porBusca = buscando ? filtrarItensPorBusca(base, busca) : base;
-    return categoria ? porBusca.filter(i => i.categoria === categoria) : porBusca;
-  }, [itens, filtro, busca, buscando, categoria]);
-
-  const kitsFiltrados = useMemo(() => {
-    const q = busca.trim().toLowerCase();
-    if (!q) return kits;
-    return kits.filter(k => k.nome.toLowerCase().includes(q) || (k.descricao ?? '').toLowerCase().includes(q));
-  }, [kits, busca]);
 
   useEffect(() => { setLimite(POR_PAGINA); }, [filtro, busca, categoria]);
 
@@ -78,8 +44,6 @@ export function EstoqueMobile({
   const itensVisiveis = itensFiltrados.slice(0, limite);
   const kitsVisiveis = kitsFiltrados.slice(0, limite);
 
-  const contagem: Record<FiltroRapido, number> = { todos: itens.length, baixo: qtdBaixos, kits: kits.length };
-
   const opcoesCategoria = useMemo(() => [
     { value: '', label: 'Todas as categorias' },
     ...grupos.map(g => ({
@@ -87,11 +51,6 @@ export function EstoqueMobile({
       options: g.opcoes.map(o => ({ value: o.categoria, label: `${o.categoria} (${o.qtd})` })),
     })),
   ], [grupos]);
-
-  function escolherFiltro(f: FiltroRapido) {
-    setFiltro(f);
-    if (f === 'kits') setFiltrosAbertos(false); // categoria só vale pra itens
-  }
 
   const mensagemVazia = emKits
     ? (kits.length === 0

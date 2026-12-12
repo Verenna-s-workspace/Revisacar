@@ -4,9 +4,9 @@ import { Skeleton } from '../Primitives';
 import { Valor } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
-import { filtrarItensPorBusca, itemEstaBaixo, ordenarPorCriticidade } from '../../../utils/estoque_utils';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
-import { agruparCategorias } from './categorias';
+import { FILTROS, ROTULO_FILTRO, useVistaEstoque } from './estoqueComum';
+import type { EstoqueProps, FiltroRapido } from './estoqueComum';
 import { EstoqueLinha } from './EstoqueLinha';
 import { KitLinha } from './KitLinha';
 import { QuarentenaAviso } from './QuarentenaAviso';
@@ -20,31 +20,9 @@ import './estoqueDesktop.css';
 
 const ITENS_POR_PAGINA = 8;
 
-type FiltroRapido = 'todos' | 'baixo' | 'kits';
-
-const ROTULO_FILTRO: Record<FiltroRapido, string> = {
-  todos: 'Todos',
-  baixo: 'Estoque baixo',
-  kits: 'Kits',
-};
-const FILTROS: FiltroRapido[] = ['todos', 'baixo', 'kits'];
-
 interface MenuAberto { tipo: 'item' | 'kit'; id: string; top: number; right: number }
 
-interface EstoqueDesktopProps {
-  itens: EstoqueItem[];
-  kits: EstoqueKit[];
-  carregando: boolean;
-  erro: string | null;
-  valorTotal: number;
-  busca: string;
-  onBusca: (texto: string) => void;
-  erroExcluir: string | null;
-  onFecharErroExcluir: () => void;
-  onRecarregar: () => void;
-  /** `categoria`: categoria filtrada no momento, pra já vir selecionada no modal. */
-  onNovoProduto: (categoria?: string) => void;
-  onNovoKit: () => void;
+interface EstoqueDesktopProps extends EstoqueProps {
   onEditarProduto: (item: EstoqueItem) => void;
   onExcluirProduto: (item: EstoqueItem) => void;
   onEditarKit: (kit: EstoqueKit) => void;
@@ -52,7 +30,6 @@ interface EstoqueDesktopProps {
   onAplicarKit: (kit: EstoqueKit) => void;
   aplicandoKitId: string | null;
   erroAplicarKit: Record<string, string>;
-  disponibilidadeKit: (kit: EstoqueKit) => number;
 }
 
 export function EstoqueDesktop({
@@ -65,36 +42,19 @@ export function EstoqueDesktop({
   // Custo = base da margem: mesma regra do Orçamento (financeiro.ver_margem).
   const mostrarCusto = can('financeiro.ver_margem');
 
-  const [filtro, setFiltro] = useState<FiltroRapido>('todos');
-  const [categoria, setCategoria] = useState('');
+  const {
+    filtro, categoria, setCategoria, filtrosAbertos, setFiltrosAbertos,
+    emKits, grupos: gruposCategoria, itensFiltrados, kitsFiltrados, contagem, escolherFiltro: escolherFiltroBase,
+  } = useVistaEstoque({ itens, kits, busca });
   const [pagina, setPagina] = useState(1);
-  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [menu, setMenu] = useState<MenuAberto | null>(null);
 
   const buscaRef = useRef<HTMLInputElement>(null);
   const filtrosRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const emKits = filtro === 'kits';
-
   // ── Dados derivados ─────────────────────────────────────────────────────────
   const itensPorId = useMemo(() => new Map(itens.map(i => [i.id, i])), [itens]);
-  const qtdBaixos = useMemo(() => itens.filter(itemEstaBaixo).length, [itens]);
-
-  const gruposCategoria = useMemo(() => agruparCategorias(itens), [itens]);
-
-  const itensFiltrados = useMemo(() => {
-    // "Estoque baixo": mais crítico primeiro. Busca e categoria combinam com qualquer filtro rápido.
-    const base = filtro === 'baixo' ? ordenarPorCriticidade(itens.filter(itemEstaBaixo)) : itens;
-    const porBusca = busca.trim() ? filtrarItensPorBusca(base, busca) : base;
-    return categoria ? porBusca.filter(i => i.categoria === categoria) : porBusca;
-  }, [itens, filtro, busca, categoria]);
-
-  const kitsFiltrados = useMemo(() => {
-    const q = busca.trim().toLowerCase();
-    if (!q) return kits;
-    return kits.filter(k => k.nome.toLowerCase().includes(q) || (k.descricao ?? '').toLowerCase().includes(q));
-  }, [kits, busca]);
 
   const total = emKits ? kitsFiltrados.length : itensFiltrados.length;
   const totalPaginas = Math.max(1, Math.ceil(total / ITENS_POR_PAGINA));
@@ -103,8 +63,6 @@ export function EstoqueDesktop({
   const itensVisiveis = itensFiltrados.slice(inicio, inicio + ITENS_POR_PAGINA);
   const kitsVisiveis = kitsFiltrados.slice(inicio, inicio + ITENS_POR_PAGINA);
   const qtdVisiveis = emKits ? kitsVisiveis.length : itensVisiveis.length;
-
-  const contagem: Record<FiltroRapido, number> = { todos: itens.length, baixo: qtdBaixos, kits: kits.length };
 
   // Mudou o recorte: volta pra primeira página.
   useEffect(() => { setPagina(1); }, [filtro, busca, categoria]);
@@ -129,7 +87,7 @@ export function EstoqueDesktop({
       window.removeEventListener('resize', fechaMenu);
       window.removeEventListener('scroll', fechaMenu, true);
     };
-  }, [filtrosAbertos, menu]);
+  }, [filtrosAbertos, menu, setFiltrosAbertos]);
 
   // Atalho "/" foca a busca da lista (fora de campos de texto).
   useEffect(() => {
@@ -145,9 +103,8 @@ export function EstoqueDesktop({
   }, []);
 
   function escolherFiltro(f: FiltroRapido) {
-    setFiltro(f);
+    escolherFiltroBase(f);
     setMenu(null);
-    if (f === 'kits') setFiltrosAbertos(false); // categoria só vale pra itens
   }
 
   const abrirMenu = (tipo: MenuAberto['tipo']) => (e: ReactMouseEvent<HTMLButtonElement>, id: string) => {
