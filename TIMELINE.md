@@ -1229,3 +1229,10 @@ Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo; o aviso de `filtrosAtivos` em `ClientesPage.tsx` já existia). Chromium com API simulada (30 clientes, 20 veículos, 15 OS), `main` × branch a 1280 e 390 px: lista, chip "Em atendimento", busca, modal de filtros, menu de ações e "mais"/próxima página; 13 capturas iguais pixel a pixel, e `main` × `main` também iguais.
 **NÃO validado:** modal de detalhes a 1280 px (o script não achou o clique), gesto de arrastar (aparelho real), criar/editar/excluir, agendar, atalho "/", backend real.
+
+## Fase 3.2 — Ordens: busca, ordenação e valor compartilhados (2026-12-12, branch `refactor/ordens-comum`)
+
+Em `Ordens/` o recorte já vivia em `ordensUtils.ts`, mas o Desktop e o Mobile repetiam três trechos: `valorDaLinha` (valor da OS ou "—"), a busca por nº (com ou sem "#"), cliente, placa e modelo, e a ordenação das mais recentes primeiro. Foram para `ordensUtils.ts`: `valorDaLinha`, `ordemCombinaComBusca` e `maisRecentesPrimeiro`. Ficam em cada tela: filtros de status (9 chips × 5 do mobile), período e mecânico (só desktop), paginação (12 por página × "ver mais" de 20), seções por data e gesto de arrastar (só mobile). As props seguem diferentes por serem de fato diferentes (o desktop recebe `filtro`/`busca` controlados pela `OrdensPage`; o mobile guarda os seus). Linhas: Desktop 375 → 363, Mobile 282 → 269.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (40 OS, 8 status, 3 mecânicos), `main` × branch: a 1280 px lista, chip "Em execução", busca por "#11" e por "gol", popover de Filtros, mecânico e próxima página; a 390 px lista, busca por "#11" e por "gol" e "ver mais". 11 capturas iguais pixel a pixel; `main` × `main` também iguais.
+**NÃO validado:** a 390 px os chips de status e o filtro (o script não achou os botões), gesto de arrastar (aparelho real), abrir/editar/excluir OS, atalho "/", backend real.

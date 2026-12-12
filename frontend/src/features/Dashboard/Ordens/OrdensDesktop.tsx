@@ -11,7 +11,8 @@ import {
 } from './icones';
 import {
   FILTROS, ITENS_POR_PAGINA, ROTULO_FILTRO, ROTULO_PERIODO,
-  formatarEntrada, mecanicoDaOrdem, noFiltro, noPatio, noPeriodo, veiculoDaOrdem,
+  formatarEntrada, maisRecentesPrimeiro, mecanicoDaOrdem, noFiltro, noPatio, noPeriodo, ordemCombinaComBusca,
+  valorDaLinha, veiculoDaOrdem,
 } from './ordensUtils';
 import type { FiltroStatus, PeriodoEntrada } from './ordensUtils';
 import './ordens.css';
@@ -28,11 +29,6 @@ interface Props {
   onEditar: (id: string) => void;
   onExcluir: (id: string) => void;
   excluindoId: string | null;
-}
-
-/** Valor da OS para a tabela; null = mostra "—" (OS sem orçamento enviado). */
-function valorDaLinha(o: OrdemRow): number | null {
-  return o.valor_total ?? null;
 }
 
 interface MenuAberto { id: string; top: number; right: number }
@@ -66,18 +62,10 @@ export function OrdensDesktop({
   );
 
   const filtradas = useMemo(() => {
-    const q = busca.trim().toLowerCase().replace(/^#/, '');
-    return ordens
-      .filter(o => {
-        if (!noFiltro(o.status, filtro)) return false;
-        if (!noPeriodo(o, periodo)) return false;
-        if (mecanico && mecanicoDaOrdem(o) !== mecanico) return false;
-        if (!q) return true;
-        return o.os_num.toLowerCase().includes(q) || o.cliente.toLowerCase().includes(q) ||
-          o.placa.toLowerCase().includes(q) || (o.modelo ?? '').toLowerCase().includes(q);
-      })
-      // mais recentes primeiro
-      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    return maisRecentesPrimeiro(ordens.filter(o =>
+      noFiltro(o.status, filtro) && noPeriodo(o, periodo) &&
+      (!mecanico || mecanicoDaOrdem(o) === mecanico) && ordemCombinaComBusca(o, busca),
+    ));
   }, [ordens, filtro, periodo, mecanico, busca]);
 
   const totalPaginas = Math.max(1, Math.ceil(filtradas.length / ITENS_POR_PAGINA));

@@ -10,7 +10,7 @@ import { StatusOS } from './StatusOS';
 import { IcBuscar, IcEditar, IcLixeira } from './icones';
 import {
   FILTROS_MOBILE, ROTULO_FILTRO_MOBILE, ROTULO_SECAO,
-  mecanicoDaOrdem, noFiltroMobile, noPatio, secaoDaData,
+  maisRecentesPrimeiro, mecanicoDaOrdem, noFiltroMobile, noPatio, ordemCombinaComBusca, secaoDaData, valorDaLinha,
 } from './ordensUtils';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
 import './OrdensMobile.css';
@@ -22,11 +22,6 @@ interface Props {
   onEditar: (id: string) => void;
   onExcluir: (id: string) => void;
   excluindoId: string | null;
-}
-
-/** Mesmo critério do desktop: OS sem orçamento enviado mostra "—". */
-function valorDaLinha(o: OrdemRow): number | null {
-  return o.valor_total ?? null;
 }
 
 const POR_PAGINA = 20;
@@ -61,15 +56,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
   const noPatioAgora = useMemo(() => ordens.filter(noPatio).length, [ordens]);
 
   const filtradas = useMemo(() => {
-    const q = busca.trim().toLowerCase().replace(/^#/, '');
-    return ordens
-      .filter(o => {
-        if (!noFiltroMobile(o, filtroEfetivo)) return false;
-        if (!q) return true;
-        return o.os_num.toLowerCase().includes(q) || o.cliente.toLowerCase().includes(q) ||
-          o.placa.toLowerCase().includes(q) || (o.modelo ?? '').toLowerCase().includes(q);
-      })
-      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    return maisRecentesPrimeiro(ordens.filter(o => noFiltroMobile(o, filtroEfetivo) && ordemCombinaComBusca(o, busca)));
   }, [ordens, busca, filtroEfetivo]);
 
   useEffect(() => { setLimite(POR_PAGINA); setAberto(null); }, [filtro, busca]);

@@ -151,3 +151,22 @@ export function secaoDaData(iso: string, agora: Date = new Date()): SecaoData {
   if (dias <= 7) return 'semana';
   return 'antigas';
 }
+// ── Pedaços iguais no Desktop e no Mobile ─────────────────────────────────────
+
+/** Valor da OS para a lista; null = mostra "—" (OS sem orçamento enviado). */
+export function valorDaLinha(o: OrdemRow): number | null {
+  return o.valor_total ?? null;
+}
+
+/** Busca por nº da OS (com ou sem "#"), cliente, placa ou modelo. Texto vazio casa com tudo. */
+export function ordemCombinaComBusca(o: OrdemRow, busca: string): boolean {
+  const q = busca.trim().toLowerCase().replace(/^#/, '');
+  if (!q) return true;
+  return o.os_num.toLowerCase().includes(q) || o.cliente.toLowerCase().includes(q) ||
+    o.placa.toLowerCase().includes(q) || (o.modelo ?? '').toLowerCase().includes(q);
+}
+
+/** Ordena as mais recentes primeiro (não mexe na lista original). */
+export function maisRecentesPrimeiro(ordens: OrdemRow[]): OrdemRow[] {
+  return [...ordens].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+}
