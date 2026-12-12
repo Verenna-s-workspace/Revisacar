@@ -1207,3 +1207,10 @@ Para `Relatorios/` foram o componente `Sparkline` (novo `relatoriosSparkline.tsx
 
 **Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (25 veículos, 12 OS), `main` × branch a 1280 e 390 px: lista, chip "Em serviço", busca, modal de filtros, menu de ações e "mais"/próxima página, 12 de 12 capturas iguais pixel a pixel; `main` × `main` também iguais.
 **NÃO validado:** gesto de arrastar no mobile (só aparelho real), criar/editar/excluir, trocar ou desvincular proprietário, nova OS, atalho "/", backend real.
+
+## Fase 3.2 — Serviços: filtros e props compartilhados (2026-12-12, branch `refactor/servicos-comum`)
+
+`ServicosDesktop` e `ServicosMobile` repetiam as props, o tipo `StatusFiltro` e todo o recorte do catálogo (situação, categoria, busca, contagens de ativos/inativos, categorias ordenadas, contagem de filtros ativos). Foram para o novo `Servicos/servicosComum.ts`: `ServicosProps` (o Mobile estende com `onVoltar`), `StatusFiltro` e o hook `useVistaServicos`. Ficam em cada tela: paginação (8 por página × "ver mais" de 12), popover e menu flutuante do desktop, folha de filtros e ActionSheet do mobile. Linhas: Desktop 474 → 426, Mobile 354 → 311.
+
+**Validado:** `tsc`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada (20 serviços, 4 categorias, 4 inativos), `main` × branch: a 1280 px lista, atalhos Ativos/Inativos, busca, popover de Filtros, categoria, situação e menu da linha; a 390 px lista, Ativos, busca e folha de Filtros. 16 capturas iguais pixel a pixel; `main` × `main` também iguais.
+**NÃO validado:** a 390 px: menu de ações da linha (ActionSheet), seleção de categoria/situação na folha de filtros e "ver mais" (o script não achou os botões); ativar/inativar, criar, editar e excluir; atalho "/"; backend real; aparelho.

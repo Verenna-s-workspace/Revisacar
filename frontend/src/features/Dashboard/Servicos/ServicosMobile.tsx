@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Skeleton } from '../Primitives';
 import { formatPreco } from '../../../utils/servicos_utils';
 import type { ServicoItem } from '../../../types/servico';
+import { useVistaServicos } from './servicosComum';
+import type { ServicosProps } from './servicosComum';
 import {
   ActionSheet, Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';
@@ -10,20 +12,8 @@ import { Select } from '../../../components/inputs/select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
 import './ServicosMobile.css';
 
-type StatusFiltro = 'todos' | 'ativos' | 'inativos';
-
-interface Props {
-  servicos: ServicoItem[];
-  loading: boolean;
-  erro: string | null;
-  erroAcao: string | null;
-  onLimparErroAcao: () => void;
-  kitPorServicoId: Map<string, string>;
+interface ServicosMobileProps extends ServicosProps {
   onVoltar: () => void;
-  onNovo: () => void;
-  onEditar: (servico: ServicoItem) => void;
-  onToggleAtivo: (id: string) => void;
-  onExcluir: (servico: ServicoItem) => void;
 }
 
 const POR_PAGINA = 12;
@@ -40,46 +30,14 @@ export function ServicosMobile({
   onEditar,
   onToggleAtivo,
   onExcluir,
-}: Props) {
-  const [statusFiltro, setStatusFiltro] = useState<StatusFiltro>('todos');
-  const [categoria, setCategoria] = useState<string>('todas');
-  const [busca, setBusca] = useState('');
+}: ServicosMobileProps) {
+  const {
+    statusFiltro, setStatusFiltro, categoria, setCategoria, busca, setBusca,
+    ativosCount, inativosCount, categoriasOrdenadas, filtrados, filtrosAtivosCount,
+  } = useVistaServicos(servicos);
   const [limite, setLimite] = useState(POR_PAGINA);
   const [filtrosSheetAberto, setFiltrosSheetAberto] = useState(false);
   const [acaoItem, setAcaoItem] = useState<ServicoItem | null>(null);
-
-  const { ativosCount, inativosCount, categoriasOrdenadas } = useMemo(() => {
-    let ativos = 0;
-    let inativos = 0;
-    const porCat = new Map<string, number>();
-
-    for (const s of servicos) {
-      if (s.ativo) ativos++;
-      else inativos++;
-      porCat.set(s.categoria, (porCat.get(s.categoria) ?? 0) + 1);
-    }
-
-    const cats = Array.from(porCat.entries())
-      .map(([nome, qtd]) => ({ nome, qtd }))
-      .sort((a, b) => b.qtd - a.qtd || a.nome.localeCompare(b.nome, 'pt-BR'));
-
-    return { ativosCount: ativos, inativosCount: inativos, categoriasOrdenadas: cats };
-  }, [servicos]);
-
-  const filtrados = useMemo(() => {
-    const q = busca.trim().toLowerCase();
-    return servicos.filter(s => {
-      if (statusFiltro === 'ativos' && !s.ativo) return false;
-      if (statusFiltro === 'inativos' && s.ativo) return false;
-      if (categoria !== 'todas' && s.categoria !== categoria) return false;
-      if (!q) return true;
-      return (
-        s.nome.toLowerCase().includes(q) ||
-        s.categoria.toLowerCase().includes(q) ||
-        (s.descricao ?? '').toLowerCase().includes(q)
-      );
-    });
-  }, [servicos, statusFiltro, categoria, busca]);
 
   useEffect(() => {
     setLimite(POR_PAGINA);
@@ -99,7 +57,6 @@ export function ServicosMobile({
 
   const visiveis = filtrados.slice(0, limite);
   const restantes = filtrados.length - visiveis.length;
-  const filtrosAtivosCount = (categoria !== 'todas' ? 1 : 0) + (statusFiltro !== 'todos' ? 1 : 0);
 
   const subtitulo =
     ativosCount === 1
