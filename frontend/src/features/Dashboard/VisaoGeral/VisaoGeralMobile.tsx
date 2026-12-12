@@ -1,41 +1,23 @@
-import { useMemo } from 'react';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../Ordens/StatusOS';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { BotaoPrivacidade, Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
-import { useAtendimento } from '../../../hooks/useAtendimento';
 import { useNomeOficina } from '../../../hooks/UseNomeOficina';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';
-import type { DestinoCard } from '../../../utils/destaque';
-import type { AcaoAlerta } from '../../../utils/alertas';
-import type { useAlertas } from '../../../hooks/useAlertas';
-import type { NavPage, OrdemRow } from '../../../types/dashboard';
-import type { VisaoGeral } from '../../../types/visao_geral';
 import { iconeDaFonte, IcMais } from './icones';
 import {
-  carrosNaOficina, contagemPatio, detalheDoGrupo, linhaDoGrupo, linhasDoPatio,
+  carrosNaOficina, detalheDoGrupo, linhaDoGrupo,
   maisAntigoTexto, plural, totalAReceber, valorDaLinha,
 } from './visaoGeralUtils';
+import { usePatioDaOficina } from './visaoGeralComum';
+import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
 /** Quantas OS aparecem em "Na oficina agora" (o resto está em "Ver todas"). */
 const LIMITE_LINHAS = 6;
-
-interface Props {
-  vg: VisaoGeral | null;
-  vgLoading: boolean;
-  vgErro: string | null;
-  onRecarregarVg: () => void;
-  alertas: ReturnType<typeof useAlertas>;
-  onNav: (p: NavPage) => void;
-  onNewOS: () => void;
-  onAbrirOS: (o: OrdemRow) => void;
-  onAcaoAlerta: (acao: AcaoAlerta) => void;
-  onIrParaDestino: (d: DestinoCard) => void;
-}
 
 const ic = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
 const IcSino = <svg {...ic}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
@@ -69,19 +51,16 @@ function Kpi({ rotulo, valor, contexto, loading, onAbrir }: {
  */
 export function VisaoGeralMobile({
   vg, vgLoading, vgErro, onRecarregarVg, alertas, onNav, onNewOS, onAbrirOS, onAcaoAlerta, onIrParaDestino,
-}: Props) {
+}: VisaoGeralProps) {
   const nomeOficina = useNomeOficina();
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
-  const { ordens, colunas, clientesNaoAvisados, loading: atLoading, erro: atErro, reload } = useAtendimento();
-  const carregando = atLoading && ordens.length === 0;
-
-  const linhas = useMemo(() => linhasDoPatio(colunas), [colunas]);
-  const contagem = useMemo(() => contagemPatio(linhas), [linhas]);
-  const pendentes = useMemo(() => ordens.filter(o => o.status === 'pendente_aprovacao'), [ordens]);
+  const {
+    clientesNaoAvisados, erro: atErro, reload,
+    carregando, linhas, contagem, pendentesAprovacao: pendentes, naOficina,
+  } = usePatioDaOficina();
   const visiveis = linhas.slice(0, LIMITE_LINHAS);
 
-  const naOficina = contagem.todas;
   const contextoOS = naOficina === 0 ? 'Nenhuma OS em andamento' : `${contagem.em_execucao} em execução · ${contagem.bloqueado} peça`;
   const contextoProntas = contagem.prontas === 0
     ? 'Nenhuma OS concluída hoje'

@@ -4,42 +4,29 @@ import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../Ordens/StatusOS';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
-import { useAtendimento } from '../../../hooks/useAtendimento';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
 import { calcularVariacao } from '../../../utils/relatorios';
 import { toISODate } from '../../../utils/agenda';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';
-import type { DestinoCard } from '../../../utils/destaque';
-import type { AcaoAlerta } from '../../../utils/alertas';
-import type { useAlertas } from '../../../hooks/useAlertas';
-import type { NavPage, OrdemRow } from '../../../types/dashboard';
 import type { VisaoGeral } from '../../../types/visao_geral';
 import { IcAgendar, IcCheckGrande, IcMais, iconeDaFonte } from './icones';
 import {
-  FILTROS_PATIO, ROTULO_FILTRO_PATIO, agendaDeHoje, carrosNaOficina, contagemPatio, dataPorExtenso,
-  detalheDoGrupo, linhaDoGrupo, linhasDoPatio, maisAntigoTexto, plural, totalAReceber, valorDaLinha,
+  FILTROS_PATIO, ROTULO_FILTRO_PATIO, agendaDeHoje, carrosNaOficina, dataPorExtenso,
+  detalheDoGrupo, linhaDoGrupo, maisAntigoTexto, plural, totalAReceber, valorDaLinha,
 } from './visaoGeralUtils';
 import type { FiltroPatio } from './visaoGeralUtils';
+import { usePatioDaOficina } from './visaoGeralComum';
+import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeral.css';
 
 /** Quantas OS cabem no cartão antes de mandar para o Atendimento (o resto está lá). */
 const LIMITE_LINHAS = 8;
 const LIMITE_AGENDA = 4;
 
-interface Props {
-  vg: VisaoGeral | null;
-  vgLoading: boolean;
-  vgErro: string | null;
-  onRecarregarVg: () => void;
+interface Props extends VisaoGeralProps {
   onSalvarMeta: (valor: number | null) => Promise<void>;
-  alertas: ReturnType<typeof useAlertas>;
-  onNav: (p: NavPage) => void;
-  onNewOS: () => void;
   onAgendar: () => void;
-  onAbrirOS: (o: OrdemRow) => void;
-  onAcaoAlerta: (acao: AcaoAlerta) => void;
-  onIrParaDestino: (d: DestinoCard) => void;
 }
 
 function formatarMeta(meta: number): string {
@@ -160,21 +147,17 @@ export function VisaoGeralDesktop({
 }: Props) {
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
-  const { ordens, agendamentos, colunas, clientesNaoAvisados, loading: atLoading, erro: atErro, reload } = useAtendimento();
+  const {
+    agendamentos, clientesNaoAvisados, erro: atErro, reload,
+    carregando, linhas, contagem, pendentesAprovacao, naOficina,
+  } = usePatioDaOficina();
   const [filtro, setFiltro] = useState<FiltroPatio>('todas');
 
-  // Skeleton só na primeira carga (como no Atendimento).
-  const carregando = atLoading && ordens.length === 0;
-
-  const linhas = useMemo(() => linhasDoPatio(colunas), [colunas]);
-  const contagem = useMemo(() => contagemPatio(linhas), [linhas]);
   const filtradas = useMemo(() => linhas.filter(l => filtro === 'todas' || l.grupo === filtro), [linhas, filtro]);
   const visiveis = filtradas.slice(0, LIMITE_LINHAS);
 
-  const pendentesAprovacao = useMemo(() => ordens.filter(o => o.status === 'pendente_aprovacao'), [ordens]);
   const agenda = useMemo(() => agendaDeHoje(agendamentos, toISODate(new Date())), [agendamentos]);
 
-  const naOficina = contagem.todas;
   const contextoOS = naOficina === 0
     ? 'Nenhuma OS em andamento'
     : `${contagem.em_execucao} em execução · ${contagem.bloqueado} aguardando peça`;
