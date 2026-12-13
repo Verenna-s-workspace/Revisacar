@@ -95,7 +95,7 @@ export function AtendimentoMobile({
           <button type="button" className="atm-voltar" onClick={onVoltar} aria-label="Voltar para a Visão Geral">
             {IcVoltar}
           </button>
-          <div className="atm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="atm-titulo">Atendimento</h1>
             <p className="atm-subtitulo">Quem está com cada carro e há quanto tempo</p>
           </div>

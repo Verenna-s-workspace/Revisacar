@@ -96,13 +96,6 @@ body.dark .finm-sheet-backdrop {
   padding: 8px 4px 0 16px;
 }
 
-.finm-barra__titulos {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .finm-titulo {
   margin: 0;
   font-size: 18px;
@@ -648,12 +641,6 @@ body.dark .finm-sheet-backdrop {
   border-top: 0;
 }
 
-.finm-itens {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .finm-item {
   position: relative;
   overflow: hidden;
@@ -804,13 +791,6 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* Ações reveladas ao deslizar para a esquerda (mesmo padrão de Clientes/Ordens) */
-.finm-acoes {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-}
 
 .finm-acoes__btn {
   flex: 1 1 0;
@@ -828,11 +808,6 @@ body.dark .finm-sheet-backdrop {
   line-height: 16px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.finm-acoes__btn svg {
-  width: 20px;
-  height: 20px;
 }
 
 .finm-acoes__btn--ok {

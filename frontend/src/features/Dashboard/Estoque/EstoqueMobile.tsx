@@ -65,7 +65,7 @@ export function EstoqueMobile({
       {/* Topo: título + ações + busca + chips */}
       <header className="esm-topo">
         <div className="esm-barra">
-          <div className="esm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="esm-titulo">Estoque</h1>
             <div className="esm-subtitulo">
               {carregando
@@ -87,7 +87,7 @@ export function EstoqueMobile({
 
         {!erro && (
           <>
-            <div className="esm-busca-linha">
+            <div className="rc-busca-linha">
               <label className="rc-busca esm-busca">
                 {IcBuscar}
                 <input
@@ -115,7 +115,7 @@ export function EstoqueMobile({
               </button>
             </div>
 
-            <div className="esm-filtros" role="group" aria-label="Filtrar o estoque">
+            <div className="rc-filtros" role="group" aria-label="Filtrar o estoque">
               {FILTROS.map(f => (
                 <button
                   key={f}
@@ -177,7 +177,7 @@ export function EstoqueMobile({
             </div>
           ) : (
             <>
-              <ul className="esm-itens">
+              <ul className="rc-itens">
                 {emKits
                   ? kitsVisiveis.map(k => (
                     <KitCartao key={k.id} kit={k} disponibilidade={disponibilidadeKit(k)} onAbrir={onAbrirKit} />

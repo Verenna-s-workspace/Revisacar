@@ -77,7 +77,7 @@ export function ServicosMobile({
             {IcSetaEsq}
           </button>
 
-          <div className="svm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="svm-titulo">Catálogo de serviços</h1>
             <p className="svm-subtitulo">{loading ? 'Carregando serviços…' : subtitulo}</p>
           </div>
@@ -121,7 +121,7 @@ export function ServicosMobile({
           </button>
         </div>
 
-        <div className="svm-filtros" role="group" aria-label="Filtros rápidos">
+        <div className="rc-filtros" role="group" aria-label="Filtros rápidos">
           <button
             type="button"
             className="svm-chip"
@@ -178,7 +178,7 @@ export function ServicosMobile({
           </div>
         ) : (
           <>
-            <ul className="svm-itens">
+            <ul className="rc-itens">
               {visiveis.map(s => {
                 const kitNome = kitPorServicoId.get(s.id);
                 return (

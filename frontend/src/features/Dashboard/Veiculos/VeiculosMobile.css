@@ -78,13 +78,6 @@ body.dark .vem-page {
   -webkit-tap-highlight-color: transparent;
 }
 
-.vem-barra__titulos {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .vem-titulo {
   margin: 0;
   font-size: 18px;
@@ -133,12 +126,6 @@ body.dark .vem-page {
 }
 
 /* ── Busca + Botão Filtros ───────────────────────────────────────────────── */
-.vem-busca-linha {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px 12px;
-}
 
 .vem-busca {
   flex: 1 1 auto;
@@ -227,19 +214,6 @@ body.dark .vem-page {
 }
 
 /* ── Chips horizontais ───────────────────────────────────────────────────── */
-.vem-filtros {
-  display: flex;
-  gap: 8px;
-  padding: 0 16px 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-
-.vem-filtros::-webkit-scrollbar {
-  display: none;
-}
 
 .vem-chip {
   flex: none;
@@ -334,12 +308,6 @@ body.dark .vem-page {
 .vem-lista {
   background: var(--vem-surface);
   border-top: 1px solid var(--vem-borda);
-}
-
-.vem-itens {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .vem-item {
@@ -480,13 +448,6 @@ body.dark .vem-page {
 }
 
 /* Ações reveladas ao deslizar para a esquerda (mesmo padrão de OrdensMobile) */
-.vem-acoes {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-}
 
 .vem-acoes__btn {
   flex: 1 1 0;
@@ -504,11 +465,6 @@ body.dark .vem-page {
   line-height: 16px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.vem-acoes__btn svg {
-  width: 20px;
-  height: 20px;
 }
 
 .vem-acoes__btn--perigo {

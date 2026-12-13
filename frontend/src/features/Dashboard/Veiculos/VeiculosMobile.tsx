@@ -172,7 +172,7 @@ export function VeiculosMobile({
             {IcSetaEsq}
           </button>
 
-          <div className="vem-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="vem-titulo">Veículos</h1>
             <p className="vem-subtitulo">{loading ? 'Carregando veículos…' : subtitulo}</p>
           </div>
@@ -187,7 +187,7 @@ export function VeiculosMobile({
           </button>
         </div>
 
-        <div className="vem-busca-linha">
+        <div className="rc-busca-linha">
           <label className="rc-busca vem-busca">
             {IcBuscar}
             <input
@@ -214,7 +214,7 @@ export function VeiculosMobile({
           </button>
         </div>
 
-        <div className="vem-filtros" role="group" aria-label="Filtrar veículos por situação">
+        <div className="rc-filtros" role="group" aria-label="Filtrar veículos por situação">
           {chips.map(c => (
             <button
               key={c.id}
@@ -287,7 +287,7 @@ export function VeiculosMobile({
           </div>
         ) : (
           <>
-            <ul className="vem-itens">
+            <ul className="rc-itens">
               {visiveis.map(v => {
                 const titulo = `${[v.marca, v.modelo].filter(Boolean).join(' ')}${v.ano ? ` · ${v.ano}` : ''}`;
                 const ultimaOS = ultimaOSPorVeiculo(v);
@@ -302,10 +302,10 @@ export function VeiculosMobile({
                 return (
                   <li key={v.id} className={`vem-item${aberto === v.id ? ' vem-item--aberta' : ''}`}>
                     {mostraAcoes && (
-                      <div className="vem-acoes" style={{ width: LARGURA_ACOES }}>
+                      <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
                         <button
                           type="button"
-                          className="vem-acoes__btn"
+                          className="rc-acoes__btn vem-acoes__btn"
                           onClick={() => { setAberto(null); onEdit(v); }}
                         >
                           {IcEditar}
@@ -313,7 +313,7 @@ export function VeiculosMobile({
                         </button>
                         <button
                           type="button"
-                          className="vem-acoes__btn vem-acoes__btn--perigo"
+                          className="rc-acoes__btn vem-acoes__btn vem-acoes__btn--perigo"
                           onClick={() => { setAberto(null); onDelete(v); }}
                         >
                           {IcLixeira}

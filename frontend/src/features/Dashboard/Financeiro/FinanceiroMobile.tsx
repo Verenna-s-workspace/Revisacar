@@ -266,7 +266,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
       {/* Topo */}
       <header className="finm-topo">
         <div className="finm-barra">
-          <div className="finm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="finm-titulo">Financeiro</h1>
             <p className="finm-subtitulo">{subtitulo}</p>
           </div>
@@ -439,7 +439,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                   </div>
                 ) : (
                   <>
-                    <ul className="finm-itens">
+                    <ul className="rc-itens">
                       {visiveis.map(t => {
                         const acoes = acoesDe(t);
                         const largura = acoes.length * LARGURA_ACAO;
@@ -451,12 +451,12 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                         return (
                           <li key={t.id} className={`finm-item${aberto === t.id ? ' finm-item--aberta' : ''}`}>
                             {mostraAcoes && (
-                              <div className="finm-acoes" style={{ width: largura }}>
+                              <div className="rc-acoes" style={{ width: largura }}>
                                 {acoes.map(a => (
                                   <button
                                     key={a.id}
                                     type="button"
-                                    className={`finm-acoes__btn${a.perigo ? ' finm-acoes__btn--perigo' : ''}${a.ok ? ' finm-acoes__btn--ok' : ''}`}
+                                    className={`rc-acoes__btn finm-acoes__btn${a.perigo ? ' finm-acoes__btn--perigo' : ''}${a.ok ? ' finm-acoes__btn--ok' : ''}`}
                                     onClick={() => { setAberto(null); a.executar(); }}
                                   >
                                     {a.icone}
@@ -585,7 +585,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                     <p className="finm-lista-nota">
                       {contasTipo === 'receber' ? 'Tudo que clientes ainda vão pagar' : 'Tudo que a oficina ainda vai pagar'}, por urgência.
                     </p>
-                    <ul className="finm-itens">
+                    <ul className="rc-itens">
                       {contasVisiveis.slice(0, contasLimite).map(t => (
                         <li key={t.id} className="finm-conta">
                           <button type="button" className="finm-conta__corpo" onClick={() => setItemSheet(t)} aria-label={`Ver conta ${nomeDoLancamento(t)}`}>

@@ -240,7 +240,7 @@ export function AlertasMobile({
           <button type="button" className="alm-voltar" onClick={onVoltar} aria-label="Voltar para a Visão Geral">
             {ICONE_VOLTAR}
           </button>
-          <div className="alm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="alm-titulo">Alertas</h1>
             <p className="alm-subtitulo">
               {loading ? 'Verificando pendências…' : textoSubtituloResumo(gruposVisiveis, totalVisiveis)}

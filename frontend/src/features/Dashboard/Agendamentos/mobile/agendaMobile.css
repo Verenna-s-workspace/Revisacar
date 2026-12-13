@@ -86,7 +86,6 @@ body.dark .agm {
 .agm-topo { display: flex; flex-direction: column; background: var(--agm-surface); }
 
 .agm-barra { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 4px 4px 0 16px; }
-.agm-barra__titulos { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .agm-titulo { font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--agm-texto); }
 .agm-subtitulo {
   display: flex; align-items: center; min-height: 16px;
@@ -102,7 +101,6 @@ body.dark .agm {
 .agm-acao:active { background: var(--agm-surface-high); }
 
 /* ── Busca + Filtros ─────────────────────────────────────────────────────── */
-.agm-busca-linha { display: flex; align-items: center; gap: 8px; padding: 8px 16px 12px; }
 .agm-busca {
   flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px;
   background: var(--agm-surface); border: 1px solid var(--agm-borda); border-radius: 6px; color: var(--agm-sutil); cursor: text;
