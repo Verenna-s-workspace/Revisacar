@@ -152,7 +152,7 @@ export function VeiculosDesktop({
             {loading ? <Skeleton w={210} h={16} r={4} /> : subtitulo}
           </div>
         </div>
-        <button type="button" className="ve-btn ve-btn--primario" onClick={onNovoVeiculo}>
+        <button type="button" className="rc-btn ve-btn ve-btn--primario" onClick={onNovoVeiculo}>
           {IcMais}
           Cadastrar veículo
         </button>
@@ -163,7 +163,7 @@ export function VeiculosDesktop({
         <div className="ve-aviso os-status--recusada" role="alert">
           <span className="ve-aviso__icone">{IcAlerta}</span>
           <p className="ve-aviso__texto">{erro}</p>
-          <button type="button" className="ve-btn ve-btn--primario ve-btn--sm" onClick={onRecarregar}>
+          <button type="button" className="rc-btn ve-btn ve-btn--primario rc-btn--sm" onClick={onRecarregar}>
             Tentar novamente
           </button>
         </div>
@@ -239,7 +239,7 @@ export function VeiculosDesktop({
 
           <button
             type="button"
-            className="ve-btn ve-btn--secundario"
+            className="rc-btn ve-btn ve-btn--secundario"
             onClick={onOpenFilters}
             aria-haspopup="dialog"
           >
@@ -374,11 +374,11 @@ export function VeiculosDesktop({
               </span>
               <div className="ve-vazio-estado__acao">
                 {hasActiveFilters ? (
-                  <button type="button" className="ve-btn ve-btn--secundario ve-btn--sm" onClick={onClearFilters}>
+                  <button type="button" className="rc-btn ve-btn ve-btn--secundario rc-btn--sm" onClick={onClearFilters}>
                     Limpar filtros
                   </button>
                 ) : (
-                  <button type="button" className="ve-btn ve-btn--primario ve-btn--sm" onClick={onNovoVeiculo}>
+                  <button type="button" className="rc-btn ve-btn ve-btn--primario rc-btn--sm" onClick={onNovoVeiculo}>
                     {IcMais}
                     Cadastrar veículo
                   </button>
@@ -396,7 +396,7 @@ export function VeiculosDesktop({
             </span>
             <button
               type="button"
-              className="ve-btn ve-btn--secundario ve-btn--sm"
+              className="rc-btn ve-btn ve-btn--secundario rc-btn--sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
@@ -405,7 +405,7 @@ export function VeiculosDesktop({
             </button>
             <button
               type="button"
-              className="ve-btn ve-btn--secundario ve-btn--sm"
+              className="rc-btn ve-btn ve-btn--secundario rc-btn--sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >

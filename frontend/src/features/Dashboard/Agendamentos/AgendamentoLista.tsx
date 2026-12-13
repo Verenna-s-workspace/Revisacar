@@ -111,9 +111,9 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
           </span>
           <div className="ag-vazio-estado__acao">
             {temFiltros ? (
-              <button type="button" className="ag-btn ag-btn--secundario ag-btn--sm" onClick={onLimparFiltros}>Limpar filtros</button>
+              <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" onClick={onLimparFiltros}>Limpar filtros</button>
             ) : (
-              <button type="button" className="ag-btn ag-btn--primario ag-btn--sm" onClick={onNovo}>{IcMais}Agendar</button>
+              <button type="button" className="rc-btn ag-btn ag-btn--primario rc-btn--sm" onClick={onNovo}>{IcMais}Agendar</button>
             )}
           </div>
         </div>
@@ -122,10 +122,10 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
       {!loading && ordenados.length > 0 && (
         <footer className="ag-paginacao">
           <span className="ag-paginacao__resumo">Mostrando {inicio + 1}–{inicio + visiveis.length} de {ordenados.length}</span>
-          <button type="button" className="ag-btn ag-btn--secundario ag-btn--sm" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)}>
+          <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)}>
             {IcSetaEsq}Anterior
           </button>
-          <button type="button" className="ag-btn ag-btn--secundario ag-btn--sm" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>
+          <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>
             Próxima{IcSetaDir}
           </button>
         </footer>

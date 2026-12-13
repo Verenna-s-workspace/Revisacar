@@ -97,15 +97,6 @@ body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255
 .ag-nav { display: flex; align-items: center; gap: 8px; }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.ag-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700;
-  white-space: nowrap; cursor: pointer; flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.ag-btn svg { flex: none; }
 .ag-btn--primario { background: var(--ag-marca); color: #FFFFFF; }
 .ag-btn--primario:hover:not(:disabled) { background: var(--ag-marca-hover); }
 .ag-btn--secundario { background: var(--ag-surface); color: var(--ag-texto); border-color: var(--ag-borda-forte); box-shadow: var(--ag-sombra-sm); }
@@ -113,8 +104,6 @@ body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255
 .ag-btn--fantasma { background: transparent; color: var(--ag-texto); }
 .ag-btn--fantasma:hover:not(:disabled) { background: var(--ag-surface-high); }
 .ag-btn--icone { width: 40px; padding: 0; }
-.ag-btn--sm { height: 32px; padding: 0 12px; gap: 6px; }
-.ag-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .ag-btn__contador {
   display: inline-flex; align-items: center; justify-content: center;

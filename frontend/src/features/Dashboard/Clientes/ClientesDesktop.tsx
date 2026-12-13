@@ -153,7 +153,7 @@ export function ClientesDesktop({
             {loading ? <Skeleton w={210} h={16} r={4} /> : subtitulo}
           </div>
         </div>
-        <button type="button" className="cl-btn cl-btn--primario" onClick={onNovoCliente}>
+        <button type="button" className="rc-btn cl-btn cl-btn--primario" onClick={onNovoCliente}>
           {IcMais}
           Cadastrar cliente
         </button>
@@ -164,7 +164,7 @@ export function ClientesDesktop({
         <div className="cl-aviso os-status--recusada" role="alert">
           <span className="cl-aviso__icone">{IcAlerta}</span>
           <p className="cl-aviso__texto">{erro}</p>
-          <button type="button" className="cl-btn cl-btn--primario cl-btn--sm" onClick={onRecarregar}>
+          <button type="button" className="rc-btn cl-btn cl-btn--primario rc-btn--sm" onClick={onRecarregar}>
             Tentar novamente
           </button>
         </div>
@@ -228,7 +228,7 @@ export function ClientesDesktop({
 
           <button
             type="button"
-            className="cl-btn cl-btn--secundario"
+            className="rc-btn cl-btn cl-btn--secundario"
             onClick={onOpenFilters}
             aria-haspopup="dialog"
           >
@@ -366,11 +366,11 @@ export function ClientesDesktop({
               </span>
               <div className="cl-vazio-estado__acao">
                 {hasActiveFilters ? (
-                  <button type="button" className="cl-btn cl-btn--secundario cl-btn--sm" onClick={onClearFilters}>
+                  <button type="button" className="rc-btn cl-btn cl-btn--secundario rc-btn--sm" onClick={onClearFilters}>
                     Limpar filtros
                   </button>
                 ) : (
-                  <button type="button" className="cl-btn cl-btn--primario cl-btn--sm" onClick={onNovoCliente}>
+                  <button type="button" className="rc-btn cl-btn cl-btn--primario rc-btn--sm" onClick={onNovoCliente}>
                     {IcMais}
                     Cadastrar cliente
                   </button>
@@ -388,7 +388,7 @@ export function ClientesDesktop({
             </span>
             <button
               type="button"
-              className="cl-btn cl-btn--secundario cl-btn--sm"
+              className="rc-btn cl-btn cl-btn--secundario rc-btn--sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
@@ -397,7 +397,7 @@ export function ClientesDesktop({
             </button>
             <button
               type="button"
-              className="cl-btn cl-btn--secundario cl-btn--sm"
+              className="rc-btn cl-btn cl-btn--secundario rc-btn--sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >

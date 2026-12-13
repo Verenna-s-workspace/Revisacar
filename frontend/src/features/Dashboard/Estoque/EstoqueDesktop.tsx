@@ -143,11 +143,11 @@ export function EstoqueDesktop({
         </div>
         {!erro && (
           <>
-            <button type="button" className="es-btn es-btn--secundario" onClick={onNovoKit}>
+            <button type="button" className="rc-btn es-btn es-btn--secundario" onClick={onNovoKit}>
               {IcCaixa}
               Novo kit
             </button>
-            <button type="button" className="es-btn es-btn--primario" onClick={() => onNovoProduto(categoria || undefined)}>
+            <button type="button" className="rc-btn es-btn es-btn--primario" onClick={() => onNovoProduto(categoria || undefined)}>
               {IcMais}
               Novo produto
             </button>
@@ -160,7 +160,7 @@ export function EstoqueDesktop({
         <div className="es-aviso os-status--recusada" role="alert">
           <span className="es-aviso__icone">{IcAlerta}</span>
           <p className="es-aviso__texto">{erroExcluir}</p>
-          <button type="button" className="es-btn es-btn--secundario es-btn--sm" onClick={onFecharErroExcluir}>Fechar</button>
+          <button type="button" className="rc-btn es-btn es-btn--secundario rc-btn--sm" onClick={onFecharErroExcluir}>Fechar</button>
         </div>
       )}
 
@@ -169,7 +169,7 @@ export function EstoqueDesktop({
         <div className="es-aviso os-status--recusada" role="alert">
           <span className="es-aviso__icone">{IcAlerta}</span>
           <p className="es-aviso__texto">{erro}</p>
-          <button type="button" className="es-btn es-btn--primario es-btn--sm" onClick={onRecarregar}>Tentar novamente</button>
+          <button type="button" className="rc-btn es-btn es-btn--primario rc-btn--sm" onClick={onRecarregar}>Tentar novamente</button>
         </div>
       )}
 
@@ -218,7 +218,7 @@ export function EstoqueDesktop({
               <div className="es-filtros" ref={filtrosRef}>
                 <button
                   type="button"
-                  className="es-btn es-btn--secundario"
+                  className="rc-btn es-btn es-btn--secundario"
                   aria-expanded={filtrosAbertos}
                   aria-haspopup="dialog"
                   disabled={emKits}
@@ -247,7 +247,7 @@ export function EstoqueDesktop({
                     <div className="es-popover__rodape">
                       <button
                         type="button"
-                        className="es-btn es-btn--secundario es-btn--sm"
+                        className="rc-btn es-btn es-btn--secundario rc-btn--sm"
                         disabled={!categoria}
                         onClick={() => setCategoria('')}
                       >
@@ -349,7 +349,7 @@ export function EstoqueDesktop({
                 </span>
                 <button
                   type="button"
-                  className="es-btn es-btn--secundario es-btn--sm"
+                  className="rc-btn es-btn es-btn--secundario rc-btn--sm"
                   disabled={paginaAtual <= 1}
                   onClick={() => setPagina(paginaAtual - 1)}
                 >
@@ -358,7 +358,7 @@ export function EstoqueDesktop({
                 </button>
                 <button
                   type="button"
-                  className="es-btn es-btn--secundario es-btn--sm"
+                  className="rc-btn es-btn es-btn--secundario rc-btn--sm"
                   disabled={paginaAtual >= totalPaginas}
                   onClick={() => setPagina(paginaAtual + 1)}
                 >

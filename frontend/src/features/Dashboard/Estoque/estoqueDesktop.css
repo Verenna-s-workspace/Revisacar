@@ -88,16 +88,6 @@ body.dark .es-page {
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.es-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 36px; padding: 0 16px;
-  border: 1px solid transparent; border-radius: 6px;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700;
-  white-space: nowrap; cursor: pointer; flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.es-btn svg { flex: none; }
 .es-btn--primario { background: var(--es-marca); color: #fff; }
 .es-btn--primario:hover:not(:disabled) { background: var(--es-marca-hover); }
 .es-btn--secundario {
@@ -105,8 +95,6 @@ body.dark .es-page {
   border-color: var(--es-borda-forte); box-shadow: var(--es-sombra-sm);
 }
 .es-btn--secundario:hover:not(:disabled) { background: var(--es-surface-high); }
-.es-btn--sm { height: 32px; padding: 0 12px; gap: 6px; }
-.es-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .es-btn__contador {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;

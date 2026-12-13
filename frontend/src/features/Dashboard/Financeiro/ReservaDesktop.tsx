@@ -43,7 +43,7 @@ export function ReservaDesktop({ reserva, erro, podeRetirar, onRetirar, onDesfaz
         </dl>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           {podeRetirar && (
-            <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" disabled={reserva.saldo <= 0} onClick={() => setRetirando(true)}>
+            <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" disabled={reserva.saldo <= 0} onClick={() => setRetirando(true)}>
               Retirar da reserva
             </button>
           )}

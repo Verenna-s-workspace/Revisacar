@@ -97,7 +97,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
             </p>
           </div>
           {restantes > 0 && (
-            <button type="button" className="fin-btn fin-btn--ghost fin-btn--sm" onClick={() => p.onVerTodasContas(tipo)} aria-label={`Ver todas as ${ordenados.length} ${titulo.toLowerCase()}`}>
+            <button type="button" className="rc-btn fin-btn fin-btn--ghost rc-btn--sm" onClick={() => p.onVerTodasContas(tipo)} aria-label={`Ver todas as ${ordenados.length} ${titulo.toLowerCase()}`}>
               Ver todas ({ordenados.length})
             </button>
           )}
@@ -116,7 +116,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                 </div>
                 <span className="fin-conta__valor"><Valor texto={formatBRL(t.valor)} /></span>
                 {p.podeEditar && (
-                  <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" onClick={() => p.onMarcarPago(t.id)}
+                  <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" onClick={() => p.onMarcarPago(t.id)}
                     aria-label={`${tipo === 'receber' ? 'Receber' : 'Pagar'}: ${nomeDoLancamento(t)}`}>
                     {tipo === 'receber' ? IcReceber : IcPagar}{tipo === 'receber' ? 'Receber' : 'Pagar'}
                   </button>
@@ -144,14 +144,14 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
           </p>
         </div>
         <div className="fin-header__acoes">
-          <button type="button" className="fin-btn fin-btn--secundario" onClick={() => setModalPeriodo(true)} aria-haspopup="dialog">
+          <button type="button" className="rc-btn fin-btn fin-btn--secundario" onClick={() => setModalPeriodo(true)} aria-haspopup="dialog">
             {IcCalendario} Filtros
           </button>
-          <button type="button" className="fin-btn fin-btn--secundario" onClick={exportar} disabled={filtrados.length === 0} title="Baixa em CSV os lançamentos exibidos na tabela">
+          <button type="button" className="rc-btn fin-btn fin-btn--secundario" onClick={exportar} disabled={filtrados.length === 0} title="Baixa em CSV os lançamentos exibidos na tabela">
             {IcExportar} Exportar
           </button>
           {p.podeEditar && (
-            <button type="button" className="fin-btn fin-btn--primario" onClick={p.onNovo}>{IcMais} Novo lançamento</button>
+            <button type="button" className="rc-btn fin-btn fin-btn--primario" onClick={p.onNovo}>{IcMais} Novo lançamento</button>
           )}
         </div>
       </header>
@@ -159,7 +159,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
       {p.erro && (
         <div className="fin-aviso os-status--recusada" role="alert">
           <p>{p.erro}</p>
-          <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" onClick={p.onRecarregar}>Tentar de novo</button>
+          <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" onClick={p.onRecarregar}>Tentar de novo</button>
         </div>
       )}
 
@@ -271,7 +271,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                 <span className="rc-sr">Buscar lançamentos</span>
                 <input type="search" placeholder="Buscar por descrição ou cliente" value={busca} onChange={e => setBusca(e.target.value)} />
               </label>
-              <button type="button" className="fin-btn fin-btn--secundario" onClick={() => setModalFiltros(true)} aria-haspopup="dialog">
+              <button type="button" className="rc-btn fin-btn fin-btn--secundario" onClick={() => setModalFiltros(true)} aria-haspopup="dialog">
                 {IcFiltros} Filtros {nFiltros > 0 && <span className="fin-btn__contador">{nFiltros}</span>}
               </button>
               {pilulas.length > 0 && (
@@ -281,7 +281,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                       {x.texto}{IcFechar}
                     </button>
                   ))}
-                  <button type="button" className="fin-btn fin-btn--ghost fin-btn--sm" onClick={() => setFiltros(FILTROS_VAZIOS)}>Limpar tudo</button>
+                  <button type="button" className="rc-btn fin-btn fin-btn--ghost rc-btn--sm" onClick={() => setFiltros(FILTROS_VAZIOS)}>Limpar tudo</button>
                 </div>
               )}
             </div>
@@ -295,7 +295,7 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                   <>
                     <strong>Nenhum lançamento com esses filtros</strong>
                     <span>Tente remover algum critério ou mudar a busca.</span>
-                    <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" style={{ marginTop: 12 }} onClick={() => { setFiltros(FILTROS_VAZIOS); setBusca(''); }}>Limpar filtros</button>
+                    <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" style={{ marginTop: 12 }} onClick={() => { setFiltros(FILTROS_VAZIOS); setBusca(''); }}>Limpar filtros</button>
                   </>
                 )}
               </div>
@@ -347,8 +347,8 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                 <span className="fin-paginacao__resumo">
                   {(paginaAtual - 1) * POR_PAGINA + 1}–{Math.min(paginaAtual * POR_PAGINA, filtrados.length)} de {filtrados.length}
                 </span>
-                <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" disabled={paginaAtual === 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Página anterior">{IcSetaEsq}</button>
-                <button type="button" className="fin-btn fin-btn--secundario fin-btn--sm" disabled={paginaAtual === totalPaginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima página">{IcSetaDir}</button>
+                <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" disabled={paginaAtual === 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Página anterior">{IcSetaEsq}</button>
+                <button type="button" className="rc-btn fin-btn fin-btn--secundario rc-btn--sm" disabled={paginaAtual === totalPaginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima página">{IcSetaDir}</button>
               </div>
             )}
           </section>

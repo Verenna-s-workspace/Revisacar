@@ -96,29 +96,6 @@ body.dark .cl-page {
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.cl-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.cl-btn svg {
-  flex: none;
-}
 
 .cl-btn--primario {
   background: var(--cl-marca);
@@ -138,17 +115,6 @@ body.dark .cl-page {
 
 .cl-btn--secundario:hover:not(:disabled) {
   background: var(--cl-surface-high);
-}
-
-.cl-btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  gap: 6px;
-}
-
-.cl-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .cl-btn__contador {

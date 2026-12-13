@@ -66,7 +66,7 @@ export function KitLinha({ kit, itensPorId, disponibilidade, aplicando, erro, me
       <div role="cell" className="es-cel es-cel-acoes es-cel-acoes--kit">
         <button
           type="button"
-          className="es-btn es-btn--secundario es-btn--sm"
+          className="rc-btn es-btn es-btn--secundario rc-btn--sm"
           disabled={indisponivel || aplicando}
           onClick={e => { e.stopPropagation(); onAplicar(kit); }}
           onKeyDown={e => e.stopPropagation()}
