@@ -145,8 +145,8 @@ export function VeiculosDesktop({
   return (
     <div className="ve-page">
       {/* Cabeçalho */}
-      <header className="ve-header">
-        <div className="ve-header__titulos">
+      <header className="rc-header">
+        <div className="rc-header__titulos">
           <h1 className="ve-titulo">Veículos</h1>
           <div className="ve-subtitulo">
             {loading ? <Skeleton w={210} h={16} r={4} /> : subtitulo}

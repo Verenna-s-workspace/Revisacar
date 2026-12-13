@@ -81,9 +81,6 @@ body.dark .ag-page {
 body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255,255,255,0.12); --st-ponto: #9ca3af; --st-texto: #d4d4d8; }
 
 /* ── Cabeçalho ───────────────────────────────────────────────────────────── */
-.ag-header { display: flex; align-items: center; gap: 8px; min-height: 60px; }
-
-.ag-header__titulos { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 
 .ag-titulo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; color: var(--ag-texto); }
 

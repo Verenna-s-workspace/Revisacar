@@ -114,8 +114,8 @@ export function AgendamentosDesktop({
   return (
     <div className="ag-page">
       {/* Cabeçalho: título e resumo · navegação · visão · ação principal */}
-      <header className="ag-header">
-        <div className="ag-header__titulos">
+      <header className="rc-header ag-header">
+        <div className="rc-header__titulos">
           <h1 className="ag-titulo">Agenda</h1>
           <div className="ag-subtitulo">{loading ? <Skeleton w={240} h={16} r={4} /> : subtitulo}</div>
         </div>

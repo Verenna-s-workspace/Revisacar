@@ -75,8 +75,6 @@ body.dark .fin-page {
 }
 
 /* ── Cabeçalho ───────────────────────────────────────────────────────────── */
-.fin-header { display: flex; align-items: center; gap: 8px; min-height: 60px; }
-.fin-header__titulos { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .fin-titulo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; color: var(--fin-texto); }
 .fin-subtitulo {
   margin: 0; min-height: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px;

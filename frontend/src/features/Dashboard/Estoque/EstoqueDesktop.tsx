@@ -136,8 +136,8 @@ export function EstoqueDesktop({
   return (
     <div className="es-page">
       {/* Cabeçalho da página */}
-      <header className="es-header">
-        <div className="es-header__titulos">
+      <header className="rc-header">
+        <div className="rc-header__titulos">
           <h1 className="es-titulo">Estoque</h1>
           <div className="es-subtitulo">{carregando ? <Skeleton w={280} h={16} r={4} /> : subtitulo}</div>
         </div>

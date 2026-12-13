@@ -59,7 +59,6 @@ body.dark .vg-page {
 
 /* ── Cabeçalho ───────────────────────────────────────────────────────────── */
 .vg-header { display: flex; align-items: center; gap: 12px; min-height: 60px; }
-.vg-header__titulos { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .vg-titulo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; }
 .vg-subtitulo { margin: 0; font-size: 14px; line-height: 20px; color: var(--vg-texto-2); }
 

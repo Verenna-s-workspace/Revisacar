@@ -119,7 +119,7 @@ export function ServicosDesktop({
     <div className="sv-page">
       {/* Cabeçalho */}
       <header className="sv-header">
-        <div className="sv-header__titulos">
+        <div className="rc-header__titulos">
           <h1 className="sv-titulo">Catálogo de serviços</h1>
           <p className="sv-subtitulo">{loading ? 'Carregando serviços…' : subtitulo}</p>
         </div>
