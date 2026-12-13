@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { addMonths, toISODate } from '../../../../utils/agenda';
-import type { Agendamento } from '../../../../types/agendamento';
-import { CLASSE_STATUS, matrizDoMes, rotuloMes, SEMANA_CURTA_SEG } from '../agendamentosComum';
-import { agruparPorDia, capitalizar, contagem } from './agendaMobileUtils';
+import { addMonths, toISODate } from '../../../utils/agenda';
+import type { Agendamento } from '../../../types/agendamento';
+import { CLASSE_STATUS, matrizDoMes, rotuloMes, SEMANA_CURTA_SEG } from './agendamentosComum';
+import { agruparPorDia, capitalizar, contagem } from './agendamentosMobileUtils';
 import { MobileSecao } from './MobileSecao';
 
 const MAX_PONTOS = 3;

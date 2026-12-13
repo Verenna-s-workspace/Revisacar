@@ -1,8 +1,8 @@
-import { Placa } from '../../../../components/placa/Placa';
-import type { Agendamento } from '../../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from '../StatusBadge';
-import { CLASSE_STATUS, dataCurta } from '../agendamentosComum';
-import { IcCalendario, IcCarro, IcRelogio } from '../icones';
+import { Placa } from '../../../components/placa/Placa';
+import type { Agendamento } from '../../../types/agendamento';
+import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { CLASSE_STATUS, dataCurta } from './agendamentosComum';
+import { IcCalendario, IcCarro, IcRelogio } from './icones';
 
 interface MobileAppointmentCardProps {
   agendamento: Agendamento;

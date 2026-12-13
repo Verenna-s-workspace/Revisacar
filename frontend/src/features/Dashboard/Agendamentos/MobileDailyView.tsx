@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { addDays, toISODate } from '../../../../utils/agenda';
-import type { Agendamento } from '../../../../types/agendamento';
-import { IcCalendario } from '../icones';
-import { agruparPorDia, diasDaTira, rotuloSecaoDia } from './agendaMobileUtils';
+import { addDays, toISODate } from '../../../utils/agenda';
+import type { Agendamento } from '../../../types/agendamento';
+import { IcCalendario } from './icones';
+import { agruparPorDia, diasDaTira, rotuloSecaoDia } from './agendamentosMobileUtils';
 import { MobileDiasTira } from './MobileDiasTira';
 import { MobileGradeDia } from './MobileGradeDia';
 import { MobileSecao } from './MobileSecao';

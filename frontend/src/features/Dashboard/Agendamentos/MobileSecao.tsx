@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { IcSetaDir, IcSetaEsq } from '../icones';
+import { IcSetaDir, IcSetaEsq } from './icones';
 
 interface MobileSecaoProps {
   titulo: ReactNode;

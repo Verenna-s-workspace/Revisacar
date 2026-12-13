@@ -19,7 +19,7 @@ import { AgendamentoFiltrosModal, FILTROS_PADRAO } from './AgendamentoFiltrosMod
 import { AppointmentModal } from './AppointmentModal';
 import { NewAppointmentModal } from './NewAppointmentModal';
 import { AjustarHorarioModal } from './AjustarHorarioModal';
-import { AgendaMobile } from './mobile/AgendaMobile';
+import { AgendamentosMobile } from './AgendamentosMobile';
 
 // ── Props ─────────────────────────────────────────────────────────────────────
 
@@ -201,7 +201,7 @@ export function AgendamentosPage({ onNav, isMobile, onNewOS, initialSearch, init
     return (
       <div className="agm-shell" style={{ minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
         <MobileSafeTop />
-        <AgendaMobile
+        <AgendamentosMobile
           agendamentos={filtered}
           total={agendamentos.length}
           loading={loading}
