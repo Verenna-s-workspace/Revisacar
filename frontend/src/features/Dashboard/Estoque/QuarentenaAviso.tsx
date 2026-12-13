@@ -15,9 +15,9 @@ export function QuarentenaAviso({ itens }: { itens: EstoqueItem[] }) {
   if (!resumo) return null;
 
   return (
-    <div className="es-aviso os-status--pendente_aprovacao" role="status">
-      <span className="es-aviso__icone">{IcAlerta}</span>
-      <p className="es-aviso__texto">
+    <div className="rc-aviso es-aviso os-status--pendente_aprovacao" role="status">
+      <span className="rc-aviso__icone">{IcAlerta}</span>
+      <p className="rc-aviso__texto es-aviso__texto">
         <strong><Valor texto={formatBRL(resumo.valorTotal)} /></strong> em {resumo.totalPecas}{' '}
         {resumo.totalPecas === 1 ? 'peça' : 'peças'} aguardando devolução/garantia
         {resumo.diasMaisAntigo > 0 && (

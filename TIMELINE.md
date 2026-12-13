@@ -1295,3 +1295,15 @@ Quarto PR da 3.3. Sem mudança visual ou de comportamento.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Auditoria das 103 regras removidas desde o primeiro PR: nenhum uso da classe antiga sem a comum. Chromium com API simulada, `main` × branch, no dev e no `vite preview`, 10 telas a 390 e 320 px, com dados e com listas vazias: estilo computado e posição de 126 elementos sem diferença. Capturas iguais, salvo ruído de 1/255 em poucos pixels a 320 px, que aparece também na `main`; a Agenda foi repetida esperando a tela carregar (o script original podia abrir em "Dia" ou "Semana"). Controle negativo: sem o bloco novo, as 40 combinações mudam.
 **NÃO validado:** ações de deslizar abertas (só o estilo computado, não o gesto), modo escuro, Safari/Firefox, aparelho, backend real.
+
+## Fase 3.3 — CSS comum: estados (2026-12-13, branch `refactor/css-comum-estados`)
+
+Quinto e último PR do plano da 3.3. Sem mudança visual ou de comportamento.
+
+- Desktop (Veículos, Agenda, Clientes, Estoque): `rc-aviso` (+ `__icone`, `__texto`), `rc-carregando` e `rc-vazio-estado__acao` (esta sem o Estoque).
+- Mobile: `rc-aviso-mobile` (Veículos, Financeiro, Clientes) e `rc-carregando-mobile` (Veículos, Ordens, Clientes, Estoque).
+
+**Fica nas telas de propósito:** as regras de tamanho de ícone (`*-vazio-estado__icone svg`, `*-vazio__icone svg`). Elas empatam em especificidade com `.es-ic svg { width: 16px }` e dependem de vir depois; no `comum.css` o ícone do Estoque vazio encolhia de 24 para 16px (pego na comparação antes do PR). Variações com valores diferentes (`sv`, `os`, `finm`, `alm`, `svm`, `relm`, `agm`, `atm`) também ficaram.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), auditoria das regras removidas desde o primeiro PR. Chromium com API simulada, `main` × branch, no dev e no `vite preview`: carregando, erro, lista vazia e busca sem resultado, a 1280 e 390 px: 64 capturas iguais em cada modo e estilo computado e posição de 94 elementos sem diferença. Controle negativo: sem o bloco novo, 22 das 64 combinações mudam.
+**NÃO validado:** aviso dentro do sheet do Financeiro (`finm-aviso--sheet`), Safari/Firefox, aparelho, backend real.

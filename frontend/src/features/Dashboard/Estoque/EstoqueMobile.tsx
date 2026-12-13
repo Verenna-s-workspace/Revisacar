@@ -142,18 +142,18 @@ export function EstoqueMobile({
       {/* Avisos */}
       {erroExcluir && (
         <div className="esm-aviso-wrap">
-          <div className="es-aviso os-status--recusada" role="alert">
-            <span className="es-aviso__icone">{IcAlerta}</span>
-            <p className="es-aviso__texto">{erroExcluir}</p>
+          <div className="rc-aviso es-aviso os-status--recusada" role="alert">
+            <span className="rc-aviso__icone">{IcAlerta}</span>
+            <p className="rc-aviso__texto es-aviso__texto">{erroExcluir}</p>
             <button type="button" className="esm-btn" onClick={onFecharErroExcluir}>Fechar</button>
           </div>
         </div>
       )}
       {erro && !carregando && (
         <div className="esm-aviso-wrap">
-          <div className="es-aviso os-status--recusada" role="alert">
-            <span className="es-aviso__icone">{IcAlerta}</span>
-            <p className="es-aviso__texto">{erro}</p>
+          <div className="rc-aviso es-aviso os-status--recusada" role="alert">
+            <span className="rc-aviso__icone">{IcAlerta}</span>
+            <p className="rc-aviso__texto es-aviso__texto">{erro}</p>
             <button type="button" className="esm-btn esm-btn--primario" onClick={onRecarregar}>Tentar novamente</button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export function EstoqueMobile({
       {!erro && (
         <section className="esm-lista" aria-label={emKits ? 'Lista de kits' : 'Lista de itens do estoque'} aria-busy={carregando}>
           {carregando ? (
-            <div className="esm-carregando">
+            <div className="rc-carregando-mobile">
               {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} h={68} r={6} />)}
             </div>
           ) : total === 0 ? (

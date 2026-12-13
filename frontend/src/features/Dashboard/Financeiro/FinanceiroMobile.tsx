@@ -304,7 +304,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
       </header>
 
       {p.erro && (
-        <div className="finm-aviso os-status--recusada" role="alert">
+        <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{p.erro}</span>
           <button type="button" className="finm-aviso__btn" onClick={p.onRecarregar}>Tentar de novo</button>
         </div>

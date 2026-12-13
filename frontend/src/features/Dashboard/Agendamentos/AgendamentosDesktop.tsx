@@ -151,9 +151,9 @@ export function AgendamentosDesktop({
       </header>
 
       {erro && !loading && (
-        <div className="ag-aviso os-status--recusada" role="alert">
-          <span className="ag-aviso__icone">{IcAlerta}</span>
-          <p className="ag-aviso__texto">{erro}</p>
+        <div className="rc-aviso os-status--recusada" role="alert">
+          <span className="rc-aviso__icone">{IcAlerta}</span>
+          <p className="rc-aviso__texto">{erro}</p>
         </div>
       )}
 
@@ -212,7 +212,7 @@ export function AgendamentosDesktop({
           onNovo={onNovo}
         />
       ) : loading ? (
-        <div className="ag-card"><div className="ag-carregando"><Skeleton h={420} r={6} /></div></div>
+        <div className="ag-card"><div className="rc-carregando"><Skeleton h={420} r={6} /></div></div>
       ) : viewMode === 'mensal' ? (
         <AgendaMes date={viewDate} agendamentos={agendamentos} onCardClick={onCardClick} onDayClick={onDayClick} />
       ) : (

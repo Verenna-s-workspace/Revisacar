@@ -175,7 +175,6 @@ body.dark .esm-page {
 .esm-preco { font-size: 13px; line-height: 18px; color: var(--esm-mudo); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Estados */
-.esm-carregando { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
 .esm-vazio { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 56px 24px; text-align: center; color: var(--esm-mudo); font-size: 14px; line-height: 20px; }
 .esm-vazio strong { font-weight: 700; color: var(--esm-texto); }
 .esm-vazio__icone { display: inline-flex; margin-bottom: 8px; color: var(--esm-sutil); }

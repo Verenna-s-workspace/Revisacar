@@ -54,7 +54,7 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
             <p className="finm-sheet__texto">{regra}. Já está dentro do Saldo do caixa; aqui você vê quanto dele está separado.</p>
 
             {(erro || erroAcao) && (
-              <div className="finm-aviso os-status--recusada finm-aviso--sheet" role="alert">
+              <div className="rc-aviso-mobile os-status--recusada finm-aviso--sheet" role="alert">
                 <span>{erroAcao || `${erro} Os valores abaixo podem estar desatualizados.`}</span>
               </div>
             )}

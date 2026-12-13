@@ -122,7 +122,6 @@ body.dark .osm-acoes__btn { background: rgba(255, 255, 255, 0.08); }
 body.dark .osm-acoes__btn--perigo { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
 
 /* Estados */
-.osm-carregando { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
 .osm-vazio { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 56px 24px; text-align: center; color: var(--osm-mudo); font-size: 14px; line-height: 20px; }
 .osm-vazio strong { font-weight: 700; color: var(--osm-texto); }
 .osm-mais {

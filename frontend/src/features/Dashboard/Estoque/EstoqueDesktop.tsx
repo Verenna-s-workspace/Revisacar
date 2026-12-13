@@ -157,18 +157,18 @@ export function EstoqueDesktop({
 
       {/* Falha ao excluir (o modal de confirmação já fechou) */}
       {erroExcluir && (
-        <div className="es-aviso os-status--recusada" role="alert">
-          <span className="es-aviso__icone">{IcAlerta}</span>
-          <p className="es-aviso__texto">{erroExcluir}</p>
+        <div className="rc-aviso es-aviso os-status--recusada" role="alert">
+          <span className="rc-aviso__icone">{IcAlerta}</span>
+          <p className="rc-aviso__texto es-aviso__texto">{erroExcluir}</p>
           <button type="button" className="rc-btn es-btn es-btn--secundario rc-btn--sm" onClick={onFecharErroExcluir}>Fechar</button>
         </div>
       )}
 
       {/* Falha ao carregar: estoque errado pode prometer peça que não existe, então nada é mostrado */}
       {erro && !carregando && (
-        <div className="es-aviso os-status--recusada" role="alert">
-          <span className="es-aviso__icone">{IcAlerta}</span>
-          <p className="es-aviso__texto">{erro}</p>
+        <div className="rc-aviso es-aviso os-status--recusada" role="alert">
+          <span className="rc-aviso__icone">{IcAlerta}</span>
+          <p className="rc-aviso__texto es-aviso__texto">{erro}</p>
           <button type="button" className="rc-btn es-btn es-btn--primario rc-btn--sm" onClick={onRecarregar}>Tentar novamente</button>
         </div>
       )}
@@ -327,7 +327,7 @@ export function EstoqueDesktop({
               )}
 
               {carregando && (
-                <div className="es-carregando" aria-busy="true" aria-label="Carregando estoque">
+                <div className="rc-carregando" aria-busy="true" aria-label="Carregando estoque">
                   {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} h={40} r={6} />)}
                 </div>
               )}

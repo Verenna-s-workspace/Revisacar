@@ -179,7 +179,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
       {/* Lista */}
       <section className="osm-lista" aria-label="Lista de ordens de serviço" aria-busy={loading}>
         {loading ? (
-          <div className="osm-carregando">
+          <div className="rc-carregando-mobile">
             {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} h={66} r={6} />)}
           </div>
         ) : filtradas.length === 0 ? (

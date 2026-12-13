@@ -160,9 +160,9 @@ export function VeiculosDesktop({
 
       {/* Erro de carregamento */}
       {erro && !loading && (
-        <div className="ve-aviso os-status--recusada" role="alert">
-          <span className="ve-aviso__icone">{IcAlerta}</span>
-          <p className="ve-aviso__texto">{erro}</p>
+        <div className="rc-aviso os-status--recusada" role="alert">
+          <span className="rc-aviso__icone">{IcAlerta}</span>
+          <p className="rc-aviso__texto">{erro}</p>
           <button type="button" className="rc-btn ve-btn ve-btn--primario rc-btn--sm" onClick={onRecarregar}>
             Tentar novamente
           </button>
@@ -356,7 +356,7 @@ export function VeiculosDesktop({
           </div>
 
           {loading && (
-            <div className="ve-carregando" aria-busy="true" aria-label="Carregando veículos">
+            <div className="rc-carregando" aria-busy="true" aria-label="Carregando veículos">
               {Array.from({ length: 6 }).map((_, i) => (
                 <Skeleton key={i} h={40} r={6} />
               ))}
@@ -372,7 +372,7 @@ export function VeiculosDesktop({
                   ? 'Ajuste a busca ou os filtros aplicados para encontrar o veículo desejado.'
                   : 'Comece cadastrando o primeiro veículo da frota da sua oficina.'}
               </span>
-              <div className="ve-vazio-estado__acao">
+              <div className="rc-vazio-estado__acao">
                 {hasActiveFilters ? (
                   <button type="button" className="rc-btn ve-btn ve-btn--secundario rc-btn--sm" onClick={onClearFilters}>
                     Limpar filtros

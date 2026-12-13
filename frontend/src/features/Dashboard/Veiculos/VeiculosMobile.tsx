@@ -253,7 +253,7 @@ export function VeiculosMobile({
       </header>
 
       {erro && !loading && (
-        <div className="vem-aviso os-status--recusada" role="alert">
+        <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{erro}</span>
           <button type="button" className="vem-aviso__btn" onClick={onRecarregar}>
             Tentar novamente
@@ -264,7 +264,7 @@ export function VeiculosMobile({
       {/* Lista */}
       <section className="vem-lista" aria-label="Lista de veículos" aria-busy={loading}>
         {loading ? (
-          <div className="vem-carregando">
+          <div className="rc-carregando-mobile">
             {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} h={72} r={6} />)}
           </div>
         ) : visiveis.length === 0 ? (

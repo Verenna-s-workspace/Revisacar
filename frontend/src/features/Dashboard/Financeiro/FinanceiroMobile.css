@@ -251,22 +251,6 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
-.finm-aviso {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 0 16px 12px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--st-bg);
-  border: 1px solid var(--st-borda);
-  color: var(--st-texto);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-}
 
 .finm-aviso--sheet {
   margin: 0;

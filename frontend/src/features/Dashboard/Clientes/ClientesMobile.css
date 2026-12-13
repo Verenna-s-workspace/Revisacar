@@ -261,22 +261,6 @@ body.dark .clm-sheet-backdrop {
 }
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
-.clm-aviso {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 0 16px 12px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--st-bg);
-  border: 1px solid var(--st-borda);
-  color: var(--st-texto);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-}
 
 .clm-aviso__btn {
   min-height: 36px;
@@ -484,12 +468,6 @@ body.dark .clm-acoes__btn--perigo {
 }
 
 /* ── Estados e paginação ─────────────────────────────────────────────────── */
-.clm-carregando {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-}
 
 .clm-vazio {
   display: flex;

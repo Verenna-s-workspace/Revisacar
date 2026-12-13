@@ -11,7 +11,7 @@ import { MobileAppointmentCard } from './MobileAppointmentCard';
 import { MobileDailyView } from './MobileDailyView';
 import { MobileMonthlyView } from './MobileMonthlyView';
 import { MobileWeeklyView } from './MobileWeeklyView';
-// Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .ag-aviso, .ag-opcao).
+// Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso, .ag-opcao).
 import '../../Ordens/Status.css';
 import '../agendamentosDesktop.css';
 import './agendaMobile.css';
@@ -147,9 +147,9 @@ export function AgendaMobile({
 
       {erro && !loading && (
         <div className="agm-aviso-wrap">
-          <div className="ag-aviso os-status--recusada" role="alert">
-            <span className="ag-aviso__icone">{IcAlerta}</span>
-            <p className="ag-aviso__texto">{erro}</p>
+          <div className="rc-aviso os-status--recusada" role="alert">
+            <span className="rc-aviso__icone">{IcAlerta}</span>
+            <p className="rc-aviso__texto">{erro}</p>
           </div>
         </div>
       )}
