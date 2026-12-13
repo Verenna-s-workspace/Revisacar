@@ -1284,3 +1284,14 @@ Terceiro PR da 3.3. Sem mudança visual ou de comportamento.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS do build: 7 → 1 e 10 → 1; 409.175 → 408.004 bytes. Chromium com API simulada, `main` × branch, no dev e no `vite preview`, nas 10 telas a 1280, 1000 e 390 px: 30 capturas iguais em cada modo e estilo computado e posição dos 42 elementos de cabeçalho sem diferença. Controle negativo: sem as regras, 21 combinações de tela e largura mudam.
 **NÃO validado:** modo compacto de Configurações (se não for o que aparece a 390 px), Visão Geral e Alertas com dados (capturadas com a API em erro), Safari/Firefox, aparelho, backend real.
+
+## Fase 3.3 — CSS comum: estrutura mobile (2026-12-13, branch `refactor/css-comum-mobile`)
+
+Quarto PR da 3.3. Sem mudança visual ou de comportamento.
+
+- `styles/comum.css` ganhou `rc-barra__titulos` (10 telas), `rc-filtros` e sua barra de rolagem (5), `rc-itens` (5), `rc-busca-linha` (4), `rc-acoes` e o `svg` de `rc-acoes__btn` (4).
+
+**Encontrado, não mexido:** o CSS `vem-`, `clm-`, `svm-` e `alm-sheet*` não é usado por nenhum componente (as telas usam o `ActionSheet` comum). O fundo do sheet saiu do recorte; apagar esse CSS morto fica para decidir. `--perigo` e as regras `body.dark` das ações também ficaram: se fossem para o `comum.css`, a regra base da tela passaria a ganhar delas ou o modo escuro (desligado) ficaria dividido.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Auditoria das 103 regras removidas desde o primeiro PR: nenhum uso da classe antiga sem a comum. Chromium com API simulada, `main` × branch, no dev e no `vite preview`, 10 telas a 390 e 320 px, com dados e com listas vazias: estilo computado e posição de 126 elementos sem diferença. Capturas iguais, salvo ruído de 1/255 em poucos pixels a 320 px, que aparece também na `main`; a Agenda foi repetida esperando a tela carregar (o script original podia abrir em "Dia" ou "Semana"). Controle negativo: sem o bloco novo, as 40 combinações mudam.
+**NÃO validado:** ações de deslizar abertas (só o estilo computado, não o gesto), modo escuro, Safari/Firefox, aparelho, backend real.

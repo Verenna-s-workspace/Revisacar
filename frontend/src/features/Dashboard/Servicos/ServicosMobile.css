@@ -81,13 +81,6 @@ body.dark .svm-page {
   -webkit-tap-highlight-color: transparent;
 }
 
-.svm-barra__titulos {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .svm-titulo {
   margin: 0;
   font-size: 18px;
@@ -228,19 +221,6 @@ body.dark .svm-page {
 }
 
 /* ── Chips (somente Ativos / Inativos) ───────────────────────────────────── */
-.svm-filtros {
-  display: flex;
-  gap: 8px;
-  padding: 0 16px 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-
-.svm-filtros::-webkit-scrollbar {
-  display: none;
-}
 
 .svm-chip {
   flex: none;
@@ -316,12 +296,6 @@ body.dark .svm-page {
   display: flex;
   flex-direction: column;
   background: var(--svm-surface);
-}
-
-.svm-itens {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .svm-cartao {

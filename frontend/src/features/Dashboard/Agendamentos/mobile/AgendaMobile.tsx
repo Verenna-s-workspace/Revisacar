@@ -86,7 +86,7 @@ export function AgendaMobile({
     <div className="agm">
       <header className="agm-topo">
         <div className="agm-barra">
-          <div className="agm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="agm-titulo">Agenda</h1>
             <div className="agm-subtitulo">{loading ? <Skeleton w={120} h={12} r={4} /> : subtitulo}</div>
           </div>
@@ -95,7 +95,7 @@ export function AgendaMobile({
           </button>
         </div>
 
-        <div className="agm-busca-linha">
+        <div className="rc-busca-linha">
           <label className="rc-busca agm-busca">
             {IcBuscar}
             <input

@@ -66,13 +66,6 @@ body.dark .clm-sheet-backdrop {
   padding: 8px 4px 0 16px;
 }
 
-.clm-barra__titulos {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .clm-titulo {
   margin: 0;
   font-size: 18px;
@@ -120,12 +113,6 @@ body.dark .clm-sheet-backdrop {
 }
 
 /* ── Busca + Botão Filtros ───────────────────────────────────────────────── */
-.clm-busca-linha {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px 12px;
-}
 
 .clm-busca {
   flex: 1 1 auto;
@@ -214,19 +201,6 @@ body.dark .clm-sheet-backdrop {
 }
 
 /* ── Chips horizontais ───────────────────────────────────────────────────── */
-.clm-filtros {
-  display: flex;
-  gap: 8px;
-  padding: 0 16px 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-
-.clm-filtros::-webkit-scrollbar {
-  display: none;
-}
 
 .clm-chip {
   flex: none;
@@ -321,12 +295,6 @@ body.dark .clm-sheet-backdrop {
 .clm-lista {
   background: var(--clm-surface);
   border-top: 1px solid var(--clm-borda);
-}
-
-.clm-itens {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .clm-item {
@@ -482,13 +450,6 @@ body.dark .clm-sheet-backdrop {
 }
 
 /* Ações reveladas ao deslizar para a esquerda (mesmo padrão de OrdensMobile) */
-.clm-acoes {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-}
 
 .clm-acoes__btn {
   flex: 1 1 0;
@@ -506,11 +467,6 @@ body.dark .clm-sheet-backdrop {
   line-height: 16px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.clm-acoes__btn svg {
-  width: 20px;
-  height: 20px;
 }
 
 .clm-acoes__btn--perigo {

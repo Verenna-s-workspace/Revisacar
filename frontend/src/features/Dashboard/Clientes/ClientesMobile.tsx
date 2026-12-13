@@ -167,7 +167,7 @@ export function ClientesMobile({
       {/* Topo */}
       <header className="clm-topo">
         <div className="clm-barra">
-          <div className="clm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="clm-titulo">Clientes</h1>
             <p className="clm-subtitulo">{loading ? 'Carregando clientes…' : subtitulo}</p>
           </div>
@@ -182,7 +182,7 @@ export function ClientesMobile({
           </button>
         </div>
 
-        <div className="clm-busca-linha">
+        <div className="rc-busca-linha">
           <label className="rc-busca clm-busca">
             {IcBuscar}
             <input
@@ -209,7 +209,7 @@ export function ClientesMobile({
           </button>
         </div>
 
-        <div className="clm-filtros" role="group" aria-label="Filtrar clientes por situação">
+        <div className="rc-filtros" role="group" aria-label="Filtrar clientes por situação">
           {chips.map(c => (
             <button
               key={c.id}
@@ -282,7 +282,7 @@ export function ClientesMobile({
           </div>
         ) : (
           <>
-            <ul className="clm-itens">
+            <ul className="rc-itens">
               {visiveis.map(c => {
                 const telefone = formatarTelefone(c.telefone);
                 const extras = Math.max(0, c.veiculos.length - 1);
@@ -298,10 +298,10 @@ export function ClientesMobile({
                 return (
                   <li key={c.id} className={`clm-item${aberto === c.id ? ' clm-item--aberta' : ''}`}>
                     {mostraAcoes && (
-                      <div className="clm-acoes" style={{ width: LARGURA_ACOES }}>
+                      <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
                         <button
                           type="button"
-                          className="clm-acoes__btn"
+                          className="rc-acoes__btn clm-acoes__btn"
                           onClick={() => { setAberto(null); onEdit(c); }}
                         >
                           {IcEditar}
@@ -309,7 +309,7 @@ export function ClientesMobile({
                         </button>
                         <button
                           type="button"
-                          className="clm-acoes__btn clm-acoes__btn--perigo"
+                          className="rc-acoes__btn clm-acoes__btn clm-acoes__btn--perigo"
                           onClick={() => { setAberto(null); onDelete(c); }}
                         >
                           {IcLixeira}

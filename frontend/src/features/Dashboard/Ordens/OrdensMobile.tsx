@@ -132,7 +132,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
       {/* Topo: título + busca */}
       <header className="osm-topo">
         <div className="osm-barra">
-          <div className="osm-barra__titulos">
+          <div className="rc-barra__titulos">
             <h1 className="osm-titulo">Ordens</h1>
             <p className="osm-subtitulo">
               {ordens.length} {ordens.length === 1 ? 'ordem' : 'ordens'} · {noPatioAgora} na oficina
@@ -160,7 +160,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
           </label>
         </div>
 
-        <div className="osm-filtros" role="group" aria-label="Filtrar por status">
+        <div className="rc-filtros" role="group" aria-label="Filtrar por status">
           {FILTROS_MOBILE.map(f => (
             <button
               key={f}
@@ -202,14 +202,14 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
                     return (
                       <li key={o.id} className={`osm-item${aberto === o.id ? ' osm-item--aberta' : ''}`}>
                         {mostraAcoes && (
-                          <div className="osm-acoes" style={{ width: LARGURA_ACOES }}>
-                            <button type="button" className="osm-acoes__btn" onClick={() => { setAberto(null); onEditar(o.id); }}>
+                          <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
+                            <button type="button" className="rc-acoes__btn osm-acoes__btn" onClick={() => { setAberto(null); onEditar(o.id); }}>
                               {IcEditar}
                               Editar
                             </button>
                             <button
                               type="button"
-                              className="osm-acoes__btn osm-acoes__btn--perigo"
+                              className="rc-acoes__btn osm-acoes__btn osm-acoes__btn--perigo"
                               disabled={excluindoId === o.id}
                               onClick={() => { setAberto(null); onExcluir(o.id); }}
                             >

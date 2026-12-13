@@ -81,7 +81,7 @@ export function RelatoriosMobileHeader({
         >
           {Icons.chevL}
         </button>
-        <div className='relm-barra__titulos'>
+        <div className='rc-barra__titulos'>
           <h1 className='relm-titulo'>Relatórios</h1>
           <p className='relm-subtitulo'>{formatarIntervalo(intervaloAtual)}</p>
         </div>

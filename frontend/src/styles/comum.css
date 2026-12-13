@@ -76,3 +76,51 @@
   flex-direction: column;
   gap: 4px;
 }
+
+/* Estrutura das telas no celular */
+.rc-barra__titulos {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rc-busca-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 12px;
+}
+
+.rc-filtros {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.rc-filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.rc-itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rc-acoes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+}
+
+.rc-acoes__btn svg {
+  width: 20px;
+  height: 20px;
+}
