@@ -131,7 +131,7 @@ export function OrdensDesktop({
             {ordens.length} {ordens.length === 1 ? 'ordem' : 'ordens'} · {noPatioAgora} na oficina agora
           </p>
         </div>
-        <button type="button" className="os-btn os-btn--primario" onClick={onNewOS}>
+        <button type="button" className="rc-btn os-btn os-btn--primario" onClick={onNewOS}>
           {IcMais}
           Nova OS
         </button>
@@ -172,7 +172,7 @@ export function OrdensDesktop({
           <div className="os-filtros" ref={filtrosRef}>
             <button
               type="button"
-              className="os-btn os-btn--secundario"
+              className="rc-btn os-btn os-btn--secundario"
               aria-expanded={filtrosAbertos}
               aria-haspopup="dialog"
               onClick={() => setFiltrosAbertos(v => !v)}
@@ -201,7 +201,7 @@ export function OrdensDesktop({
                 <div className="os-popover__rodape">
                   <button
                     type="button"
-                    className="os-btn os-btn--secundario os-btn--sm"
+                    className="rc-btn os-btn os-btn--secundario rc-btn--sm"
                     disabled={filtrosAtivos === 0}
                     onClick={() => { setMecanico(''); setPeriodo('todos'); }}
                   >
@@ -314,7 +314,7 @@ export function OrdensDesktop({
             </span>
             <button
               type="button"
-              className="os-btn os-btn--secundario os-btn--sm"
+              className="rc-btn os-btn os-btn--secundario rc-btn--sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
@@ -323,7 +323,7 @@ export function OrdensDesktop({
             </button>
             <button
               type="button"
-              className="os-btn os-btn--secundario os-btn--sm"
+              className="rc-btn os-btn os-btn--secundario rc-btn--sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >

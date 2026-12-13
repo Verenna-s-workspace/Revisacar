@@ -1260,3 +1260,15 @@ Primeiro PR da 3.3. **O PDF manda unir as regras repetidas entre `<tela>Desktop.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS gerado no build: regras `-sr` 7 → 1 e de busca 14 → 1; total 413.808 → 411.933 bytes. Chromium com API simulada, `main` × branch a 1280 e 390 px, no dev **e** no `vite preview`: Ordens, Veículos, Clientes, Estoque, Serviços, Financeiro e Agenda, com e sem texto na busca; 28 capturas iguais pixel a pixel em cada modo (`main` × `main` também), e os estilos computados dos textos `-sr` iguais. Controle negativo: sem o `comum.css`, 15 capturas mudam.
 **NÃO validado:** a regra de busca não aparece em captura (sem ela nenhuma imagem muda, provavelmente porque o `input.css` global já tira a aparência do botão), então vale só a conferência do CSS e das classes. Também não: aba Contas do Financeiro a 390 px (segundo campo de busca), leitor de tela, Safari/Firefox, aparelho, backend real. Fontes do Google bloqueadas no container (capturas com fonte substituta nos dois lados).
+
+## Fase 3.3 — CSS comum: botão do desktop (2026-12-12, branch `refactor/css-comum-botao`)
+
+Segundo PR da 3.3. Sem mudança visual ou de comportamento.
+
+- `rc-btn` (base, `svg`, `:disabled`) e `rc-btn--sm` em `styles/comum.css`, no lugar das 7 cópias de cada regra (Veículos, Financeiro, Ordens, Agenda, Serviços, Clientes, Estoque).
+- No TSX, `rc-btn` foi somada a 56 botões (a classe `*-btn` continua, por causa das variações e do foco) e `rc-btn--sm` substituiu as 36 `*-btn--sm`.
+
+**Divergência encontrada, não mexida:** `rel-btn` (Relatórios) tem a mesma base e o mesmo `--sm`, mas não tem as regras `svg { flex: none }` nem `:disabled`. Entrar no `rc-btn` daria a ele um estilo de desabilitado que hoje não existe, então ficou de fora. `vg-btn` (transição diferente), `al-btn` e os botões mobile também ficaram, por terem valores diferentes.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS do build: 7 → 1 cópia de cada regra, 411.933 → 409.175 bytes. Chromium com API simulada, `main` × branch, no dev e no `vite preview`: estilo computado de 147 botões em repouso, hover, foco e desabilitado, sem diferença (cenários com dados, busca sem resultado, listas vazias e erro). 64 capturas a 1280 e 390 px iguais no dev; no preview, 63 iguais e 1 com um único pixel diferente, na captura da `main` (a branch bate com a `main` do dev). Controle negativo: sem `.rc-btn:disabled`, 7 estados mudam em Ordens.
+**NÃO validado:** botões que só aparecem depois de uma ação falhar (fechar erro em Serviços e Estoque), Safari/Firefox, aparelho, backend real.

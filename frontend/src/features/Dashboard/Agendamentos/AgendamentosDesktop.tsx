@@ -124,11 +124,11 @@ export function AgendamentosDesktop({
           {!emLista && (
             <>
               <div className="ag-nav">
-                <button type="button" className="ag-btn ag-btn--secundario" onClick={() => onViewDate(new Date())}>Hoje</button>
-                <button type="button" className="ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(true, viewMode)} onClick={() => mover(-1)}>
+                <button type="button" className="rc-btn ag-btn ag-btn--secundario" onClick={() => onViewDate(new Date())}>Hoje</button>
+                <button type="button" className="rc-btn ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(true, viewMode)} onClick={() => mover(-1)}>
                   {IcSetaEsq}
                 </button>
-                <button type="button" className="ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(false, viewMode)} onClick={() => mover(1)}>
+                <button type="button" className="rc-btn ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(false, viewMode)} onClick={() => mover(1)}>
                   {IcSetaDir}
                 </button>
               </div>
@@ -143,7 +143,7 @@ export function AgendamentosDesktop({
             </>
           )}
 
-          <button type="button" className="ag-btn ag-btn--primario" onClick={onNovo}>
+          <button type="button" className="rc-btn ag-btn ag-btn--primario" onClick={onNovo}>
             {IcMais}
             Agendar
           </button>
@@ -173,7 +173,7 @@ export function AgendamentosDesktop({
             </button>
           )}
           {temFiltros && (
-            <button type="button" className="ag-btn ag-btn--fantasma ag-btn--sm" onClick={limparTudo}>Limpar</button>
+            <button type="button" className="rc-btn ag-btn ag-btn--fantasma rc-btn--sm" onClick={limparTudo}>Limpar</button>
           )}
         </div>
 
@@ -192,7 +192,7 @@ export function AgendamentosDesktop({
             />
           </label>
 
-          <button type="button" className="ag-btn ag-btn--secundario" onClick={onOpenFilters} aria-haspopup="dialog">
+          <button type="button" className="rc-btn ag-btn ag-btn--secundario" onClick={onOpenFilters} aria-haspopup="dialog">
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="ag-btn__contador">{qtdFiltros}</span>}

@@ -96,29 +96,6 @@ body.dark .ve-page {
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.ve-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.ve-btn svg {
-  flex: none;
-}
 
 .ve-btn--primario {
   background: var(--ve-marca);
@@ -138,17 +115,6 @@ body.dark .ve-page {
 
 .ve-btn--secundario:hover:not(:disabled) {
   background: var(--ve-surface-high);
-}
-
-.ve-btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  gap: 6px;
-}
-
-.ve-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .ve-btn__contador {

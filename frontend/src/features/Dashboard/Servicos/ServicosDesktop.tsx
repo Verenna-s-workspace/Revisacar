@@ -123,7 +123,7 @@ export function ServicosDesktop({
           <h1 className="sv-titulo">Catálogo de serviços</h1>
           <p className="sv-subtitulo">{loading ? 'Carregando serviços…' : subtitulo}</p>
         </div>
-        <button type="button" className="sv-btn sv-btn--primario" onClick={onNovo}>
+        <button type="button" className="rc-btn sv-btn sv-btn--primario" onClick={onNovo}>
           {IcMais}
           Novo serviço
         </button>
@@ -138,7 +138,7 @@ export function ServicosDesktop({
       {erroAcao && (
         <div className="sv-aviso" role="alert">
           <span>{erroAcao}</span>
-          <button type="button" className="sv-btn sv-btn--secundario sv-btn--sm" onClick={onLimparErroAcao}>
+          <button type="button" className="rc-btn sv-btn sv-btn--secundario rc-btn--sm" onClick={onLimparErroAcao}>
             Fechar
           </button>
         </div>
@@ -186,7 +186,7 @@ export function ServicosDesktop({
           <div className="sv-filtros" ref={filtrosRef}>
             <button
               type="button"
-              className="sv-btn sv-btn--secundario"
+              className="rc-btn sv-btn sv-btn--secundario"
               aria-expanded={filtrosAbertos}
               aria-haspopup="dialog"
               onClick={() => setFiltrosAbertos(v => !v)}
@@ -225,7 +225,7 @@ export function ServicosDesktop({
                 <div className="sv-popover__rodape">
                   <button
                     type="button"
-                    className="sv-btn sv-btn--secundario sv-btn--sm"
+                    className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
                     disabled={filtrosAtivosCount === 0}
                     onClick={() => {
                       setStatusFiltro('todos');
@@ -355,7 +355,7 @@ export function ServicosDesktop({
             </span>
             <button
               type="button"
-              className="sv-btn sv-btn--secundario sv-btn--sm"
+              className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
@@ -364,7 +364,7 @@ export function ServicosDesktop({
             </button>
             <button
               type="button"
-              className="sv-btn sv-btn--secundario sv-btn--sm"
+              className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >
