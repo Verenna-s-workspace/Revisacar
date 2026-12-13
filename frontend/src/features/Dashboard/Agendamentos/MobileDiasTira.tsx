@@ -1,6 +1,6 @@
-import type { Agendamento } from '../../../../types/agendamento';
-import { toISODate, WEEKDAYS_LONG, WEEKDAYS_SHORT, MONTHS } from '../../../../utils/agenda';
-import { contagem } from './agendaMobileUtils';
+import type { Agendamento } from '../../../types/agendamento';
+import { toISODate, WEEKDAYS_LONG, WEEKDAYS_SHORT, MONTHS } from '../../../utils/agenda';
+import { contagem } from './agendamentosMobileUtils';
 
 interface MobileDiasTiraProps {
   dias: Date[];

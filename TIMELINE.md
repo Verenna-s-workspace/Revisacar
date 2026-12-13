@@ -1317,3 +1317,14 @@ Primeiro PR da 3.4 (decisão 4: Page + Desktop + Mobile irmãos por padrão). S�
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Build de produção `main` × branch: os 113 arquivos do `dist/` são iguais, ignorando o hash no nome.
 **NÃO validado:** dev server e navegador (não abri; o build é o mesmo), backend real.
+
+## Fase 3.4 — Nomes: Agendamentos no formato padrão (2026-12-13, branch `refactor/agendamentos-formato-padrao`)
+
+Segundo PR da 3.4. Só mudança de lugar e de nome, sem mudança visual ou de comportamento.
+
+- `Agendamentos/mobile/` deixou de existir: os 10 arquivos subiram para `Agendamentos/` com `git mv`.
+- `AgendaMobile` → `AgendamentosMobile` (arquivo e componente), `agendaMobile.css` → `agendamentosMobile.css`, `agendaMobileUtils.ts` → `agendamentosMobileUtils.ts`.
+- Os subcomponentes `Mobile*` e as classes CSS `agm-` mantêm os nomes.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Build de produção `main` × branch: os 113 arquivos do `dist/` são iguais, ignorando o hash no nome.
+**NÃO validado:** dev server e navegador (não abri; o build é o mesmo), backend real.

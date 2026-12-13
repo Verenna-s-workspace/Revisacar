@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Skeleton } from '../../Primitives';
-import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../../types/agendamento';
-import { toISODate } from '../../../../utils/agenda';
-import { AgendamentoFiltrosModal, contarFiltros, FILTROS_PADRAO, PERIODOS } from '../AgendamentoFiltrosModal';
-import { APPOINTMENT_STATUS_CONFIG } from '../StatusBadge';
-import { ordenarParaLista, plural, rotuloMes } from '../agendamentosComum';
-import { IcAlerta, IcBuscar, IcCalendario, IcCalendarioPlus, IcFechar, IcFiltros } from '../icones';
-import { capitalizar } from './agendaMobileUtils';
+import { Skeleton } from '../Primitives';
+import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
+import { toISODate } from '../../../utils/agenda';
+import { AgendamentoFiltrosModal, contarFiltros, FILTROS_PADRAO, PERIODOS } from './AgendamentoFiltrosModal';
+import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { ordenarParaLista, plural, rotuloMes } from './agendamentosComum';
+import { IcAlerta, IcBuscar, IcCalendario, IcCalendarioPlus, IcFechar, IcFiltros } from './icones';
+import { capitalizar } from './agendamentosMobileUtils';
 import { MobileAppointmentCard } from './MobileAppointmentCard';
 import { MobileDailyView } from './MobileDailyView';
 import { MobileMonthlyView } from './MobileMonthlyView';
 import { MobileWeeklyView } from './MobileWeeklyView';
 // Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso, .ag-opcao).
-import '../../Ordens/Status.css';
-import '../agendamentosDesktop.css';
-import './agendaMobile.css';
+import '../Ordens/Status.css';
+import './agendamentosDesktop.css';
+import './agendamentosMobile.css';
 
 const POR_PAGINA = 20;
 
@@ -24,7 +24,7 @@ const VISOES: { modo: AgendaViewMode; rotulo: string }[] = [
   { modo: 'mensal', rotulo: 'Mês' },
 ];
 
-interface AgendaMobileProps {
+interface AgendamentosMobileProps {
   /** Já com busca e filtros aplicados. */
   agendamentos: Agendamento[];
   /** Total sem busca/filtros — separa "nada cadastrado" de "nada encontrado". */
@@ -51,12 +51,12 @@ interface AgendaMobileProps {
  * mostra a lista; sem eles, o calendário nas visões Dia, Semana e Mês. Filtros abrem no `Modal` do sistema,
  * que no celular sobe de baixo como bottom sheet (o mesmo padrão de Estoque e Veículos).
  */
-export function AgendaMobile({
+export function AgendamentosMobile({
   agendamentos, total, loading, erro,
   viewMode, onViewModeChange, viewDate, onViewDateChange,
   search, onSearchChange, filtros, onFiltrosChange,
   onCardClick, onNew, onDayClick,
-}: AgendaMobileProps) {
+}: AgendamentosMobileProps) {
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [limite, setLimite] = useState(POR_PAGINA);
 

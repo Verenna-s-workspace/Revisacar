@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { useHorarioFuncionamento } from '../../../../hooks/useHorarioFuncionamento';
-import { toISODate } from '../../../../utils/agenda';
-import type { Agendamento } from '../../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from '../StatusBadge';
+import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento';
+import { toISODate } from '../../../utils/agenda';
+import type { Agendamento } from '../../../types/agendamento';
+import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
 import {
   CLASSE_STATUS,
   LINHAS_POR_HORA,
   plural,
   posicionarEventosDoDia,
-} from '../agendamentosComum';
+} from './agendamentosComum';
 
 interface MobileGradeDiaProps {
   dia: Date;
