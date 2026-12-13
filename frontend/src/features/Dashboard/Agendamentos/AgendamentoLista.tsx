@@ -89,7 +89,7 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
   return (
     <section className="ag-card" aria-label="Lista de agendamentos" aria-busy={loading}>
       {loading && (
-        <div className="ag-carregando" aria-label="Carregando agendamentos">
+        <div className="rc-carregando" aria-label="Carregando agendamentos">
           {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} h={48} r={6} />)}
         </div>
       )}
@@ -109,7 +109,7 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
               ? 'Ajuste a busca ou os filtros aplicados para encontrar o agendamento desejado.'
               : 'Comece agendando o primeiro serviço da sua oficina.'}
           </span>
-          <div className="ag-vazio-estado__acao">
+          <div className="rc-vazio-estado__acao">
             {temFiltros ? (
               <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" onClick={onLimparFiltros}>Limpar filtros</button>
             ) : (

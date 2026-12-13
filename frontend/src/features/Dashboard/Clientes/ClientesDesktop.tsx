@@ -161,9 +161,9 @@ export function ClientesDesktop({
 
       {/* Erro de carregamento */}
       {erro && !loading && (
-        <div className="cl-aviso os-status--recusada" role="alert">
-          <span className="cl-aviso__icone">{IcAlerta}</span>
-          <p className="cl-aviso__texto">{erro}</p>
+        <div className="rc-aviso os-status--recusada" role="alert">
+          <span className="rc-aviso__icone">{IcAlerta}</span>
+          <p className="rc-aviso__texto">{erro}</p>
           <button type="button" className="rc-btn cl-btn cl-btn--primario rc-btn--sm" onClick={onRecarregar}>
             Tentar novamente
           </button>
@@ -348,7 +348,7 @@ export function ClientesDesktop({
           </div>
 
           {loading && (
-            <div className="cl-carregando" aria-busy="true" aria-label="Carregando clientes">
+            <div className="rc-carregando" aria-busy="true" aria-label="Carregando clientes">
               {Array.from({ length: 6 }).map((_, i) => (
                 <Skeleton key={i} h={40} r={6} />
               ))}
@@ -364,7 +364,7 @@ export function ClientesDesktop({
                   ? 'Ajuste a busca ou os filtros aplicados para encontrar o cliente desejado.'
                   : 'Comece cadastrando o primeiro cliente da carteira da sua oficina.'}
               </span>
-              <div className="cl-vazio-estado__acao">
+              <div className="rc-vazio-estado__acao">
                 {hasActiveFilters ? (
                   <button type="button" className="rc-btn cl-btn cl-btn--secundario rc-btn--sm" onClick={onClearFilters}>
                     Limpar filtros

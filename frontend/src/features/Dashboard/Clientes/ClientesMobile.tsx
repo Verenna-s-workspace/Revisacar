@@ -248,7 +248,7 @@ export function ClientesMobile({
       </header>
 
       {erro && !loading && (
-        <div className="clm-aviso os-status--recusada" role="alert">
+        <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{erro}</span>
           <button type="button" className="clm-aviso__btn" onClick={onRecarregar}>
             Tentar novamente
@@ -259,7 +259,7 @@ export function ClientesMobile({
       {/* Lista */}
       <section className="clm-lista" aria-label="Lista de clientes" aria-busy={loading}>
         {loading ? (
-          <div className="clm-carregando">
+          <div className="rc-carregando-mobile">
             {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} h={72} r={6} />)}
           </div>
         ) : visiveis.length === 0 ? (

@@ -125,30 +125,6 @@ body.dark .ve-page {
 }
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
-.ve-aviso {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: var(--st-bg);
-  border: 1px solid var(--st-borda);
-  border-radius: 8px;
-  color: var(--st-texto);
-}
-
-.ve-aviso__icone {
-  display: inline-flex;
-  flex: none;
-  color: var(--st-ponto);
-}
-
-.ve-aviso__texto {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 20px;
-}
 
 /* ── Barra de filtros ────────────────────────────────────────────────────── */
 .ve-toolbar {
@@ -599,12 +575,6 @@ body.dark .ve-menu__item--perigo:hover:not(:disabled) {
 }
 
 /* Estados da lista */
-.ve-carregando {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px;
-}
 
 .ve-vazio-estado {
   display: flex;
@@ -632,10 +602,6 @@ body.dark .ve-menu__item--perigo:hover:not(:disabled) {
 .ve-vazio-estado__icone svg {
   width: 24px;
   height: 24px;
-}
-
-.ve-vazio-estado__acao {
-  margin-top: 10px;
 }
 
 /* Paginação */
