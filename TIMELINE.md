@@ -1307,3 +1307,13 @@ Quinto e último PR do plano da 3.3. Sem mudança visual ou de comportamento.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), auditoria das regras removidas desde o primeiro PR. Chromium com API simulada, `main` × branch, no dev e no `vite preview`: carregando, erro, lista vazia e busca sem resultado, a 1280 e 390 px: 64 capturas iguais em cada modo e estilo computado e posição de 94 elementos sem diferença. Controle negativo: sem o bloco novo, 22 das 64 combinações mudam.
 **NÃO validado:** aviso dentro do sheet do Financeiro (`finm-aviso--sheet`), Safari/Firefox, aparelho, backend real.
+
+## Fase 3.4 — Nomes: Atendimento no formato padrão (2026-12-13, branch `refactor/atendimento-formato-padrao`)
+
+Primeiro PR da 3.4 (decisão 4: Page + Desktop + Mobile irmãos por padrão). Só mudança de lugar, sem mudança visual ou de comportamento.
+
+- `Atendimento/Desktop/`, `Mobile/` e `shared/` deixaram de existir: os 11 arquivos subiram para `Atendimento/` com `git mv`, sem troca de nome. Imports relativos ajustados.
+- `atendimento.css` manteve o nome: é comum ao Desktop e ao Mobile.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Build de produção `main` × branch: os 113 arquivos do `dist/` são iguais, ignorando o hash no nome.
+**NÃO validado:** dev server e navegador (não abri; o build é o mesmo), backend real.

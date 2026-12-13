@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
-import { statusEmExecucao } from '../../../../utils/ordem_status';
-import { momentoConclusao } from '../../../../utils/atendimento_utils';
-import type { Agendamento } from '../../../../types/agendamento';
-import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
-import { Placa } from '../../../../components/placa/Placa';
-import { mecanicoDoItem } from '../shared/atendimentoComum';
-import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from '../shared/icones';
-import { statusDoCartao } from '../shared/statusCartao';
-import { decorridoMs, duracaoCurta, previsaoEmMinutos } from '../shared/tempo';
+import { statusEmExecucao } from '../../../utils/ordem_status';
+import { momentoConclusao } from '../../../utils/atendimento_utils';
+import type { Agendamento } from '../../../types/agendamento';
+import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/atendimento';
+import { Placa } from '../../../components/placa/Placa';
+import { mecanicoDoItem } from './atendimentoComum';
+import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from './icones';
+import { statusDoCartao } from './statusCartao';
+import { decorridoMs, duracaoCurta, previsaoEmMinutos } from './tempo';
 
 const DIA_MS = 86_400_000;
 const PRIORIDADE = { vip: 'VIP', garantia: 'Garantia' } as const;

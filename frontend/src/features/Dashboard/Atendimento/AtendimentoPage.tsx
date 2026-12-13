@@ -12,8 +12,8 @@ import {
 } from '../../../utils/atendimento_utils';
 import { AlertaClientesNaoAvisados } from './AlertaClientesNaoAvisados';
 import { OSDetalheModal } from './OSDetalheModal';
-import { AtendimentoDesktop } from './Desktop/AtendimentoDesktop';
-import { AtendimentoMobile } from './Mobile/AtendimentoMobile';
+import { AtendimentoDesktop } from './AtendimentoDesktop';
+import { AtendimentoMobile } from './AtendimentoMobile';
 import { PecasNecessarias } from './PecasNecessarias';
 import { HistoricoExpress } from './HistoricoExpress';
 import type { NavPage } from '../../../types/dashboard';
