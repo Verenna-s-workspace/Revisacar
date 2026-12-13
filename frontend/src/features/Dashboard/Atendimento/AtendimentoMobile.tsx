@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../../../../context/AuthContext';
-import { Skeleton } from '../../Primitives';
-import type { Agendamento } from '../../../../types/agendamento';
-import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../../types/atendimento';
-import { AlertaClientesNaoAvisados } from '../AlertaClientesNaoAvisados';
-import { mecanicoDoItem, primeiroNome } from '../shared/atendimentoComum';
-import { IcCalendario } from '../shared/icones';
+import { useAuth } from '../../../context/AuthContext';
+import { Skeleton } from '../Primitives';
+import type { Agendamento } from '../../../types/agendamento';
+import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/atendimento';
+import { AlertaClientesNaoAvisados } from './AlertaClientesNaoAvisados';
+import { mecanicoDoItem, primeiroNome } from './atendimentoComum';
+import { IcCalendario } from './icones';
 import { CartaoMobile } from './CartaoMobile';
-import '../shared/atendimento.css';
+import './atendimento.css';
 import './atendimentoMobile.css';
-import { semAcento } from '../../../../utils/texto';
+import { semAcento } from '../../../utils/texto';
 
 interface Props {
   colunas: ColunasKanban;

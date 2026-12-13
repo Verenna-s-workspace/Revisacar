@@ -1,7 +1,7 @@
 // Regras compartilhadas pelas duas apresentações do Atendimento (Desktop e Mobile).
-import type { Agendamento } from '../../../../types/agendamento';
-import type { ItemKanban } from '../../../../types/atendimento';
-import { mecanicoDaOrdem } from '../../Ordens/ordensUtils';
+import type { Agendamento } from '../../../types/agendamento';
+import type { ItemKanban } from '../../../types/atendimento';
+import { mecanicoDaOrdem } from '../Ordens/ordensUtils';
 
 export function primeiroNome(nome?: string | null): string | null {
   const n = (nome ?? '').trim();
