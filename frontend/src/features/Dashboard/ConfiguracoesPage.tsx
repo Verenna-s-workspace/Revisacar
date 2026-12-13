@@ -59,8 +59,8 @@ export function ConfiguracoesPage({ isMobile }: { isMobile: boolean }) {
 
   return (
     <div className={`cfg-page${isMobile ? ' cfg-page--compacto' : ''}`}>
-      <header className="cfg-header">
-        <div className="cfg-header__titulos">
+      <header className="rc-header cfg-header">
+        <div className="rc-header__titulos">
           <h1 className="cfg-titulo">Configurações</h1>
           {subtitulo && <p className="cfg-subtitulo">{subtitulo}</p>}
         </div>

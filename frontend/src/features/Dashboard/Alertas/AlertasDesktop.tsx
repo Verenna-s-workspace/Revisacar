@@ -307,7 +307,7 @@ export function AlertasDesktop({
     <div className="al-page">
       {/* Cabeçalho */}
       <header className="al-header">
-        <div className="al-header__titulos">
+        <div className="rc-header__titulos">
           <h1 className="al-titulo">Alertas</h1>
           <p className="al-subtitulo">
             {loading ? 'Verificando pendências…' : textoSubtituloResumo(gruposVisiveis, totalVisiveis)}

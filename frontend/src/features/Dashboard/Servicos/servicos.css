@@ -66,14 +66,6 @@ body.dark .sv-page {
   min-height: 60px;
 }
 
-.sv-header__titulos {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .sv-titulo {
   margin: 0;
   font-size: 28px;

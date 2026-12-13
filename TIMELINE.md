@@ -1272,3 +1272,15 @@ Segundo PR da 3.3. Sem mudança visual ou de comportamento.
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS do build: 7 → 1 cópia de cada regra, 411.933 → 409.175 bytes. Chromium com API simulada, `main` × branch, no dev e no `vite preview`: estilo computado de 147 botões em repouso, hover, foco e desabilitado, sem diferença (cenários com dados, busca sem resultado, listas vazias e erro). 64 capturas a 1280 e 390 px iguais no dev; no preview, 63 iguais e 1 com um único pixel diferente, na captura da `main` (a branch bate com a `main` do dev). Controle negativo: sem `.rc-btn:disabled`, 7 estados mudam em Ordens.
 **NÃO validado:** botões que só aparecem depois de uma ação falhar (fechar erro em Serviços e Estoque), Safari/Firefox, aparelho, backend real.
+
+## Fase 3.3 — CSS comum: cabeçalho do desktop (2026-12-13, branch `refactor/css-comum-cabecalho`)
+
+Terceiro PR da 3.3. Sem mudança visual ou de comportamento.
+
+- `rc-header` no lugar de 7 cópias (Veículos, Financeiro, Ordens, Agenda, Clientes, Configurações, Estoque) e `rc-header__titulos` no lugar de 10 (as 7 e mais Visão Geral, Alertas e Serviços).
+- As classes antigas saíram do TSX, exceto `ag-header` e `cfg-header`, que têm outras regras (media query e modo compacto).
+
+**Divergências não mexidas:** o cabeçalho de `vg` (gap 12), `al`, `sv`, `at` e `rel` tem valores próprios; `at`/`rel-header__titulos` usam `flex-basis` 280px. Títulos e subtítulos só diferem na variável de cor de cada tela e ficaram de fora.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). CSS do build: 7 → 1 e 10 → 1; 409.175 → 408.004 bytes. Chromium com API simulada, `main` × branch, no dev e no `vite preview`, nas 10 telas a 1280, 1000 e 390 px: 30 capturas iguais em cada modo e estilo computado e posição dos 42 elementos de cabeçalho sem diferença. Controle negativo: sem as regras, 21 combinações de tela e largura mudam.
+**NÃO validado:** modo compacto de Configurações (se não for o que aparece a 390 px), Visão Geral e Alertas com dados (capturadas com a API em erro), Safari/Firefox, aparelho, backend real.

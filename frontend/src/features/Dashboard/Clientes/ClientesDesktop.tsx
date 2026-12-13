@@ -146,8 +146,8 @@ export function ClientesDesktop({
   return (
     <div className="cl-page">
       {/* Cabeçalho */}
-      <header className="cl-header">
-        <div className="cl-header__titulos">
+      <header className="rc-header">
+        <div className="rc-header__titulos">
           <h1 className="cl-titulo">Clientes</h1>
           <div className="cl-subtitulo">
             {loading ? <Skeleton w={210} h={16} r={4} /> : subtitulo}

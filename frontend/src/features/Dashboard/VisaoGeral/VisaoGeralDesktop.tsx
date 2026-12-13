@@ -175,7 +175,7 @@ export function VisaoGeralDesktop({
     <div className="vg-page">
       {/* ── Cabeçalho ── */}
       <div className="vg-header">
-        <div className="vg-header__titulos">
+        <div className="rc-header__titulos">
           <h1 className="vg-titulo">Hoje</h1>
           <p className="vg-subtitulo">
             {dataPorExtenso()}{!carregando && <> · {carrosNaOficina(naOficina)}</>}

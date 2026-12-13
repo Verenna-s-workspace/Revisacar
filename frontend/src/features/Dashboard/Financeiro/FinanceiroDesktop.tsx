@@ -134,8 +134,8 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
 
   return (
     <div className="fin-page">
-      <header className="fin-header">
-        <div className="fin-header__titulos">
+      <header className="rc-header">
+        <div className="rc-header__titulos">
           <h1 className="fin-titulo">Financeiro</h1>
           <p className="fin-subtitulo">
             <span>Entradas, saídas e fluxo de caixa da oficina</span>
