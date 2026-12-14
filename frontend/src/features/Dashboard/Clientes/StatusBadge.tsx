@@ -1,6 +1,6 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { ClienteIcons } from './icons';
+import { ClienteIcons } from './icones';
 import type { ClienteStatus } from '../../../types/cliente';
 
 // ── Configuração de status ────────────────────────────────────────────────────

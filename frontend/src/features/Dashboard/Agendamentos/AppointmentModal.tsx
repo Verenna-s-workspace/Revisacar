@@ -1,5 +1,5 @@
 import { Icons } from '../../../components/icons/Icons';
-import { AgendaIcons } from './icons';
+import { AgendaIcons } from './icones';
 import { APPOINTMENT_STATUS_CONFIG, APPOINTMENT_STATUS_ORDER, APPOINTMENT_STATUS_TOM } from './StatusBadge';
 import {
   Button, Modal, ModalBadge, ModalBody, ModalChoices, ModalDetail, ModalDetails, ModalFooter, ModalHeader,

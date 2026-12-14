@@ -1,5 +1,5 @@
 import { Icons } from '../../../components/icons/Icons';
-import { VeiculoIcons } from './icons';
+import { VeiculoIcons } from './icones';
 import { CarroCategoriaSvg } from './ilustracoes';
 import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from './StatusBadge';
 import {

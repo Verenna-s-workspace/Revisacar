@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 // Lucide (24px, traço 1,75) em 16px — mesmo padrão de Estoque/icones.tsx.
 // Os que já existem lá (buscar, filtros, mais, fechar, editar, lixeira, setas) são importados de lá.
+export { IcCheck as IcConfirmar } from '../../../components/icons/comuns';
+
 const base = {
   width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
   strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const,
@@ -13,9 +15,6 @@ export const IcExportar: ReactNode = (
 );
 export const IcCalendario: ReactNode = (
   <svg {...base}><path d="M8 2v4M16 2v4M3 10h18" /><rect width="18" height="18" x="3" y="4" rx="2" /></svg>
-);
-export const IcConfirmar: ReactNode = (
-  <svg {...base}><path d="M20 6 9 17l-5-5" /></svg>
 );
 export const IcReceber: ReactNode = (
   <svg {...base}><path d="M17 7 7 17M17 17H7V7" /></svg>

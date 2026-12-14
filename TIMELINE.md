@@ -1409,3 +1409,19 @@ O plano punha esta fase depois das fases 2 e 3; os itens 2.2 a 2.4 e 5.7 seguem 
 
 **Validado:** `npm ci`, `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, cada regra testada com um arquivo que a viola.
 **NÃO validado:** nada no navegador (o app não mudou).
+
+## Fase 2.4 — Gesto de deslizar num hook (2026-12-14, branch `refactor/gesto-deslizar`)
+
+A lógica repetida em Clientes, Veículos, Ordens e Financeiro (mobile) foi para `hooks/useDeslizarParaAcoes.ts`, com o toque fora que recolhe as ações. A largura vem por item (no Financeiro ela varia, e 0 não desliza). Sem mudança de comportamento.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, revisão do diff.
+**NÃO validado:** o gesto em tela de toque. Testar nas quatro telas: arrastar revela as ações, toque simples abre, rolagem vertical não dispara, toque fora recolhe.
+
+## Fase 2.2 — Ícones repetidos num lugar só (2026-12-14, branch `refactor/icones-comuns`)
+
+- `components/icons/comuns.tsx` (novo) com os desenhos repetidos entre telas e idênticos em traço e tamanho; os módulos reexportam ou referenciam.
+- Os pares `icons.tsx` + `icones.tsx` de Agendamentos, Clientes e Veículos viraram um `icones.tsx` cada.
+- Ficaram nos módulos os que têm tamanho ou desenho próprio: Atendimento (14px), Visão Geral (20px) e o `IcAlerta` de Estoque. Os demais registros (`Icons.tsx`, sidebar, `system/icons.tsx`) não foram tocados.
+
+**Validado:** HTML de todos os ícones dos módulos renderizado antes e depois, idêntico; `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (o HTML gerado é o mesmo).
