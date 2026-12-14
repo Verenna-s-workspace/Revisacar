@@ -10,7 +10,7 @@ import {
   LIMITE_POR_GRUPO, ICONE_CHECK, botoesDoAlerta, iconeDaFonte, iconeMaisAcoes, textoBotaoEscondidos, textoDoEscondido, textoVerMais, textosDoVazio, useVistaAlertas,
 } from './alertasComum';
 import type { AlertasVistaProps } from './alertasComum';
-import './alertas.css';
+import './alertasDesktop.css';
 
 function textoSubtituloResumo(grupos: GrupoAlertas[], total: number): string {
   if (total === 0) return 'Nenhum alerta pendente no momento';
