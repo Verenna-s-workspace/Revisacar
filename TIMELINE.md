@@ -1345,3 +1345,16 @@ Terceiro PR da 3.4. Relatórios deixa de ter Desktop e Mobile separados. Sem mud
 - gráficos desenhados (janela alta, relógio real, `vite preview`; dados, valores visíveis e "Este mês"): mesma quantidade de traçado nas 18 combinações; diferenças de pixel do mesmo tipo das que aparecem em `main` × `main`.
 
 **NÃO validado:** redimensionar a janela atravessando 980 px com a tela aberta, clique em "Ver item" e troca de período pelo campo personalizado, Safari/Firefox, aparelho, fontes reais (Google Fonts bloqueado), modo escuro, backend real.
+
+## Fase 3.4 — Código duplicado de Alertas no `Comum` (2026-12-13, branch `refactor/alertas-comum`)
+
+Quarto PR da 3.4. Sem mudança visual ou de comportamento e sem fusão: `AlertasDesktop` e `AlertasMobile` continuam separados.
+
+- `alertasComum.ts` → `alertasComum.tsx` (`git mv`). Recebeu os ícones, os botões de ação por fonte (`botoesDoAlerta`, cada vista passa as próprias classes), os textos repetidos e o tipo das props.
+- `ModaisAlertas.tsx` (novo): os três modais, que eram idênticos nas duas vistas.
+- O menu suspenso (desktop) e a folha de ações (mobile) continuam em cada vista.
+
+**Divergência, não mexida (decisão pendente):** o subtítulo do desktop detalha as quantidades por tipo ("2 pagamentos, …"); o do mobile não.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), revisão do diff.
+**NÃO validado:** navegador (sem capturas nem cliques), backend real.

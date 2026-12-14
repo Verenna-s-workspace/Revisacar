@@ -4,26 +4,15 @@ import { useState } from 'react';
 import { Skeleton } from '../Primitives';
 import { Icons } from '../../../components/icons/Icons';
 import { ActionSheet } from '../../../components/system';
-import { ProdutoModal } from '../Estoque/ProdutoModal';
-import { ModalPagamentoOS } from '../../Pagamento/ModalPagamentoOS';
-import { OPCOES_ADIAR, formatarAte, maisGrave } from '../../../utils/alertas';
-import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas } from '../../../utils/alertas';
+import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
+import type { AlertaItem, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
-import { RegistrarCompraModal } from './RegistrarCompraModal';
-import { LIMITE_POR_GRUPO, textoVerMais, useVistaAlertas } from './alertasComum';
+import { ModaisAlertas } from './ModaisAlertas';
+import {
+  LIMITE_POR_GRUPO, ICONE_CHECK, botoesDoAlerta, iconeDaFonte, iconeMaisAcoes, textoBotaoEscondidos, textoDoEscondido, textoVerMais, textosDoVazio, useVistaAlertas, svgBase,
+} from './alertasComum';
+import type { AlertasVistaProps } from './alertasComum';
 import './AlertasMobile.css';
-
-const svgBase = {
-  width: 20,
-  height: 20,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
-};
 
 const ICONE_VOLTAR = (
   <svg {...svgBase} width={22} height={22}>
@@ -31,99 +20,13 @@ const ICONE_VOLTAR = (
   </svg>
 );
 
-const ICONE_WALLET = (
-  <svg {...svgBase}>
-    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
-    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
-  </svg>
-);
-
-const ICONE_CLOCK = (
-  <svg {...svgBase}>
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-  </svg>
-);
-
-const ICONE_PACKAGE = (
-  <svg {...svgBase}>
-    <path d="M16.5 9.4 7.55 4.24" />
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" y1="22" x2="12" y2="12" />
-  </svg>
-);
-
-const ICONE_ALERT = (
-  <svg {...svgBase}>
-    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
-    <path d="M12 9v4" />
-    <path d="M12 17h.01" />
-  </svg>
-);
-
-const ICONE_CHECK = (
-  <svg {...svgBase}>
-    <polyline points="20 6 9 17 4 12" />
-  </svg>
-);
-
-const ICONE_BELL = (
-  <svg {...svgBase}>
-    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-  </svg>
-);
-
-const ICONE_MAIS_ACOES = (
-  <svg {...svgBase} width={18} height={18}>
-    <circle cx="12" cy="12" r="1" />
-    <circle cx="19" cy="12" r="1" />
-    <circle cx="5" cy="12" r="1" />
-  </svg>
-);
-
-function iconeDaFonte(fonte: FonteAlertaId) {
-  switch (fonte) {
-    case 'os_sem_pagamento':
-      return ICONE_WALLET;
-    case 'orcamento_sem_resposta':
-    case 'os_aprovada_parada':
-      return ICONE_CLOCK;
-    case 'estoque_baixo':
-    case 'reserva_sem_estoque':
-    case 'estoque_quarentena':
-      return ICONE_PACKAGE;
-    case 'orcamento_respondido':
-      return ICONE_CHECK;
-    case 'cliente_nao_avisado':
-      return ICONE_BELL;
-    case 'os_bloqueada':
-    default:
-      return ICONE_ALERT;
-  }
-}
-
 function textoSubtituloResumo(grupos: GrupoAlertas[], total: number): string {
   if (total === 0) return 'Nenhum alerta pendente no momento';
   return `${grupos.length} ${grupos.length === 1 ? 'tipo de alerta' : 'tipos de alerta'} · ${total} ${total === 1 ? 'item' : 'itens'}`;
 }
 
-export interface AlertasMobileProps {
-  grupos: GrupoAlertas[];
-  alertas: AlertaItem[];
-  escondidos: AlertaEscondido[];
-  loading: boolean;
-  erro: string | null;
-  avisos: string[];
-  erroAcao: string | null;
-  onLimparErroAcao: () => void;
+export interface AlertasMobileProps extends AlertasVistaProps {
   onVoltar: () => void;
-  onRecarregar: () => void;
-  onAcao: (acao: AcaoAlerta) => void;
-  onAdiar: (alertaId: string, dias: number) => Promise<boolean>;
-  onDispensar: (alertaId: string) => Promise<boolean>;
-  onRestaurar: (alertaId: string) => Promise<boolean>;
 }
 
 export function AlertasMobile({
@@ -144,16 +47,14 @@ export function AlertasMobile({
 }: AlertasMobileProps) {
   const [sheetAlerta, setSheetAlerta] = useState<AlertaItem | null>(null);
 
+  const vista = useVistaAlertas({ grupos, alertas, onRecarregar, onAdiar, onDispensar, onRestaurar });
   const {
     filtro, setFiltro, expandidos, setExpandidos, mostrarEscondidos, setMostrarEscondidos,
-    desfazer,
-    modalAjustarMinimo, setModalAjustarMinimo, modalCompra, setModalCompra, modalPagamento, setModalPagamento,
-    salvandoModal, erroModal, setErroModal, avisoLocal, setAvisoLocal,
+    desfazer, avisoLocal, setAvisoLocal,
     gruposVisiveis, totalVisiveis, filtros,
     handleAdiar: adiarBase, handleDispensar: dispensarBase, handleRestaurar,
     abrirAjustarMinimo, abrirRegistrarCompra, abrirRegistrarPagamento, abrirWhatsApp,
-    handleSalvarProdutoMinimo, handleConfirmarCompra,
-  } = useVistaAlertas({ grupos, alertas, onRecarregar, onAdiar, onDispensar, onRestaurar });
+  } = vista;
 
   const handleAdiar = (alertaId: string, dias: number) => {
     setSheetAlerta(null);
@@ -166,72 +67,10 @@ export function AlertasMobile({
   };
 
 
-  const renderAcoesDaLinha = (alerta: AlertaItem) => {
-    if (alerta.fonte === 'os_sem_pagamento') {
-      return (
-        <>
-          <button type="button" className="alm-btn alm-btn--ghost" onClick={() => void handleAdiar(alerta.id, 3)}>
-            Adiar 3 dias
-          </button>
-          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => abrirRegistrarPagamento(alerta)}>
-            Registrar pagamento
-          </button>
-        </>
-      );
-    }
-
-    if (alerta.fonte === 'orcamento_sem_resposta') {
-      return (
-        <>
-          <button type="button" className="alm-btn alm-btn--ghost" onClick={() => onAcao(alerta.acao)}>
-            Abrir OS
-          </button>
-          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => abrirWhatsApp(alerta)}>
-            Lembrar pelo WhatsApp
-          </button>
-        </>
-      );
-    }
-
-    if (alerta.fonte === 'estoque_baixo') {
-      return (
-        <>
-          <button type="button" className="alm-btn alm-btn--ghost" onClick={() => void abrirAjustarMinimo(alerta)}>
-            Ajustar mínimo
-          </button>
-          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => void abrirRegistrarCompra(alerta)}>
-            Registrar compra
-          </button>
-        </>
-      );
-    }
-
-    if (alerta.fonte === 'reserva_sem_estoque') {
-      return (
-        <>
-          <button type="button" className="alm-btn alm-btn--ghost" onClick={() => onAcao(alerta.acao)}>
-            {alerta.acao.rotulo}
-          </button>
-          <button type="button" className="alm-btn alm-btn--secondary" onClick={() => void abrirRegistrarCompra(alerta)}>
-            Registrar compra
-          </button>
-        </>
-      );
-    }
-
-    return (
-      <>
-        {alerta.acaoSecundaria && (
-          <button type="button" className="alm-btn alm-btn--ghost" onClick={() => onAcao(alerta.acaoSecundaria!)}>
-            {alerta.acaoSecundaria.rotulo}
-          </button>
-        )}
-        <button type="button" className="alm-btn alm-btn--secondary" onClick={() => onAcao(alerta.acao)}>
-          {alerta.acao.rotulo}
-        </button>
-      </>
-    );
-  };
+  const renderAcoesDaLinha = (alerta: AlertaItem) =>
+    botoesDoAlerta(alerta, { ghost: 'alm-btn alm-btn--ghost', secondary: 'alm-btn alm-btn--secondary' }, {
+      onAcao, handleAdiar, abrirRegistrarPagamento, abrirWhatsApp, abrirAjustarMinimo, abrirRegistrarCompra,
+    });
 
   return (
     <div className="alm-page">
@@ -307,12 +146,10 @@ export function AlertasMobile({
           <div className="alm-vazio">
             <div className="alm-vazio__icone">{ICONE_CHECK}</div>
             <div className="alm-vazio__titulo">
-              {escondidos.length > 0 && filtro === 'todos' ? 'Nenhum alerta à vista' : 'Tudo em dia'}
+              {textosDoVazio(escondidos.length, filtro).titulo}
             </div>
             <div className="alm-vazio__texto">
-              {escondidos.length > 0 && filtro === 'todos'
-                ? `${escondidos.length === 1 ? '1 alerta está adiado ou dispensado' : `${escondidos.length} alertas estão adiados ou dispensados`} por você.`
-                : 'Nenhum alerta pendente para este filtro no momento.'}
+              {textosDoVazio(escondidos.length, filtro).texto}
             </div>
           </div>
         )}
@@ -354,7 +191,7 @@ export function AlertasMobile({
                       aria-haspopup="dialog"
                       onClick={() => setSheetAlerta(alerta)}
                     >
-                      {ICONE_MAIS_ACOES}
+                      {iconeMaisAcoes(18)}
                     </button>
                   </div>
                   <div className="alm-acoes">{renderAcoesDaLinha(alerta)}</div>
@@ -385,7 +222,7 @@ export function AlertasMobile({
               aria-expanded={mostrarEscondidos}
               onClick={() => setMostrarEscondidos(v => !v)}
             >
-              {mostrarEscondidos ? 'Ocultar adiados e dispensados' : `Adiados e dispensados (${escondidos.length})`}
+              {textoBotaoEscondidos(mostrarEscondidos, escondidos.length)}
             </button>
 
             {mostrarEscondidos && (
@@ -399,7 +236,7 @@ export function AlertasMobile({
                       <div className="alm-cartao__texto">
                         <div className="alm-cartao__titulo">{a.titulo}</div>
                         <div className="alm-cartao__detalhe">
-                          {a.ate ? `Adiado até ${formatarAte(a.ate)}` : 'Dispensado — volta se o problema reaparecer'}
+                          {textoDoEscondido(a)}
                         </div>
                       </div>
                     </div>
@@ -443,30 +280,7 @@ export function AlertasMobile({
         </div>
       )}
 
-      {/* Modais específicos */}
-      {modalAjustarMinimo && (
-        <ProdutoModal
-          item={modalAjustarMinimo}
-          onSave={handleSalvarProdutoMinimo}
-          erro={erroModal}
-          salvando={salvandoModal}
-          onClose={() => { setModalAjustarMinimo(null); setErroModal(null); }}
-        />
-      )}
-
-      {modalCompra && (
-        <RegistrarCompraModal
-          item={modalCompra}
-          salvando={salvandoModal}
-          erro={erroModal}
-          onConfirmar={handleConfirmarCompra}
-          onClose={() => { setModalCompra(null); setErroModal(null); }}
-        />
-      )}
-
-      {modalPagamento && (
-        <ModalPagamentoOS ordemId={modalPagamento.ordemId} onFechar={() => setModalPagamento(null)} onMudou={onRecarregar} />
-      )}
+      <ModaisAlertas vista={vista} onRecarregar={onRecarregar} />
     </div>
   );
 }
