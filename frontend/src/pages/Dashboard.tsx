@@ -1,10 +1,11 @@
-import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import '../styles/dashboard.css';
 import { tokens } from '../constants';
 import { useResponsive } from '../components/ui';
 import { useOrdens } from '../hooks/useOrdens';
 import { useVisaoGeral } from '../hooks/useVisaoGeral';
 import { useAlertas } from '../hooks/useAlertas';
+import { useNavegacaoDashboard } from '../hooks/useNavegacaoDashboard';
 
 import { formatBRL, formatBRLCompacto, HEAT_DAYS_INICIAIS, HEAT_DAYS_COMPLETO } from '../utils/dashboard';
 import { calcularVariacao } from '../utils/relatorios';
@@ -17,11 +18,9 @@ import { useAuth } from '../context/AuthContext';
 import { podeEditarConfiguracoes, sincronizarOficinaConfig } from '../utils/oficina_config';
 import { preCarregarQuandoOcioso, telaSobDemanda } from '../utils/telaSobDemanda';
 import { PrivacidadeProvider } from '../context/PrivacidadeContext';
-import { BuscaGlobalProvider, useAoEscolherResultadoDaBusca } from '../context/BuscaGlobalContext';
-import type { AbrirRegistro } from '../types/busca';
+import { BuscaGlobalProvider } from '../context/BuscaGlobalContext';
 import { Valor, GraficoPrivado, BotaoPrivacidade, MASCARA_NUMERO, MASCARA_PERCENTUAL } from '../components/Privacidade';
 import { DESTINOS_VISAO_GERAL, DESTINOS_ALERTAS } from '../utils/destaque';
-import type { Destaque, DestinoCard } from '../utils/destaque';
 
 // Components
 import { MobileSafeTop, MobileNav, NAV_ITEMS, TELAS_COM_PRIVACIDADE } from '../components/layout/Navigation';
@@ -54,7 +53,6 @@ const SUBPAGINAS = [AtendimentoPage, AgendamentosPage, AlertasPage, ClientesPage
 import type { NavPage, OrdemRow } from '../types/dashboard';
 import type { Alerta } from '../types/dashboard';
 import type { OSPrefillInput } from '../types/atendimento';
-import type { AcaoAlerta } from '../utils/alertas';
 
 // Medidas das colunas do Top Serviços — compartilhadas entre o cabeçalho e as
 // linhas para que os títulos fiquem alinhados com os valores e o mapa de calor.
@@ -139,10 +137,10 @@ function DashboardConteudo({ onNewOS, onLoadOS, onNewOSComPrefill, onOpenLearnin
   const { ordens, loading: ordensLoading, erro: ordensErro } = useOrdens();
   const { dados: vg, loading, erro: vgErro, recarregar: recarregarVg, salvarMeta } = useVisaoGeral();
   const alertasResumo = useAlertas();
-  const [page, setPagina] = useState<NavPage>('dashboard');
-  // Em transição: se o arquivo da próxima tela ainda não chegou, a tela atual continua à mostra
-  // (em vez de piscar "Carregando...") até ele chegar.
-  const setPage = (p: NavPage) => startTransition(() => setPagina(p));
+  const {
+    page, setPage, handleNav, handleAgendar, irParaDestino, handleGoToAgendamentos, handleGoToEstoque, handleAcaoAlerta,
+    agendaFocus, agendaNovo, estoqueFocus, abrirRegistro, registroAberto, destaque, concluirDestaque,
+  } = useNavegacaoDashboard({ onLoadOS, onOpenLearningCenter });
   // Esta tela fica montada enquanto se navega pelas outras páginas: sem isto,
   // lançamentos feitos no Financeiro (ou OS criadas) não apareciam aqui até
   // recarregar o navegador. Ao VOLTAR pra Visão Geral, busca de novo.
@@ -164,26 +162,6 @@ function DashboardConteudo({ onNewOS, onLoadOS, onNewOSComPrefill, onOpenLearnin
   // o servidor já mandou (série de 31 dias, serviços dos últimos 30).
   const [periodoGrafico, setPeriodoGrafico] = useState<PeriodoGrafico>('Últimos 7 dias');
   const [ordemTopServicos, setOrdemTopServicos] = useState<OrdemTopServicos>('Por faturamento');
-  // Foco pendente para a tela de Agendamentos (definido ao navegar a partir da
-  // badge "Agendado" ou da aba Agendamentos no perfil de um cliente). Qualquer
-  // navegação "normal" (sidebar, menu mobile, botão voltar) passa por
-  // `handleNav` e limpa esse foco, para que ele nunca "vaze" para uma visita
-  // posterior e não relacionada à tela de Agendamentos.
-  const [agendaFocus, setAgendaFocus] = useState<{ search?: string; highlightId?: string } | null>(null);
-  // "Agendar" na Visão Geral: abre a Agenda já com o modal de novo agendamento.
-  const [agendaNovo, setAgendaNovo] = useState(false);
-  // Mesmo mecanismo, agora para o Estoque — usado pelo card "Destaque do Período"
-  // em Relatórios pra abrir o Estoque já com a busca preenchida no item clicado.
-  const [estoqueFocus, setEstoqueFocus] = useState<{ search?: string } | null>(null);
-  // Resultado da busca global (⌘K): a tela de destino abre esse registro assim que a lista dela carrega.
-  // Limpo por `handleNav` e consumido pela própria tela (useAbrirRegistro).
-  const [abrirRegistro, setAbrirRegistro] = useState<AbrirRegistro | null>(null);
-  const registroAberto = () => setAbrirRegistro(null);
-  // Destaque de chegada: elemento(s) da tela de destino que pulsam ~4s depois de
-  // clicar num card da Visão Geral. Limpo por qualquer navegação "normal".
-  const [destaque, setDestaque] = useState<Destaque | null>(null);
-  const concluirDestaque = () => setDestaque(null);
-
   // Hooks SEMPRE antes dos `return` antecipados das outras páginas (senão trocar
   // de página muda a quantidade de hooks → React error #300).
   const comDinheiro = !!vg?.faturamento;
@@ -195,46 +173,6 @@ function DashboardConteudo({ onNewOS, onLoadOS, onNewOSComPrefill, onOpenLearnin
     () => (vg ? ordenarTopServicos(vg.servicos, ordemTopServicos, comDinheiro) : []),
     [vg, ordemTopServicos, comDinheiro]
   );
-
-  // Trocar de tela começa do topo: a rolagem é da página inteira (a sidebar é
-  // sticky), então sem isto a tela nova abria no meio, na altura da anterior.
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
-
-  const handleNav = (p: NavPage) => {
-    if (p === 'dicas') { onOpenLearningCenter?.(); return; }
-    setAgendaFocus(null); setAgendaNovo(false); setEstoqueFocus(null); setDestaque(null); setAbrirRegistro(null); setPage(p);
-  };
-  const handleAgendar = () => { setAgendaFocus(null); setAgendaNovo(true); setPage('agendamentos'); };
-  // Clique num card da Visão Geral: vai pra tela certa e marca o que deve pulsar lá.
-  const irParaDestino = (d: DestinoCard) => {
-    setAgendaFocus(null); setEstoqueFocus(null);
-    setDestaque({ alvos: [...d.alvos], nonce: Date.now() });
-    setPage(d.page);
-  };
-  const handleGoToAgendamentos = (focus: { search?: string; highlightId?: string }) => {
-    setAgendaFocus(focus);
-    setPage('agendamentos');
-  };
-  const handleGoToEstoque = (focus: { search?: string }) => {
-    setEstoqueFocus(focus);
-    setPage('estoque');
-  };
-
-  // Resultado da busca global: vai para a tela do registro e pede para abri-lo (cliente → Clientes, veículo → Veículos,
-  // OS → Ordens, no modal de resumo). Fica ANTES dos retornos antecipados abaixo (regra dos hooks).
-  useAoEscolherResultadoDaBusca(r => {
-    setAgendaFocus(null); setAgendaNovo(false); setEstoqueFocus(null); setDestaque(null);
-    setAbrirRegistro({ tipo: r.tipo, id: r.id, nonce: Date.now() });
-    setPage(r.tipo === 'cliente' ? 'clientes' : r.tipo === 'veiculo' ? 'veiculos' : 'ordens');
-  });
-
-  // Clique num alerta: abre a tela de destino (Estoque já com a busca no item) ou a OS.
-  const handleAcaoAlerta = (acao: AcaoAlerta) => {
-    const d = acao.destino;
-    if (d.tipo === 'ordem') { onLoadOS?.(d.ordemId); return; }
-    if (d.page === 'estoque' && d.busca) { handleGoToEstoque({ search: d.busca }); return; }
-    handleNav(d.page);
-  };
 
   if (page === 'mais') {
     if (!isMobile) {

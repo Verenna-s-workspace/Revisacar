@@ -1383,3 +1383,14 @@ Ficam como estão, por não serem de um lado só: `Status.css`, `atendimento.css
 
 **Validado:** `tsc --noEmit`, `npm run build` (CSS do `dist/` idêntico ao de `main`), `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo).
 **NÃO validado:** navegador (o CSS gerado é o mesmo).
+
+## Fase 3.5 — Navegação do painel num hook (2026-12-13, branch `refactor/dashboard-split`)
+
+`pages/Dashboard.tsx` fica com o roteador; a tela atual, os focos (Agenda, Estoque, busca, destaque) e os handlers de navegação foram para `hooks/useNavegacaoDashboard.ts`. Código movido sem alteração de lógica; sem mudança visual ou de comportamento.
+
+A recarga da Visão Geral ao voltar para ela ficou no `Dashboard.tsx`, porque é sobre dados. O `ResponsiveProvider` que o plano sugere (no lugar do `isMobile` por prop) não foi feito.
+
+**Encontrado, não mexido:** oito blocos da Visão Geral antiga (`kpiRow`, `erroCard`, `chartSection`, `topServicosSection`, `resumoFinanceiro`, `ordensRecentes`, `alertasSection`, `acessosRapidos`) são montados e nunca desenhados, nem no desktop nem no mobile. São a maior parte do arquivo. O comentário diz que estão guardados para outras telas, e outro diz que o mobile ainda usa alguns, o que não é mais verdade.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), revisão do diff.
+**NÃO validado:** navegador (navegar entre telas, busca global, cliques nos cards e alertas), backend real.
