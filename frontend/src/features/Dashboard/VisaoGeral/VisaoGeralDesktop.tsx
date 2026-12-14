@@ -18,7 +18,7 @@ import {
 import type { FiltroPatio } from './visaoGeralUtils';
 import { usePatioDaOficina } from './visaoGeralComum';
 import type { VisaoGeralProps } from './visaoGeralComum';
-import './visaoGeral.css';
+import './visaoGeralDesktop.css';
 
 /** Quantas OS cabem no cartão antes de mandar para o Atendimento (o resto está lá). */
 const LIMITE_LINHAS = 8;

@@ -41,7 +41,7 @@ export const noFiltro = (status: string, f: FiltroStatus) =>
 /** Mesmos nomes em todas as telas (fonte: utils/ordem_status.ROTULO_STATUS). */
 export const ROTULO_STATUS_OS: Record<string, string> = ROTULO_STATUS;
 
-/** Classe de cor do selo (definidas em ordens.css). Desconhecido cai no neutro. */
+/** Classe de cor do selo (definidas em ordensDesktop.css). Desconhecido cai no neutro. */
 export function tomDoStatus(status: string): string {
   return status in ROTULO_STATUS_OS && status !== 'rascunho' ? status : 'em_orcamento';
 }
