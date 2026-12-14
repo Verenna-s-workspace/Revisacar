@@ -2,7 +2,7 @@ import { mensagemDoErro } from '../../../utils/api_erro';
 import { useRef, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 import { Icons } from '../../../components/icons/Icons';
-import { OS_STATUS_TOM, rotuloStatusOS } from '../Primitives';
+import { OS_STATUS_TOM, rotuloStatusOS } from '../../../utils/ordem_status';
 import { api } from '../../../utils/api';
 import { parseOrdemPayload } from '../../../utils/atendimento_utils';
 import { Textarea } from '../../../components/inputs/textarea';

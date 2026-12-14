@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { tokens } from '../../constants';
 import { Icons } from '../../components/icons/Icons';
-import { StatusBadge, OS_STATUS_TOM, rotuloStatusOS } from './Primitives';
+import { StatusBadge } from './Primitives';
+import { OS_STATUS_TOM, rotuloStatusOS } from '../../utils/ordem_status';
 import { MobileNav, MobileSafeTop } from '../../components/layout/Navigation';
 import { DesktopShell } from '../../components/DesktopShell';
 import { useAbrirRegistro } from '../../hooks/useAbrirRegistro';

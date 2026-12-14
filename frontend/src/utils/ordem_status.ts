@@ -113,3 +113,20 @@ export function infoStatusOS(status: string | null | undefined): InfoStatusOS {
   const fase: FaseOS = ehStatusConhecido(status) ? status : 'rascunho';
   return { fase, icone: ICONE_FASE[fase], rotulo: ROTULO_STATUS[fase] };
 }
+
+/** Tom do selo dos modais (ModalBadge) para cada status de OS; status desconhecido fica neutro. */
+export const OS_STATUS_TOM: Record<string, 'info' | 'attention' | 'error' | 'success'> = {
+  rascunho: 'info',
+  em_orcamento: 'info',
+  pendente_aprovacao: 'attention',
+  aprovada: 'success',
+  em_execucao: 'info',
+  aguardando: 'attention',
+  finalizada: 'success',
+  recusada: 'error',
+};
+
+/** Rótulo de um status de OS (o mesmo do StatusBadge). */
+export function rotuloStatusOS(status: string): string {
+  return infoStatusOS(status).rotulo;
+}
