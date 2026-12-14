@@ -6,7 +6,8 @@ import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
 import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
 import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
 import type { OrdemRow } from '../../../types/dashboard';
-import type { AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
+import { formatarAte } from '../../../utils/alertas';
+import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
 
 /**
  * OS e itens de estoque em cache para as ações dos alertas (WhatsApp, modais), recarregados quando a
@@ -260,4 +261,200 @@ export function useVistaAlertas({ grupos, alertas, onRecarregar, onAdiar, onDisp
     abrirAjustarMinimo, abrirRegistrarCompra, abrirRegistrarPagamento, abrirWhatsApp,
     handleSalvarProdutoMinimo, handleConfirmarCompra,
   };
+}
+
+// ── Ícones ──────────────────────────────────────────────────────────────────
+
+export const svgBase = {
+  width: 20,
+  height: 20,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.75,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+};
+
+const ICONE_WALLET = (
+  <svg {...svgBase}>
+    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+  </svg>
+);
+
+const ICONE_CLOCK = (
+  <svg {...svgBase}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
+
+const ICONE_PACKAGE = (
+  <svg {...svgBase}>
+    <path d="M16.5 9.4 7.55 4.24" />
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    <polyline points="3.29 7 12 12 20.71 7" />
+    <line x1="12" y1="22" x2="12" y2="12" />
+  </svg>
+);
+
+const ICONE_ALERT = (
+  <svg {...svgBase}>
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+    <path d="M12 9v4" />
+    <path d="M12 17h.01" />
+  </svg>
+);
+
+export const ICONE_CHECK = (
+  <svg {...svgBase}>
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const ICONE_BELL = (
+  <svg {...svgBase}>
+    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  </svg>
+);
+
+// O tamanho muda por vista: 16 no desktop, 18 no mobile.
+export const iconeMaisAcoes = (tamanho: number) => (
+  <svg {...svgBase} width={tamanho} height={tamanho}>
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="19" cy="12" r="1" />
+    <circle cx="5" cy="12" r="1" />
+  </svg>
+);
+
+export function iconeDaFonte(fonte: FonteAlertaId) {
+  switch (fonte) {
+    case 'os_sem_pagamento':
+      return ICONE_WALLET;
+    case 'orcamento_sem_resposta':
+    case 'os_aprovada_parada':
+      return ICONE_CLOCK;
+    case 'estoque_baixo':
+    case 'reserva_sem_estoque':
+    case 'estoque_quarentena':
+      return ICONE_PACKAGE;
+    case 'orcamento_respondido':
+      return ICONE_CHECK;
+    case 'cliente_nao_avisado':
+      return ICONE_BELL;
+    case 'os_bloqueada':
+    default:
+      return ICONE_ALERT;
+  }
+}
+
+// ── Ações e textos das linhas ───────────────────────────────────────────────
+
+export interface AcoesDosBotoes {
+  onAcao: (acao: AcaoAlerta) => void;
+  handleAdiar: (alertaId: string, dias: number) => Promise<unknown>;
+  abrirRegistrarPagamento: (alerta: AlertaItem) => void;
+  abrirWhatsApp: (alerta: AlertaItem) => void;
+  abrirAjustarMinimo: (alerta: AlertaItem) => Promise<unknown>;
+  abrirRegistrarCompra: (alerta: AlertaItem) => Promise<unknown>;
+}
+
+/** Botões de ação de um alerta, por fonte. Cada vista passa as próprias classes CSS. */
+export function botoesDoAlerta(
+  alerta: AlertaItem,
+  classes: { ghost: string; secondary: string },
+  { onAcao, handleAdiar, abrirRegistrarPagamento, abrirWhatsApp, abrirAjustarMinimo, abrirRegistrarCompra }: AcoesDosBotoes,
+) {
+  if (alerta.fonte === 'os_sem_pagamento') {
+    return (
+      <>
+        <button type="button" className={classes.ghost} onClick={() => void handleAdiar(alerta.id, 3)}>
+          Adiar 3 dias
+        </button>
+        <button type="button" className={classes.secondary} onClick={() => abrirRegistrarPagamento(alerta)}>
+          Registrar pagamento
+        </button>
+      </>
+    );
+  }
+
+  if (alerta.fonte === 'orcamento_sem_resposta') {
+    return (
+      <>
+        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acao)}>
+          Abrir OS
+        </button>
+        <button type="button" className={classes.secondary} onClick={() => abrirWhatsApp(alerta)}>
+          Lembrar pelo WhatsApp
+        </button>
+      </>
+    );
+  }
+
+  if (alerta.fonte === 'estoque_baixo') {
+    return (
+      <>
+        <button type="button" className={classes.ghost} onClick={() => void abrirAjustarMinimo(alerta)}>
+          Ajustar mínimo
+        </button>
+        <button type="button" className={classes.secondary} onClick={() => void abrirRegistrarCompra(alerta)}>
+          Registrar compra
+        </button>
+      </>
+    );
+  }
+
+  if (alerta.fonte === 'reserva_sem_estoque') {
+    return (
+      <>
+        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acao)}>
+          {alerta.acao.rotulo}
+        </button>
+        <button type="button" className={classes.secondary} onClick={() => void abrirRegistrarCompra(alerta)}>
+          Registrar compra
+        </button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {alerta.acaoSecundaria && (
+        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acaoSecundaria!)}>
+          {alerta.acaoSecundaria.rotulo}
+        </button>
+      )}
+      <button type="button" className={classes.secondary} onClick={() => onAcao(alerta.acao)}>
+        {alerta.acao.rotulo}
+      </button>
+    </>
+  );
+}
+
+/** Título e texto do estado vazio, conforme haja ou não alertas escondidos. */
+export function textosDoVazio(escondidos: number, filtro: Filtro) {
+  if (escondidos > 0 && filtro === 'todos') {
+    const frase = escondidos === 1 ? '1 alerta está adiado ou dispensado' : `${escondidos} alertas estão adiados ou dispensados`;
+    return { titulo: 'Nenhum alerta à vista', texto: `${frase} por você.` };
+  }
+  return { titulo: 'Tudo em dia', texto: 'Nenhum alerta pendente para este filtro no momento.' };
+}
+
+export const textoDoEscondido = (a: AlertaEscondido) =>
+  a.ate ? `Adiado até ${formatarAte(a.ate)}` : 'Dispensado — volta se o problema reaparecer';
+
+export const textoBotaoEscondidos = (mostrando: boolean, quantidade: number) =>
+  mostrando ? 'Ocultar adiados e dispensados' : `Adiados e dispensados (${quantidade})`;
+
+export interface AlertasVistaProps extends OpcoesVistaAlertas {
+  escondidos: AlertaEscondido[];
+  loading: boolean;
+  erro: string | null;
+  avisos: string[];
+  erroAcao: string | null;
+  onLimparErroAcao: () => void;
+  onAcao: (acao: AcaoAlerta) => void;
 }
