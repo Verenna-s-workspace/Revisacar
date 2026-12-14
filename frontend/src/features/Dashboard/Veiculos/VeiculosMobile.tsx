@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
@@ -27,15 +27,6 @@ import './veiculosMobile.css';
 
 const POR_PAGINA = 20;
 const LARGURA_ACOES = 144;
-
-interface Gesto {
-  id: string;
-  x0: number;
-  y0: number;
-  base: number;
-  horizontal: boolean | null;
-  moveu: boolean;
-}
 
 interface VeiculosMobileProps extends VeiculosProps {
   onVoltar: () => void;
@@ -65,12 +56,8 @@ export function VeiculosMobile({
   onNovaOS,
 }: VeiculosMobileProps) {
   const [limite, setLimite] = useState(POR_PAGINA);
-  const [aberto, setAberto] = useState<string | null>(null);
-  const [arrasto, setArrasto] = useState<{ id: string; x: number } | null>(null);
+  const { aberto, setAberto, estadoDoItem, aoPressionar, aoMover, aoSoltar, aoTocar } = useDeslizarParaAcoes('vem-item--aberta');
   const [acaoItem, setAcaoItem] = useState<VeiculoCadastrado | null>(null);
-
-  const gesto = useRef<Gesto | null>(null);
-  const suprimirClique = useRef(false);
 
   const { hasActiveFilters, qtdFiltros } = resumoFiltros(filtros, search);
 
@@ -79,16 +66,7 @@ export function VeiculosMobile({
   useEffect(() => {
     setLimite(POR_PAGINA);
     setAberto(null);
-  }, [filtros, search]);
-
-  useEffect(() => {
-    if (!aberto) return;
-    const fora = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest?.('.vem-item--aberta')) setAberto(null);
-    };
-    document.addEventListener('pointerdown', fora);
-    return () => document.removeEventListener('pointerdown', fora);
-  }, [aberto]);
+  }, [filtros, search, setAberto]);
 
   useEffect(() => {
     if (!acaoItem) return;
@@ -101,53 +79,6 @@ export function VeiculosMobile({
 
   const visiveis = veiculos.slice(0, limite);
   const restantes = veiculos.length - visiveis.length;
-
-  // ── Deslizar para revelar Editar / Excluir (mesmo padrão de OrdensMobile) ─
-  const aoPressionar = (e: ReactPointerEvent<HTMLDivElement>, id: string) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    gesto.current = {
-      id,
-      x0: e.clientX,
-      y0: e.clientY,
-      base: aberto === id ? -LARGURA_ACOES : 0,
-      horizontal: null,
-      moveu: false,
-    };
-  };
-
-  const aoMover = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const g = gesto.current;
-    if (!g) return;
-    const dx = e.clientX - g.x0;
-    const dy = e.clientY - g.y0;
-    if (g.horizontal === null) {
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-      g.horizontal = Math.abs(dx) > Math.abs(dy);
-      if (g.horizontal) e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    if (!g.horizontal) return;
-    g.moveu = true;
-    const x = Math.max(-LARGURA_ACOES - 24, Math.min(0, g.base + dx));
-    setArrasto({ id: g.id, x });
-  };
-
-  const aoSoltar = () => {
-    const g = gesto.current;
-    gesto.current = null;
-    if (g?.horizontal && g.moveu) {
-      const x = arrasto?.id === g.id ? arrasto.x : g.base;
-      setAberto(x < -LARGURA_ACOES / 2 ? g.id : null);
-      suprimirClique.current = true;
-      window.setTimeout(() => { suprimirClique.current = false; }, 60);
-    }
-    setArrasto(null);
-  };
-
-  const aoTocar = (v: VeiculoCadastrado) => {
-    if (suprimirClique.current) return;
-    if (aberto) { setAberto(null); return; }
-    onView(v);
-  };
 
   const chips: { id: VeiculoStatus | 'todos'; rotulo: string; qtd: number }[] = [
     { id: 'todos', rotulo: 'Todos', qtd: stats.total },
@@ -296,8 +227,7 @@ export function VeiculosMobile({
                 const detalhe = [v.proprietario?.nome || 'Sem proprietário', CATEGORIA_LABEL[v.categoria]].filter(Boolean).join(' · ');
                 const statusLabel = ROTULO_STATUS[v.status] ?? VEICULO_STATUS_CONFIG[v.status].label;
 
-                const mostraAcoes = aberto === v.id || arrasto?.id === v.id;
-                const x = arrasto?.id === v.id ? arrasto.x : aberto === v.id ? -LARGURA_ACOES : 0;
+                const { mostraAcoes, x, arrastando } = estadoDoItem(v.id, LARGURA_ACOES);
 
                 return (
                   <li key={v.id} className={`vem-item${aberto === v.id ? ' vem-item--aberta' : ''}`}>
@@ -327,16 +257,16 @@ export function VeiculosMobile({
                       role="button"
                       tabIndex={0}
                       aria-label={`Visualizar ${v.marca} ${v.modelo} (${v.placa})`}
-                      style={{ transform: `translateX(${x}px)`, transition: arrasto?.id === v.id ? 'none' : undefined }}
-                      onPointerDown={e => aoPressionar(e, v.id)}
+                      style={{ transform: `translateX(${x}px)`, transition: arrastando ? 'none' : undefined }}
+                      onPointerDown={e => aoPressionar(e, v.id, LARGURA_ACOES)}
                       onPointerMove={aoMover}
                       onPointerUp={aoSoltar}
                       onPointerCancel={aoSoltar}
-                      onClick={() => aoTocar(v)}
+                      onClick={() => aoTocar(() => onView(v))}
                       onKeyDown={e => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          aoTocar(v);
+                          aoTocar(() => onView(v));
                         }
                       }}
                     >

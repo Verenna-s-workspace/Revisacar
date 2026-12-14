@@ -1409,3 +1409,10 @@ O plano punha esta fase depois das fases 2 e 3; os itens 2.2 a 2.4 e 5.7 seguem 
 
 **Validado:** `npm ci`, `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, cada regra testada com um arquivo que a viola.
 **NÃO validado:** nada no navegador (o app não mudou).
+
+## Fase 2.4 — Gesto de deslizar num hook (2026-12-14, branch `refactor/gesto-deslizar`)
+
+A lógica repetida em Clientes, Veículos, Ordens e Financeiro (mobile) foi para `hooks/useDeslizarParaAcoes.ts`, com o toque fora que recolhe as ações. A largura vem por item (no Financeiro ela varia, e 0 não desliza). Sem mudança de comportamento.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, revisão do diff.
+**NÃO validado:** o gesto em tela de toque. Testar nas quatro telas: arrastar revela as ações, toque simples abre, rolagem vertical não dispara, toque fora recolhe.

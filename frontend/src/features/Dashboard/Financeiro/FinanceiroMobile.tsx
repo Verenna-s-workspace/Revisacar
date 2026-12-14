@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { Skeleton } from '../Primitives';
 import { Valor, GraficoPrivado, BotaoPrivacidade } from '../../../components/Privacidade';
@@ -46,16 +47,6 @@ type FiltroConta = 'todas' | 'vencidas' | 'a-vencer';
 /** Mesmas props do desktop, menos "Ver todas": no celular a aba Contas já lista tudo. */
 export type FinanceiroMobileProps = Omit<FinanceiroProps, 'onVerTodasContas'>;
 
-interface Gesto {
-  id: string;
-  x0: number;
-  y0: number;
-  base: number;
-  largura: number;
-  horizontal: boolean | null;
-  moveu: boolean;
-}
-
 interface AcaoLinha {
   id: string;
   rotulo: string;
@@ -88,11 +79,8 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   const [filtros, setFiltros] = useState<FiltrosLancamentos>(FILTROS_VAZIOS);
   const [busca, setBusca] = useState('');
   const [limite, setLimite] = useState(POR_PAGINA);
-  const [aberto, setAberto] = useState<string | null>(null);
-  const [arrasto, setArrasto] = useState<{ id: string; x: number } | null>(null);
+  const { aberto, setAberto, estadoDoItem, aoPressionar, aoMover, aoSoltar, aoTocar } = useDeslizarParaAcoes('finm-item--aberta');
   const [itemSheet, setItemSheet] = useState<Transacao | null>(null);
-  const gesto = useRef<Gesto | null>(null);
-  const suprimirClique = useRef(false);
 
   // ── Contas ────────────────────────────────────────────────────────────────
   const [contasTipo, setContasTipo] = useState<TipoContas>('receber');
@@ -109,19 +97,9 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   useEffect(() => {
     setLimite(POR_PAGINA);
     setAberto(null);
-  }, [filtros, busca]);
+  }, [filtros, busca, setAberto]);
 
   useEffect(() => { setContasLimite(POR_PAGINA); }, [contasTipo, contasFiltro, contasBusca]);
-
-  // Toque fora do cartão aberto recolhe as ações reveladas pelo deslize.
-  useEffect(() => {
-    if (!aberto) return;
-    const fora = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest?.('.finm-item--aberta')) setAberto(null);
-    };
-    document.addEventListener('pointerdown', fora);
-    return () => document.removeEventListener('pointerdown', fora);
-  }, [aberto]);
 
   const filtrados = useMemo(
     () => filtrarLancamentos(p.transacoes, filtros, busca, labelCategoria),
@@ -169,49 +147,6 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
       lista.push({ id: 'cancelar', rotulo: 'Cancelar', icone: IcLixeira, perigo: true, executar: () => p.onCancelar(t) });
     }
     return lista;
-  };
-
-  // ── Deslizar para revelar as ações (mesmo padrão de Clientes/Ordens) ──────
-  const aoPressionar = (e: ReactPointerEvent<HTMLDivElement>, t: Transacao) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    const largura = acoesDe(t).length * LARGURA_ACAO;
-    if (largura === 0) return;
-    gesto.current = {
-      id: t.id, x0: e.clientX, y0: e.clientY, base: aberto === t.id ? -largura : 0, largura, horizontal: null, moveu: false,
-    };
-  };
-
-  const aoMover = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const g = gesto.current;
-    if (!g) return;
-    const dx = e.clientX - g.x0;
-    const dy = e.clientY - g.y0;
-    if (g.horizontal === null) {
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-      g.horizontal = Math.abs(dx) > Math.abs(dy);
-      if (g.horizontal) e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    if (!g.horizontal) return;
-    g.moveu = true;
-    setArrasto({ id: g.id, x: Math.max(-g.largura - 24, Math.min(0, g.base + dx)) });
-  };
-
-  const aoSoltar = () => {
-    const g = gesto.current;
-    gesto.current = null;
-    if (g?.horizontal && g.moveu) {
-      const x = arrasto?.id === g.id ? arrasto.x : g.base;
-      setAberto(x < -g.largura / 2 ? g.id : null);
-      suprimirClique.current = true;
-      window.setTimeout(() => { suprimirClique.current = false; }, 60);
-    }
-    setArrasto(null);
-  };
-
-  const aoTocar = (t: Transacao) => {
-    if (suprimirClique.current) return;
-    if (aberto) { setAberto(null); return; }
-    setItemSheet(t);
   };
 
   const fecharSheetE = (acao: () => void) => () => { setItemSheet(null); acao(); };
@@ -443,8 +378,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                       {visiveis.map(t => {
                         const acoes = acoesDe(t);
                         const largura = acoes.length * LARGURA_ACAO;
-                        const mostraAcoes = largura > 0 && (aberto === t.id || arrasto?.id === t.id);
-                        const x = arrasto?.id === t.id ? arrasto.x : aberto === t.id ? -largura : 0;
+                        const { mostraAcoes, x, arrastando } = estadoDoItem(t.id, largura);
                         const entrada = t.tipo === 'entrada';
                         const detalhe = [t.cliente_nome, t.ordem_servico_id ? 'Ordem de serviço' : ''].filter(Boolean).join(' · ');
 
@@ -471,16 +405,16 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                               role="button"
                               tabIndex={0}
                               aria-label={`Ver lançamento ${nomeDoLancamento(t)}`}
-                              style={{ transform: `translateX(${x}px)`, transition: arrasto?.id === t.id ? 'none' : undefined }}
-                              onPointerDown={e => aoPressionar(e, t)}
+                              style={{ transform: `translateX(${x}px)`, transition: arrastando ? 'none' : undefined }}
+                              onPointerDown={e => aoPressionar(e, t.id, largura)}
                               onPointerMove={aoMover}
                               onPointerUp={aoSoltar}
                               onPointerCancel={aoSoltar}
-                              onClick={() => aoTocar(t)}
+                              onClick={() => aoTocar(() => setItemSheet(t))}
                               onKeyDown={e => {
                                 if (e.key === 'Enter' || e.key === ' ') {
                                   e.preventDefault();
-                                  aoTocar(t);
+                                  aoTocar(() => setItemSheet(t));
                                 }
                               }}
                             >

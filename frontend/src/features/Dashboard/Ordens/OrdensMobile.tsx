@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Skeleton } from '../Primitives';
 import { Valor } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
+import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { formatBRL } from '../../../utils/dashboard';
 import type { OrdemRow } from '../../../types/dashboard';
 import { Placa } from '../../../components/placa/Placa';
@@ -29,8 +29,6 @@ const POR_PAGINA = 20;
 const LARGURA_ACOES = 144;
 const ORDEM_SECOES: SecaoData[] = ['recentes', 'semana', 'antigas'];
 
-interface Gesto { id: string; x0: number; y0: number; base: number; horizontal: boolean | null; moveu: boolean }
-
 export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, excluindoId }: Props) {
   const { can } = usePermissions();
   const verValor = can('financeiro.ver');
@@ -38,12 +36,9 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
   const [filtro, setFiltro] = useState<FiltroMobile>('todas');
   const [busca, setBusca] = useState('');
   const [limite, setLimite] = useState(POR_PAGINA);
-  const [aberto, setAberto] = useState<string | null>(null);          // linha com as ações à mostra
-  const [arrasto, setArrasto] = useState<{ id: string; x: number } | null>(null);
+  const { aberto, setAberto, estadoDoItem, aoPressionar, aoMover, aoSoltar, aoTocar } = useDeslizarParaAcoes('osm-item--aberta');
 
   const buscaRef = useRef<HTMLInputElement>(null);
-  const gesto = useRef<Gesto | null>(null);
-  const suprimirClique = useRef(false);
 
   const buscando = busca.trim().length > 0;
   // Enquanto há texto na busca ela procura em TODAS as ordens (o chip não esconde resultado).
@@ -59,7 +54,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
     return maisRecentesPrimeiro(ordens.filter(o => noFiltroMobile(o, filtroEfetivo) && ordemCombinaComBusca(o, busca)));
   }, [ordens, busca, filtroEfetivo]);
 
-  useEffect(() => { setLimite(POR_PAGINA); setAberto(null); }, [filtro, busca]);
+  useEffect(() => { setLimite(POR_PAGINA); setAberto(null); }, [filtro, busca, setAberto]);
 
   const visiveis = filtradas.slice(0, limite);
   const restantes = filtradas.length - visiveis.length;
@@ -70,57 +65,6 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
     for (const o of visiveis) grupos[secaoDaData(o.created_at, agora)].push(o);
     return ORDEM_SECOES.filter(s => grupos[s].length > 0).map(s => ({ id: s, itens: grupos[s] }));
   }, [visiveis]);
-
-  // Toque fora da linha aberta fecha as ações.
-  useEffect(() => {
-    if (!aberto) return;
-    const fora = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest?.('.osm-item--aberta')) setAberto(null);
-    };
-    document.addEventListener('pointerdown', fora);
-    return () => document.removeEventListener('pointerdown', fora);
-  }, [aberto]);
-
-  // ── Deslizar para mostrar ações ─────────────────────────────────────────────
-  const aoPressionar = (e: ReactPointerEvent<HTMLDivElement>, id: string) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    gesto.current = { id, x0: e.clientX, y0: e.clientY, base: aberto === id ? -LARGURA_ACOES : 0, horizontal: null, moveu: false };
-  };
-
-  const aoMover = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const g = gesto.current;
-    if (!g) return;
-    const dx = e.clientX - g.x0;
-    const dy = e.clientY - g.y0;
-    if (g.horizontal === null) {
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-      g.horizontal = Math.abs(dx) > Math.abs(dy);
-      if (g.horizontal) e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    if (!g.horizontal) return;
-    g.moveu = true;
-    const x = Math.max(-LARGURA_ACOES - 24, Math.min(0, g.base + dx));
-    setArrasto({ id: g.id, x });
-  };
-
-  const aoSoltar = () => {
-    const g = gesto.current;
-    gesto.current = null;
-    if (g?.horizontal && g.moveu) {
-      const x = arrasto?.id === g.id ? arrasto.x : g.base;
-      setAberto(x < -LARGURA_ACOES / 2 ? g.id : null);
-      // O "click" que o navegador dispara depois do arrasto não deve abrir a OS.
-      suprimirClique.current = true;
-      window.setTimeout(() => { suprimirClique.current = false; }, 60);
-    }
-    setArrasto(null);
-  };
-
-  const aoTocar = (o: OrdemRow) => {
-    if (suprimirClique.current) return;
-    if (aberto) { setAberto(null); return; }
-    onAbrir(o);
-  };
 
   const focarBusca = () => {
     buscaRef.current?.scrollIntoView({ block: 'nearest' });
@@ -197,8 +141,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
                     const valor = valorDaLinha(o);
                     const mec = mecanicoDaOrdem(o);
                     const detalhe = [o.modelo, mec ?? (o.status === 'aprovada' ? 'sem mecânico' : '')].filter(Boolean).join(' · ');
-                    const mostraAcoes = aberto === o.id || arrasto?.id === o.id;
-                    const x = arrasto?.id === o.id ? arrasto.x : aberto === o.id ? -LARGURA_ACOES : 0;
+                    const { mostraAcoes, x, arrastando } = estadoDoItem(o.id, LARGURA_ACOES);
                     return (
                       <li key={o.id} className={`osm-item${aberto === o.id ? ' osm-item--aberta' : ''}`}>
                         {mostraAcoes && (
@@ -223,14 +166,14 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
                           role="button"
                           tabIndex={0}
                           aria-label={`Abrir OS ${o.os_num} de ${o.cliente}`}
-                          style={{ transform: `translateX(${x}px)`, transition: arrasto?.id === o.id ? 'none' : undefined }}
-                          onPointerDown={e => aoPressionar(e, o.id)}
+                          style={{ transform: `translateX(${x}px)`, transition: arrastando ? 'none' : undefined }}
+                          onPointerDown={e => aoPressionar(e, o.id, LARGURA_ACOES)}
                           onPointerMove={aoMover}
                           onPointerUp={aoSoltar}
                           onPointerCancel={aoSoltar}
-                          onClick={() => aoTocar(o)}
+                          onClick={() => aoTocar(() => onAbrir(o))}
                           onKeyDown={e => {
-                            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aoTocar(o); }
+                            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aoTocar(() => onAbrir(o)); }
                           }}
                         >
                           <div className="osm-linha1">
