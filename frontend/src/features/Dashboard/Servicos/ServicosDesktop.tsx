@@ -14,7 +14,7 @@ import {
   IcSetaDir,
   IcSetaEsq,
 } from './icones';
-import './servicos.css';
+import './servicosDesktop.css';
 
 interface MenuAberto {
   id: string;

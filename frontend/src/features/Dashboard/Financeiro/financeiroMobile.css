@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * Tela "Financeiro" no celular — segue o layout e os padrões de ClientesMobile.css
+ * Tela "Financeiro" no celular — segue o layout e os padrões de clientesMobile.css
  * (topo com título + ação, chips horizontais, lista em cartões com deslize,
  * bottom sheet) e a paleta da versão desktop (.fin-page).
  * Tudo vive sob .finm-page (e .finm-sheet-backdrop para o portal no body).

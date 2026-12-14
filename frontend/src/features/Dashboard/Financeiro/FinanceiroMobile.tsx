@@ -32,7 +32,7 @@ import type { Transacao } from './types';
 import '../Ordens/Status.css';
 // Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg / .fin-chip, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
-import './FinanceiroMobile.css';
+import './financeiroMobile.css';
 import { formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 

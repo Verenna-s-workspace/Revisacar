@@ -13,7 +13,7 @@ import {
   maisRecentesPrimeiro, mecanicoDaOrdem, noFiltroMobile, noPatio, ordemCombinaComBusca, secaoDaData, valorDaLinha,
 } from './ordensUtils';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
-import './OrdensMobile.css';
+import './ordensMobile.css';
 
 interface Props {
   ordens: OrdemRow[];

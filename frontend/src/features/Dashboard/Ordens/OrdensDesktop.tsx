@@ -15,7 +15,7 @@ import {
   valorDaLinha, veiculoDaOrdem,
 } from './ordensUtils';
 import type { FiltroStatus, PeriodoEntrada } from './ordensUtils';
-import './ordens.css';
+import './ordensDesktop.css';
 
 interface Props {
   ordens: OrdemRow[];

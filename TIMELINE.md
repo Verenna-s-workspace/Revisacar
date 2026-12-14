@@ -1368,3 +1368,18 @@ Primeiro PR dos renomeios de CSS fora do padrão. Mecânico, sem mudança visual
 
 **Validado:** `tsc --noEmit`, `npm run build` (CSS do `dist/` idêntico ao de `main`), `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo).
 **NÃO validado:** navegador (o CSS gerado é o mesmo).
+
+## Fase 3.4 — Renomeio dos CSS restantes (2026-12-13, branch `refactor/css-nomes`)
+
+Fecha os renomeios de CSS fora do padrão, num PR só (mecânico, sem mudança visual). Padrão: `<tela>Desktop.css` e `<tela>Mobile.css`.
+
+- `ordens.css` → `ordensDesktop.css`, `OrdensMobile.css` → `ordensMobile.css`
+- `servicos.css` → `servicosDesktop.css`, `ServicosMobile.css` → `servicosMobile.css`
+- `visaoGeral.css` → `visaoGeralDesktop.css`
+- `ClientesMobile.css`, `VeiculosMobile.css`, `FinanceiroMobile.css` → inicial minúscula
+- imports e citações em comentários atualizados
+
+Ficam como estão, por não serem de um lado só: `Status.css`, `atendimento.css`, `relatorios.css`, `configuracoes.css`, `MaisPage.css`, `novoAgendamento.css`, `produtoModal.css`.
+
+**Validado:** `tsc --noEmit`, `npm run build` (CSS do `dist/` idêntico ao de `main`), `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo).
+**NÃO validado:** navegador (o CSS gerado é o mesmo).

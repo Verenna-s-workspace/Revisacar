@@ -23,7 +23,7 @@ import {
   IcUsuario,
 } from './icones';
 import '../Ordens/Status.css';
-import './VeiculosMobile.css';
+import './veiculosMobile.css';
 
 const POR_PAGINA = 20;
 const LARGURA_ACOES = 144;

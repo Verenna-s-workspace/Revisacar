@@ -23,7 +23,7 @@ import {
 import { formatarTelefone, resumoFiltros } from './clientesComum';
 import type { ClientesProps } from './clientesComum';
 import '../Ordens/Status.css';
-import './ClientesMobile.css';
+import './clientesMobile.css';
 import { formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;

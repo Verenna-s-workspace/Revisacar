@@ -10,7 +10,7 @@ import {
 } from '../../../components/system';
 import { Select } from '../../../components/inputs/select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
-import './ServicosMobile.css';
+import './servicosMobile.css';
 
 interface ServicosMobileProps extends ServicosProps {
   onVoltar: () => void;
