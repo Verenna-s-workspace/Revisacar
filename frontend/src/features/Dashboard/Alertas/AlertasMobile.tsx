@@ -12,7 +12,7 @@ import {
   LIMITE_POR_GRUPO, ICONE_CHECK, botoesDoAlerta, iconeDaFonte, iconeMaisAcoes, textoBotaoEscondidos, textoDoEscondido, textoVerMais, textosDoVazio, useVistaAlertas, svgBase,
 } from './alertasComum';
 import type { AlertasVistaProps } from './alertasComum';
-import './AlertasMobile.css';
+import './alertasMobile.css';
 
 const ICONE_VOLTAR = (
   <svg {...svgBase} width={22} height={22}>

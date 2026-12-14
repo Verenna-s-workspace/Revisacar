@@ -1358,3 +1358,13 @@ Quarto PR da 3.4. Sem mudança visual ou de comportamento e sem fusão: `Alertas
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), revisão do diff.
 **NÃO validado:** navegador (sem capturas nem cliques), backend real.
+
+## Fase 3.4 — Renomeio dos CSS de Alertas (2026-12-13, branch `refactor/css-alertas`)
+
+Primeiro PR dos renomeios de CSS fora do padrão. Mecânico, sem mudança visual.
+
+- `alertas.css` → `alertasDesktop.css` e `AlertasMobile.css` → `alertasMobile.css` (`git mv`), com os imports e as citações em comentários.
+- Antes: cada um só era importado pela própria vista.
+
+**Validado:** `tsc --noEmit`, `npm run build` (CSS do `dist/` idêntico ao de `main`), `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo).
+**NÃO validado:** navegador (o CSS gerado é o mesmo).
