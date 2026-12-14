@@ -1425,3 +1425,12 @@ A lógica repetida em Clientes, Veículos, Ordens e Financeiro (mobile) foi para
 
 **Validado:** HTML de todos os ícones dos módulos renderizado antes e depois, idêntico; `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (o HTML gerado é o mesmo).
+
+## Fase 2.3 — Tom e rótulo do status da OS (2026-12-14, branch `refactor/status-os`)
+
+`OS_STATUS_TOM` e `rotuloStatusOS` saíram de `Dashboard/Primitives.tsx` para `utils/ordem_status.ts`, a fonte única dos rótulos. Sem mudança visual.
+
+**Não feito, decisão pendente:** juntar os selos num componente só. `StatusBadge` da OS (Primitives), o de Agendamentos e o `Badge` do system têm aparências diferentes; unificar muda o visual. Veículos e Clientes já não têm componente próprio, só a tabela de cores.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
