@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * Tela 'Relatórios' (desktop / laptop) — alinhada ao redesign de Financeiro.
- * Tudo vive sob .rel-page: tokens locais que não vazam para outras telas nem
- * alteram o layout mobile. Layout construído exclusivamente com Flexbox e Grid.
+ * Tela 'Relatórios' — um só componente para computador e celular.
+ * Tudo vive sob .rel-page: tokens locais que não vazam para outras telas.
+ * O celular (abaixo de 980 px, mesmo corte do resto do app) recebe
+ * .rel-page--mobile; os ajustes dele ficam na segunda metade do arquivo.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .rel-page {
@@ -843,4 +844,305 @@ body.dark .rel-page {
   line-height: 16px;
   color: var(--rel-mudo);
   font-variant-numeric: tabular-nums;
+}
+
+/* ═══ Celular ════════════════════════════════════════════════════════════ */
+
+.rel-page--mobile {
+  align-items: normal;
+  gap: normal;
+  padding: 0;
+  min-width: 0;
+}
+
+/* ── Topo ────────────────────────────────────────────────────────────────── */
+
+.rel-topo {
+  display: flex;
+  flex-direction: column;
+  background: var(--rel-surface);
+  border-bottom: 1px solid var(--rel-borda);
+}
+
+.rel-topo__barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 16px 8px 4px;
+}
+
+.rel-topo__voltar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rel-mudo);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rel-topo__voltar:active {
+  background: var(--rel-surface-high);
+}
+
+.rel-topo__titulo {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rel-texto);
+}
+
+.rel-topo__subtitulo {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--rel-mudo);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rel-topo__barra .dashboard-mobile-topbar__button {
+  color: var(--rel-texto);
+  border-radius: 6px;
+}
+
+.rel-topo__barra .privacidade-botao--ativo {
+  color: var(--rel-marca);
+}
+
+.rel-topo__filtros {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rel-borda-forte);
+  border-radius: 6px;
+  background: var(--rel-surface);
+  color: var(--rel-texto);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  box-shadow: var(--rel-sombra-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rel-topo__filtros svg {
+  flex: none;
+}
+
+.rel-topo__filtros:active {
+  background: var(--rel-surface-high);
+}
+
+/* ── Aviso de erro e vazio ───────────────────────────────────────────────── */
+
+.rel-page--mobile .rel-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 16px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-borda);
+  color: var(--st-texto);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.rel-aviso__btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--st-borda);
+  border-radius: 6px;
+  background: var(--rel-surface);
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rel-page--mobile .rel-aviso p {
+  flex: 0 1 auto;
+  min-width: auto;
+}
+
+.rel-page--mobile .rel-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--rel-mudo);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rel-page--mobile .rel-vazio__icone {
+  display: inline-flex;
+  margin-bottom: 4px;
+  color: var(--rel-sutil);
+}
+
+/* ── Corpo e conteúdo ────────────────────────────────────────────────────── */
+
+.rel-page--mobile .rel-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 24px;
+  transition: opacity 0.15s ease;
+}
+
+.rel-page--mobile .rel-conteudo--carregando {
+  opacity: 0.65;
+}
+
+/* ── KPIs (mesma lógica do FinanceiroMobile) ─────────────────────────────── */
+
+.rel-page--mobile .rel-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rel-page--mobile .rel-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--rel-surface);
+  border: 1px solid var(--rel-borda);
+  border-radius: 8px;
+}
+
+.rel-page--mobile .rel-kpi--destaque,
+.rel-page--mobile .rel-kpis > .rel-kpi:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+.rel-page--mobile .rel-kpi--destaque {
+  padding: 14px 16px;
+}
+
+.rel-page--mobile .rel-kpi__dados {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rel-page--mobile .rel-kpi__valor {
+  max-width: 100%;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--rel-texto);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.rel-page--mobile .rel-kpi--destaque .rel-kpi__valor {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+/* ── Ajustes mobile para cartões, listas e DestaquesPeriodo compartilhados ── */
+
+.rel-page--mobile .rel-card__cab {
+  padding: 12px 14px;
+  min-height: 52px;
+}
+
+.rel-page--mobile .rel-card__corpo {
+  padding: 14px;
+}
+
+.rel-page--mobile .rel-destaque__principal {
+  padding: 14px;
+}
+
+.rel-page--mobile .rel-destaque__moldura--lg {
+  width: 84px;
+  height: 84px;
+}
+
+.rel-page--mobile .rel-destaque__info {
+  flex: 1 1 160px;
+}
+
+.rel-page--mobile .rel-destaque__link {
+  font-size: 16px;
+  line-height: 22px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.rel-page--mobile .rel-destaque__item-btn {
+  padding: 10px 12px;
+  min-height: 60px;
+}
+
+.rel-page--mobile .rel-destaque__item-nome {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rel-page--mobile .rel-btn {
+  min-height: 44px;
+}
+
+/* ── Foco, modal de período em telas estreitas e movimento ──────────────── */
+
+.rel-page--mobile :is(.rel-topo__voltar, .rel-topo__filtros, .rel-aviso__btn, .rel-btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
+  outline: 2px solid var(--rel-foco);
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  .fin-opcao__datas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rel-page--mobile .rel-conteudo {
+    transition: none;
+  }
 }

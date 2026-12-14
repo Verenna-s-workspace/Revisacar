@@ -1328,3 +1328,20 @@ Segundo PR da 3.4. Só mudança de lugar e de nome, sem mudança visual ou de co
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Build de produção `main` × branch: os 113 arquivos do `dist/` são iguais, ignorando o hash no nome.
 **NÃO validado:** dev server e navegador (não abri; o build é o mesmo), backend real.
+
+## Fase 3.4 — Fusão de Relatórios (2026-12-13, branch `refactor/relatorios-fusao`)
+
+Terceiro PR da 3.4. Relatórios deixa de ter Desktop e Mobile separados. Sem mudança visual ou de comportamento.
+
+- `RelatoriosVista.tsx` (um componente) e `relatorios.css` substituem `relatoriosDesktop.*`, `relatoriosMobile.*` e `relatoriosMobileHeader.tsx`. `relatoriosHeader.tsx` tem as duas marcações e um só modal de período.
+- O corte é o `isMobile` que já existia (980 px): o celular recebe `.rel-page--mobile`. Nenhum breakpoint novo.
+- No celular os "Destaques do período" continuam entre Serviços e Estoque por condição no JSX, para a ordem do DOM (leitura e foco) seguir a visual.
+- Diferença de marcação: o texto do erro no celular passou de `<span>` para `<p>` (estilo computado igual).
+
+**Encontrado, não mexido:** a regra `.fin-opcao__datas` (até 480 px) que vinha do CSS mobile não tem escopo e vale também para o modal de período do Financeiro depois que Relatórios é carregado. Foi mantida como estava.
+
+**Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo). Chromium com API simulada, `main` × branch a 1280, 1024, 981, 979, 768 e 390 px:
+- dados, vazio, erro, carregando, "Este mês", foco, hover, modal e valores visíveis, no dev e no `vite preview`: estilo computado e posição sem diferença, salvo a tag do erro no celular (as linhas dos gráficos não entram nessa rodada);
+- gráficos desenhados (janela alta, relógio real, `vite preview`; dados, valores visíveis e "Este mês"): mesma quantidade de traçado nas 18 combinações; diferenças de pixel do mesmo tipo das que aparecem em `main` × `main`.
+
+**NÃO validado:** redimensionar a janela atravessando 980 px com a tela aberta, clique em "Ver item" e troca de período pelo campo personalizado, Safari/Firefox, aparelho, fontes reais (Google Fonts bloqueado), modo escuro, backend real.

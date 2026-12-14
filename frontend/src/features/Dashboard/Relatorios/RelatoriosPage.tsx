@@ -7,8 +7,7 @@ import { useRelatorios } from '../../../hooks/useRelatorios';
 import { useEstoque } from '../../../hooks/useEstoque';
 import { itensMaisMovimentados } from '../../../utils/estoque_utils';
 import type { NavPage } from '../../../types/dashboard';
-import { RelatoriosDesktop } from './relatoriosDesktop';
-import { RelatoriosMobile } from './relatoriosMobile';
+import { RelatoriosVista } from './RelatoriosVista';
 
 interface RelatoriosPageProps {
   onNav: (p: NavPage) => void;
@@ -63,7 +62,28 @@ export function RelatoriosPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destaque, carregando, conteudoPronto]);
 
-  // ── layout mobile (redesign) ──────────────────────────────────────────────
+  const vista = (
+    <RelatoriosVista
+      carregando={carregando}
+      carregandoEstoque={carregandoEstoque}
+      erro={erro}
+      filtro={filtro}
+      onFiltroChange={setFiltro}
+      intervaloAtual={intervaloAtual}
+      kpis={kpis}
+      serieFaturamento={serieFaturamento}
+      serieOrdens={serieOrdens}
+      servicosMaisRealizados={servicosMaisRealizados}
+      itensEstoqueMovimentados={itensEstoqueMovimentados}
+      mediaDiaria={mediaDiaria}
+      faturamentoOrigem={faturamentoOrigem}
+      temDadosNoPeriodo={temDadosNoPeriodo}
+      onRecarregar={recarregar}
+      onGoToEstoque={onGoToEstoque}
+      mobile={mobile}
+      onVoltar={() => onNav('dashboard')}
+    />
+  );
 
   if (mobile) {
     return (
@@ -77,52 +97,15 @@ export function RelatoriosPage({
         }}
       >
         <MobileSafeTop />
-        <RelatoriosMobile
-          carregando={carregando}
-          carregandoEstoque={carregandoEstoque}
-          erro={erro}
-          filtro={filtro}
-          onFiltroChange={setFiltro}
-          intervaloAtual={intervaloAtual}
-          kpis={kpis}
-          serieFaturamento={serieFaturamento}
-          serieOrdens={serieOrdens}
-          servicosMaisRealizados={servicosMaisRealizados}
-          itensEstoqueMovimentados={itensEstoqueMovimentados}
-          mediaDiaria={mediaDiaria}
-          faturamentoOrigem={faturamentoOrigem}
-          temDadosNoPeriodo={temDadosNoPeriodo}
-          onRecarregar={recarregar}
-          onGoToEstoque={onGoToEstoque}
-          onVoltar={() => onNav('dashboard')}
-        />
+        {vista}
         <MobileNav active='relatorios' onNav={onNav} onNewOS={onNewOS ?? (() => {})} />
       </div>
     );
   }
 
-  // ── layout desktop / laptop (redesign) ────────────────────────────────────
-
   return (
     <DesktopShell page='relatorios' onNav={onNav} onNewOS={onNewOS}>
-      <RelatoriosDesktop
-        carregando={carregando}
-        carregandoEstoque={carregandoEstoque}
-        erro={erro}
-        filtro={filtro}
-        onFiltroChange={setFiltro}
-        intervaloAtual={intervaloAtual}
-        kpis={kpis}
-        serieFaturamento={serieFaturamento}
-        serieOrdens={serieOrdens}
-        servicosMaisRealizados={servicosMaisRealizados}
-        itensEstoqueMovimentados={itensEstoqueMovimentados}
-        mediaDiaria={mediaDiaria}
-        faturamentoOrigem={faturamentoOrigem}
-        temDadosNoPeriodo={temDadosNoPeriodo}
-        onRecarregar={recarregar}
-        onGoToEstoque={onGoToEstoque}
-      />
+      {vista}
     </DesktopShell>
   );
 }
