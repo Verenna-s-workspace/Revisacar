@@ -3,7 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { COMBUSTIVEL_OPTIONS } from '../../../constants';
 import { CATEGORIA_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
-import { ClienteIcons } from './icons';
+import { ClienteIcons } from './icones';
 import { Icons } from '../../../components/icons/Icons';
 import { Input } from '../../../components/inputs/input';
 import { Select } from '../../../components/inputs/select';

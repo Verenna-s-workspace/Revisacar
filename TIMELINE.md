@@ -1416,3 +1416,12 @@ A lógica repetida em Clientes, Veículos, Ordens e Financeiro (mobile) foi para
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, revisão do diff.
 **NÃO validado:** o gesto em tela de toque. Testar nas quatro telas: arrastar revela as ações, toque simples abre, rolagem vertical não dispara, toque fora recolhe.
+
+## Fase 2.2 — Ícones repetidos num lugar só (2026-12-14, branch `refactor/icones-comuns`)
+
+- `components/icons/comuns.tsx` (novo) com os desenhos repetidos entre telas e idênticos em traço e tamanho; os módulos reexportam ou referenciam.
+- Os pares `icons.tsx` + `icones.tsx` de Agendamentos, Clientes e Veículos viraram um `icones.tsx` cada.
+- Ficaram nos módulos os que têm tamanho ou desenho próprio: Atendimento (14px), Visão Geral (20px) e o `IcAlerta` de Estoque. Os demais registros (`Icons.tsx`, sidebar, `system/icons.tsx`) não foram tocados.
+
+**Validado:** HTML de todos os ícones dos módulos renderizado antes e depois, idêntico; `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (o HTML gerado é o mesmo).

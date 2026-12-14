@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { VeiculoIcons } from './icons';
+import { VeiculoIcons } from './icones';
 import type { VeiculoStatus } from '../../../types/veiculo';
 
 export interface VeiculoStatusConfig {

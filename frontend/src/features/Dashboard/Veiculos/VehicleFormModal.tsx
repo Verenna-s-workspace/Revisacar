@@ -4,7 +4,7 @@ import { tokens, COMBUSTIVEL_OPTIONS } from '../../../constants';
 import { Lightbox } from '../../../components/ui';
 import { CATEGORIA_OPTIONS, CAMBIO_OPTIONS, PORTAS_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
-import { VeiculoIcons } from './icons';
+import { VeiculoIcons } from './icones';
 import { Icons } from '../../../components/icons/Icons';
 import { OwnerPicker, mesmoProprietario } from './OwnerPicker';
 import { Input } from '../../../components/inputs/input';

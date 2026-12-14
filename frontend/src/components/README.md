@@ -49,6 +49,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 |---|---|
 | `Placa` | Desenha a placa no padrão certo. Não use `PlacaCinza`/`PlacaMercosul` direto |
 | `Icons` | Registro de ícones do app |
+| `icons/comuns` | Ícones usados por mais de uma tela (buscar, filtros, editar, lixeira…). Não redesenhe num módulo |
 | `Sidebar` (`layout/Navigation`) | Menu lateral e itens de navegação |
 | `SidebarIcons` | Ícones só da sidebar |
 

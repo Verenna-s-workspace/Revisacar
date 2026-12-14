@@ -1,7 +1,7 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
 import { StatusBadge, APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
-import { AgendaIcons } from './icons';
+import { AgendaIcons } from './icones';
 import type { Agendamento } from '../../../types/agendamento';
 import { formatTimeRange } from '../../../utils/agenda';
 
