@@ -87,6 +87,11 @@ jobs:
       - name: Knip (arquivos sem uso)
         run: npm run knip
 
+      # Só informa: aponta trechos copiados no log e não reprova o PR.
+      - name: Código copiado (jscpd)
+        run: npm run duplicados
+        continue-on-error: true
+
       - name: Build
         run: npm run build
         env:
