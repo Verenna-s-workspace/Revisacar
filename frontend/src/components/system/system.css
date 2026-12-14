@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
  * Sistema visual — componentes únicos
- * Button · Badge · StatCard · PageHeader  (ConfirmDialog usa o Modal: ver modal.css)
+ * Button · Badge  (ConfirmDialog usa o Modal: ver modal.css)
  *
  * Regras (PDF de redesign, página 1):
  *  - uma cor de marca, só na ação principal e no item ativo (um primário por tela)
@@ -78,49 +78,3 @@
 }
 .sys-badge--sm { padding: 2px 8px; }
 .sys-badge__icon { display: inline-flex; flex-shrink: 0; }
-
-/* ── StatCard ────────────────────────────────────────────────────────────── */
-.sys-stat {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  min-width: 0;
-}
-.sys-stat--stripe { border-left-width: 4px; border-left-color: var(--sys-stat-stripe, var(--color-border-md)); }
-.sys-stat__label { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--color-muted); }
-.sys-stat__value {
-  margin-top: 4px;
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-text);
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.sys-stat--lg .sys-stat__value { font-size: var(--text-display); }
-.sys-stat__foot { margin-top: 6px; font-size: var(--text-xs); color: var(--color-muted); }
-.sys-stat__delta--up { color: var(--color-ok); font-weight: var(--weight-medium); }
-.sys-stat__delta--down { color: var(--color-crit); font-weight: var(--weight-medium); }
-
-/* ── PageHeader ──────────────────────────────────────────────────────────── */
-.sys-page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 16px;
-  flex-wrap: wrap;
-}
-.sys-page-header__text { min-width: 0; flex: 1 1 220px; }
-.sys-page-header__title {
-  margin: 0;
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-text);
-  line-height: 1.2;
-}
-.sys-page-header__subtitle { margin: 4px 0 0; font-size: var(--text-sm); color: var(--color-muted); }
-.sys-page-header__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-@media (max-width: 639px) {
-  .sys-page-header__title { font-size: var(--text-lg); }
-}
