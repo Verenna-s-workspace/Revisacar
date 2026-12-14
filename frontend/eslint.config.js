@@ -38,6 +38,21 @@ const AINDA_AVISO = [
   'no-control-regex',
 ];
 
+// ── Fronteiras entre pastas (Fase 4) ─────────────────────────────────────────
+const SEM_FEATURES = {
+  regex: '(^|/)features/',
+  message: 'components/, hooks/ e utils/ não importam de features/: mova o que é compartilhado para fora da tela.',
+};
+/** Vale para código; o CSS comum às duas vistas fica no <tela>Desktop.css. */
+const outraVista = (vista) => ({
+  regex: `${vista}[^/]*(?<!\\.css)$`,
+  message: `Não importe de um arquivo ${vista}: o que as duas vistas usam mora no <tela>Comum.`,
+});
+const fronteira = (files, pattern) => ({
+  files,
+  rules: { '@typescript-eslint/no-restricted-imports': ['error', { patterns: [pattern] }] },
+});
+
 export default [
   { ignores: ['dist/**', 'node_modules/**'] },
 
@@ -66,5 +81,27 @@ export default [
   {
     files: ARQUIVOS,
     rules: comoAviso(Object.fromEntries(AINDA_AVISO.filter((r) => r in regrasBase).map((r) => [r, regrasBase[r]]))),
+  },
+
+  fronteira(['src/components/**/*.{ts,tsx}', 'src/utils/**/*.{ts,tsx}'], SEM_FEATURES),
+  // hooks/ ainda importa 4 TIPOS de features/; import de tipo passa, o de código não.
+  fronteira(['src/hooks/**/*.{ts,tsx}'], { ...SEM_FEATURES, allowTypeImports: true }),
+  fronteira(['src/features/**/*Mobile*.{ts,tsx}'], outraVista('Desktop')),
+  fronteira(['src/features/**/*Desktop*.{ts,tsx}'], outraVista('Mobile')),
+
+  // <button> cru só em components/. Os que já existiam estão em eslint-suppressions.json
+  // (contagem por arquivo); um novo reprova o CI.
+  {
+    files: ARQUIVOS,
+    ignores: ['src/components/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXOpeningElement[name.name='button']",
+          message: 'Use o Button de components/system. Se ele não cobrir o caso, acrescente a variante lá.',
+        },
+      ],
+    },
   },
 ];
