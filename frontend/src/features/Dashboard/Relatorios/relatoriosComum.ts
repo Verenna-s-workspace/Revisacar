@@ -1,4 +1,4 @@
-// Tipos compartilhados pelas duas apresentações de Relatórios (Desktop e Mobile).
+// Tipos e cálculos de Relatórios, fora do componente visual (RelatoriosVista).
 import type {
   FaturamentoOrigem,
   FiltroPeriodo,
@@ -33,12 +33,12 @@ export function formatarMedia(valor: number): string {
   return valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 }
 
-/** "↑ 12,5%" / "↓ 3%": a variação em relação ao período anterior, como as duas telas mostram. */
+/** "↑ 12,5%" / "↓ 3%": a variação em relação ao período anterior, como a tela mostra. */
 export function textoVariacao(variacao: number): string {
   return `${variacao >= 0 ? '↑' : '↓'} ${Math.abs(variacao).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 }
 
-/** Números derivados das séries, iguais no Desktop e no Mobile (cada tela usa os que mostra). */
+/** Números derivados das séries (o celular mostra só parte deles). */
 export function derivadosRelatorio({
   serieFaturamento,
   serieOrdens,

@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { BotaoPrivacidade } from '../../../components/Privacidade';
 import { formatarIntervalo, resolverIntervalo } from '../../../utils/relatorios';
 import type { FiltroPeriodo, IntervaloDatas, PeriodoPreset } from '../../../types/relatorios';
 import { PeriodoModal } from '../Financeiro/PeriodoModal';
 import type { OpcaoPeriodoModal, PeriodoModalValor } from '../Financeiro/PeriodoModal';
+import { Icons } from '../../../components/icons/Icons';
 import { IcCalendario } from './relatoriosIcones';
 
 const PRESETS: { id: PeriodoPreset; titulo: string }[] = [
@@ -25,9 +27,11 @@ interface RelatoriosHeaderProps {
   filtro: FiltroPeriodo;
   intervaloAtual: IntervaloDatas;
   onChange: (filtro: FiltroPeriodo) => void;
+  mobile: boolean;
+  onVoltar: () => void;
 }
 
-export function RelatoriosHeader({ filtro, intervaloAtual, onChange }: RelatoriosHeaderProps) {
+export function RelatoriosHeader({ filtro, intervaloAtual, onChange, mobile, onVoltar }: RelatoriosHeaderProps) {
   const [modalPeriodo, setModalPeriodo] = useState(false);
 
   const opcoes = useMemo<OpcaoPeriodoModal[]>(() => {
@@ -62,6 +66,49 @@ export function RelatoriosHeader({ filtro, intervaloAtual, onChange }: Relatorio
     setModalPeriodo(false);
   }
 
+  const modal = modalPeriodo && (
+      <PeriodoModal
+        atual={atualModal}
+        opcoes={opcoes}
+        descricao='Escolha o intervalo que os Relatórios vão mostrar.'
+        maxData={paraInputDate(new Date())}
+        onFechar={() => setModalPeriodo(false)}
+        onAplicar={aplicarPeriodo}
+      />
+  );
+
+  if (mobile) {
+    return (
+      <header className='rel-topo'>
+        <div className='rel-topo__barra'>
+          <button
+            type='button'
+            className='rel-topo__voltar'
+            onClick={onVoltar}
+            aria-label='Voltar para a Visão Geral'
+          >
+            {Icons.chevL}
+          </button>
+          <div className='rc-barra__titulos'>
+            <h1 className='rel-topo__titulo'>Relatórios</h1>
+            <p className='rel-topo__subtitulo'>{formatarIntervalo(intervaloAtual)}</p>
+          </div>
+          <BotaoPrivacidade variante='mobile' />
+          <button
+            type='button'
+            className='rel-topo__filtros'
+            onClick={() => setModalPeriodo(true)}
+            aria-haspopup='dialog'
+          >
+            {IcCalendario} Filtros
+          </button>
+        </div>
+
+        {modal}
+      </header>
+    );
+  }
+
   return (
     <div className='rel-header-wrap'>
       <header className='rel-header'>
@@ -86,16 +133,7 @@ export function RelatoriosHeader({ filtro, intervaloAtual, onChange }: Relatorio
         </div>
       </header>
 
-      {modalPeriodo && (
-        <PeriodoModal
-          atual={atualModal}
-          opcoes={opcoes}
-          descricao='Escolha o intervalo que os Relatórios vão mostrar.'
-          maxData={paraInputDate(new Date())}
-          onFechar={() => setModalPeriodo(false)}
-          onAplicar={aplicarPeriodo}
-        />
-      )}
+      {modal}
     </div>
   );
 }
