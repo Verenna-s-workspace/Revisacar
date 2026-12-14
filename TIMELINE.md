@@ -1394,3 +1394,18 @@ A recarga da Visão Geral ao voltar para ela ficou no `Dashboard.tsx`, porque é
 
 **Validado:** `tsc --noEmit`, `npm run build`, `npm run knip`, `eslint src` (0 erros, 52 avisos, nenhum novo), revisão do diff.
 **NÃO validado:** navegador (navegar entre telas, busca global, cliques nos cards e alertas), backend real.
+
+## Fase 4 — Fronteiras e prevenção (2026-12-14, branch `chore/fase-4-fronteiras`)
+
+Só ferramentas e documentação; nenhum código do app mudou.
+
+- **Fronteiras de import (erro):** `components/` e `utils/` não importam de `features/`; `Mobile` e `Desktop` não importam um do outro (CSS comum liberado). Em `hooks/` a regra deixa passar import de tipo: há 4, de `Financeiro` e `CadastroExistente`.
+- **`<button>` cru (erro fora de `components/`):** os 379 existentes, em 77 arquivos, ficam em `eslint-suppressions.json`. Só botão novo reprova. O plano sugeria ligar como aviso, o que levaria o lint de 52 para mais de 400 avisos.
+- **jscpd:** `npm run duplicados` e passo no CI que só informa (48 trechos hoje).
+- **Docs:** `frontend/src/components/README.md` e `CLAUDE.md`.
+- O knip no CI já reprovava; nada a mudar.
+
+O plano punha esta fase depois das fases 2 e 3; os itens 2.2 a 2.4 e 5.7 seguem em aberto.
+
+**Validado:** `npm ci`, `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`, cada regra testada com um arquivo que a viola.
+**NÃO validado:** nada no navegador (o app não mudou).
