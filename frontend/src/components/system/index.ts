@@ -1,8 +1,6 @@
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 export { Badge, StatusOSBadge } from './Badge';
-export { StatCard } from './StatCard';
-export { PageHeader } from './PageHeader';
 export { ConfirmDialog, ConfirmDeleteDialog, ConfirmProvider, useConfirm } from './ConfirmDialog';
 export type { ConfirmDialogProps, ConfirmDeleteDialogProps, ConfirmOptions } from './ConfirmDialog';
 export { ActionSheet } from './ActionSheet';

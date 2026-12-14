@@ -14,8 +14,6 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | `Badge` / `StatusOSBadge` | Selo em pílula; status da OS | Status e marcadores |
 | `ModalFotoCampo` / `ModalFotoGrade` | Uma foto ou galeria dentro de modal | Cadastro com foto |
 | `ICONES_STATUS`, `IconeAlerta` | Ícones de status e de alerta | Junto de status |
-| `StatCard` | Cartão de métrica | Faixa de números (hoje sem uso) |
-| `PageHeader` | Título, subtítulo e ações da página | Cabeçalho de tela (hoje sem uso) |
 
 ## `os/` — fases da Ordem de Serviço (importe de `components/os`)
 

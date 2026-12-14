@@ -1434,3 +1434,12 @@ A lógica repetida em Clientes, Veículos, Ordens e Financeiro (mobile) foi para
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Fase 5.7 — Componentes sem uso no kit (2026-12-14, branch `chore/kit-sem-uso`)
+
+`StatCard` e `PageHeader` não tinham uso em nenhuma tela; foram apagados, com o CSS deles. O plano previa usar ou apagar depois da Fase 3.
+
+Os `<button>` crus não foram trocados em massa (o plano pede troca quando a tela for tocada, e trocar muda o visual). Botão novo já é barrado pelo lint (Fase 4).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
