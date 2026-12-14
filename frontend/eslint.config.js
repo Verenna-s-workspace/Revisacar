@@ -88,4 +88,20 @@ export default [
   fronteira(['src/hooks/**/*.{ts,tsx}'], { ...SEM_FEATURES, allowTypeImports: true }),
   fronteira(['src/features/**/*Mobile*.{ts,tsx}'], outraVista('Desktop')),
   fronteira(['src/features/**/*Desktop*.{ts,tsx}'], outraVista('Mobile')),
+
+  // <button> cru só em components/. Os que já existiam estão em eslint-suppressions.json
+  // (contagem por arquivo); um novo reprova o CI.
+  {
+    files: ARQUIVOS,
+    ignores: ['src/components/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXOpeningElement[name.name='button']",
+          message: 'Use o Button de components/system. Se ele não cobrir o caso, acrescente a variante lá.',
+        },
+      ],
+    },
+  },
 ];
