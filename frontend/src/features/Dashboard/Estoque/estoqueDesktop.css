@@ -86,13 +86,7 @@ body.dark .es-page {
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.es-btn--primario { background: var(--es-marca); color: #fff; }
-.es-btn--primario:hover:not(:disabled) { background: var(--es-marca-hover); }
-.es-btn--secundario {
-  background: var(--es-surface); color: var(--es-texto);
-  border-color: var(--es-borda-forte); box-shadow: var(--es-sombra-sm);
-}
-.es-btn--secundario:hover:not(:disabled) { background: var(--es-surface-high); }
+
 .es-btn__contador {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
@@ -100,7 +94,7 @@ body.dark .es-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.es-page :is(.es-btn, .es-chip, .es-pilula, .es-mais, .es-menu__item):focus-visible,
+.es-page :is(.sys-btn, .es-chip, .es-pilula, .es-mais, .es-menu__item):focus-visible,
 .es-page .es-linha:focus-visible {
   outline: 2px solid var(--es-foco); outline-offset: 2px;
 }
