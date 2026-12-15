@@ -2,6 +2,7 @@
 // Sem React, sem rede — tudo aqui é testável e roda igual no navegador e no Node.
 
 import { SECTIONS } from '../constants';
+import { formatBRL } from './formato';
 import type { EstoqueItem } from '../types/estoque';
 import type { ServicoItem } from '../types/servico';
 import type {
@@ -371,10 +372,6 @@ export function versaoAtual(versoes: Orcamento[]): Orcamento | null {
 
 const ROTULO_CATEGORIA = { pecas: 'Peças', servicos: 'Serviços' } as const;
 
-function brl(valor: number): string {
-  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
-
 function unidades(n: number): string {
   return String(n).replace('.', ',');
 }
@@ -385,7 +382,7 @@ export function resumoEfeitos(efeitos: EfeitosOrcamento | undefined | null): { l
   const linhas: string[] = [];
   const porAcao = (acao: string) => efeitos.financeiro
     .filter(f => f.acao === acao)
-    .map(f => `${ROTULO_CATEGORIA[f.categoria]} ${brl(f.valor)}`)
+    .map(f => `${ROTULO_CATEGORIA[f.categoria]} ${formatBRL(f.valor)}`)
     .join(' · ');
   const criados = porAcao('criado');
   const atualizados = porAcao('atualizado');
