@@ -1,5 +1,6 @@
 
 
+import { Button } from '../../../components/system/Button';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
@@ -152,29 +153,27 @@ export function AlertasDesktop({
             {loading ? 'Verificando pendências…' : textoSubtituloResumo(gruposVisiveis, totalVisiveis)}
           </p>
         </div>
-        <button type="button" className="al-btn al-btn--secondary" onClick={onRecarregar} disabled={loading}>
+        <Button size="sm" onClick={onRecarregar} disabled={loading}>
           {loading ? 'Atualizando…' : 'Atualizar'}
-        </button>
+        </Button>
       </header>
 
       {/* Avisos de erro / indisponibilidade */}
       {erro && (
         <div className="al-aviso al-aviso--crit" role="alert">
           <span>{erro}</span>
-          <button type="button" className="al-btn al-btn--secondary" onClick={onRecarregar}>Tentar de novo</button>
+          <Button size="sm" onClick={onRecarregar}>Tentar de novo</Button>
         </div>
       )}
 
       {(erroAcao || avisoLocal) && (
         <div className="al-aviso al-aviso--crit" role="alert">
           <span>{erroAcao || avisoLocal}</span>
-          <button
-            type="button"
-            className="al-btn al-btn--ghost"
+          <Button variant="ghost" size="sm"
             onClick={() => { onLimparErroAcao(); setAvisoLocal(null); }}
           >
             Fechar
-          </button>
+          </Button>
         </div>
       )}
 
@@ -203,14 +202,12 @@ export function AlertasDesktop({
           </div>
 
           {!loading && escondidos.length > 0 && (
-            <button
-              type="button"
-              className="al-btn al-btn--ghost"
+            <Button variant="ghost" size="sm"
               aria-expanded={mostrarEscondidos}
               onClick={() => setMostrarEscondidos(v => !v)}
             >
               {textoBotaoEscondidos(mostrarEscondidos, escondidos.length)}
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -275,14 +272,12 @@ export function AlertasDesktop({
 
                 {excede && (
                   <div className="al-grupo__mais">
-                    <button
-                      type="button"
-                      className="al-btn al-btn--ghost"
+                    <Button variant="ghost" size="sm"
                       aria-expanded={aberto}
                       onClick={() => setExpandidos(prev => ({ ...prev, [g.fonte.id]: !aberto }))}
                     >
                       {aberto ? 'Mostrar menos' : textoVerMais(g.fonte.id, ocultos)}
-                    </button>
+                    </Button>
                   </div>
                 )}
               </section>
@@ -307,9 +302,9 @@ export function AlertasDesktop({
                   </div>
                 </div>
                 <div className="al-linha__acoes">
-                  <button type="button" className="al-btn al-btn--secondary" onClick={() => void handleRestaurar(a.id)}>
+                  <Button size="sm" onClick={() => void handleRestaurar(a.id)}>
                     Voltar a mostrar
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}

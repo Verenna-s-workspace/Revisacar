@@ -96,7 +96,7 @@
   },
   "src/features/Dashboard/Alertas/AlertasDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 11
+      "count": 5
     }
   },
   "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
