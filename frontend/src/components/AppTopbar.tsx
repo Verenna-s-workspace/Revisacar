@@ -16,7 +16,7 @@ import "../styles/apptopbar.css";
  *  - Direita: `end` (ações da tela).
  *  - `footer`: faixa opcional abaixo da linha (ex.: indicador de salvamento).
  */
-interface AppTopBarProps {
+interface AppTopbarProps {
   /** Logo → visão geral. Sem a prop, a logo vira só um símbolo (sem clique). */
   onLogoClick?: () => void;
   logoLabel?: string;
@@ -36,7 +36,7 @@ interface AppTopBarProps {
 
 const LOGO_SRC = "/Logorevisavermelha.svg";
 
-export function AppTopBar({
+export function AppTopbar({
   onLogoClick,
   logoLabel = "Ir para a visão geral",
   onBack,
@@ -46,7 +46,7 @@ export function AppTopBar({
   end,
   footer,
   className,
-}: AppTopBarProps) {
+}: AppTopbarProps) {
   const left =
     start ??
     (onBack && (

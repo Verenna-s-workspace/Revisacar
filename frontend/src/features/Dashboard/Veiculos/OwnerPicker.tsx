@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { tokens } from '../../../constants';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { formatCpfCnpj, formatPhoneBR } from '../../../components/inputs/masks';
 import { VeiculoIcons } from './icones';
 import type { Cliente } from '../../../types/cliente';

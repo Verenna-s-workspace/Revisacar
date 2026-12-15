@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';

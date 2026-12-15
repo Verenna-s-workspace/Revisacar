@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button } from '../../../components/system';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { Aviso, RodapeAcoes } from './cfgUi';
 import type { OficinaConfigState } from './useOficinaConfig';
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { tokens } from '../../../constants';
 import { Card } from '../Primitives';
 import { Icons } from '../../../components/icons/Icons';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { Valor } from '../../../components/Privacidade';
 import { formatBRL } from '../../../utils/dashboard';
 import { ContaLinha } from './ContaLinha';

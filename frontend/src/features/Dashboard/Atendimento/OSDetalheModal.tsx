@@ -5,7 +5,7 @@ import { Icons } from '../../../components/icons/Icons';
 import { OS_STATUS_TOM, rotuloStatusOS } from '../../../utils/ordem_status';
 import { api } from '../../../utils/api';
 import { parseOrdemPayload } from '../../../utils/atendimento_utils';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBadge, ModalBody, ModalChoices, ModalDetail, ModalDetails, ModalFooter, ModalHeader,
   ModalNotice, ModalSection, ModalSwitch,

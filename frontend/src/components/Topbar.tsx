@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useResponsive } from "./ui";
-import { AppTopBar } from "./AppTopBar";
+import { AppTopbar } from "./AppTopbar";
 import type { SaveStatus } from "../types";
 import "../styles/topbar.css";
 
@@ -213,7 +213,7 @@ export function Topbar({
   // levando à visão geral; "Voltar" à esquerda volta uma etapa. A ação principal
   // (PDF) fica visível; a destrutiva (Limpar tudo) vai para o menu "⋯".
   return (
-    <AppTopBar
+    <AppTopbar
       className="topbar topbar--mobile topbar-glass"
       onLogoClick={onBackToStart}
       onBack={onBackStep ?? onBackToStart}

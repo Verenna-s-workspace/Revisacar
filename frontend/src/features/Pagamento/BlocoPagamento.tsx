@@ -1,5 +1,5 @@
 import type { usePagamento } from '../../hooks/usePagamento';
-import { Input } from '../../components/inputs/input';
+import { Input } from '../../components/inputs/Input';
 import { Button, useConfirm } from '../../components/system';
 import { AvisoOS } from '../../components/os';
 import { formatBRL } from '../../utils/dashboard';

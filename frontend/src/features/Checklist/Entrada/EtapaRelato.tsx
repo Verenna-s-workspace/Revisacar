@@ -1,5 +1,5 @@
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Textarea } from '../../../components/inputs/Textarea';
 import { LIM } from '../../../utils/campos_checklist';
 import '../../../components/os/os-fase.css';
 

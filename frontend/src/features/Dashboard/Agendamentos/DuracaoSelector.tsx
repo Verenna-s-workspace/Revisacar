@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { ModalChoices } from '../../../components/system';
 import {
   DURACOES_RAPIDAS,

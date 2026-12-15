@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { CATEGORIA_OPTIONS, MARCAS_SUGERIDAS, emptyFiltros, filtrosAtivos } from '../../../utils/veiculos_utils';
 import { VEICULO_STATUS_ORDER, VEICULO_STATUS_CONFIG } from './StatusBadge';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFields, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';

@@ -5,8 +5,8 @@ import type { Categorias, Transacao } from './types';
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { hojeLocal } from '../../../utils/financeiro_utils';
 import { formatBRL } from '../../../utils/dashboard';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFields, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
   ModalNotice, ModalSection,

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Modal, ModalHeader, ModalBody, ModalSection, ModalFooter, ModalNotice } from '../../../components/system/Modal';
 import { Button } from '../../../components/system/Button';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import {
   ORDEM_PERIODOS, ROTULO_PERIODO, descreverPeriodo, validarIntervalo, MAX_DIAS_PERIODO,
 } from '../../../utils/financeiro_utils';

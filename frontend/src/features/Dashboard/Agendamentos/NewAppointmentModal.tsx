@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import type { FormEvent } from 'react';
 import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icones';
-import { Input } from '../../../components/inputs/input';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';

@@ -57,7 +57,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 |---|---|
 | `DesktopShell` | Casco do painel no desktop (sidebar e barra do topo) |
 | `DesktopTopBar` | Barra do topo com trilha e busca |
-| `AppTopBar` / `Topbar` | Barra do topo no celular e nos checklists |
+| `AppTopbar` / `Topbar` | Barra do topo no celular e nos checklists |
 | `BuscaGlobal` | Paleta de busca (⌘K) |
 | `Privacidade` (`Valor`, `GraficoPrivado`) | Modo privacidade: todo valor em dinheiro passa por aqui |
 | `Toast` (`useToast`) | Aviso rápido que some sozinho |

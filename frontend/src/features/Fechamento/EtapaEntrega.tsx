@@ -1,5 +1,5 @@
-import { Input } from '../../components/inputs/input';
-import { Textarea } from '../../components/inputs/textarea';
+import { Input } from '../../components/inputs/Input';
+import { Textarea } from '../../components/inputs/Textarea';
 import { AvisoOS } from '../../components/os';
 import { DATA_MIN, LIM, hojeISO } from '../../utils/campos_checklist';
 import { dataBR } from '../../utils/orcamento_utils';

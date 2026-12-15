@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
 import { AssinaturaPad } from '../../../components/AssinaturaPad';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { Button } from '../../../components/system';
 import { FILTRO } from '../../../components/inputs/masks';
 import { LIM, validarNome, validarRegistro } from '../../../utils/campos_checklist';

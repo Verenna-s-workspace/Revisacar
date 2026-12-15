@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
-import { Input } from '../components/inputs/input';
+import { Input } from '../components/inputs/Input';
 import { AuthShell } from './auth/AuthShell';
 
 interface ResetPasswordScreenProps {

@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Icons } from '../../../components/icons/Icons';
 import { CATEGORIA_GRUPOS, comprimirImagem } from '../../../utils/estoque_utils';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalHeader, ModalBody, ModalColumns, ModalSection, ModalFields,
   ModalHighlights, ModalHighlight, ModalNotice, ModalBadge, ModalSwitch, ModalFooter,

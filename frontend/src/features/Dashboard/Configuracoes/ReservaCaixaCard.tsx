@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '../../../components/system';
 import { Aviso, EstadoMensagem, Interruptor, RodapeAcoes } from './cfgUi';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { api } from '../../../utils/api';
 import { ApiError, mensagemDoErro } from '../../../utils/api_erro';
 import { usePermissions } from '../../../hooks/usePermissions';

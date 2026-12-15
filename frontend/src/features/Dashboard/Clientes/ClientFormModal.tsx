@@ -5,9 +5,9 @@ import { CATEGORIA_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { ClienteIcons } from './icones';
 import { Icons } from '../../../components/icons/Icons';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalColumns, ModalFields, ModalFooter, ModalFotoCampo, ModalHeader,
   ModalNotice, ModalSection, ModalSubsection,

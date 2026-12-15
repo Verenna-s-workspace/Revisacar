@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Input } from '../../../components/inputs/input';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
   ModalNotice, ModalSection, ModalSwitch,

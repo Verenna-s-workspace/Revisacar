@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { STATUS_CONFIG } from '../../../constants';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Textarea } from '../../../components/inputs/Textarea';
 import { LIM } from '../../../utils/campos_checklist';
 import { IcAlerta, IcCheck, IcCriticoX, IcLapis, IcMenos, IcTroca, IcX } from './icones';
 import './diagnostico.css';

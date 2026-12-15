@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import { usePermissions } from '../../../hooks/usePermissions';
-import { useNomeOficina } from '../../../hooks/UseNomeOficina';
+import { useNomeOficina } from '../../../hooks/useNomeOficina';
 import { useAlertasResumo } from '../../../hooks/useAlertasResumo';
 import { useAtendimento } from '../../../hooks/useAtendimento';
 import { useEstoque } from '../../../hooks/useEstoque';

@@ -115,5 +115,5 @@ body.dark .rv-tb {
 }
 .rv-tb__menu-sair:hover { background: var(--tb-surface-high); }
 
-/* O desktop usa esta barra; no layout compacto (< 980px) a AppTopBar mobile continua valendo. */
+/* O desktop usa esta barra; no layout compacto (< 980px) a AppTopbar mobile continua valendo. */
 @media (max-width: 979px) { .rv-tb { display: none; } }
