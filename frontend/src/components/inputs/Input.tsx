@@ -1,6 +1,6 @@
-import { useState } from "react";
-import InputMask from "react-input-mask";
-import "./input.css";
+import { useState } from 'react';
+import InputMask from 'react-input-mask';
+import './input.css';
 import {
   onlyDigits,
   formatCpfCnpj,
@@ -16,7 +16,7 @@ import {
   formatNome,
   limparTexto,
   KM_MAX_DIGITOS,
-} from "./masks";
+} from './masks';
 
 /**
  * Tipos semânticos suportados, além de qualquer `type` HTML nativo (text,
@@ -31,9 +31,23 @@ import {
  * — veja se `mask` (escape-hatch genérico) já resolve.
  */
 type InputType =
-  | "text" | "number" | "email" | "password" | "search" | "date" | "time"
-  | "currency" | "phone" | "cpf_cnpj" | "cep" | "placa" | "digits"
-  | "nome" | "ano" | "km" | "chassi"
+  | 'text'
+  | 'number'
+  | 'email'
+  | 'password'
+  | 'search'
+  | 'date'
+  | 'time'
+  | 'currency'
+  | 'phone'
+  | 'cpf_cnpj'
+  | 'cep'
+  | 'placa'
+  | 'digits'
+  | 'nome'
+  | 'ano'
+  | 'km'
+  | 'chassi'
   | (string & {});
 
 type InputProps = {
@@ -86,40 +100,40 @@ type InputProps = {
 };
 
 const NATIVE_TYPE: Partial<Record<string, string>> = {
-  currency: "text",
-  phone: "tel",
-  cpf_cnpj: "text",
-  cep: "text",
-  placa: "text",
-  digits: "text",
-  nome: "text",
-  ano: "text",
-  km: "text",
-  chassi: "text",
-  search: "search",
+  currency: 'text',
+  phone: 'tel',
+  cpf_cnpj: 'text',
+  cep: 'text',
+  placa: 'text',
+  digits: 'text',
+  nome: 'text',
+  ano: 'text',
+  km: 'text',
+  chassi: 'text',
+  search: 'search',
 };
 
-const INPUT_MODE: Partial<Record<string, "text" | "numeric" | "decimal" | "tel" | "email" | "search" | "none" | "url">> = {
-  currency: "decimal",
-  phone: "tel",
-  cpf_cnpj: "numeric",
-  cep: "numeric",
-  digits: "numeric",
-  ano: "numeric",
-  km: "numeric",
-  number: "numeric",
-  email: "email",
-  search: "search",
+const INPUT_MODE: Partial<Record<string, 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'search' | 'none' | 'url'>> = {
+  currency: 'decimal',
+  phone: 'tel',
+  cpf_cnpj: 'numeric',
+  cep: 'numeric',
+  digits: 'numeric',
+  ano: 'numeric',
+  km: 'numeric',
+  number: 'numeric',
+  email: 'email',
+  search: 'search',
 };
 
 const AUTOCOMPLETE: Partial<Record<string, string>> = {
-  phone: "tel",
-  cep: "postal-code",
-  email: "email",
-  password: "current-password",
+  phone: 'tel',
+  cep: 'postal-code',
+  email: 'email',
+  password: 'current-password',
 };
 
-const SPECIAL_TYPES = new Set(["currency", "phone", "cpf_cnpj", "cep", "placa", "digits", "ano", "km", "chassi"]);
+const SPECIAL_TYPES = new Set(['currency', 'phone', 'cpf_cnpj', 'cep', 'placa', 'digits', 'ano', 'km', 'chassi']);
 
 function Spinner() {
   return (
@@ -131,21 +145,51 @@ function Spinner() {
 }
 function SearchGlyph() {
   return (
-    <svg width={14} height={14} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden="true">
-      <circle cx="7" cy="7" r="5.1" /><line x1="14" y1="14" x2="10.6" y2="10.6" />
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="7" cy="7" r="5.1" />
+      <line x1="14" y1="14" x2="10.6" y2="10.6" />
     </svg>
   );
 }
 function ClearGlyph() {
   return (
-    <svg width={12} height={12} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" aria-hidden="true">
-      <line x1="3" y1="3" x2="13" y2="13" /><line x1="13" y1="3" x2="3" y2="13" />
+    <svg
+      width={12}
+      height={12}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <line x1="3" y1="3" x2="13" y2="13" />
+      <line x1="13" y1="3" x2="3" y2="13" />
     </svg>
   );
 }
 function EyeGlyph({ off }: { off?: boolean }) {
   return (
-    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M1.5 8S4 3.3 8 3.3 14.5 8 14.5 8 12 12.7 8 12.7 1.5 8 1.5 8Z" opacity={off ? 0.35 : 1} />
       <circle cx="8" cy="8" r="2.1" opacity={off ? 0.35 : 1} />
       {off && <line x1="2" y1="2" x2="14" y2="14" />}
@@ -155,7 +199,7 @@ function EyeGlyph({ off }: { off?: boolean }) {
 
 export function Input({
   name,
-  type = "text",
+  type = 'text',
   value,
   error,
   onlyNumbers,
@@ -193,23 +237,56 @@ export function Input({
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const raw = e.target.value;
 
-    if (type === "currency") { onChangeValue?.(parseCurrencyInput(raw)); return; }
-    if (type === "phone")    { onChangeValue?.(onlyDigits(raw).slice(0, 11)); return; }
-    if (type === "cpf_cnpj") { onChangeValue?.(onlyDigits(raw).slice(0, 14)); return; }
-    if (type === "cep")      { onChangeValue?.(onlyDigits(raw).slice(0, 8)); return; }
-    if (type === "placa")    { onChangeValue?.(formatPlaca(raw)); return; }
-    if (type === "digits")   { onChangeValue?.(onlyDigits(raw).slice(0, maxLength)); return; }
-    if (type === "ano")      { onChangeValue?.(onlyDigits(raw).slice(0, 4)); return; }
-    if (type === "km")       { onChangeValue?.(onlyDigits(raw).slice(0, KM_MAX_DIGITOS)); return; }
-    if (type === "chassi")   { onChangeValue?.(formatChassi(raw)); return; }
-    if (type === "nome")     { onChangeValue?.(formatNome(raw, maxLength)); return; }
+    if (type === 'currency') {
+      onChangeValue?.(parseCurrencyInput(raw));
+      return;
+    }
+    if (type === 'phone') {
+      onChangeValue?.(onlyDigits(raw).slice(0, 11));
+      return;
+    }
+    if (type === 'cpf_cnpj') {
+      onChangeValue?.(onlyDigits(raw).slice(0, 14));
+      return;
+    }
+    if (type === 'cep') {
+      onChangeValue?.(onlyDigits(raw).slice(0, 8));
+      return;
+    }
+    if (type === 'placa') {
+      onChangeValue?.(formatPlaca(raw));
+      return;
+    }
+    if (type === 'digits') {
+      onChangeValue?.(onlyDigits(raw).slice(0, maxLength));
+      return;
+    }
+    if (type === 'ano') {
+      onChangeValue?.(onlyDigits(raw).slice(0, 4));
+      return;
+    }
+    if (type === 'km') {
+      onChangeValue?.(onlyDigits(raw).slice(0, KM_MAX_DIGITOS));
+      return;
+    }
+    if (type === 'chassi') {
+      onChangeValue?.(formatChassi(raw));
+      return;
+    }
+    if (type === 'nome') {
+      onChangeValue?.(formatNome(raw, maxLength));
+      return;
+    }
 
     let v = raw;
-    if (onlyNumbers) v = v.replace(/[^0-9.-]/g, "");
-    if (onlyText) v = v.replace(/[^\p{L}\s]/gu, "");
-    if (uppercase) v = v.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (onlyNumbers) v = v.replace(/[^0-9.-]/g, '');
+    if (onlyText) v = v.replace(/[^\p{L}\s]/gu, '');
+    if (uppercase) v = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (filter) v = limparTexto(v, filter, maxLength);
-    if (mask) { onChangeValue?.(raw); return; }
+    if (mask) {
+      onChangeValue?.(raw);
+      return;
+    }
     onChangeValue?.(v);
   }
 
@@ -220,12 +297,18 @@ export function Input({
 
   const displayValue = (() => {
     switch (type) {
-      case "currency": return formatCurrencyBRL(value);
-      case "phone":    return formatPhoneBR(value);
-      case "cpf_cnpj": return formatCpfCnpj(value);
-      case "cep":      return formatCEP(value);
-      case "km":       return formatKm(value);
-      default:         return value;
+      case 'currency':
+        return formatCurrencyBRL(value);
+      case 'phone':
+        return formatPhoneBR(value);
+      case 'cpf_cnpj':
+        return formatCpfCnpj(value);
+      case 'cep':
+        return formatCEP(value);
+      case 'km':
+        return formatKm(value);
+      default:
+        return value;
     }
   })();
 
@@ -237,8 +320,9 @@ export function Input({
     // Gated por blur em ambos: um valor pré-preenchido (dado existente,
     // vindo de props) não deve acusar erro assim que a tela abre — só
     // depois que a pessoa realmente interagiu com o campo.
-    if (type === "cpf_cnpj" && blurred && value.length >= 11 && !isValidCpfCnpj(value)) return "CPF/CNPJ inválido: confira os números digitados";
-    if (type === "email" && blurred && value && !isValidEmail(value)) return "E-mail inválido: use o formato nome@exemplo.com";
+    if (type === 'cpf_cnpj' && blurred && value.length >= 11 && !isValidCpfCnpj(value))
+      return 'CPF/CNPJ inválido: confira os números digitados';
+    if (type === 'email' && blurred && value && !isValidEmail(value)) return 'E-mail inválido: use o formato nome@exemplo.com';
     // Regra de formato passada pela página (`validate`): mesma lógica de blur, sem acusar campo vazio.
     if (validate && blurred && value) return validate(value);
     return undefined;
@@ -248,10 +332,10 @@ export function Input({
   const errorId = effectiveError ? `${fieldId}-erro` : undefined;
   const hintId = hint ? `${fieldId}-dica` : undefined;
 
-  const nativeType = type === "password" ? (pwVisible ? "text" : "password") : (NATIVE_TYPE[type] ?? type);
-  const showClear = type === "search" && !!value && !isDisabled;
-  const hasLeadingIcon = type === "search";
-  const hasTrailingIcon = type === "password" || loading || showClear;
+  const nativeType = type === 'password' ? (pwVisible ? 'text' : 'password') : (NATIVE_TYPE[type] ?? type);
+  const showClear = type === 'search' && !!value && !isDisabled;
+  const hasLeadingIcon = type === 'search';
+  const hasTrailingIcon = type === 'password' || loading || showClear;
 
   const inputEl = mask ? (
     // Branch legado (escape-hatch de mask crua) — NÃO passar onBlur aqui.
@@ -267,7 +351,7 @@ export function Input({
           id={fieldId}
           name={name}
           placeholder={placeholder}
-          className={`inp ${effectiveError ? "error" : ""}`}
+          className={`inp ${effectiveError ? 'error' : ''}`}
           maxLength={maxLength}
           disabled={isDisabled}
           autoFocus={autoFocus}
@@ -286,12 +370,9 @@ export function Input({
       value={isSpecial ? displayValue : value}
       onChange={handleChange}
       onBlur={handleBlur}
-      className={[
-        "inp",
-        effectiveError ? "error" : "",
-        hasLeadingIcon ? "inp-pad-left" : "",
-        hasTrailingIcon ? "inp-pad-right" : "",
-      ].filter(Boolean).join(" ")}
+      className={['inp', effectiveError ? 'error' : '', hasLeadingIcon ? 'inp-pad-left' : '', hasTrailingIcon ? 'inp-pad-right' : '']
+        .filter(Boolean)
+        .join(' ')}
       maxLength={isSpecial ? undefined : maxLength}
       disabled={isDisabled}
       required={required}
@@ -303,7 +384,7 @@ export function Input({
       min={min}
       max={max}
       step={step}
-      lang={type === "date" || type === "time" ? "pt-BR" : undefined}
+      lang={type === 'date' || type === 'time' ? 'pt-BR' : undefined}
       aria-invalid={!!effectiveError}
       aria-describedby={errorId ?? hintId}
     />
@@ -313,11 +394,16 @@ export function Input({
     <div className="inp-wrap">
       {label && (
         <label htmlFor={fieldId} className="inp-label">
-          {label}{required && <span className="inp-required"> *</span>}
+          {label}
+          {required && <span className="inp-required"> *</span>}
         </label>
       )}
       <div className="inp-shell">
-        {hasLeadingIcon && <span className="inp-icon inp-icon-left"><SearchGlyph /></span>}
+        {hasLeadingIcon && (
+          <span className="inp-icon inp-icon-left">
+            <SearchGlyph />
+          </span>
+        )}
         {inputEl}
         {loading && (
           <span className="inp-icon inp-icon-right inp-icon-static" aria-label="Carregando">
@@ -328,19 +414,19 @@ export function Input({
           <button
             type="button"
             className="inp-icon inp-icon-right inp-icon-btn"
-            onClick={() => onChangeValue?.("")}
+            onClick={() => onChangeValue?.('')}
             aria-label="Limpar busca"
             tabIndex={-1}
           >
             <ClearGlyph />
           </button>
         )}
-        {!loading && type === "password" && (
+        {!loading && type === 'password' && (
           <button
             type="button"
             className="inp-icon inp-icon-right inp-icon-btn"
-            onClick={() => setPwVisible((v) => !v)}
-            aria-label={pwVisible ? "Ocultar senha" : "Mostrar senha"}
+            onClick={() => setPwVisible(v => !v)}
+            aria-label={pwVisible ? 'Ocultar senha' : 'Mostrar senha'}
             tabIndex={-1}
           >
             <EyeGlyph off={!pwVisible} />
@@ -349,11 +435,21 @@ export function Input({
       </div>
       {datalistOptions && (
         <datalist id={`${fieldId}-list`}>
-          {datalistOptions.map((o) => <option key={o} value={o} />)}
+          {datalistOptions.map(o => (
+            <option key={o} value={o} />
+          ))}
         </datalist>
       )}
-      {effectiveError && <span id={errorId} className="inp-error-text">{effectiveError}</span>}
-      {!effectiveError && hint && <span id={hintId} className="inp-hint-text">{hint}</span>}
+      {effectiveError && (
+        <span id={errorId} className="inp-error-text">
+          {effectiveError}
+        </span>
+      )}
+      {!effectiveError && hint && (
+        <span id={hintId} className="inp-hint-text">
+          {hint}
+        </span>
+      )}
     </div>
   );
 }

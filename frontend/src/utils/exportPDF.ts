@@ -1,14 +1,6 @@
-
-import { nowDate, escapeHtml } from "./index";
-import { formatCpfCnpj, formatPhoneBR, formatKm } from "../components/inputs/masks";
-import type {
-  OSHeader,
-  Cliente,
-  Veiculo,
-  Tecnico,
-  Photo,
-  Section,
-} from "../types";
+import { nowDate, escapeHtml } from './index';
+import { formatCpfCnpj, formatPhoneBR, formatKm } from '../components/inputs/masks';
+import type { OSHeader, Cliente, Veiculo, Tecnico, Photo, Section } from '../types';
 
 /**
  * Gera a janela de impressão/PDF da OS.
@@ -22,15 +14,6 @@ export const exportPDF = (
   photos: Photo[],
   sigImage: string | null = null,
 ) => {
-
-
-
-
-
-  
-
-
- 
   // ── Fotos HTML ─────────────────────────────────────────────────────────────
   const photosHTML =
     photos.length > 0
@@ -38,13 +21,12 @@ export const exportPDF = (
     <hr class="divider">
     <div class="section-title" style="margin-bottom:10px">Registro fotográfico (${photos.length})</div>
     <div class="photos-grid">
-      ${photos.map((p: Photo) => `<img src="${p.src}" alt="${escapeHtml(p.name)}">`).join("")}
+      ${photos.map((p: Photo) => `<img src="${p.src}" alt="${escapeHtml(p.name)}">`).join('')}
     </div>`
-      : "";
+      : '';
 
-  
   // ── HTML completo ──────────────────────────────────────────────────────────
-const html = `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -104,7 +86,7 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
     <div class="os-meta">
       <strong>OS Nº ${escapeHtml(osHeader.os_num)}</strong>
       Entrada: ${escapeHtml(osHeader.os_date)} às ${escapeHtml(osHeader.os_time)}<br>
-      Quilometragem: ${escapeHtml(formatKm(osHeader.os_km)) || "—"}
+      Quilometragem: ${escapeHtml(formatKm(osHeader.os_km)) || '—'}
     </div>
   </div>
 
@@ -112,25 +94,25 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
 
     <div class="section">
       <div class="section-title">Cliente</div>
-      <div class="field"><span class="field-label">Nome</span><span class="field-value">${escapeHtml(cliente.nome) || "—"}</span></div>
-      <div class="field"><span class="field-label">CPF / CNPJ</span><span class="field-value">${escapeHtml(formatCpfCnpj(cliente.doc)) || "—"}</span></div>
-      <div class="field"><span class="field-label">Telefone</span><span class="field-value">${escapeHtml(formatPhoneBR(cliente.tel)) || "—"}</span></div>
-      <div class="field"><span class="field-label">E-mail</span><span class="field-value">${escapeHtml(cliente.email) || "—"}</span></div>
+      <div class="field"><span class="field-label">Nome</span><span class="field-value">${escapeHtml(cliente.nome) || '—'}</span></div>
+      <div class="field"><span class="field-label">CPF / CNPJ</span><span class="field-value">${escapeHtml(formatCpfCnpj(cliente.doc)) || '—'}</span></div>
+      <div class="field"><span class="field-label">Telefone</span><span class="field-value">${escapeHtml(formatPhoneBR(cliente.tel)) || '—'}</span></div>
+      <div class="field"><span class="field-label">E-mail</span><span class="field-value">${escapeHtml(cliente.email) || '—'}</span></div>
     </div>
 
     <div class="section">
       <div class="section-title">Veículo</div>
       <div class="grid-2">
-        <div class="field"><span class="field-label">Placa</span><span class="field-value">${escapeHtml(veiculo.placa) || "—"}</span></div>
-        <div class="field"><span class="field-label">Ano</span><span class="field-value">${escapeHtml(veiculo.ano) || "—"}</span></div>
+        <div class="field"><span class="field-label">Placa</span><span class="field-value">${escapeHtml(veiculo.placa) || '—'}</span></div>
+        <div class="field"><span class="field-label">Ano</span><span class="field-value">${escapeHtml(veiculo.ano) || '—'}</span></div>
       </div>
-      <div class="field"><span class="field-label">Modelo</span><span class="field-value">${escapeHtml(veiculo.modelo) || "—"}</span></div>
+      <div class="field"><span class="field-label">Modelo</span><span class="field-value">${escapeHtml(veiculo.modelo) || '—'}</span></div>
       <div class="grid-2">
-        <div class="field"><span class="field-label">Cor</span><span class="field-value">${escapeHtml(veiculo.cor) || "—"}</span></div>
-        <div class="field"><span class="field-label">Combustível / Nível</span><span class="field-value">${escapeHtml(veiculo.combustivel) || "—"} ${escapeHtml(veiculo.nivel_combustivel) || "—"}</span></div>
+        <div class="field"><span class="field-label">Cor</span><span class="field-value">${escapeHtml(veiculo.cor) || '—'}</span></div>
+        <div class="field"><span class="field-label">Combustível / Nível</span><span class="field-value">${escapeHtml(veiculo.combustivel) || '—'} ${escapeHtml(veiculo.nivel_combustivel) || '—'}</span></div>
       </div>
-      <div class="field"><span class="field-label">Chassi</span><span class="field-value">${escapeHtml(veiculo.chassi) || "—"}</span></div>
-      ${veiculo.obs_entrada ? `<div class="field"><span class="field-label">Obs. entrada</span><span class="field-value">${escapeHtml(veiculo.obs_entrada)}</span></div>` : ""}
+      <div class="field"><span class="field-label">Chassi</span><span class="field-value">${escapeHtml(veiculo.chassi) || '—'}</span></div>
+      ${veiculo.obs_entrada ? `<div class="field"><span class="field-label">Obs. entrada</span><span class="field-value">${escapeHtml(veiculo.obs_entrada)}</span></div>` : ''}
     </div>
 
   </div>
@@ -141,33 +123,38 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:8px">
     <div class="section">
       <div  style="color:#CC1400; class="section-title">Técnico responsável</div>
-      <div class="field"><span class="field-label">Nome</span><span class="field-value">${escapeHtml(tecnico.nome) || "—"}</span></div>
-      <div class="field"><span class="field-label">Registro / CREA</span><span class="field-value">${escapeHtml(tecnico.registro) || "—"}</span></div>
+      <div class="field"><span class="field-label">Nome</span><span class="field-value">${escapeHtml(tecnico.nome) || '—'}</span></div>
+      <div class="field"><span class="field-label">Registro / CREA</span><span class="field-value">${escapeHtml(tecnico.registro) || '—'}</span></div>
       <div class="grid-2">
-        <div class="field"><span class="field-label">Data saída</span><span class="field-value">${escapeHtml(tecnico.data_saida) || "—"}</span></div>
-        <div class="field"><span class="field-label">Hora saída</span><span class="field-value">${escapeHtml(tecnico.hora_saida) || "—"}</span></div>
+        <div class="field"><span class="field-label">Data saída</span><span class="field-value">${escapeHtml(tecnico.data_saida) || '—'}</span></div>
+        <div class="field"><span class="field-label">Hora saída</span><span class="field-value">${escapeHtml(tecnico.hora_saida) || '—'}</span></div>
       </div>
-      <div class="field"><span class="field-label">Km saída</span><span class="field-value">${escapeHtml(formatKm(tecnico.km_saida)) || "—"}</span></div>
+      <div class="field"><span class="field-label">Km saída</span><span class="field-value">${escapeHtml(formatKm(tecnico.km_saida)) || '—'}</span></div>
     </div>
 
 
 
-    ${tecnico.parecer_geral ? `
+    ${
+      tecnico.parecer_geral
+        ? `
     <div class="section">
       <div class="section-title">Parecer geral</div>
       <div class="parecer-text">${escapeHtml(tecnico.parecer_geral)}</div>
-    </div>` : ""}
+    </div>`
+        : ''
+    }
 
   </div>
 
   <div class="sig-section">
     <div class="sig-box">
-      ${sigImage
-        ? `<img src="${sigImage}" alt="Assinatura" class="sig-img">`
-        : `<div style="height:36px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px"><span style="font-family:'DM Mono',monospace;font-size:.44rem;letter-spacing:.08em;text-transform:uppercase;color:#b8b5b0;">Sem assinatura</span></div>`
+      ${
+        sigImage
+          ? `<img src="${sigImage}" alt="Assinatura" class="sig-img">`
+          : `<div style="height:36px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px"><span style="font-family:'DM Mono',monospace;font-size:.44rem;letter-spacing:.08em;text-transform:uppercase;color:#b8b5b0;">Sem assinatura</span></div>`
       }
       <div class="sig-line"></div>
-      <div class="sig-name">${escapeHtml(tecnico.nome) || "Técnico responsável"} &nbsp;·&nbsp; ${escapeHtml(tecnico.data_saida) || nowDate()}</div>
+      <div class="sig-name">${escapeHtml(tecnico.nome) || 'Técnico responsável'} &nbsp;·&nbsp; ${escapeHtml(tecnico.data_saida) || nowDate()}</div>
     </div>
   </div>
 
@@ -176,10 +163,11 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
 </body>
 </html>`;
 
-
-  const win = window.open("", "_blank");
+  const win = window.open('', '_blank');
   if (!win) {
-    alert("O navegador bloqueou a janela do PDF. Permita pop-ups para este site (ícone na barra de endereço) e clique em gerar o PDF de novo.");
+    alert(
+      'O navegador bloqueou a janela do PDF. Permita pop-ups para este site (ícone na barra de endereço) e clique em gerar o PDF de novo.',
+    );
     return;
   }
   win.document.write(html);

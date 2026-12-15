@@ -1,4 +1,4 @@
-import "./input.css";
+import './input.css';
 
 type AreaProps = {
   name: string;
@@ -49,7 +49,8 @@ export function Textarea({
     <div className="inp-wrap">
       {label && (
         <label htmlFor={fieldId} className="inp-label">
-          {label}{required && <span className="inp-required"> *</span>}
+          {label}
+          {required && <span className="inp-required"> *</span>}
         </label>
       )}
       <textarea
@@ -65,15 +66,25 @@ export function Textarea({
         required={required}
         maxLength={maxLength}
         autoFocus={autoFocus}
-        className={`inp-textarea ${error ? "error" : ""}`}
+        className={`inp-textarea ${error ? 'error' : ''}`}
         style={style}
         aria-invalid={!!error}
         aria-describedby={errorId ?? hintId}
       />
-      {error && <span id={errorId} className="inp-error-text">{error}</span>}
-      {!error && hint && <span id={hintId} className="inp-hint-text">{hint}</span>}
+      {error && (
+        <span id={errorId} className="inp-error-text">
+          {error}
+        </span>
+      )}
+      {!error && hint && (
+        <span id={hintId} className="inp-hint-text">
+          {hint}
+        </span>
+      )}
       {!error && maxLength && (
-        <span className="inp-count-text">{(value ?? '').length}/{maxLength}</span>
+        <span className="inp-count-text">
+          {(value ?? '').length}/{maxLength}
+        </span>
       )}
     </div>
   );

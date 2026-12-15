@@ -1457,3 +1457,20 @@ Com isso saíram `Badge`/`StatusOSBadge`, os ícones de status, `statusCartao.ts
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador, nenhuma das telas acima (claro e escuro).
+
+## Fase 5 — Nomes (2026-12-14, branch `refactor/nomes-fase-5`)
+
+Sem mudança de visual nem de comportamento. Um commit por item.
+
+- **5.1 Caixa:** `useNomeOficina`, `Input`/`Select`/`Textarea`, `AppTopbar` (arquivo e componente), com `git mv` em dois passos.
+- **5.2 Português:** `AgendamentoCard`, `AgendamentoDetailsModal` (era `AppointmentModal`), `AgendamentoFormModal` (era `NewAppointmentModal`), `ClienteDetailsModal`, `ClienteFiltrosModal`, `ClienteFormModal`, `VeiculoDetailsModal`, `VeiculoFiltrosModal`, `VeiculoFormModal`. "Filter" virou "Filtros", como `AgendamentoFiltrosModal`.
+- **5.3 Exports:** nenhum `export default` em `src/`; `Check`/`Check2` → `ChecklistEntradaPage`/`ChecklistDiagnosticoPage` (os arquivos `InitialChecklist.tsx` e `InspectionChecklist.tsx` mantêm o nome).
+- **5.4 Prettier:** 6 arquivos com aspas duplas (o plano citava 4).
+- **5.5:** nenhum arquivo novo, então nada de `@/`. Utils em `snake_case` não foram tocados.
+
+**Encontrado fora da lista do plano, não renomeado:** `MobileAppointmentCard`, `MobileDailyView`, `MobileWeeklyView`, `MobileMonthlyView`, `MobileDiasTira`, `MobileGradeDia`, `MobileSecao`; `ChangeOwnerModal`, `OwnerPicker`; `StatusBadge` (Agendamentos, Clientes, Veículos); `InitialChecklist`, `InspectionChecklist`; `ResetPasswordScreen`, `AuthScreen`, `AuthShell`; `LearningCenterModal`; `DesktopTopBar` (caixa diferente de `AppTopbar`).
+
+**Também visto, não mexido:** `frontend/tsconfig.tsbuildinfo` está versionado e lista arquivos que não existem mais.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos, mesmo total de `main`), `npm run knip`, `npm run build`; os 6 arquivos formatados geram JavaScript minificado igual ao de `main` (com `AppTopBar` → `AppTopbar`); CSS do `dist/` com o mesmo conteúdo.
+**NÃO validado:** navegador (nenhuma tela aberta, inclusive o carregamento sob demanda das telas renomeadas), backend real.
