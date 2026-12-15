@@ -1527,3 +1527,12 @@ Decisão 3 (opção A) da Fase 2, primeira metade: só mover, sem mudar a saída
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos; eram 44), `npm run knip`, `npm run build`; as quatro funções comparadas com o corpo antigo em 9 valores (0, negativo, inteiro, centavos, 1e7, `NaN`): saídas iguais.
 **NÃO validado:** navegador.
+
+## `dataBR` e `formatarDataBR` viram uma só (2026-12-15, branch `refactor/formato-data-br`)
+
+- Sobra só **`dataBR`** em `utils/formato.ts`. Ela ficou com o corpo de `formatarDataBR` (ISO lido como escrito, sem fuso; fora do ISO, converte pelo navegador; vazio se inválido) e aceita `undefined`.
+- `ProdutoDetalheModal` (Estoque), único uso de `formatarDataBR`, passa a chamar `dataBR`.
+- **Saída:** igual para datas ISO. Muda só para texto fora do ISO (ex.: `2026-1-5`), que antes dava resultado diferente conforme a função; nenhum chamador conhecido passa isso.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

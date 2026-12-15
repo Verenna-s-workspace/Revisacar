@@ -9,7 +9,7 @@ import { Icons } from '../../../components/icons/Icons';
 import { formatarQuantidade } from './estoqueFormat';
 import { IcEditar, IcImagem, IcInfo, IcTexto } from './icones';
 import { ProdutoFotoPreview } from './ProdutoFotoPreview';
-import { formatBRL, formatarDataBR } from '../../../utils/formato';
+import { dataBR, formatBRL } from '../../../utils/formato';
 
 interface ProdutoDetalheModalProps {
   item: EstoqueItem;
@@ -62,7 +62,7 @@ export function ProdutoDetalheModal({ item, mostrarCusto, onClose, onEditar, onE
                   <ModalDetails columns={1}>
                     <ModalDetail label="Motivo">{q?.motivo}</ModalDetail>
                     <ModalDetail label="Fornecedor">{q?.fornecedor}</ModalDetail>
-                    <ModalDetail label="Data de entrada">{formatarDataBR(q?.dataEntrada)}</ModalDetail>
+                    <ModalDetail label="Data de entrada">{dataBR(q?.dataEntrada)}</ModalDetail>
                   </ModalDetails>
                 </ModalSection>
               )}
