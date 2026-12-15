@@ -1,17 +1,11 @@
 import { AvisoOS } from '../../components/os';
 import { formatBRL } from '../../utils/dashboard';
-import { dataBR } from '../../utils/orcamento_utils';
 import { kmParaExibir } from '../../utils/fechamento_os';
 import type { Fechamento } from '../../types/fechamento';
 import { ItensLeitura } from '../Orcamento/ItensLeitura';
 import { BotaoPdfOsConcluida } from './BotaoPdfOsConcluida';
+import { formatarDataHora } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
-
-const dataHora = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? dataBR(iso) : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-};
 
 /** Sub-etapa 1: o que foi feito — conclusão, peças baixadas, km de saída, itens cobrados e o relatório final. */
 export function EtapaResumo({ dados, ordemId }: { dados: Fechamento; ordemId: string }) {
@@ -26,7 +20,7 @@ export function EtapaResumo({ dados, ordemId }: { dados: Fechamento; ordemId: st
 
       {concluida ? (
         <AvisoOS tom="ok">
-          Serviço concluído{dados.concluidaEm ? ` em ${dataHora(dados.concluidaEm)}` : ''}{dados.concluidaPorNome ? ` por ${dados.concluidaPorNome}` : ''}.
+          Serviço concluído{dados.concluidaEm ? ` em ${formatarDataHora(dados.concluidaEm)}` : ''}{dados.concluidaPorNome ? ` por ${dados.concluidaPorNome}` : ''}.
           {dados.obsConclusao && <div style={{ marginTop: 4 }}>“{dados.obsConclusao}”</div>}
         </AvisoOS>
       ) : (
@@ -34,7 +28,7 @@ export function EtapaResumo({ dados, ordemId }: { dados: Fechamento; ordemId: st
       )}
 
       <dl className="osf-kv">
-        <div className="osf-kv__linha"><dt>Conclusão</dt><dd>{dados.concluidaEm ? dataHora(dados.concluidaEm) : '—'}</dd></div>
+        <div className="osf-kv__linha"><dt>Conclusão</dt><dd>{dados.concluidaEm ? formatarDataHora(dados.concluidaEm) : '—'}</dd></div>
         <div className="osf-kv__linha"><dt>Peças baixadas do estoque</dt><dd>{baixadas > 0 ? `${baixadas} ${baixadas === 1 ? 'item' : 'itens'}` : 'Nenhuma'}</dd></div>
         <div className="osf-kv__linha"><dt>Km na saída</dt><dd>{kmParaExibir(dados.entrega?.kmSaida)}</dd></div>
       </dl>

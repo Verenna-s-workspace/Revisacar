@@ -57,13 +57,6 @@ function contarFiltrosAvancados(f: VeiculoFiltros): number {
   return n;
 }
 
-export function formatarDataOS(iso: string | undefined): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('pt-BR');
-}
-
 /** Filtros ativos (com ou sem busca) e quantos são avançados (os do modal de filtros). */
 export function resumoFiltros(filtros: VeiculoFiltros, search: string) {
   return {

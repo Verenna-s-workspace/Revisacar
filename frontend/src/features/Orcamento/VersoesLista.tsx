@@ -1,5 +1,6 @@
 import { formatBRL } from '../../utils/dashboard';
-import { dataBR, ROTULO_STATUS_ORCAMENTO } from '../../utils/orcamento_utils';
+import { ROTULO_STATUS_ORCAMENTO } from '../../utils/orcamento_utils';
+import { dataBR } from '../../utils/formato';
 import type { Orcamento, StatusOrcamento } from '../../types/orcamento';
 import './orcamento.css';
 

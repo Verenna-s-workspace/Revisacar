@@ -2,7 +2,6 @@ import type { Agendamento, AppointmentStatus } from '../../../types/agendamento'
 import {
   addDays,
   MONTHS,
-  parseISODate,
   timeToMinutes,
   toISODate,
   WEEKDAYS_LONG,
@@ -179,7 +178,3 @@ export function ordenarParaLista(lista: Agendamento[]): Agendamento[] {
   return [...proximos, ...passados];
 }
 
-export const dataCurta = (iso: string) => {
-  const d = parseISODate(iso);
-  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-};

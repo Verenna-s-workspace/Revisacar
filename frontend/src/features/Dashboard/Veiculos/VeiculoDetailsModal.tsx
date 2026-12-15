@@ -7,6 +7,7 @@ import {
   ModalHighlight, ModalHighlights, ModalSection, ModalValue,
 } from '../../../components/system';
 import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
+import { formatarDataExtensa } from '../../../utils/formato';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 
 interface VeiculoDetailsModalProps {
@@ -15,14 +16,6 @@ interface VeiculoDetailsModalProps {
   onEdit: () => void;
   onDelete: () => void;
   onNewOS?: () => void;
-}
-
-function formatDate(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  } catch {
-    return iso;
-  }
 }
 
 /** Todas as informações de um veículo em modo leitura — mesma estrutura do modal de detalhes do produto. */
@@ -99,7 +92,7 @@ export function VeiculoDetailsModal({ veiculo: v, onClose, onEdit, onDelete, onN
             <ModalDetails>
               <ModalDetail label="Renavam" mono>{v.renavam}</ModalDetail>
               <ModalDetail label="Chassi" mono>{v.chassi}</ModalDetail>
-              <ModalDetail label="Data de cadastro" wide>{formatDate(v.createdAt)}</ModalDetail>
+              <ModalDetail label="Data de cadastro" wide>{formatarDataExtensa(v.createdAt)}</ModalDetail>
             </ModalDetails>
           </ModalSection>
 

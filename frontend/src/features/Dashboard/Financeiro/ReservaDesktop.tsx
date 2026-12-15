@@ -5,7 +5,8 @@ import { Valor } from '../../../components/Privacidade';
 import { formatBRL } from '../../../utils/dashboard';
 import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { RetiradaReservaModal } from './RetiradaReservaModal';
-import { dataCurta, textoDoMovimento, useDesfazerRetirada } from './reservaComum';
+import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
+import { formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
 /**
@@ -65,7 +66,7 @@ export function ReservaDesktop({ reserva, erro, podeRetirar, onRetirar, onDesfaz
                   <li key={m.id} className="fin-movimento">
                     <div className="fin-movimento__texto">
                       <span className="fin-movimento__titulo">{textoDoMovimento(m)}</span>
-                      <span className="fin-movimento__data">{dataCurta(m.criadoEm)}{m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}</span>
+                      <span className="fin-movimento__data">{formatarInstanteCurto(m.criadoEm)}{m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}</span>
                     </div>
                     <span className={`fin-movimento__valor${m.tipo === 'deposito' ? ' fin-movimento__valor--deposito' : ''}`}>
                       {m.tipo === 'deposito' ? '+ ' : '- '}<Valor texto={formatBRL(m.valor)} />

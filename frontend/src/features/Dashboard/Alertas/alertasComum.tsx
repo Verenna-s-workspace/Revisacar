@@ -6,7 +6,7 @@ import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
 import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
 import type { EstoqueItem, NovoEstoqueItemInput } from '../../../types/estoque';
 import type { OrdemRow } from '../../../types/dashboard';
-import { formatarAte } from '../../../utils/alertas';
+import { formatarDiaMesHora } from '../../../utils/formato';
 import type { AcaoAlerta, AlertaEscondido, AlertaItem, FonteAlertaId, GrupoAlertas, SeveridadeAlerta } from '../../../utils/alertas';
 
 /**
@@ -444,7 +444,7 @@ export function textosDoVazio(escondidos: number, filtro: Filtro) {
 }
 
 export const textoDoEscondido = (a: AlertaEscondido) =>
-  a.ate ? `Adiado até ${formatarAte(a.ate)}` : 'Dispensado — volta se o problema reaparecer';
+  a.ate ? `Adiado até ${formatarDiaMesHora(a.ate)}` : 'Dispensado — volta se o problema reaparecer';
 
 export const textoBotaoEscondidos = (mostrando: boolean, quantidade: number) =>
   mostrando ? 'Ocultar adiados e dispensados' : `Adiados e dispensados (${quantidade})`;

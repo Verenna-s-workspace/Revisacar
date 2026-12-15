@@ -5,7 +5,8 @@ import { formatBRL } from '../../../utils/dashboard';
 import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { IcSetaDir } from '../Clientes/icones';
 import { RetiradaReservaModal } from './RetiradaReservaModal';
-import { dataCurta, textoDoMovimento, useDesfazerRetirada } from './reservaComum';
+import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
+import { formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
 const MOSTRAR_INICIAL = 8;
@@ -93,7 +94,7 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
                     <li key={m.id} className="finm-movimento">
                       <div className="finm-movimento__texto">
                         <span className="finm-movimento__titulo">{textoDoMovimento(m)}</span>
-                        <span className="finm-movimento__data">{dataCurta(m.criadoEm)}{m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}</span>
+                        <span className="finm-movimento__data">{formatarInstanteCurto(m.criadoEm)}{m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}</span>
                       </div>
                       <span className={`finm-movimento__valor${m.tipo === 'deposito' ? ' finm-movimento__valor--deposito' : ''}`}>
                         {m.tipo === 'deposito' ? '+ ' : '- '}<Valor texto={formatBRL(m.valor)} />

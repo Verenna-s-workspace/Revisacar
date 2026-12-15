@@ -1474,3 +1474,18 @@ Sem mudança de visual nem de comportamento. Um commit por item.
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos, mesmo total de `main`), `npm run knip`, `npm run build`; os 6 arquivos formatados geram JavaScript minificado igual ao de `main` (com `AppTopBar` → `AppTopbar`); CSS do `dist/` com o mesmo conteúdo.
 **NÃO validado:** navegador (nenhuma tela aberta, inclusive o carregamento sob demanda das telas renomeadas), backend real.
+
+## Formatos de data em `utils/formato.ts` (2026-12-15, branch `refactor/formato-datas`)
+
+Decisões 1 e 6 da Fase 2: todos os formatos de data e hora em um lugar, sem mudar a saída.
+
+- **Movidos para `utils/formato.ts`** (corpo copiado sem alteração, só o nome mudou quando havia choque): `dataBR`, `formatarDataBR` (Estoque), `formatarDataOS` (Veículos), `formatarEntrada` (Ordens), `formatarQuando` (fotos), `dataPorExtenso` (Visão Geral). Renomeados ao mover: `dataCurta` da Reserva → `formatarInstanteCurto`; `dataCurta` da Visão Geral mobile → `dataPorExtensoCurta`; `formatarAte` → `formatarDiaMesHora`.
+- **Unificados:** `formatDate` (Veículos) e `formatDateLong` (Clientes) → `formatarDataExtensa`; `dataHora` copiada em `EtapaAndamento` e `EtapaResumo` → `formatarDataHora`; `quando` do `LinkCliente` → `formatarDiaMesHora(iso) || dataBR(iso)`; `formatDate` de `OrdensPage` → `formatarDiaOuHoje`.
+- **`dataCurta` de Agendamentos** (`14/12/2026`) saiu: os dois usos chamam `formatarData(iso, 'completa')`.
+- **`dataBR` local de `OrdensPage`** (`split/reverse/join`) saiu: usa o `dataBR` comum. Para data sem horário a saída é igual; só difere para texto fora do padrão.
+
+**Não movido, por ser específico da tela:** rótulos de semana/mês da Agenda (`utils/agenda.ts`, `agendamentosComum.ts`), `formatarIntervalo`/`formatarMes` de Relatórios, rótulos do gráfico do Financeiro, e a data com dia da semana escrita direto em `OrdensPage`.
+**Ainda duplicado:** `formatarDataBR` (Estoque) e `dataBR` fazem quase o mesmo; só diferem em texto fora do padrão ISO (a primeira converte pelo relógio do navegador). Juntar muda saída nesse caso raro, então deixei para você decidir.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos, igual à `main`), `npm run knip`, `npm run build`. Script comparando as funções antigas com as novas em 8 entradas (datas, instantes com fuso, vazio, texto inválido) com `TZ=America/Sao_Paulo`: saídas iguais.
+**NÃO validado:** navegador (Agendamentos, Reserva, Veículos, Clientes, Orçamento, Execução, Fechamento e Alertas não foram abertos).

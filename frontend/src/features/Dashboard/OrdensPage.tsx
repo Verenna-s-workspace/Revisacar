@@ -23,19 +23,8 @@ import type { AbrirRegistro } from '../../types/busca';
 import type { OrdemRow, NavPage } from '../../types/dashboard';
 import { OrdensDesktop } from './Ordens/OrdensDesktop';
 import { OrdensMobile } from './Ordens/OrdensMobile';
+import { dataBR, formatarDiaOuHoje } from '../../utils/formato';
 import type { FiltroStatus } from './Ordens/ordensUtils';
-// ── Date formatter ────────────────────────────────────────────────────────────
-
-function formatDate(isoStr: string) {
-  const d = new Date(isoStr);
-  const today = new Date();
-  const isToday = d.toDateString() === today.toDateString();
-  return isToday
-    ? `Hoje, ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
-    : d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) + ', ' +
-      d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-}
-
 // ── OSRow ─────────────────────────────────────────────────────────────────────
 
 export function OSRow({ ordem, onClick }: { ordem: OrdemRow; onClick: () => void }) {
@@ -66,7 +55,7 @@ export function OSRow({ ordem, onClick }: { ordem: OrdemRow; onClick: () => void
       </div>
       <div className="dashboard-order-row__status">
         <StatusOS status={ordem.status} />
-        <span style={{ fontSize: '0.75rem', color: tokens.color.muted }}>{formatDate(ordem.created_at)}</span>
+        <span style={{ fontSize: '0.75rem', color: tokens.color.muted }}>{formatarDiaOuHoje(ordem.created_at)}</span>
       </div>
     </div>
   );
@@ -148,7 +137,6 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
   const raw = ordem.payload;
   const pl = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch { return {}; } })() : (raw ?? {});
   const h = pl.os_header ?? {}, cli = pl.cliente ?? {}, vei = pl.veiculo ?? {}, tec = pl.tecnico ?? {};
-  const dataBR = (iso?: string) => (iso ? iso.split('-').reverse().join('/') : '');
 
   return (
     <Modal size="lg" onClose={onClose}>

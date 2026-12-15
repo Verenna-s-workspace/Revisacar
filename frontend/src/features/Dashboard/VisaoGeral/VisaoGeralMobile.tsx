@@ -13,6 +13,7 @@ import {
   maisAntigoTexto, plural, totalAReceber, valorDaLinha,
 } from './visaoGeralUtils';
 import { usePatioDaOficina } from './visaoGeralComum';
+import { dataPorExtensoCurta } from '../../../utils/formato';
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
@@ -24,12 +25,6 @@ const IcSino = <svg {...ic}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" 
 const IcSetaDir = <svg {...ic} width={18} height={18}><path d="m9 18 6-6-6-6" /></svg>;
 
 /** "Sábado, 21 de nov" */
-function dataCurta(d: Date = new Date()): string {
-  const dia = d.toLocaleDateString('pt-BR', { weekday: 'long' });
-  const mes = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
-  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)}, ${d.getDate()} de ${mes}`;
-}
-
 const reais = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 function Kpi({ rotulo, valor, contexto, loading, onAbrir }: {
@@ -92,7 +87,7 @@ export function VisaoGeralMobile({
         </div>
         <div className="vgm-titulo-bloco">
           <h1 className="vgm-titulo">Hoje</h1>
-          <p className="vgm-subtitulo">{dataCurta()}{!carregando && <> · {carrosNaOficina(naOficina)}</>}</p>
+          <p className="vgm-subtitulo">{dataPorExtensoCurta()}{!carregando && <> · {carrosNaOficina(naOficina)}</>}</p>
         </div>
       </header>
 

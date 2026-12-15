@@ -6,7 +6,7 @@ import { VEICULO_STATUS_CONFIG } from './StatusBadge';
 import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
 import type { VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';
-import { CLASSE_STATUS, ROTULO_STATUS, formatarDataOS, resumoFiltros, useUltimaOSPorVeiculo } from './veiculosComum';
+import { CLASSE_STATUS, ROTULO_STATUS, resumoFiltros, useUltimaOSPorVeiculo } from './veiculosComum';
 import type { VeiculosProps } from './veiculosComum';
 import {
   IcAlerta,
@@ -24,6 +24,7 @@ import {
   IcSetaEsq,
   IcUsuario,
 } from './icones';
+import { formatarDataOS } from '../../../utils/formato';
 import '../../../components/system/Status.css';
 import './veiculosDesktop.css';
 

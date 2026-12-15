@@ -367,13 +367,6 @@ export function versaoAtual(versoes: Orcamento[]): Orcamento | null {
   return versoes.find(v => v.status === 'rascunho') ?? versoes[0] ?? null;
 }
 
-/** "2026-10-19" → "19/10/2026". */
-export function dataBR(iso: string | undefined): string {
-  if (!iso) return '';
-  const [a, m, d] = iso.slice(0, 10).split('-');
-  return a && m && d ? `${d}/${m}/${a}` : '';
-}
-
 // ── Efeitos no Financeiro e no Estoque ────────────────────────────────────────
 
 const ROTULO_CATEGORIA = { pecas: 'Peças', servicos: 'Serviços' } as const;
