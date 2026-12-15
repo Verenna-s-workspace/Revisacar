@@ -211,7 +211,7 @@
   },
   "src/features/Dashboard/Financeiro/FinanceiroDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 15
+      "count": 4
     }
   },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
@@ -226,7 +226,7 @@
   },
   "src/features/Dashboard/Financeiro/ReservaDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Financeiro/ReservaMobile.tsx": {
