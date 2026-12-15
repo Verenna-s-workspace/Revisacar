@@ -83,26 +83,6 @@ body.dark .cl-page {
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
 
-.cl-btn--primario {
-  background: var(--cl-marca);
-  color: #FFFFFF;
-}
-
-.cl-btn--primario:hover:not(:disabled) {
-  background: var(--cl-marca-hover);
-}
-
-.cl-btn--secundario {
-  background: var(--cl-surface);
-  color: var(--cl-texto);
-  border-color: var(--cl-borda-forte);
-  box-shadow: var(--cl-sombra-sm);
-}
-
-.cl-btn--secundario:hover:not(:disabled) {
-  background: var(--cl-surface-high);
-}
-
 .cl-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -118,7 +98,7 @@ body.dark .cl-page {
   font-weight: 500;
 }
 
-.cl-page :is(.cl-btn, .cl-chip, .cl-pilula, .cl-mais, .cl-menu__item):focus-visible,
+.cl-page :is(.sys-btn, .cl-chip, .cl-pilula, .cl-mais, .cl-menu__item):focus-visible,
 .cl-page .cl-linha:focus-visible {
   outline: 2px solid var(--cl-foco);
   outline-offset: 2px;
