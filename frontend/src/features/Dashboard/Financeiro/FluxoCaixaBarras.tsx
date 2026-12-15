@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import type { TooltipProps } from 'recharts';
-import { formatBRL } from '../../../utils/dashboard';
 import { Valor, GraficoPrivado } from '../../../components/Privacidade';
+import { formatBRL } from '../../../utils/formato';
 import type { PontoFluxo } from '../../../utils/financeiro_utils';
 
 const EIXO = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });

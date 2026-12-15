@@ -5,7 +5,6 @@ import { usePdfOrcamento } from '../../hooks/usePdfOrcamento';
 import { usePermissions } from '../../hooks/usePermissions';
 import { Button, useConfirm } from '../../components/system';
 import { AvisoOS, PaginaFaseOS, PainelTotal, RodapeEtapa } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import { ROTULO_STATUS_ORCAMENTO } from '../../utils/orcamento_utils';
 import { eventosDosOrcamentos } from '../../utils/orcamento_os';
 import { situacaoDaAprovacao, TITULO_APROVACAO } from '../../utils/aprovacao_os';
@@ -16,7 +15,7 @@ import { ItensLeitura } from '../Orcamento/ItensLeitura';
 import { LinkCliente } from '../Orcamento/LinkCliente';
 import { SeloStatusOrcamento } from '../Orcamento/VersoesLista';
 import { resumoEfeitos } from '../../utils/orcamento_utils';
-import { dataBR } from '../../utils/formato';
+import { dataBR, formatBRL } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
 
 interface Props {

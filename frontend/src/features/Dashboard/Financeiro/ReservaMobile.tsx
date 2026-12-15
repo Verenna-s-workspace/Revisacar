@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { IcSetaDir } from '../Clientes/icones';
 import { RetiradaReservaModal } from './RetiradaReservaModal';
 import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
-import { formatarInstanteCurto } from '../../../utils/formato';
+import { formatBRL, formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
 const MOSTRAR_INICIAL = 8;

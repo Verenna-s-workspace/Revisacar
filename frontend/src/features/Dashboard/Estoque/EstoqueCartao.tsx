@@ -1,10 +1,10 @@
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { itemEstaBaixo } from '../../../utils/estoque_utils';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { EstoqueFoto } from './EstoqueFoto';
 import { formatarQuantidade } from './estoqueFormat';
 import { IcAlerta, IcCaixa } from './icones';
+import { formatBRL } from '../../../utils/formato';
 
 /**
  * Cartões da lista do celular. Mostram o essencial (foto, nome, categoria, quantidade e preço);

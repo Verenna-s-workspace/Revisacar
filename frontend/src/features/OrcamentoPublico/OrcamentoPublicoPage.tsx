@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { tokens } from '../../constants';
 import { apiPublica, ErroPublico } from '../../utils/api_publico';
-import { formatBRL } from '../../utils/dashboard';
 import { formatNome } from '../../components/inputs/masks';
 import { mensagemPublica } from '../../utils/orcamento_link_utils';
-import { dataBR } from '../../utils/formato';
+import { dataBR, formatBRL } from '../../utils/formato';
 import type { OrcamentoPublico } from '../../types/orcamento_link';
 
 // Página que o CLIENTE abre pelo link (sem login). Pensada pro celular: uma coluna, botões grandes.

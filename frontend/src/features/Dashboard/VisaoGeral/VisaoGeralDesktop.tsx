@@ -5,7 +5,6 @@ import { StatusOS } from '../../../components/system/SeloStatus';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
-import { formatBRL } from '../../../utils/dashboard';
 import { calcularVariacao } from '../../../utils/relatorios';
 import { toISODate } from '../../../utils/agenda';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';
@@ -14,7 +13,7 @@ import { IcAgendar, IcCheckGrande, IcMais, iconeDaFonte } from './icones';
 import { FILTROS_PATIO, ROTULO_FILTRO_PATIO, agendaDeHoje, carrosNaOficina, detalheDoGrupo, linhaDoGrupo, maisAntigoTexto, plural, totalAReceber, valorDaLinha } from './visaoGeralUtils';
 import type { FiltroPatio } from './visaoGeralUtils';
 import { usePatioDaOficina } from './visaoGeralComum';
-import { dataPorExtenso } from '../../../utils/formato';
+import { dataPorExtenso, formatBRL, formatBRLMeta } from '../../../utils/formato';
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralDesktop.css';
 
@@ -25,13 +24,6 @@ const LIMITE_AGENDA = 4;
 interface Props extends VisaoGeralProps {
   onSalvarMeta: (valor: number | null) => Promise<void>;
   onAgendar: () => void;
-}
-
-function formatarMeta(meta: number): string {
-  return meta.toLocaleString('pt-BR', {
-    style: 'currency', currency: 'BRL',
-    minimumFractionDigits: Number.isInteger(meta) ? 0 : 2, maximumFractionDigits: 2,
-  });
 }
 
 interface KpiProps {
@@ -114,7 +106,7 @@ function KpiFaturamento({ vg, loading, onSalvarMeta, onAbrir }: {
     const pct = Math.round((fat.atual / meta) * 100);
     contexto = (
       <>
-        <Valor texto={`${pct}%`} mascara="••%" /> da meta de <Valor texto={formatarMeta(meta)} mascara="R$ ••••" />
+        <Valor texto={`${pct}%`} mascara="••%" /> da meta de <Valor texto={formatBRLMeta(meta)} mascara="R$ ••••" />
         {/* nowrap: o "·" quebra junto com o botão, nunca fica pendurado no fim da linha */}
         {editavel && <span style={{ whiteSpace: 'nowrap' }}> · {botaoMeta('Editar meta')}</span>}
       </>

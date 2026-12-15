@@ -4,7 +4,6 @@ import { labelCategoria, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';
 import type { Categorias, Transacao } from './types';
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { hojeLocal } from '../../../utils/financeiro_utils';
-import { formatBRL } from '../../../utils/dashboard';
 import { Input } from '../../../components/inputs/Input';
 import { Select } from '../../../components/inputs/Select';
 import {
@@ -12,6 +11,7 @@ import {
   ModalNotice, ModalSection,
 } from '../../../components/system';
 import { Icons } from '../../../components/icons/Icons';
+import { formatBRL } from '../../../utils/formato';
 
 /** Meios em que a maquininha (ou o app de pagamento) costuma descontar taxa. */
 const MEIOS_COM_TAXA = new Set(['debito', 'credito', 'pix']);

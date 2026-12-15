@@ -1,8 +1,8 @@
 import { tokens } from '../../../constants';
 import { Card } from '../../../components/Card';
-import { formatBRL } from '../../../utils/dashboard';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { Valor, MASCARA_PERCENTUAL } from '../../../components/Privacidade';
+import { formatBRL } from '../../../utils/formato';
 
 export interface ResumoFinanceiro {
   faturamento: number;

@@ -5,10 +5,10 @@ import { Input } from '../../../components/inputs/Input';
 import { api } from '../../../utils/api';
 import { ApiError, mensagemDoErro } from '../../../utils/api_erro';
 import { usePermissions } from '../../../hooks/usePermissions';
-import { formatBRL } from '../../../utils/dashboard';
 import {
   ESCOPOS_RESERVA, LABEL_ESCOPO, calcularReserva, lerPercentual,
 } from '../../../utils/reserva_utils';
+import { formatBRL } from '../../../utils/formato';
 import type { EscopoReserva } from '../../../utils/reserva_utils';
 import type { ReservaConfig } from '../Financeiro/types';
 

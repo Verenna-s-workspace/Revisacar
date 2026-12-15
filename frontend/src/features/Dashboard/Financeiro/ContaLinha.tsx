@@ -1,11 +1,10 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { formatBRL } from '../../../utils/dashboard';
 import { Valor } from '../../../components/Privacidade';
 import { labelCategoria } from './categoriaLabels';
 import { dataLimiteConta } from './contasUtils';
 import type { Transacao } from './types';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 
 /** Uma conta a pagar/receber: descrição, vencimento, valor e as ações. */
 export function ContaLinha({ t, corValor, podeEditar, onMarcarPago, onEditar }: {

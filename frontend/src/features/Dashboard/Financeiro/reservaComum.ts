@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useConfirm } from '../../../components/system/ConfirmDialog';
-import { formatBRL } from '../../../utils/dashboard';
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { LABEL_CATEGORIA_RESERVA } from '../../../utils/reserva_utils';
+import { formatBRL } from '../../../utils/formato';
 import type { MovimentoReserva, ReservaResumo } from './types';
 
 /** Props de ReservaDesktop e ReservaMobile (a mesma caixa de reserva, duas apresentações). */

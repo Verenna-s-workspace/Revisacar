@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { usePagamento } from '../../hooks/usePagamento';
 import { usePreviaPagamento } from '../../hooks/usePagamento';
 import { aceitaTaxa, hojeISO, numeroDoCampo, validarRecebimento, type ErrosRecebimento } from '../../utils/pagamento_utils';
-import { formatBRL } from '../../utils/dashboard';
 import type { FormaPagamento } from '../../types/pagamento';
+import { formatBRL } from '../../utils/formato';
 
 /**
  * Estado do formulário "Registrar pagamento". Fica fora do bloco visual para a ação principal poder viver

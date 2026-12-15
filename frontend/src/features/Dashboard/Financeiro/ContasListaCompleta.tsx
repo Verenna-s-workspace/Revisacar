@@ -4,13 +4,13 @@ import { Card } from '../../../components/Card';
 import { Icons } from '../../../components/icons/Icons';
 import { Input } from '../../../components/inputs/Input';
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { ContaLinha } from './ContaLinha';
 import { labelCategoria } from './categoriaLabels';
 import { ordenarPorUrgencia, somaValores } from './contasUtils';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
 import { semAcento } from '../../../utils/texto';
+import { formatBRL } from '../../../utils/formato';
 
 type Filtro = 'todas' | 'vencidas' | 'a-vencer';
 

@@ -1,8 +1,8 @@
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
 import type { ItemEstoqueMovimentado } from '../../../types/estoque';
 import { IcCaixa } from './relatoriosIcones';
+import { formatBRL } from '../../../utils/formato';
 import { CaixasEmpilhadasSvg } from '../Estoque/ilustracoes'
 
 

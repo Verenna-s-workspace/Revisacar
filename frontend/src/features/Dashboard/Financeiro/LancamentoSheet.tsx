@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { IcEditar, IcLixeira } from '../Clientes/icones';
 import { IcConfirmar } from './icones';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';
 import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import type { Transacao } from './types';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 
 interface Props {
   t: Transacao;

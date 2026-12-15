@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Skeleton } from '../../../components/Skeleton';
-import { formatPreco } from '../../../utils/servicos_utils';
 import type { ServicoItem } from '../../../types/servico';
 import { useVistaServicos } from './servicosComum';
 import type { ServicosProps } from './servicosComum';
@@ -10,6 +9,7 @@ import {
 } from '../../../components/system';
 import { Select } from '../../../components/inputs/Select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
+import { formatPreco } from '../../../utils/formato';
 import './servicosMobile.css';
 
 interface ServicosMobileProps extends ServicosProps {

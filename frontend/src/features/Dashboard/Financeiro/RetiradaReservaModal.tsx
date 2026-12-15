@@ -5,8 +5,8 @@ import {
   Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights, ModalNotice, ModalSection, ModalValue,
 } from '../../../components/system';
 import { mensagemDoErro } from '../../../utils/api_erro';
-import { formatBRL } from '../../../utils/dashboard';
 import { Icons } from '../../../components/icons/Icons';
+import { formatBRL } from '../../../utils/formato';
 
 interface Props {
   saldo: number;

@@ -124,3 +124,26 @@ export function formatKmComUnidade(km: number | string | null | undefined): stri
   const digitos = km.replace(/\D/g, '');
   return digitos ? `${Number(digitos).toLocaleString('pt-BR')} km` : '';
 }
+
+// ── Moeda ─────────────────────────────────────────────────────────────────────
+
+/** 1234.5 → "R$ 1.234,50". */
+export const formatBRL = (v: number) =>
+  'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** 1234.5 → "1.234,50" (sem o "R$", para quando o símbolo vem escrito ao lado). */
+export function formatPreco(preco: number): string {
+  return preco.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/** 20000 → "R$ 20.000" (sem centavos quando o valor é inteiro); 20000.5 → "R$ 20.000,50". Para a meta mensal. */
+export function formatBRLMeta(meta: number): string {
+  return meta.toLocaleString('pt-BR', {
+    style: 'currency', currency: 'BRL',
+    minimumFractionDigits: Number.isInteger(meta) ? 0 : 2, maximumFractionDigits: 2,
+  });
+}
+
+/** 1234.5 → "R$ 1.235" (arredonda para reais inteiros). Para cartões estreitos. */
+export const formatBRLInteiro = (n: number) =>
+  n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });

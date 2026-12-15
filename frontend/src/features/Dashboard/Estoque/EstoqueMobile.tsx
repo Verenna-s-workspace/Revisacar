@@ -3,13 +3,13 @@ import { Skeleton } from '../../../components/Skeleton';
 import { Valor } from '../../../components/Privacidade';
 import { Select } from '../../../components/inputs/Select';
 import { Button, Modal, ModalHeader, ModalBody, ModalSection, ModalFooter } from '../../../components/system';
-import { formatBRL } from '../../../utils/dashboard';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { FILTROS, ROTULO_FILTRO, useVistaEstoque } from './estoqueComum';
 import type { EstoqueProps } from './estoqueComum';
 import { KitCartao, ProdutoCartao } from './EstoqueCartao';
 import { QuarentenaAviso } from './QuarentenaAviso';
 import { IcAlerta, IcBuscar, IcCaixa, IcFechar, IcFiltros, IcMais } from './icones';
+import { formatBRL } from '../../../utils/formato';
 // Paleta dos selos/linhas (recusada, pendente, finalizada) vem do status da OS. Só define --st-*.
 import '../../../components/system/Status.css';
 import './estoqueDesktop.css';   // selo (.es-selo), miniatura (.es-foto) e ícones (.es-ic) compartilhados

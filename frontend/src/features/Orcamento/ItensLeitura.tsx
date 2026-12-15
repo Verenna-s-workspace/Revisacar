@@ -1,6 +1,6 @@
-import { formatBRL } from '../../utils/dashboard';
 import type { OrcamentoItem } from '../../types/orcamento';
 import './orcamento.css';
+import { formatBRL } from '../../utils/formato';
 
 const qtd = (n: number) => n.toLocaleString('pt-BR');
 

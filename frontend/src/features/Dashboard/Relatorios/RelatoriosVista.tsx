@@ -1,7 +1,6 @@
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { GraficoPrivado, MASCARA_PERCENTUAL, Valor } from '../../../components/Privacidade';
 import { ALVO } from '../../../utils/destaque';
-import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
 import { derivadosRelatorio, formatarMedia, textoVariacao } from './relatoriosComum';
 import type { RelatoriosProps } from './relatoriosComum';
@@ -10,6 +9,7 @@ import { RelatoriosHeader } from './relatoriosHeader';
 import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGraficos';
 import { DestaquesPeriodo } from './destaquesPeriodo';
 import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
+import { formatBRL } from '../../../utils/formato';
 import '../../../components/system/Status.css';
 import './relatorios.css';
 

@@ -5,7 +5,6 @@ import { usePagamento } from '../../hooks/usePagamento';
 import { usePermissions } from '../../hooks/usePermissions';
 import { Button } from '../../components/system';
 import { AvisoOS, PaginaFaseOS, PainelTotal, RodapeEtapa, SubEtapas } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import { ETAPA_FEC, etapasDoFechamento } from '../../utils/fechamento_os';
 import { situacaoDasFases, type FaseId } from '../../utils/os_fases';
 import { useRecebimentoForm } from '../Pagamento/useRecebimentoForm';
@@ -14,6 +13,7 @@ import { EtapaEntrega } from './EtapaEntrega';
 import { EtapaPagamento } from './EtapaPagamento';
 import { EtapaResumo } from './EtapaResumo';
 import { useEntregaForm } from './useEntregaForm';
+import { formatBRL } from '../../utils/formato';
 
 interface Props {
   os: ReturnType<typeof useOrdemServico>;

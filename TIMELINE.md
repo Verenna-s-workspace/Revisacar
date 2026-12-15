@@ -1515,3 +1515,15 @@ Decisão 2 (opção A) da Fase 2: um só formato de km para exibir, em `utils/fo
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 44 avisos, igual à `main`), `npm run knip`, `npm run build`; função testada com número, texto com e sem pontos, 0, vazio, `null`, `undefined`, `NaN` e texto sem dígitos.
 **NÃO validado:** navegador e geração do PDF (nenhuma tela aberta).
+
+## Moeda em `utils/formato.ts`, parte 1: mover (2026-12-15, branch `refactor/formato-moeda-mover`)
+
+Decisão 3 (opção A) da Fase 2, primeira metade: só mover, sem mudar a saída. A padronização para `-R$` vem em outro PR.
+
+- **`formatBRL`** saiu de `utils/dashboard.ts` (arquivo apagado) e é importado de `utils/formato.ts` nos 47 arquivos que o usavam.
+- **`formatPreco`** saiu de `utils/servicos_utils.ts` (arquivo apagado: só tinha essa função).
+- **Renomeados ao mover:** `formatarMeta` (Visão Geral desktop) → `formatBRLMeta`; `reais` (Visão Geral mobile) → `formatBRLInteiro`. Mesmo corpo.
+- **Não movido:** `brl` de `orcamento_utils.ts` (some no PR seguinte), `reais` do CSV em `financeiro_utils.ts` (formato de planilha, sem milhar), `formatCurrencyBRL` de `masks.ts` (máscara do campo) e os formatadores compactos dos gráficos (`FluxoCaixaBarras`, `relatoriosGraficos`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos; eram 44), `npm run knip`, `npm run build`; as quatro funções comparadas com o corpo antigo em 9 valores (0, negativo, inteiro, centavos, 1e7, `NaN`): saídas iguais.
+**NÃO validado:** navegador.

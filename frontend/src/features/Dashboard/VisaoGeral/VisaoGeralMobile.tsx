@@ -5,7 +5,6 @@ import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { BotaoPrivacidade, Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
 import { useNomeOficina } from '../../../hooks/useNomeOficina';
 import { usePermissions } from '../../../hooks/usePermissions';
-import { formatBRL } from '../../../utils/dashboard';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';
 import { iconeDaFonte, IcMais } from './icones';
 import {
@@ -13,7 +12,7 @@ import {
   maisAntigoTexto, plural, totalAReceber, valorDaLinha,
 } from './visaoGeralUtils';
 import { usePatioDaOficina } from './visaoGeralComum';
-import { dataPorExtensoCurta } from '../../../utils/formato';
+import { dataPorExtensoCurta, formatBRL, formatBRLInteiro } from '../../../utils/formato';
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
@@ -25,7 +24,6 @@ const IcSino = <svg {...ic}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" 
 const IcSetaDir = <svg {...ic} width={18} height={18}><path d="m9 18 6-6-6-6" /></svg>;
 
 /** "Sábado, 21 de nov" */
-const reais = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 function Kpi({ rotulo, valor, contexto, loading, onAbrir }: {
   rotulo: string; valor: React.ReactNode; contexto: React.ReactNode; loading: boolean; onAbrir: () => void;
@@ -106,7 +104,7 @@ export function VisaoGeralMobile({
         {(vgLoading || fat) && (
           <Kpi
             rotulo="Faturado no mês"
-            valor={fat ? <Valor texto={reais(fat.atual)} mascara={`R$ ${MASCARA_NUMERO}`} /> : ''}
+            valor={fat ? <Valor texto={formatBRLInteiro(fat.atual)} mascara={`R$ ${MASCARA_NUMERO}`} /> : ''}
             contexto={contextoFat} loading={vgLoading || !fat}
             onAbrir={() => onIrParaDestino(DESTINOS_VISAO_GERAL.faturamentoMes)}
           />

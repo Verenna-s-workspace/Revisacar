@@ -2,9 +2,8 @@ import type { usePagamento } from '../../hooks/usePagamento';
 import { Input } from '../../components/inputs/Input';
 import { Button, useConfirm } from '../../components/system';
 import { AvisoOS } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import { aceitaTaxa, FORMAS, ROTULO_FORMA } from '../../utils/pagamento_utils';
-import { dataBR } from '../../utils/formato';
+import { dataBR, formatBRL } from '../../utils/formato';
 import type { FormularioRecebimento } from './useRecebimentoForm';
 import './pagamento.css';
 

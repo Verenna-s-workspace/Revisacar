@@ -12,14 +12,13 @@ import {
 } from '../../../components/system';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatAgendadoBadge } from '../../../utils/clientes_utils';
-import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Valor } from '../../../components/Privacidade';
 import type { ClienteComDados } from '../../../types/cliente';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 import type { Agendamento } from '../../../types/agendamento';
 import type { OrdemRow } from '../../../types/dashboard';
-import { formatKmComUnidade, formatarData, formatarDataExtensa } from '../../../utils/formato';
+import { formatBRL, formatKmComUnidade, formatarData, formatarDataExtensa } from '../../../utils/formato';
 
 interface ClienteDetailsModalProps {
   cliente: ClienteComDados;
