@@ -251,16 +251,8 @@ body.dark .agm-segmentado__item[aria-pressed='true'] .agm-segmentado__rotulo { b
 .agm-livre { display: flex; padding: 16px 16px 0; }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.agm-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
-  border: 1px solid transparent; border-radius: 6px; font-size: 13px; line-height: 16px; font-weight: 700; white-space: nowrap; cursor: pointer;
-}
 .agm-btn--bloco { flex: 1 1 auto; }
-.agm-btn--primario { background: var(--agm-marca); color: #FFFFFF; }
-.agm-btn--primario:active { background: var(--agm-marca-hover); }
-.agm-btn--secundario { background: var(--agm-surface); color: var(--agm-texto); border-color: var(--agm-borda-forte); box-shadow: var(--agm-sombra-sm); }
-.agm-btn--secundario:active { background: var(--agm-surface-high); }
-.agm-btn--secundario svg { color: var(--agm-texto-2); }
+.agm-btn--bloco svg { color: var(--agm-texto-2); }
 
 /* ── Lista (busca/filtros ativos e visão Semana): linhas de 2 níveis ─────── */
 .agm-lista { display: flex; flex-direction: column; padding: 0; list-style: none; background: var(--agm-surface); border-block: 1px solid var(--agm-borda); }
@@ -329,7 +321,7 @@ body.dark .agm-segmentado__item[aria-pressed='true'] .agm-segmentado__rotulo { b
 .agm-vazio strong { font-weight: 700; color: var(--agm-texto); }
 .agm-vazio__icone { display: inline-flex; margin-bottom: 6px; color: var(--agm-sutil); }
 .agm-vazio__icone svg { width: 24px; height: 24px; }
-.agm-vazio .agm-btn { margin-top: 10px; }
+.agm-vazio .sys-btn { margin-top: 10px; }
 
 @media (hover: hover) and (pointer: fine) {
   .agm-linha:hover, .agm-grupo__cab:hover, .agm-mes__dia:hover, .agm-nav-btn:hover, .agm-acao:hover { background: var(--agm-surface-high); }

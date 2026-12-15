@@ -59,24 +59,14 @@
       "count": 4
     }
   },
-  "src/features/Dashboard/Agendamentos/AgendamentoLista.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
   "src/features/Dashboard/Agendamentos/AgendamentosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 9
+      "count": 3
     }
   },
   "src/features/Dashboard/Agendamentos/AgendamentosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 8
-    }
-  },
-  "src/features/Dashboard/Agendamentos/MobileDailyView.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
+      "count": 6
     }
   },
   "src/features/Dashboard/Agendamentos/MobileDiasTira.tsx": {
@@ -101,7 +91,7 @@
   },
   "src/features/Dashboard/Agendamentos/MobileWeeklyView.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Alertas/AlertasDesktop.tsx": {

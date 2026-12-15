@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
@@ -112,9 +113,9 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
           </span>
           <div className="rc-vazio-estado__acao">
             {temFiltros ? (
-              <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" onClick={onLimparFiltros}>Limpar filtros</button>
+              <Button size="sm" onClick={onLimparFiltros}>Limpar filtros</Button>
             ) : (
-              <button type="button" className="rc-btn ag-btn ag-btn--primario rc-btn--sm" onClick={onNovo}>{IcMais}Agendar</button>
+              <Button variant="primary" size="sm" onClick={onNovo}>{IcMais}Agendar</Button>
             )}
           </div>
         </div>
@@ -123,12 +124,12 @@ export function AgendamentoLista({ agendamentos, total, loading, temFiltros, onA
       {!loading && ordenados.length > 0 && (
         <footer className="ag-paginacao">
           <span className="ag-paginacao__resumo">Mostrando {inicio + 1}–{inicio + visiveis.length} de {ordenados.length}</span>
-          <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)}>
+          <Button size="sm" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)}>
             {IcSetaEsq}Anterior
-          </button>
-          <button type="button" className="rc-btn ag-btn ag-btn--secundario rc-btn--sm" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>
+          </Button>
+          <Button size="sm" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)}>
             Próxima{IcSetaDir}
-          </button>
+          </Button>
         </footer>
       )}
     </section>

@@ -1563,3 +1563,15 @@ Decisão 3 (opção A) da Fase 2, segunda metade: um só formato de moeda no sis
 **Muda na tela:** só valores negativos e o espaço não separável. Positivos têm o mesmo aspecto.
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de ação de Agendamentos viram `Button` (2026-12-15, branch `refactor/button-agendamentos`)
+
+Primeira área da troca dos `<button>` crus. Trocados os 10 botões de ação (`rc-btn ag-btn…` no desktop e `agm-btn…` no mobile) por `Button`: Agendar, Hoje, setas anterior/próximo, Limpar, Filtros, Limpar filtros, paginação, Mostrar mais, "Agendar neste dia"/"Novo agendamento". Desktop em md/sm, mobile em `lg` (44).
+
+- Saíram do CSS: `.ag-btn--primario/secundario/fantasma`, `.agm-btn`, `.agm-btn--primario/secundario`. Ficaram `.ag-btn--icone` (agora 36 de largura, era 40), `.ag-btn__contador`, `.agm-btn--bloco`. O anel de foco da tela passou a valer para `.sys-btn`.
+- **Muda na tela:** o primário "Agendar" passa de #E01500 (variável da tela) para a cor da marca do código (#CC1400, decisão do saJ); rótulo 700→600; setas do desktop 40→36; no mobile o secundário reage a `:hover` em vez de só `:active`.
+- **Ficaram crus (a definir):** `ag-pilula`, `agm-pilula`, `ag-segmentado__item`, `agm-segmentado__item`, `ag-opcao`, `na-cal__nav`, `na-dia`, `na-slot`, `agm-acao`, `agm-filtros-btn`, `agm-nav-btn`, `agm-grupo__cab`, e as células de agenda (`ag-evento`, `ag-mes__*`, `agm-evento`, `agm-mes__dia`, dias da tira/grade).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`): -10 botões crus.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (conferir o desktop e o mobile de Agendamentos, o botão desabilitado de paginação e o contador do "Filtros").

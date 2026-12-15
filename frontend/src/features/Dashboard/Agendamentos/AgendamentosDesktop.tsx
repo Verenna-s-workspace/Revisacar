@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useMemo, useRef } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { addDays, addMonths, toISODate } from '../../../utils/agenda';
@@ -124,13 +125,13 @@ export function AgendamentosDesktop({
           {!emLista && (
             <>
               <div className="ag-nav">
-                <button type="button" className="rc-btn ag-btn ag-btn--secundario" onClick={() => onViewDate(new Date())}>Hoje</button>
-                <button type="button" className="rc-btn ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(true, viewMode)} onClick={() => mover(-1)}>
+                <Button onClick={() => onViewDate(new Date())}>Hoje</Button>
+                <Button variant="ghost" className="ag-btn--icone" aria-label={NOME_PERIODO(true, viewMode)} onClick={() => mover(-1)}>
                   {IcSetaEsq}
-                </button>
-                <button type="button" className="rc-btn ag-btn ag-btn--fantasma ag-btn--icone" aria-label={NOME_PERIODO(false, viewMode)} onClick={() => mover(1)}>
+                </Button>
+                <Button variant="ghost" className="ag-btn--icone" aria-label={NOME_PERIODO(false, viewMode)} onClick={() => mover(1)}>
                   {IcSetaDir}
-                </button>
+                </Button>
               </div>
 
               <div className="ag-segmentado" role="group" aria-label="Visão da agenda">
@@ -143,10 +144,10 @@ export function AgendamentosDesktop({
             </>
           )}
 
-          <button type="button" className="rc-btn ag-btn ag-btn--primario" onClick={onNovo}>
+          <Button variant="primary" onClick={onNovo}>
             {IcMais}
             Agendar
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -173,7 +174,7 @@ export function AgendamentosDesktop({
             </button>
           )}
           {temFiltros && (
-            <button type="button" className="rc-btn ag-btn ag-btn--fantasma rc-btn--sm" onClick={limparTudo}>Limpar</button>
+            <Button variant="ghost" size="sm" onClick={limparTudo}>Limpar</Button>
           )}
         </div>
 
@@ -192,11 +193,11 @@ export function AgendamentosDesktop({
             />
           </label>
 
-          <button type="button" className="rc-btn ag-btn ag-btn--secundario" onClick={onOpenFilters} aria-haspopup="dialog">
+          <Button onClick={onOpenFilters} aria-haspopup="dialog">
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="ag-btn__contador">{qtdFiltros}</span>}
-          </button>
+          </Button>
         </div>
       </div>
 
