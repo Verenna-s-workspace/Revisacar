@@ -13,7 +13,7 @@ import {
   IcSetaDir,
   IcSetaEsq,
 } from './icones';
-import { formatPreco } from '../../../utils/formato';
+import { formatBRL } from '../../../utils/formato';
 import './servicosDesktop.css';
 
 interface MenuAberto {
@@ -291,7 +291,7 @@ export function ServicosDesktop({
                       </td>
                       <td className="sv-cel-categoria">{s.categoria}</td>
                       <td className="sv-num sv-cel-num">{s.duracao}</td>
-                      <td className="sv-num sv-cel-num">R$ {formatPreco(s.preco)}</td>
+                      <td className="sv-num sv-cel-num">{formatBRL(s.preco)}</td>
                       <td onClick={e => e.stopPropagation()}>
                         <div className="sv-situacao">
                           <button
