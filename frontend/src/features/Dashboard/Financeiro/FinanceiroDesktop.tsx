@@ -24,7 +24,7 @@ import { despesasPorCategoria, exportarLancamentosCsv, pilulasDosFiltros } from 
 import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './financeiroDesktop.css';
 import { formatarData } from '../../../utils/formato';
 

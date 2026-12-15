@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { tokens } from '../../constants';
 import { Icons } from '../../components/icons/Icons';
-import { StatusBadge } from './Primitives';
+import { StatusOS } from '../../components/system/SeloStatus';
 import { OS_STATUS_TOM, rotuloStatusOS } from '../../utils/ordem_status';
 import { MobileNav, MobileSafeTop } from '../../components/layout/Navigation';
 import { DesktopShell } from '../../components/DesktopShell';
@@ -65,7 +65,7 @@ export function OSRow({ ordem, onClick }: { ordem: OrdemRow; onClick: () => void
         </div>
       </div>
       <div className="dashboard-order-row__status">
-        <StatusBadge status={ordem.status} />
+        <StatusOS status={ordem.status} />
         <span style={{ fontSize: '0.75rem', color: tokens.color.muted }}>{formatDate(ordem.created_at)}</span>
       </div>
     </div>

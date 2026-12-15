@@ -9,7 +9,7 @@ import {
 } from '../../../utils/agenda';
 
 /**
- * Paleta de cada status de agendamento = paleta de status da OS (Ordens/Status.css).
+ * Paleta de cada status de agendamento = paleta de status da OS (components/system/Status.css).
  * A classe só define as variáveis --st-bg / --st-borda / --st-ponto / --st-texto.
  * Mesma correspondência já usada em Clientes (agendado → aprovada, pronto → finalizada…).
  * `ag-tom-neutro` (agendamentosDesktop.css) é o cinza padrão, para quem não tem par na OS.

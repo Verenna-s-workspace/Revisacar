@@ -15,7 +15,7 @@ import {
 } from './icones';
 // Paleta dos selos/linhas (recusada, pendente, finalizada) vem do status da OS —
 // uma só fonte de cor pro sistema inteiro. Só define variáveis --st-*.
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './estoqueDesktop.css';
 
 const ITENS_POR_PAGINA = 8;

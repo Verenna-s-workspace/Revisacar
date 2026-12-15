@@ -1443,3 +1443,17 @@ Os `<button>` crus não foram trocados em massa (o plano pede troca quando a tel
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Selo de status único (2026-12-14, branch `refactor/selo-status-unico`)
+
+**Muda o visual, de propósito.** O padrão escolhido foi o selo ponto + texto (`.os-status`), agora em `components/system/SeloStatus.tsx` (`SeloStatus` e `StatusOS`). Passaram a usá-lo, com as mesmas cores:
+
+- cabeçalho da fase da OS (antes: pílula com ícone);
+- cartões do Atendimento, desktop e mobile, incluindo "Agendado · hh:mm";
+- agendamentos dentro do modal do cliente;
+- o selo antigo do histórico do Atendimento e da linha `OSRow`.
+
+Com isso saíram `Badge`/`StatusOSBadge`, os ícones de status, `statusCartao.ts` e o CSS `.at-pill` e `.status-badge`. Os selos das listas e dos modais não mudaram. `ag-selo`, `es-selo` e `fin-selo` já tinham essa aparência e continuam com CSS próprio.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador, nenhuma das telas acima (claro e escuro).

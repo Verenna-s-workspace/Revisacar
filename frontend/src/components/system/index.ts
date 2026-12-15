@@ -1,11 +1,11 @@
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
-export { Badge, StatusOSBadge } from './Badge';
+export { SeloStatus, StatusOS } from './SeloStatus';
 export { ConfirmDialog, ConfirmDeleteDialog, ConfirmProvider, useConfirm } from './ConfirmDialog';
 export type { ConfirmDialogProps, ConfirmDeleteDialogProps, ConfirmOptions } from './ConfirmDialog';
 export { ActionSheet } from './ActionSheet';
 export type { ActionSheetProps, ActionSheetAction } from './ActionSheet';
-export { ICONES_STATUS, IconeAlerta } from './icons';
+export { IconeAlerta } from './icons';
 export {
   Modal, ModalHeader, ModalBody, ModalColumns, ModalSection, ModalFields,
   ModalHighlights, ModalHighlight, ModalValue, ModalDetails, ModalDetail, ModalRows, ModalRow,

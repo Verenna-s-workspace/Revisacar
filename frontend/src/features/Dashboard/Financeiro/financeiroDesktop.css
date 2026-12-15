@@ -9,7 +9,7 @@
  * resto — sem `position: absolute` na estrutura e sem larguras fixas de página
  * (só a coluna lateral da reserva e as colunas numéricas da tabela).
  * Cores de estado NÃO são definidas aqui: selos e avisos leem as variáveis
- * --st-* das classes os-status--* (Ordens/Status.css).
+ * --st-* das classes os-status--* (components/system/Status.css).
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .fin-page {

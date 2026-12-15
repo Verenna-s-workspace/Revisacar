@@ -10,7 +10,7 @@ import { RelatoriosHeader } from './relatoriosHeader';
 import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGraficos';
 import { DestaquesPeriodo } from './destaquesPeriodo';
 import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './relatorios.css';
 
 interface KpiProps {

@@ -153,30 +153,8 @@ body.dark .at-segmentado__item[aria-pressed='true'] { background: var(--at-borda
   outline: 2px solid var(--at-foco); outline-offset: 2px;
 }
 
-/* Selo de status (cores do design anterior) */
-.at-pill {
-  --p-bg: #EDECF2; --p-fg: #384256;
-  display: inline-flex; align-items: center; max-width: 100%; height: 20px; padding: 0 10px; box-sizing: border-box;
-  border-radius: 999px; background: var(--p-bg); color: var(--p-fg);
-  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;
-  margin-left: auto;
-}
-.at-pill--entrada   { --p-bg: #EDECF2; --p-fg: #384256; }
-.at-pill--orcamento { --p-bg: #F8EDE1; --p-fg: #904007; }
-.at-pill--aprovacao { --p-bg: #EAE6F7; --p-fg: #5608CB; }
-.at-pill--aprovada  { --p-bg: #E5F1F2; --p-fg: #096156; }
-.at-pill--execucao  { --p-bg: #E2E9F7; --p-fg: #0427C9; }
-.at-pill--pecas     { --p-bg: #F1E6F2; --p-fg: #8A039B; }
-.at-pill--concluida { --p-bg: #E4F3EA; --p-fg: #14633A; }
-.at-pill--agendado  { --p-bg: #EEF0F3; --p-fg: #4F5661; }
-body.dark .at-pill--entrada   { --p-bg: rgba(255,255,255,0.08); --p-fg: #d4d4d8; }
-body.dark .at-pill--orcamento { --p-bg: rgba(245,158,11,0.16); --p-fg: #fcd34d; }
-body.dark .at-pill--aprovacao { --p-bg: rgba(139,92,246,0.18); --p-fg: #c4b5fd; }
-body.dark .at-pill--aprovada  { --p-bg: rgba(20,184,166,0.16); --p-fg: #5eead4; }
-body.dark .at-pill--execucao  { --p-bg: rgba(59,130,246,0.18); --p-fg: #93c5fd; }
-body.dark .at-pill--pecas     { --p-bg: rgba(217,70,239,0.16); --p-fg: #f0abfc; }
-body.dark .at-pill--concluida { --p-bg: rgba(16,185,129,0.16); --p-fg: #6ee7b7; }
-body.dark .at-pill--agendado  { --p-bg: rgba(255,255,255,0.08); --p-fg: #d4d4d8; }
+/* Selo de status (components/system/SeloStatus) encostado à direita */
+.at-cartao__selo { margin-left: auto; }
 
 /* Chips (prioridade, possível retorno, itens de peça) */
 .at-chip {

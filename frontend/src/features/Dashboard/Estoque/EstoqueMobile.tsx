@@ -11,7 +11,7 @@ import { KitCartao, ProdutoCartao } from './EstoqueCartao';
 import { QuarentenaAviso } from './QuarentenaAviso';
 import { IcAlerta, IcBuscar, IcCaixa, IcFechar, IcFiltros, IcMais } from './icones';
 // Paleta dos selos/linhas (recusada, pendente, finalizada) vem do status da OS. Só define --st-*.
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './estoqueDesktop.css';   // selo (.es-selo), miniatura (.es-foto) e ícones (.es-ic) compartilhados
 import './estoqueMobile.css';
 

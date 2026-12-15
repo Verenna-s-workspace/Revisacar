@@ -6,7 +6,7 @@ import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { formatBRL } from '../../../utils/dashboard';
 import type { OrdemRow } from '../../../types/dashboard';
 import { Placa } from '../../../components/placa/Placa';
-import { StatusOS } from './StatusOS';
+import { StatusOS } from '../../../components/system/SeloStatus';
 import { IcBuscar, IcEditar, IcLixeira } from './icones';
 import {
   FILTROS_MOBILE, ROTULO_FILTRO_MOBILE, ROTULO_SECAO,

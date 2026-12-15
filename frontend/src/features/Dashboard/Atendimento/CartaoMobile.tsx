@@ -6,7 +6,7 @@ import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/a
 import { Placa } from '../../../components/placa/Placa';
 import { mecanicoDoItem } from './atendimentoComum';
 import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from './icones';
-import { statusDoCartao } from './statusCartao';
+import { SeloStatus, StatusOS } from '../../../components/system/SeloStatus';
 import { decorridoMs, duracaoCurta, previsaoEmMinutos } from './tempo';
 
 const DIA_MS = 86_400_000;
@@ -52,7 +52,7 @@ export function CartaoMobile({
         <div className="atm-cartao__topo">
           <Placa placa={ag.placa} />
           <span className="atm-cartao__os" />
-          <span className="at-pill at-pill--agendado">Agendado · {ag.horaInicio}</span>
+          <SeloStatus classe="os-status--aprovada" className="at-cartao__selo">Agendado · {ag.horaInicio}</SeloStatus>
         </div>
         <h3 className="atm-cartao__titulo">{[ag.veiculo, ag.cliente].filter(Boolean).join(' · ')}</h3>
         <div className="atm-cartao__metas">
@@ -70,7 +70,6 @@ export function CartaoMobile({
 
   // ── OS de verdade ────────────────────────────────────────────────────────────
   const { ordem } = item;
-  const st = statusDoCartao(ordem.status);
   const emExecucao = statusEmExecucao(ordem.status); // mesma regra da coluna (só o status do banco)
   const servico = vinculado?.titulo ?? null;
 
@@ -114,7 +113,7 @@ export function CartaoMobile({
       <div className="atm-cartao__topo">
         <Placa placa={ordem.placa} />
         <span className="atm-cartao__os">#{ordem.os_num}</span>
-        <span className={`at-pill at-pill--${st.tom}`}>{st.rotulo}</span>
+        <StatusOS status={ordem.status} className="at-cartao__selo" />
       </div>
 
       <h3 className="atm-cartao__titulo">{[ordem.modelo, ordem.cliente].filter(Boolean).join(' · ')}</h3>

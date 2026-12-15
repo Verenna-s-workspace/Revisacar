@@ -1,6 +1,6 @@
 import { Skeleton } from '../Primitives';
 import { Placa } from '../../../components/placa/Placa';
-import { StatusOS } from '../Ordens/StatusOS';
+import { StatusOS } from '../../../components/system/SeloStatus';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { BotaoPrivacidade, Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
 import { useNomeOficina } from '../../../hooks/UseNomeOficina';

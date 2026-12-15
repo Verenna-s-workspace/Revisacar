@@ -30,7 +30,7 @@ import { despesasPorCategoria, exportarLancamentosCsv, pilulasDosFiltros } from 
 import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 // Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg / .fin-chip, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
 import './financeiroMobile.css';

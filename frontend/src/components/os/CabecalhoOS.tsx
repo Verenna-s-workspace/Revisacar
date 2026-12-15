@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Placa } from '../placa/Placa';
-import { StatusOSBadge } from '../system';
+import { StatusOS } from '../system/SeloStatus';
 import './os-fase.css';
 
 export interface AcaoMais { rotulo: string; onClick: () => void; perigo?: boolean }
@@ -47,7 +47,7 @@ export function CabecalhoOS({ identificado, placa, titulo, status, meta, onHisto
         <div className="osf-cab__txt">
           <div className="osf-cab__linha">
             <h1 className="osf-cab__titulo">{identificado ? (titulo || 'Veículo') : 'Nova OS'}</h1>
-            {identificado && <StatusOSBadge status={status ?? 'rascunho'} size="sm" />}
+            {identificado && <StatusOS status={status ?? 'rascunho'} />}
           </div>
           <div className="osf-cab__meta">{identificado ? meta : 'Identifique o veículo ou escolha um cliente para começar.'}</div>
         </div>
