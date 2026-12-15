@@ -4,31 +4,42 @@
  *
  * Regras (PDF de redesign, página 1):
  *  - uma cor de marca, só na ação principal e no item ativo (um primário por tela)
- *  - raio 8 nos botões · 12 em campos e cards · pílula nos selos
+ *  - raio 6 nos botões · 12 em campos e cards · pílula nos selos
  *  - 6 tamanhos de texto, 3 pesos, só DM Sans
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Button ──────────────────────────────────────────────────────────────── */
+/* Medidas do Figma: md 36 · sm 32 · lg 44 · raio 6 · rótulo 13/16 peso 600.
+ * No celular e em telas de toque o index.css já garante 44px de altura mínima. */
 .sys-btn {
+  --btn-erro-texto: #A50C34;
+  --btn-erro-borda: #FFC2CF;
+  --btn-erro-bg: #FFF0F3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 16px;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 1.2;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.13s ease, border-color 0.13s ease, color 0.13s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.sys-btn:disabled { cursor: not-allowed; opacity: 0.55; }
-.sys-btn--sm { min-height: 32px; padding: 0 12px; }
+body.dark .sys-btn {
+  --btn-erro-texto: #fda4af;
+  --btn-erro-borda: rgba(244, 63, 94, 0.32);
+  --btn-erro-bg: rgba(244, 63, 94, 0.15);
+}
+.sys-btn:disabled { cursor: not-allowed; }
+.sys-btn--sm { min-height: 32px; padding: 0 12px; gap: 6px; }
+.sys-btn--lg { min-height: 44px; padding: 0 20px; }
 .sys-btn--block { width: 100%; }
 
 /* Primário: a única cor de marca da tela */
@@ -36,21 +47,26 @@
 .sys-btn--primary:not(:disabled):hover { background: var(--color-accent-hover); }
 
 /* Secundário: contorno neutro */
-.sys-btn--secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-md); }
+.sys-btn--secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-high); box-shadow: var(--shadow-xs); }
 .sys-btn--secondary:not(:disabled):hover { background: var(--color-surface-high); }
 
 /* Texto: ação de menor peso (Cancelar) */
 .sys-btn--ghost { background: transparent; color: var(--color-text); }
 .sys-btn--ghost:not(:disabled):hover { background: var(--color-surface-high); }
 
-/* Crítico: confirma uma ação destrutiva (#9F1239, sempre com ícone/rótulo claro) */
-.sys-btn--danger { background: var(--color-crit); color: #fff; }
-.sys-btn--danger:not(:disabled):hover { filter: brightness(0.92); }
+/* Crítico: contornado. A versão sólida existe só na confirmação do modal (.sys-btn--solid, em modal.css) */
+.sys-btn--danger { background: var(--color-surface); color: var(--btn-erro-texto); border-color: var(--btn-erro-borda); }
+.sys-btn--danger:not(:disabled):hover { background: var(--btn-erro-bg); }
 
 /* Quadrado só com ícone (ex.: “⋯”) */
-.sys-btn--icon { width: 40px; padding: 0; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-md); }
+.sys-btn--icon { width: 36px; padding: 0; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-high); box-shadow: var(--shadow-xs); }
 .sys-btn--icon.sys-btn--sm { width: 32px; }
+.sys-btn--icon.sys-btn--lg { width: 44px; }
 .sys-btn--icon:not(:disabled):hover { background: var(--color-surface-high); }
+
+/* Desabilitado: o mesmo em todas as variantes */
+button.sys-btn:disabled,
+button.sys-btn:disabled:hover { background: var(--color-surface-high); color: var(--color-subtle); border-color: transparent; box-shadow: none; }
 
 .sys-btn__spinner {
   width: 14px; height: 14px; border-radius: 50%;

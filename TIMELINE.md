@@ -1528,6 +1528,22 @@ Decisão 3 (opção A) da Fase 2, primeira metade: só mover, sem mudar a saída
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos; eram 44), `npm run knip`, `npm run build`; as quatro funções comparadas com o corpo antigo em 9 valores (0, negativo, inteiro, centavos, 1e7, `NaN`): saídas iguais.
 **NÃO validado:** navegador.
 
+## `Button` com as medidas do Figma (2026-12-15, branch `refactor/button-variantes`)
+
+Primeiro passo da troca dos `<button>` crus (367 em 76 arquivos). Aqui só o `Button` muda; nenhum botão cru foi trocado.
+
+- **Medidas na base (`system.css`):** md 36 · sm 32 · **lg 44 (novo, `size="lg"`)** · raio 6 · rótulo 13/16 peso 600 · gap 8 (6 no sm) · padding 16/12/20. Antes: 40 · 32 · raio 8 · 14px. Modais e Configurações já sobrescreviam para 36/6/13/700; essas cópias saíram (ficaram só as cores de cada tela).
+- **Secundário:** borda `--color-border-high` + sombra `--shadow-xs`. **Ícone:** quadrado 36/32/44.
+- **Danger:** agora contornado (texto #A50C34, borda #FFC2CF, hover #FFF0F3; escuro com os tons do modal). O sólido continua só no modal de confirmação (`sys-btn--solid`).
+- **Desabilitado:** igual em todas as variantes (fundo `--color-surface-high`, texto `--color-subtle`), sem `opacity`.
+- **Peso 600 (Figma)**; as cópias antigas usavam 700. `--weight-medium` nunca existiu em `:root`, então o `Button` antigo caía no peso padrão do navegador.
+
+**Diferenças com o Figma que NÃO mexi (decidir depois):** cor da marca fica em `--color-ferrari` (#CC1400; Figma #E01500; `--color-accent-hover` já é #E01500) · fonte fica DM Sans (Figma Inter).
+
+**Fora deste PR (mapeado):** `rc-btn` (comum.css, ~55 usos, 36/6/13/700, é a maioria e já bate com o Figma), `link`, `menu`, `chip`, `segmento` — variantes só depois de decidir o estilo; botões que divergem muito ficam de fora.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador. Olhar: telas que usam `Button` fora de modal/Configurações (altura 40→36 no desktop; no celular o `index.css` já força 44), danger agora contornado, desabilitados em cinza.
 ## `dataBR` e `formatarDataBR` viram uma só (2026-12-15, branch `refactor/formato-data-br`)
 
 - Sobra só **`dataBR`** em `utils/formato.ts`. Ela ficou com o corpo de `formatarDataBR` (ISO lido como escrito, sem fuso; fora do ISO, converte pelo navegador; vazio se inválido) e aceita `undefined`.
