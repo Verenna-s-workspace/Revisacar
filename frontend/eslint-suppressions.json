@@ -266,7 +266,7 @@
   },
   "src/features/Dashboard/Servicos/ServicosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 13
+      "count": 7
     }
   },
   "src/features/Dashboard/Servicos/ServicosMobile.tsx": {
