@@ -14,9 +14,8 @@
 
 import { isSameDay } from './agenda';
 import { formatDuracaoDesde, lerTodosOverlays, mesclarOverlayNaOrdem, momentoConclusao } from './atendimento_utils';
-import { formatBRL } from './dashboard';
 import { itemEstaBaixo, ordenarPorCriticidade } from './estoque_utils';
-import { dataBR } from './formato';
+import { dataBR, formatBRL } from './formato';
 import type { OrdemRow, NavPage } from '../types/dashboard';
 import type { EstoqueItem } from '../types/estoque';
 import type { OverlayMap } from '../types/atendimento';

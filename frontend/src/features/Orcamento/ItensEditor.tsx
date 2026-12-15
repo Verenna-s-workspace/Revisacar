@@ -2,8 +2,8 @@ import { Input } from '../../components/inputs/Input';
 import {
   aplicarItemDoEstoque, aplicarServicoDoCatalogo, LIMITES, subtotalDoItem, type ErrosItens,
 } from '../../utils/orcamento_utils';
-import { formatBRL } from '../../utils/dashboard';
 import { FILTRO, soNumeroDecimal } from '../../components/inputs/masks';
+import { formatBRL } from '../../utils/formato';
 import type { EstoqueItem } from '../../types/estoque';
 import type { ServicoItem } from '../../types/servico';
 import type { ItemRascunho } from '../../types/orcamento';

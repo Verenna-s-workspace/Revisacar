@@ -1,7 +1,6 @@
 // Tipos compartilhados pelas duas apresentações do Financeiro (Desktop e Mobile).
 import type { Dispatch, SetStateAction } from 'react';
-import { formatBRL } from '../../../utils/dashboard';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 import { lancamentosParaCsv } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoSel } from '../../../utils/financeiro_utils';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO, LABEL_STATUS } from './categoriaLabels';

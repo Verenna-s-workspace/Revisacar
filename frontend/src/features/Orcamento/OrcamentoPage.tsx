@@ -5,7 +5,6 @@ import { usePdfOrcamento } from '../../hooks/usePdfOrcamento';
 import { usePermissions } from '../../hooks/usePermissions';
 import { Button, useConfirm } from '../../components/system';
 import { AvisoOS, PaginaFaseOS, PainelTotal, RodapeEtapa, SubEtapas } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import {
   apontamentosDoDiagnostico, custoDosItens, dadosDoPayload, itensSemPreco, mesclarPecasDoDiagnostico,
   pecasDoDiagnostico, totalDosItens,
@@ -16,6 +15,7 @@ import { EtapaItens } from './EtapaItens';
 import { EtapaCondicoes } from './EtapaCondicoes';
 import { EtapaRevisar } from './EtapaRevisar';
 import './orcamento.css';
+import { formatBRL } from '../../utils/formato';
 
 interface Props {
   /** Estado da OS compartilhado com as outras fases (vive no App). */

@@ -1,8 +1,8 @@
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { resumoQuarentena } from '../../../utils/estoque_utils';
 import type { EstoqueItem } from '../../../types/estoque';
 import { IcAlerta } from './icones';
+import { formatBRL } from '../../../utils/formato';
 
 /**
  * Aviso de peças em quarentena (aguardando devolução/garantia) no visual novo.

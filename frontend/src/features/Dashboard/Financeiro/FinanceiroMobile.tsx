@@ -5,7 +5,6 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { Skeleton } from '../../../components/Skeleton';
 import { Valor, GraficoPrivado, BotaoPrivacidade } from '../../../components/Privacidade';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
-import { formatBRL } from '../../../utils/dashboard';
 import {
   FILTROS_VAZIOS,
   ROTULO_PERIODO,
@@ -34,7 +33,7 @@ import '../../../components/system/Status.css';
 // Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg / .fin-chip, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
 import './financeiroMobile.css';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
 const POR_PAGINA = 20;

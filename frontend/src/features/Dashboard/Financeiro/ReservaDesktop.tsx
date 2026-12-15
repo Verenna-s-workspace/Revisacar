@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { Modal, ModalHeader, ModalBody, ModalFooter, ModalNotice } from '../../../components/system/Modal';
 import { Button } from '../../../components/system/Button';
 import { Valor } from '../../../components/Privacidade';
-import { formatBRL } from '../../../utils/dashboard';
 import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { RetiradaReservaModal } from './RetiradaReservaModal';
 import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
-import { formatarInstanteCurto } from '../../../utils/formato';
+import { formatBRL, formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
 /**

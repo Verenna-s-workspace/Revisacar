@@ -3,7 +3,6 @@ import { Skeleton } from '../../../components/Skeleton';
 import { Valor } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
-import { formatBRL } from '../../../utils/dashboard';
 import type { OrdemRow } from '../../../types/dashboard';
 import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../../../components/system/SeloStatus';
@@ -12,6 +11,7 @@ import {
   FILTROS_MOBILE, ROTULO_FILTRO_MOBILE, ROTULO_SECAO,
   maisRecentesPrimeiro, mecanicoDaOrdem, noFiltroMobile, noPatio, ordemCombinaComBusca, secaoDaData, valorDaLinha,
 } from './ordensUtils';
+import { formatBRL } from '../../../utils/formato';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
 import './ordensMobile.css';
 

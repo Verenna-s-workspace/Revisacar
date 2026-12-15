@@ -10,8 +10,8 @@ import {
   YAxis,
 } from 'recharts';
 import type { TooltipProps } from 'recharts';
-import { formatBRL } from '../../../utils/dashboard';
 import { formatarNumero } from '../../../utils/relatorios';
+import { formatBRL } from '../../../utils/formato';
 import type { PontoSerieTemporal } from '../../../types/relatorios';
 
 const COR_ATUAL = 'var(--rel-serie-atual)';

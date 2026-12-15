@@ -5,7 +5,6 @@ import { usePagamento } from '../../hooks/usePagamento';
 import { usePermissions } from '../../hooks/usePermissions';
 import { Button } from '../../components/system';
 import { AvisoOS, PaginaFaseOS, PainelTotal, RodapeEtapa, SubEtapas } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import { ETAPA_EXE, acoesDaExecucao, etapasDaExecucao, executavel, type AcaoExecucao } from '../../utils/execucao_os';
 import { situacaoDasFases, type FaseId } from '../../utils/os_fases';
 import type { FaltaAoConcluir } from '../../types/fechamento';
@@ -14,6 +13,7 @@ import { useRecebimentoForm } from '../Pagamento/useRecebimentoForm';
 import { EtapaAndamento } from './EtapaAndamento';
 import { EtapaPecas } from './EtapaPecas';
 import { ModalConcluir } from './ModalConcluir';
+import { formatBRL } from '../../utils/formato';
 
 interface Props {
   os: ReturnType<typeof useOrdemServico>;

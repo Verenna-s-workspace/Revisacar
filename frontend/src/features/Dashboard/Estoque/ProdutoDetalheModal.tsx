@@ -3,14 +3,13 @@ import {
   Button, Modal, ModalHeader, ModalBody, ModalColumns, ModalSection, ModalHighlights, ModalHighlight,
   ModalValue, ModalDetails, ModalDetail, ModalBadge, ModalFooter,
 } from '../../../components/system';
-import { formatBRL } from '../../../utils/dashboard';
 import { itemEstaBaixo } from '../../../utils/estoque_utils';
 import type { EstoqueItem } from '../../../types/estoque';
 import { Icons } from '../../../components/icons/Icons';
 import { formatarQuantidade } from './estoqueFormat';
 import { IcEditar, IcImagem, IcInfo, IcTexto } from './icones';
 import { ProdutoFotoPreview } from './ProdutoFotoPreview';
-import { formatarDataBR } from '../../../utils/formato';
+import { formatBRL, formatarDataBR } from '../../../utils/formato';
 
 interface ProdutoDetalheModalProps {
   item: EstoqueItem;

@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { AvisoOS } from '../../components/os';
 import { Button } from '../../components/system';
-import { formatBRL } from '../../utils/dashboard';
 import { executavel } from '../../utils/execucao_os';
 import type { Fechamento } from '../../types/fechamento';
 import { ItensLeitura } from '../Orcamento/ItensLeitura';
-import { formatarDataHora } from '../../utils/formato';
+import { formatBRL, formatarDataHora } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
 
 interface Props {

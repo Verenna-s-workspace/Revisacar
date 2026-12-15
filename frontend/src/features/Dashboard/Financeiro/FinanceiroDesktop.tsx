@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { Valor, GraficoPrivado } from '../../../components/Privacidade';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
-import { formatBRL } from '../../../utils/dashboard';
 import {
   FILTROS_VAZIOS,
   contarFiltrosAtivos,
@@ -26,7 +25,7 @@ import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
 import '../../../components/system/Status.css';
 import './financeiroDesktop.css';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 

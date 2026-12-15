@@ -1,9 +1,8 @@
 import { AvisoOS } from '../../components/os';
-import { formatBRL } from '../../utils/dashboard';
 import type { Fechamento } from '../../types/fechamento';
 import { ItensLeitura } from '../Orcamento/ItensLeitura';
 import { BotaoPdfOsConcluida } from './BotaoPdfOsConcluida';
-import { formatKmComUnidade, formatarDataHora } from '../../utils/formato';
+import { formatBRL, formatKmComUnidade, formatarDataHora } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
 
 /** Sub-etapa 1: o que foi feito — conclusão, peças baixadas, km de saída, itens cobrados e o relatório final. */

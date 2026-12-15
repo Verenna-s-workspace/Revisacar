@@ -4,7 +4,6 @@ import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { ownerInitial } from '../../../utils/veiculos_utils';
-import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Valor } from '../../../components/Privacidade';
 import type { ClienteStatusFiltro } from '../../../types/cliente';
@@ -27,7 +26,7 @@ import { formatarTelefone, resumoFiltros } from './clientesComum';
 import type { ClientesProps } from './clientesComum';
 import '../../../components/system/Status.css';
 import './clientesDesktop.css';
-import { formatarData } from '../../../utils/formato';
+import { formatBRL, formatarData } from '../../../utils/formato';
 
 const ITENS_POR_PAGINA = 12;
 

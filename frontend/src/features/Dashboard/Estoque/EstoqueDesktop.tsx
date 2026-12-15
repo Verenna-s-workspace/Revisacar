@@ -3,7 +3,6 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Valor } from '../../../components/Privacidade';
 import { usePermissions } from '../../../hooks/usePermissions';
-import { formatBRL } from '../../../utils/dashboard';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { FILTROS, ROTULO_FILTRO, useVistaEstoque } from './estoqueComum';
 import type { EstoqueProps, FiltroRapido } from './estoqueComum';
@@ -13,6 +12,7 @@ import { QuarentenaAviso } from './QuarentenaAviso';
 import {
   IcAlerta, IcBuscar, IcCaixa, IcEditar, IcFechar, IcFiltros, IcLixeira, IcMais, IcSetaDir, IcSetaEsq,
 } from './icones';
+import { formatBRL } from '../../../utils/formato';
 // Paleta dos selos/linhas (recusada, pendente, finalizada) vem do status da OS —
 // uma só fonte de cor pro sistema inteiro. Só define variáveis --st-*.
 import '../../../components/system/Status.css';

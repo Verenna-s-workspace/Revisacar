@@ -14,7 +14,6 @@ import {
 } from '../../components/system';
 import { Valor } from '../../components/Privacidade';
 import { usePermissions } from '../../hooks/usePermissions';
-import { formatBRL } from '../../utils/dashboard';
 import { ROTULO_STATUS_ORCAMENTO, versaoAtual } from '../../utils/orcamento_utils'
 import { fusoDoNavegador } from '../../utils/fuso';
 import type { Orcamento } from '../../types/orcamento';
@@ -23,7 +22,7 @@ import type { AbrirRegistro } from '../../types/busca';
 import type { OrdemRow, NavPage } from '../../types/dashboard';
 import { OrdensDesktop } from './Ordens/OrdensDesktop';
 import { OrdensMobile } from './Ordens/OrdensMobile';
-import { dataBR, formatKmComUnidade, formatarDiaOuHoje } from '../../utils/formato';
+import { dataBR, formatBRL, formatKmComUnidade, formatarDiaOuHoje } from '../../utils/formato';
 import type { FiltroStatus } from './Ordens/ordensUtils';
 // ── OSRow ─────────────────────────────────────────────────────────────────────
 
