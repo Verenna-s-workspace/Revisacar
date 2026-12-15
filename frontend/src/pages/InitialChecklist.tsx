@@ -26,7 +26,7 @@ import { eventosDaOS } from '../utils/historico_os';
 import { montarCabecalhoOS } from '../utils/cabecalho_os';
 import { formatarQuando } from '../utils/fotos_obrigatorias';
 
-interface CheckProps {
+interface ChecklistEntradaProps {
   /** Estado da OS — vive no App e é compartilhado entre as fases (entrada, diagnóstico, orçamento). */
   os: ReturnType<typeof useOrdemServico>;
   /** Pré-preenchimento opcional de cliente/veículo pra uma OS NOVA (ex.: "Iniciar Atendimento" a partir de
@@ -40,7 +40,7 @@ interface CheckProps {
  * Fase ENTRADA da OS. Sub-etapas (os.step): 1 Cliente e veículo · 2 Relato e avarias · 3 Fotos · 4 Responsável e assinatura (do técnico, só para o PDF).
  * Estrutura compartilhada com as próximas fases em components/os; as regras estão em utils/entrada_os.ts.
  */
-export default function Check({ os, prefill, onBackToStart, onNextChecklist }: CheckProps) {
+export function ChecklistEntradaPage({ os, prefill, onBackToStart, onNextChecklist }: ChecklistEntradaProps) {
   const { isDesktop } = useResponsive();
   const { user } = useAuth();
   const pedirConfirmacao = useConfirm();

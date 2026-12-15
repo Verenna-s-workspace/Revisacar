@@ -30,7 +30,7 @@ interface Props {
  * Mesma estrutura da Entrada e do Diagnóstico (components/os); dados e operações no hook useOrcamento;
  * o envio leva a OS para a fase Aprovação (link do cliente, aprovar, recusar).
  */
-export default function OrcamentoPage({ os, onBackToStart, onIrParaFase }: Props) {
+export function OrcamentoPage({ os, onBackToStart, onIrParaFase }: Props) {
   const { can } = usePermissions();
   const pedirConfirmacao = useConfirm();
   const podeEditar = can('ordens.editar');

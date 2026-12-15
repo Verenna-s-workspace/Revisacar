@@ -29,7 +29,7 @@ const ROTULO_ACAO: Record<AcaoExecucao, string> = {
  * Fase EXECUÇÃO. Sub-etapas: 1 Andamento · 2 Peças. A ação principal (iniciar, concluir ou retomar) fica no painel;
  * concluir baixa o estoque e leva a OS para o Fechamento. O sinal do cliente usa o bloco de Pagamento da OS.
  */
-export default function ExecucaoPage({ os, onBackToStart, onIrParaFase }: Props) {
+export function ExecucaoPage({ os, onBackToStart, onIrParaFase }: Props) {
   const { can } = usePermissions();
   const podeEditar = can('ordens.editar');
   const podeVerFinanceiro = can('financeiro.ver');

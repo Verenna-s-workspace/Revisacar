@@ -10,12 +10,12 @@ import { preCarregarQuandoOcioso, telaSobDemanda } from './utils/telaSobDemanda'
 import { faseDoStatus, type FaseId } from './utils/os_fases';
 
 // Cada tela é um arquivo à parte, baixado quando abre (ver utils/telaSobDemanda.ts).
-const Check = telaSobDemanda(() => import('./pages/InitialChecklist').then((m) => m.default));
-const Check2 = telaSobDemanda(() => import('./pages/InspectionChecklist').then((m) => m.default));
-const OrcamentoPage = telaSobDemanda(() => import('./features/Orcamento/OrcamentoPage').then((m) => m.default));
-const AprovacaoPage = telaSobDemanda(() => import('./features/Aprovacao/AprovacaoPage').then((m) => m.default));
-const ExecucaoPage = telaSobDemanda(() => import('./features/Execucao/ExecucaoPage').then((m) => m.default));
-const FechamentoPage = telaSobDemanda(() => import('./features/Fechamento/FechamentoPage').then((m) => m.default));
+const ChecklistEntradaPage = telaSobDemanda(() => import('./pages/InitialChecklist').then((m) => m.ChecklistEntradaPage));
+const ChecklistDiagnosticoPage = telaSobDemanda(() => import('./pages/InspectionChecklist').then((m) => m.ChecklistDiagnosticoPage));
+const OrcamentoPage = telaSobDemanda(() => import('./features/Orcamento/OrcamentoPage').then((m) => m.OrcamentoPage));
+const AprovacaoPage = telaSobDemanda(() => import('./features/Aprovacao/AprovacaoPage').then((m) => m.AprovacaoPage));
+const ExecucaoPage = telaSobDemanda(() => import('./features/Execucao/ExecucaoPage').then((m) => m.ExecucaoPage));
+const FechamentoPage = telaSobDemanda(() => import('./features/Fechamento/FechamentoPage').then((m) => m.FechamentoPage));
 const Dashboard = telaSobDemanda(() => import('./pages/Dashboard').then((m) => m.Dashboard));
 const AuthPage = telaSobDemanda(() => import('./pages/AuthPage').then((m) => m.AuthPage));
 const ResetPasswordScreen = telaSobDemanda(() => import('./pages/ResetPasswordScreen').then((m) => m.ResetPasswordScreen));
@@ -45,7 +45,7 @@ function TelaCarregando() {
   );
 }
 
-export default function App() {
+export function App() {
   const { user, loading, login, logout } = useAuth();
 
   const [view, setViewAgora]            = useState<View>('dashboard');
@@ -73,7 +73,7 @@ export default function App() {
   useEffect(() => {
     if (loading) return;
     preCarregarQuandoOcioso(logado
-      ? [Check, Check2, OrcamentoPage, AprovacaoPage, ExecucaoPage, FechamentoPage]
+      ? [ChecklistEntradaPage, ChecklistDiagnosticoPage, OrcamentoPage, AprovacaoPage, ExecucaoPage, FechamentoPage]
       : [Dashboard]);
   }, [loading, logado]);
 
@@ -86,7 +86,7 @@ export default function App() {
   const handleStartNew = () => {
     os.novaOrdem();
     setPrefillOS(null);
-    setView('os');            // sempre abre o Check (fluxo de entrada)
+    setView('os');            // sempre abre o checklist de entrada (fluxo de entrada)
   };
 
   // Igual a handleStartNew, mas pré-preenchendo cliente/veículo (usado pelo
@@ -234,18 +234,18 @@ export default function App() {
               onIrParaFase={handleIrParaFase}
             />
           ) : view === 'os2' ? (
-            <Check2
+            <ChecklistDiagnosticoPage
               os={os}
               onBackToStart={handleBackToDashboard}
               onNextChecklist={handleGoToOrcamento}
               onPrevChecklist={handleBackToEntradaFim}
             />
           ) : view === 'os' ? (
-            <Check
+            <ChecklistEntradaPage
               os={os}
               prefill={prefillOS}
               onBackToStart={handleBackToDashboard}
-              onNextChecklist={handleGoToCheck2}   // ← permite ir para Check2
+              onNextChecklist={handleGoToCheck2}   // ← permite ir para ChecklistDiagnosticoPage
             />
           ) : (
             // Fallback (shouldn't reach here)

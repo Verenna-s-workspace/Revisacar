@@ -28,7 +28,7 @@ interface Props {
  * Fase APROVAÇÃO (tela única): a decisão do cliente sobre a versão atual do orçamento — link para o cliente,
  * registrar aprovação ou recusa, ou voltar ao orçamento para uma nova versão. Aprovar libera a Execução.
  */
-export default function AprovacaoPage({ os, onBackToStart, onIrParaFase }: Props) {
+export function AprovacaoPage({ os, onBackToStart, onIrParaFase }: Props) {
   const { can } = usePermissions();
   const pedirConfirmacao = useConfirm();
   const podeEditar = can('ordens.editar');
