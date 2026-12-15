@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Valor } from '../../../components/Privacidade';
@@ -127,10 +128,10 @@ export function OrdensDesktop({
             {ordens.length} {ordens.length === 1 ? 'ordem' : 'ordens'} · {noPatioAgora} na oficina agora
           </p>
         </div>
-        <button type="button" className="rc-btn os-btn os-btn--primario" onClick={onNewOS}>
+        <Button variant="primary" onClick={onNewOS}>
           {IcMais}
           Nova OS
-        </button>
+        </Button>
       </header>
 
       {/* Barra de filtros */}
@@ -166,9 +167,7 @@ export function OrdensDesktop({
           </label>
 
           <div className="os-filtros" ref={filtrosRef}>
-            <button
-              type="button"
-              className="rc-btn os-btn os-btn--secundario"
+            <Button
               aria-expanded={filtrosAbertos}
               aria-haspopup="dialog"
               onClick={() => setFiltrosAbertos(v => !v)}
@@ -176,7 +175,7 @@ export function OrdensDesktop({
               {IcFiltros}
               Filtros
               {filtrosAtivos > 0 && <span className="os-btn__contador">{filtrosAtivos}</span>}
-            </button>
+            </Button>
             {filtrosAbertos && (
               <div className="os-popover" role="dialog" aria-label="Filtros">
                 <label className="os-campo">
@@ -195,14 +194,12 @@ export function OrdensDesktop({
                   </select>
                 </label>
                 <div className="os-popover__rodape">
-                  <button
-                    type="button"
-                    className="rc-btn os-btn os-btn--secundario rc-btn--sm"
+                  <Button size="sm"
                     disabled={filtrosAtivos === 0}
                     onClick={() => { setMecanico(''); setPeriodo('todos'); }}
                   >
                     Limpar
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -308,24 +305,20 @@ export function OrdensDesktop({
             <span className="os-paginacao__resumo">
               Mostrando {inicio + 1}–{inicio + visiveis.length} de {filtradas.length}
             </span>
-            <button
-              type="button"
-              className="rc-btn os-btn os-btn--secundario rc-btn--sm"
+            <Button size="sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
               {IcSetaEsq}
               Anterior
-            </button>
-            <button
-              type="button"
-              className="rc-btn os-btn os-btn--secundario rc-btn--sm"
+            </Button>
+            <Button size="sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >
               Próxima
               {IcSetaDir}
-            </button>
+            </Button>
           </footer>
         )}
       </section>
