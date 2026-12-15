@@ -297,11 +297,7 @@ button.cfg-interruptor.cfg-interruptor { min-width: 44px; min-height: 26px; flex
 .cfg-page .inp-error-text { font-size: 13px; line-height: 18px; }
 .cfg-page .inp-hint-text { color: var(--cfg-mudo); }
 
-/* Botões (Button do sistema): 36px, raio 6, rótulo 13/700 */
-.cfg-page .sys-btn { min-height: 36px; padding: 0 16px; border-radius: 6px; font-size: 13px; line-height: 16px; font-weight: 700; }
-.cfg-page .sys-btn--sm { min-height: 32px; padding: 0 12px; }
-.cfg-page .sys-btn--icon { width: 36px; padding: 0; }
-.cfg-page .sys-btn--icon.sys-btn--sm { width: 32px; }
+/* Botões (Button do sistema): a medida vem de system.css; aqui só as cores da tela */
 .cfg-page .sys-btn--primary { background: var(--cfg-marca); color: #fff; }
 .cfg-page .sys-btn--primary:not(:disabled):hover { background: var(--cfg-marca-hover); }
 .cfg-page .sys-btn--secondary,
@@ -316,3 +312,4 @@ button.cfg-interruptor.cfg-interruptor { min-width: 44px; min-height: 26px; flex
 /* Destrutiva contornada (a sólida fica só no modal de confirmação) */
 .cfg-page .sys-btn.cfg-btn--risco { background: transparent; color: var(--color-crit); border-color: var(--color-crit); box-shadow: none; }
 .cfg-page .sys-btn.cfg-btn--risco:not(:disabled):hover { background: var(--color-crit-bg); }
+.cfg-page .sys-btn.cfg-btn--risco:disabled { background: var(--color-surface-high); color: var(--color-subtle); border-color: transparent; }

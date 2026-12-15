@@ -7,7 +7,8 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'icon
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** primary = a única ação principal da tela (cor de marca). */
   variant?: ButtonVariant;
-  size?: 'md' | 'sm';
+  /** md = 36px (padrão) · sm = 32px · lg = 44px. */
+  size?: 'md' | 'sm' | 'lg';
   block?: boolean;
   loading?: boolean;
   /** Ícone antes do texto. */
@@ -15,7 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * Botão único do app. Um primário por tela · raio 8 · texto 14.
+ * Botão único do app. Um primário por tela · raio 6 · texto 13.
  * Os estilos antigos (btnAccent, btnGhost…) em components/estilos_botao.ts apontam para estas mesmas regras.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -24,7 +25,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 ) {
   const cls = [
     'sys-btn', `sys-btn--${variant}`,
-    size === 'sm' ? 'sys-btn--sm' : '',
+    size === 'sm' ? 'sys-btn--sm' : size === 'lg' ? 'sys-btn--lg' : '',
     block ? 'sys-btn--block' : '',
     className,
   ].filter(Boolean).join(' ');
