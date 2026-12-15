@@ -34,7 +34,7 @@ export function EstoqueLinha({ item, mostrarCusto, menuAberto, onAbrir, onMenu }
   const reservado = item.reservado ?? 0;
 
   // Estoque baixo reaproveita a paleta do status "recusada" da Ordem de Serviço
-  // (os-status--recusada, em Ordens/Status.css): a linha lê as variáveis --st-*.
+  // (os-status--recusada, em components/system/Status.css): a linha lê as variáveis --st-*.
   const classe = [
     'es-linha',
     baixo ? 'es-linha--baixo os-status--recusada' : '',

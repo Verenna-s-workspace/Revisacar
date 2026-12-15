@@ -24,7 +24,7 @@ import {
   IcSetaEsq,
   IcUsuario,
 } from './icones';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './veiculosDesktop.css';
 
 const ITENS_POR_PAGINA = 12;

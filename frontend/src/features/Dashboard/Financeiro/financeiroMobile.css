@@ -4,7 +4,7 @@
  * bottom sheet) e a paleta da versão desktop (.fin-page).
  * Tudo vive sob .finm-page (e .finm-sheet-backdrop para o portal no body).
  * Cores de estado NÃO são definidas aqui: selos e avisos leem as variáveis
- * --st-* das classes os-status--* (Ordens/Status.css).
+ * --st-* das classes os-status--* (components/system/Status.css).
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .finm-page,

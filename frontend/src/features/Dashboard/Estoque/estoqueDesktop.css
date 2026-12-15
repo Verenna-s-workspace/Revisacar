@@ -5,7 +5,7 @@
  * pesos 400 / 500 / 700 (o 600 do Figma vira 700, como no resto do sistema).
  *
  * Cores de estado NÃO são definidas aqui: selos, linhas de estoque baixo e
- * avisos usam as variáveis --st-* das classes os-status--* (Ordens/Status.css):
+ * avisos usam as variáveis --st-* das classes os-status--* (components/system/Status.css):
  *   recusada → estoque baixo / indisponível / erro
  *   pendente_aprovacao → quarentena
  *   finalizada → kit com saldo

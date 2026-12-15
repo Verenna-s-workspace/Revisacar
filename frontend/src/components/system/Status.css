@@ -1,4 +1,4 @@
-/* Selo de status da OS (ponto + texto) — usado na tabela e na lista mobile de Ordens. */
+/* Selo de status do sistema (ponto + texto) — componente em SeloStatus.tsx. */
 
 /* Selo de status (ponto + texto) */
 .os-status {

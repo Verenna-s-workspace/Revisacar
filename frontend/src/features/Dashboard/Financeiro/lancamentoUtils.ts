@@ -7,7 +7,7 @@ export const nomeDoLancamento = (t: Transacao) => t.descricao || labelCategoria(
 /** "Vencido" é calculado pelo backend na leitura; nunca vira status gravado. */
 export const rotuloStatus = (t: { status: string; vencido: boolean }) => (t.vencido ? 'Vencido' : LABEL_STATUS[t.status] ?? t.status);
 
-/** Classe de cor do selo (as mesmas variáveis --st-* de Ordens/Status.css). Cancelado fica neutro. */
+/** Classe de cor do selo (as mesmas variáveis --st-* de components/system/Status.css). Cancelado fica neutro. */
 export const classeStatus = (t: Transacao) => {
   if (t.vencido) return 'os-status--recusada';
   if (t.status === 'pago') return 'os-status--finalizada';

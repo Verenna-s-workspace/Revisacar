@@ -12,7 +12,7 @@ import { MobileDailyView } from './MobileDailyView';
 import { MobileMonthlyView } from './MobileMonthlyView';
 import { MobileWeeklyView } from './MobileWeeklyView';
 // Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso, .ag-opcao).
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './agendamentosDesktop.css';
 import './agendamentosMobile.css';
 

@@ -1,6 +1,8 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { StatusBadge, APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { CLASSE_STATUS } from './agendamentosComum';
+import { SeloStatus } from '../../../components/system/SeloStatus';
 import { AgendaIcons } from './icones';
 import type { Agendamento } from '../../../types/agendamento';
 import { formatTimeRange } from '../../../utils/agenda';
@@ -121,7 +123,7 @@ export function AppointmentCard({ agendamento, variant = 'large', onClick, style
             </div>
           </div>
         </div>
-        <StatusBadge status={agendamento.status} size="sm" />
+        <SeloStatus classe={CLASSE_STATUS[agendamento.status]}>{cfg.label}</SeloStatus>
       </div>
 
       {agendamento.titulo && (

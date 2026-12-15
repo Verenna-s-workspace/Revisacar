@@ -1,6 +1,6 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { StatusBadge } from '../Primitives';
+import { StatusOS } from '../../../components/system/SeloStatus';
 import { diasDesde, historicoExpressDaOrdem, possivelRetornoNaOrdem } from '../../../utils/atendimento_utils';
 import type { OSAtendimento } from '../../../types/atendimento';
 
@@ -75,7 +75,7 @@ export function HistoricoExpress({ ordem, todasOrdens }: HistoricoExpressProps) 
             <span style={{ fontSize: '0.78rem', color: tokens.color.textSecond }}>
               OS #{h.os_num} · {formatDiasAtras(h.created_at)}
             </span>
-            <StatusBadge status={h.status} />
+            <StatusOS status={h.status} />
           </div>
         ))}
       </div>

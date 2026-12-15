@@ -661,32 +661,6 @@ body:has(.dashboard-modal-backdrop) { overflow: hidden; }
   transition: width 1s cubic-bezier(0.4,0,0.2,1);
 }
 
-.status-badge {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  line-height: 1.4;
-  padding: 3px 10px;
-  border-radius: 99px;
-  display: inline-flex;
-  white-space: nowrap;
-  /* Como item direto da grade da tabela (e de colunas flex) o selo esticava
-   * até a largura da célula: o fundo ficava muito maior que o texto.
-   * fit-content mantém só o tamanho do texto. */
-  width: fit-content;
-  max-width: 100%;
-  justify-self: start;
-}
-
-.status-badge--rascunho { background: #FFF3E0; color: #A33A00; }   /* #E65100 tinha 3,5:1 */
-.status-badge--finalizada { background: #E8F5E9; color: #2E7D32; }
-.status-badge--aguardando { background: #E3F2FD; color: #1565C0; }
-.status-badge--recusada { background: #FDECEA; color: #B71C1C; }
-
-/* Modo escuro: fundos translúcidos + texto claro (os claros ficavam ofuscantes) */
-body.dark .status-badge--rascunho   { background: rgba(245,158,11,0.16); color: #fbbf24; }
-body.dark .status-badge--finalizada { background: rgba(16,185,129,0.16); color: #34d399; }
-body.dark .status-badge--aguardando { background: rgba(59,130,246,0.18); color: #93c5fd; }
-body.dark .status-badge--recusada   { background: rgba(239,68,68,0.16);  color: #fca5a5; }
 
 .dashboard-card__header-title {
   font-weight: 700;

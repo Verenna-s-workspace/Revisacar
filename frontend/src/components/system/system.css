@@ -57,24 +57,3 @@
   border: 2px solid currentColor; border-right-color: transparent;
   animation: spin 0.7s linear infinite;
 }
-
-/* ── Badge (selo em pílula) ──────────────────────────────────────────────── */
-.sys-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  line-height: 1.4;
-  white-space: nowrap;
-  vertical-align: middle;
-  /* Como item direto de grade/flex o selo esticava até a célula: só o tamanho do texto. */
-  width: fit-content;
-  max-width: 100%;
-  justify-self: start;
-}
-.sys-badge--sm { padding: 2px 8px; }
-.sys-badge__icon { display: inline-flex; flex-shrink: 0; }

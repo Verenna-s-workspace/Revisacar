@@ -6,7 +6,7 @@ import type { ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/a
 import { Placa } from '../../../components/placa/Placa';
 import { mecanicoDoItem } from './atendimentoComum';
 import { IcAlerta, IcPacote, IcPessoa, IcRelogio } from './icones';
-import { statusDoCartao } from './statusCartao';
+import { SeloStatus, StatusOS } from '../../../components/system/SeloStatus';
 import { decorridoMs, duracaoCurta, previsaoEmMinutos } from './tempo';
 
 const DIA_MS = 86_400_000;
@@ -48,7 +48,7 @@ export function CartaoOS({ item, coluna, agora, vinculado, qtdPecas, possivelRet
       <article className="at-cartao">
         <div className="at-cartao__topo">
           <Placa placa={ag.placa} />
-          <span className="at-pill at-pill--agendado">Agendado · {ag.horaInicio}</span>
+          <SeloStatus classe="os-status--aprovada" className="at-cartao__selo">Agendado · {ag.horaInicio}</SeloStatus>
         </div>
         <div className="at-cartao__linha-titulo">
           <h3 className="at-cartao__titulo">{[ag.veiculo, ag.cliente].filter(Boolean).join(' · ')}</h3>
@@ -64,7 +64,6 @@ export function CartaoOS({ item, coluna, agora, vinculado, qtdPecas, possivelRet
 
   // ── OS de verdade ────────────────────────────────────────────────────────────
   const { ordem } = item;
-  const st = statusDoCartao(ordem.status);
   const emExecucao = statusEmExecucao(ordem.status); // mesma regra da coluna (só o status do banco)
 
   let tempo: JSX.Element | null = null;
@@ -123,7 +122,7 @@ export function CartaoOS({ item, coluna, agora, vinculado, qtdPecas, possivelRet
     >
       <div className="at-cartao__topo">
         <Placa placa={ordem.placa} />
-        <span className={`at-pill at-pill--${st.tom}`}>{st.rotulo}</span>
+        <StatusOS status={ordem.status} className="at-cartao__selo" />
       </div>
 
       <div className="at-cartao__linha-titulo">

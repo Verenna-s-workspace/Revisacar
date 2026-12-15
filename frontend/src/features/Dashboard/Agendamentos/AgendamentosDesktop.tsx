@@ -15,7 +15,7 @@ import {
   rotuloMes,
 } from './agendamentosComum';
 import { IcAlerta, IcBuscar, IcFechar, IcFiltros, IcMais, IcSetaDir, IcSetaEsq } from './icones';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './agendamentosDesktop.css';
 
 const VISOES: { modo: AgendaViewMode; rotulo: string }[] = [

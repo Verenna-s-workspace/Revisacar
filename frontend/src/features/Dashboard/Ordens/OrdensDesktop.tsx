@@ -5,7 +5,7 @@ import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
 import type { OrdemRow } from '../../../types/dashboard';
 import { Placa } from '../../../components/placa/Placa';
-import { StatusOS } from './StatusOS';
+import { StatusOS } from '../../../components/system/SeloStatus';
 import {
   IcAbrir, IcBuscar, IcEditar, IcFiltros, IcLixeira, IcMais, IcReticencias, IcSetaDir, IcSetaEsq,
 } from './icones';

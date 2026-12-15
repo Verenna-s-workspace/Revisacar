@@ -22,7 +22,7 @@ import {
   IcSetaEsq,
   IcUsuario,
 } from './icones';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './veiculosMobile.css';
 
 const POR_PAGINA = 20;

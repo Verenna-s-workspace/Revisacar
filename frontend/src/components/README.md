@@ -11,9 +11,9 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | `Modal` (+ `ModalHeader`, `ModalBody`…) | Janela padrão, vira folha inferior no celular | Todo modal novo |
 | `ConfirmDialog` / `ConfirmDeleteDialog` / `useConfirm` | Confirmação e exclusão de cadastro | Antes de ação que perde dados |
 | `ActionSheet` | Lista de ações de um item | O "⋯" das listas no celular |
-| `Badge` / `StatusOSBadge` | Selo em pílula; status da OS | Status e marcadores |
+| `SeloStatus` / `StatusOS` | Selo de status (ponto + texto); `StatusOS` já sabe a cor de cada status da OS. Cores em `system/Status.css` | Todo status e marcador de estado. Não crie outro selo |
 | `ModalFotoCampo` / `ModalFotoGrade` | Uma foto ou galeria dentro de modal | Cadastro com foto |
-| `ICONES_STATUS`, `IconeAlerta` | Ícones de status e de alerta | Junto de status |
+| `IconeAlerta` | Ícone de alerta | Avisos críticos |
 
 ## `os/` — fases da Ordem de Serviço (importe de `components/os`)
 

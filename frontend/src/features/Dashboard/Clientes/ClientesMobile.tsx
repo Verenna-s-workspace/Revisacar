@@ -22,7 +22,7 @@ import {
 } from './icones';
 import { formatarTelefone, resumoFiltros } from './clientesComum';
 import type { ClientesProps } from './clientesComum';
-import '../Ordens/Status.css';
+import '../../../components/system/Status.css';
 import './clientesMobile.css';
 import { formatarData } from '../../../utils/formato';
 
