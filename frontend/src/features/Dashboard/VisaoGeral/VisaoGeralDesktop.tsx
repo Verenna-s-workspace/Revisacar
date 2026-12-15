@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
@@ -171,17 +172,17 @@ export function VisaoGeralDesktop({
             {dataPorExtenso()}{!carregando && <> · {carrosNaOficina(naOficina)}</>}
           </p>
         </div>
-        <button type="button" className="vg-btn vg-btn--secundario" onClick={onAgendar}>{IcAgendar}Agendar</button>
-        <button type="button" className="vg-btn vg-btn--primario" onClick={onNewOS}>{IcMais}Nova OS</button>
+        <Button onClick={onAgendar}>{IcAgendar}Agendar</Button>
+        <Button variant="primary" onClick={onNewOS}>{IcMais}Nova OS</Button>
       </div>
 
       {/* ── Erros (nunca zeros fictícios) ── */}
       {(vgErro || atErro) && (
         <div className="vg-erro" role="alert">
           <span>{atErro ?? vgErro}</span>
-          <button type="button" className="vg-btn vg-btn--secundario vg-btn--sm" onClick={() => { if (atErro) reload(); if (vgErro) onRecarregarVg(); }}>
+          <Button size="sm" onClick={() => { if (atErro) reload(); if (vgErro) onRecarregarVg(); }}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
 
