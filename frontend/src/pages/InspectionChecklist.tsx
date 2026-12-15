@@ -21,7 +21,7 @@ import {
   type ContagemSistema,
 } from '../utils/diagnostico_os';
 
-interface Check2Props {
+interface ChecklistDiagnosticoProps {
   /** Estado da OS — o mesmo da Entrada e do orçamento (vive no App). */
   os: ReturnType<typeof useOrdemServico>;
   onBackToStart?: () => void;
@@ -35,7 +35,7 @@ interface Check2Props {
  * Fase DIAGNÓSTICO da OS. Sub-etapas (os.step): 1 Serviços (sistemas) · 2 Diagnóstico · 3 Peças · 4 Texto.
  * Mesma estrutura da Entrada (components/os); as regras ficam em utils/diagnostico_os.ts e os dados no hook useOrdemServico.
  */
-export default function Check2({ os, onBackToStart, onNextChecklist, onPrevChecklist }: Check2Props) {
+export function ChecklistDiagnosticoPage({ os, onBackToStart, onNextChecklist, onPrevChecklist }: ChecklistDiagnosticoProps) {
   const { isDesktop } = useResponsive();
   const pedirConfirmacao = useConfirm();
 

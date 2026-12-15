@@ -7,7 +7,7 @@ import { AgendaIcons } from './icones';
 import type { Agendamento } from '../../../types/agendamento';
 import { formatTimeRange } from '../../../utils/agenda';
 
-interface AppointmentCardProps {
+interface AgendamentoCardProps {
   agendamento: Agendamento;
   /** `large` é usado na view Diária (estilo Intelly), `compact` na view Semanal. */
   variant?: 'large' | 'compact';
@@ -15,7 +15,7 @@ interface AppointmentCardProps {
   style?: React.CSSProperties;
 }
 
-export function AppointmentCard({ agendamento, variant = 'large', onClick, style }: AppointmentCardProps) {
+export function AgendamentoCard({ agendamento, variant = 'large', onClick, style }: AgendamentoCardProps) {
   const cfg = APPOINTMENT_STATUS_CONFIG[agendamento.status];
   const isCompact = variant === 'compact';
   const wasRescheduled = !!agendamento.reagendamento;

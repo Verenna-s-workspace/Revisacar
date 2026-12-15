@@ -3,7 +3,7 @@ import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../../../components/system/SeloStatus';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';
 import { BotaoPrivacidade, Valor, MASCARA_NUMERO } from '../../../components/Privacidade';
-import { useNomeOficina } from '../../../hooks/UseNomeOficina';
+import { useNomeOficina } from '../../../hooks/useNomeOficina';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { formatBRL } from '../../../utils/dashboard';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';

@@ -7,9 +7,9 @@ import { comprimirImagem } from '../../../utils/estoque_utils';
 import { VeiculoIcons } from './icones';
 import { Icons } from '../../../components/icons/Icons';
 import { OwnerPicker, mesmoProprietario } from './OwnerPicker';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalColumns, ModalFields, ModalFooter, ModalFotoCampo, ModalFotoGrade, ModalHeader,
   ModalNotice, ModalSection,
@@ -22,7 +22,7 @@ import type {
 
 interface Photo { src: string; name: string; }
 
-interface VehicleFormModalProps {
+interface VeiculoFormModalProps {
   /** Quando presente, o modal funciona em modo edição. */
   veiculo?: VeiculoCadastrado;
   /** Clientes da carteira — para vincular o veículo a um cliente já cadastrado. */
@@ -63,7 +63,7 @@ function buildInitialState(v?: VeiculoCadastrado): FormState {
 
 const PORTAS_SELECT_OPTIONS = PORTAS_OPTIONS.map(p => ({ value: String(p), label: `${p} portas` }));
 
-export function VehicleFormModal({ veiculo, clientes = [], onSave, onClose }: VehicleFormModalProps) {
+export function VeiculoFormModal({ veiculo, clientes = [], onSave, onClose }: VeiculoFormModalProps) {
   const isEdit = !!veiculo;
   const [form, setForm] = useState<FormState>(() => buildInitialState(veiculo));
   const [fotoPrincipal, setFotoPrincipal] = useState<string | undefined>(veiculo?.fotoPrincipal);

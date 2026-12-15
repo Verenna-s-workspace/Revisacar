@@ -1,4 +1,4 @@
-import { Input } from '../../components/inputs/input';
+import { Input } from '../../components/inputs/Input';
 import {
   aplicarItemDoEstoque, aplicarServicoDoCatalogo, LIMITES, subtotalDoItem, type ErrosItens,
 } from '../../utils/orcamento_utils';

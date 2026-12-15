@@ -8,7 +8,7 @@ import {
 import type { ClienteFiltros, ClienteStatusFiltro } from '../../../types/cliente';
 import { IcFiltros } from './icones';
 
-interface ClientFilterModalProps {
+interface ClienteFiltrosModalProps {
   filtros: ClienteFiltros;
   onApply: (f: ClienteFiltros) => void;
   onClose: () => void;
@@ -19,7 +19,7 @@ const STATUS_OPTS: { value: ClienteStatusFiltro; label: string }[] = [
   ...CLIENTE_STATUS_ORDER.map(s => ({ value: s, label: CLIENTE_STATUS_CONFIG[s].label })),
 ];
 
-export function ClientFilterModal({ filtros, onApply, onClose }: ClientFilterModalProps) {
+export function ClienteFiltrosModal({ filtros, onApply, onClose }: ClienteFiltrosModalProps) {
   const [f, setF] = useState<ClienteFiltros>(filtros);
 
   const set = <K extends keyof ClienteFiltros>(key: K, value: ClienteFiltros[K]) =>

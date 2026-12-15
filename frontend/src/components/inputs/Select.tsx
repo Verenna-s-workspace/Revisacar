@@ -1,4 +1,4 @@
-import "./input.css";
+import './input.css';
 
 type SelectOption = string | { value: string; label: string; disabled?: boolean };
 /** Um grupo nomeado de opções — vira um <optgroup>. Misture livremente com
@@ -28,11 +28,11 @@ type SelectProps = {
 const SELECT_CHEVRON_GUTTER = 30;
 
 function isGroup(o: SelectEntry): o is SelectOptionGroup {
-  return typeof o === "object" && o !== null && "group" in o;
+  return typeof o === 'object' && o !== null && 'group' in o;
 }
 
 function normalize(o: SelectOption): { value: string; label: string; disabled?: boolean } {
-  return typeof o === "string" ? { value: o, label: o } : o;
+  return typeof o === 'string' ? { value: o, label: o } : o;
 }
 
 export function Select({
@@ -65,7 +65,8 @@ export function Select({
     <div className="inp-wrap">
       {label && (
         <label htmlFor={fieldId} className="inp-label">
-          {label}{required && <span className="inp-required"> *</span>}
+          {label}
+          {required && <span className="inp-required"> *</span>}
         </label>
       )}
       <div className="inp-shell inp-select-shell">
@@ -75,7 +76,7 @@ export function Select({
           value={value}
           onChange={handleChange}
           onBlur={onBlur}
-          className={`inp ${error ? "error" : ""}`}
+          className={`inp ${error ? 'error' : ''}`}
           disabled={isDisabled}
           required={required}
           autoFocus={autoFocus}
@@ -87,10 +88,10 @@ export function Select({
           aria-describedby={errorId ?? hintId}
         >
           {placeholder && <option value="">{placeholder}</option>}
-          {options.map((entry) =>
+          {options.map(entry =>
             isGroup(entry) ? (
               <optgroup key={entry.group} label={entry.group}>
-                {entry.options.map(normalize).map((o) => (
+                {entry.options.map(normalize).map(o => (
                   <option key={o.value} value={o.value} disabled={o.disabled}>
                     {o.label}
                   </option>
@@ -105,17 +106,34 @@ export function Select({
                   </option>
                 );
               })()
-            )
+            ),
           )}
         </select>
         <span className="inp-select-chevron" aria-hidden="true">
-          <svg width={11} height={11} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width={11}
+            height={11}
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M2.5 4.5 6 8l3.5-3.5" />
           </svg>
         </span>
       </div>
-      {error && <span id={errorId} className="inp-error-text">{error}</span>}
-      {!error && hint && <span id={hintId} className="inp-hint-text">{hint}</span>}
+      {error && (
+        <span id={errorId} className="inp-error-text">
+          {error}
+        </span>
+      )}
+      {!error && hint && (
+        <span id={hintId} className="inp-hint-text">
+          {hint}
+        </span>
+      )}
     </div>
   );
 }

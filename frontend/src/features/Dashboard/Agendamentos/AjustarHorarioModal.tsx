@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import {
   Button, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';

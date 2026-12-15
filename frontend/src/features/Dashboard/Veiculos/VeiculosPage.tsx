@@ -14,9 +14,9 @@ import type { VeiculoCadastrado, VeiculoFiltros, NovoVeiculoInput, VeiculoPropri
 
 import { VeiculosDesktop } from './VeiculosDesktop';
 import { VeiculosMobile } from './VeiculosMobile';
-import { VehicleFilterModal } from './VehicleFilterModal';
-import { VehicleDetailsModal } from './VehicleDetailsModal';
-import { VehicleFormModal } from './VehicleFormModal';
+import { VeiculoFiltrosModal } from './VeiculoFiltrosModal';
+import { VeiculoDetailsModal } from './VeiculoDetailsModal';
+import { VeiculoFormModal } from './VeiculoFormModal';
 import { ChangeOwnerModal } from './ChangeOwnerModal';
 import { ConfirmDeleteDialog } from '../../../components/system';
 
@@ -122,7 +122,7 @@ export function VeiculosPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, abri
   const modals = (
     <>
       {selected && (
-        <VehicleDetailsModal
+        <VeiculoDetailsModal
           veiculo={selected}
           onClose={() => setSelected(null)}
           onEdit={() => openEdit(selected)}
@@ -131,7 +131,7 @@ export function VeiculosPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, abri
         />
       )}
       {formOpen && (
-        <VehicleFormModal
+        <VeiculoFormModal
           veiculo={editing ?? undefined}
           clientes={clientes}
           onSave={handleSaveForm}
@@ -139,7 +139,7 @@ export function VeiculosPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, abri
         />
       )}
       {filterModalOpen && (
-        <VehicleFilterModal
+        <VeiculoFiltrosModal
           filtros={filtros}
           onApply={setFiltros}
           onClose={() => setFilterModalOpen(false)}

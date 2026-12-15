@@ -17,14 +17,14 @@ import type { NovoAgendamentoInput } from '../../../types/agendamento';
 
 import { ClientesDesktop } from './ClientesDesktop';
 import { ClientesMobile } from './ClientesMobile';
-import { ClientFilterModal } from './ClientFilterModal';
-import { ClientDetailsModal } from './ClientDetailsModal';
-import { ClientFormModal } from './ClientFormModal';
+import { ClienteFiltrosModal } from './ClienteFiltrosModal';
+import { ClienteDetailsModal } from './ClienteDetailsModal';
+import { ClienteFormModal } from './ClienteFormModal';
 import { ConfirmDeleteDialog } from '../../../components/system';
 
-import { VehicleDetailsModal } from '../Veiculos/VehicleDetailsModal';
-import { VehicleFormModal } from '../Veiculos/VehicleFormModal';
-import { NewAppointmentModal } from '../Agendamentos/NewAppointmentModal';
+import { VeiculoDetailsModal } from '../Veiculos/VeiculoDetailsModal';
+import { VeiculoFormModal } from '../Veiculos/VeiculoFormModal';
+import { AgendamentoFormModal } from '../Agendamentos/AgendamentoFormModal';
 import { OSModal } from '../OrdensPage';
 import { useAbrirRegistro } from '../../../hooks/useAbrirRegistro';
 import type { AbrirRegistro } from '../../../types/busca';
@@ -171,7 +171,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
   const modals = (
     <>
       {selected && (
-        <ClientDetailsModal
+        <ClienteDetailsModal
           cliente={selected}
           onClose={() => setSelected(null)}
           onEdit={() => openEdit(selected)}
@@ -184,7 +184,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
       )}
 
       {formOpen && (
-        <ClientFormModal
+        <ClienteFormModal
           cliente={editing ?? undefined}
           onSave={handleSaveForm}
           onClose={() => { setFormOpen(false); setEditing(null); }}
@@ -192,7 +192,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
       )}
 
       {filterModalOpen && (
-        <ClientFilterModal
+        <ClienteFiltrosModal
           filtros={filtros}
           onApply={setFiltros}
           onClose={() => setFilterModalOpen(false)}
@@ -212,7 +212,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
       )}
 
       {agendaTarget && (
-        <NewAppointmentModal
+        <AgendamentoFormModal
           initialCliente={agendaTarget.nome}
           initialVeiculos={agendaTarget.veiculos.map(v => ({ veiculo: `${v.marca} ${v.modelo}`, placa: v.placa }))}
           getOcupados={getOcupados}
@@ -223,7 +223,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
 
       {/* Veículo vinculado — reaproveita os mesmos modais da tela de Veículos */}
       {viewingVeiculo && (
-        <VehicleDetailsModal
+        <VeiculoDetailsModal
           veiculo={viewingVeiculo}
           onClose={() => setViewingVeiculo(null)}
           onEdit={() => { setEditingVeiculo(viewingVeiculo); setViewingVeiculo(null); }}
@@ -232,7 +232,7 @@ export function ClientesPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, onLo
         />
       )}
       {editingVeiculo && (
-        <VehicleFormModal
+        <VeiculoFormModal
           veiculo={editingVeiculo}
           clientes={clientes}
           onSave={handleSaveVeiculoEdit}

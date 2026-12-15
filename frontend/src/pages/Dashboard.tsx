@@ -28,7 +28,7 @@ import { DesktopShell } from '../components/DesktopShell';
 import { KpiCard, MetaCard, Card, Skeleton, ProgressBar, HeatmapRow } from '../features/Dashboard/Primitives';
 import { Icons, SVC_ICON } from '../components/icons/Icons';
 import { FaturamentoChart } from '../features/Dashboard/FaturamentoChart';
-import { Select } from '../components/inputs/select';
+import { Select } from '../components/inputs/Select';
 import { OSRow, OSModal, OrdensPage } from '../features/Dashboard/OrdensPage';
 import { VisaoGeralDesktop } from '../features/Dashboard/VisaoGeral/VisaoGeralDesktop';
 import { VisaoGeralMobile } from '../features/Dashboard/VisaoGeral/VisaoGeralMobile';

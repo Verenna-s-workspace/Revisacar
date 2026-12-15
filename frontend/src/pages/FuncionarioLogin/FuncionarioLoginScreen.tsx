@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { FormEvent } from 'react';
 import { api } from '../../utils/api';
-import { Input } from '../../components/inputs/input';
+import { Input } from '../../components/inputs/Input';
 import { FuncionarioPicker } from './FuncionarioPicker';
 import type { FuncionarioPublico } from './FuncionarioPicker';
 import { PinEntry } from './PinEntry';

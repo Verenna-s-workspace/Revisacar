@@ -6,8 +6,8 @@ import { useAuth } from '../../context/AuthContext';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useEffect, useRef, useState } from 'react';
 import { rotuloDoCargo } from '../../utils/cargo';
-import { AppTopBar } from '../AppTopBar';
-import { useNomeOficina } from '../../hooks/UseNomeOficina';
+import { AppTopbar } from '../AppTopbar';
+import { useNomeOficina } from '../../hooks/useNomeOficina';
 import { semAnimacaoDeLargura, useSidebarColapsada } from '../../hooks/useSidebarColapsada';
 import '../../styles/sidebar.css';
 import { ICONES_PAGINA, ICONES_SIDEBAR } from './SidebarIcons';
@@ -262,7 +262,7 @@ export function Sidebar({ active, onNav, onNewOS }: { active: NavPage; onNav: (p
 // O celular não tem mais barra superior no painel. Resta só este respiro para o entalhe /
 // barra de status (viewport-fit=cover). Nome da oficina, olhinho e sino moram na própria
 // tela "Hoje" (VisaoGeralMobile); o resto do painel chega aos alertas pela aba "Mais".
-// (Os checklists têm o próprio AppTopBar, com o "Voltar" — esse continua.)
+// (Os checklists têm o próprio AppTopbar, com o "Voltar" — esse continua.)
 
 export function MobileSafeTop() {
   return <div className="rv-safe-top" aria-hidden="true" />;

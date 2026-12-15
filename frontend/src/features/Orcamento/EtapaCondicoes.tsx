@@ -1,5 +1,5 @@
-import { Input } from '../../components/inputs/input';
-import { Textarea } from '../../components/inputs/textarea';
+import { Input } from '../../components/inputs/Input';
+import { Textarea } from '../../components/inputs/Textarea';
 import { LIMITES, dataBR } from '../../utils/orcamento_utils';
 import type { useOrcamento } from '../../hooks/useOrcamento';
 import type { Orcamento } from '../../types/orcamento';

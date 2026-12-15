@@ -21,7 +21,7 @@ type Estado =
  * (a mesma chave que o login de funcionário já lê) e abre o painel de login no lado do funcionário,
  * já com a lista de nomes. Se o link não vale mais, explica e deixa seguir pro login normal.
  */
-export default function AcessoEquipePage({ codigo, children }: Props) {
+export function AcessoEquipePage({ codigo, children }: Props) {
   const [estado, setEstado] = useState<Estado>({ fase: 'pareando' });
   const [tentativa, setTentativa] = useState(0);
 

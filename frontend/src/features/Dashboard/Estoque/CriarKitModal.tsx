@@ -3,9 +3,9 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { Icons } from '../../../components/icons/Icons';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { useServicos } from '../../../hooks/useServicos';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalColumns, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';

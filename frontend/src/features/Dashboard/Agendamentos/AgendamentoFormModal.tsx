@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import type { FormEvent } from 'react';
 import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icones';
-import { Input } from '../../../components/inputs/input';
-import { Textarea } from '../../../components/inputs/textarea';
+import { Input } from '../../../components/inputs/Input';
+import { Textarea } from '../../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';
@@ -35,7 +35,7 @@ import { formatarData } from '../../../utils/formato';
 
 interface OcupadoSlot { horaInicio: string; horaFim: string; id: string; }
 
-interface NewAppointmentModalProps {
+interface AgendamentoFormModalProps {
   /**
    * Agendamento sendo REAGENDADO. Quando presente o modal vira "Reagendar":
    * os dados (cliente, veículo, placa, serviço) vêm do agendamento original e
@@ -54,7 +54,7 @@ interface NewAppointmentModalProps {
   initialVeiculos?: { veiculo: string; placa: string }[];
 }
 
-export function NewAppointmentModal({ initialDate, getOcupados, onConfirm, onClose, initialCliente, initialVeiculos, reagendando }: NewAppointmentModalProps) {
+export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onClose, initialCliente, initialVeiculos, reagendando }: AgendamentoFormModalProps) {
   const { horaAbertura, horaFechamento } = useHorarioFuncionamento();
   const [step, setStep] = useState<1 | 2>(1);
   const todayISO = toISODate(new Date());

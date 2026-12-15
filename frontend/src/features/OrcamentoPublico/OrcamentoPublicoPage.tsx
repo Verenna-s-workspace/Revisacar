@@ -95,7 +95,7 @@ function Situacao({ d }: { d: OrcamentoPublico }) {
   }
 }
 
-export default function OrcamentoPublicoPage({ token }: { token: string }) {
+export function OrcamentoPublicoPage({ token }: { token: string }) {
   useProtecaoDePrivacidade();
   const [dados, setDados] = useState<OrcamentoPublico | null>(null);
   const [erro, setErro] = useState<ErroPublico | null>(null);

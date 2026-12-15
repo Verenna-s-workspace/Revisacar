@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalNotice, ModalSection } from '../../../components/system';
 import { Aviso, RodapeAcoes } from './cfgUi';
 import { IcAlerta, IcCheck } from './icones';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { useAuth } from '../../../context/AuthContext';
 import { api } from '../../../utils/api';
 import { mensagemDoErro } from '../../../utils/api_erro';

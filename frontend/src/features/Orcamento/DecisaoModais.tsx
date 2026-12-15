@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { AssinaturaPad } from '../../components/AssinaturaPad';
-import { Select } from '../../components/inputs/select';
-import { Textarea } from '../../components/inputs/textarea';
+import { Select } from '../../components/inputs/Select';
+import { Textarea } from '../../components/inputs/Textarea';
 import {
   Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../components/system';

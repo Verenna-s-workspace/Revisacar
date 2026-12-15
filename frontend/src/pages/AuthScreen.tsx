@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
-import { Input } from '../components/inputs/input';
+import { Input } from '../components/inputs/Input';
 import { isValidCNPJ } from '../components/inputs/masks';
 import type { AuthResult } from '../types';
 import type { AuthFlow } from './auth/authFlows';

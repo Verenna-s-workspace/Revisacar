@@ -4,8 +4,8 @@ import {
 } from '../../../components/system';
 import { Aviso, EstadoMensagem } from './cfgUi';
 import { IcAlerta, IcLixeira, IcMais } from './icones';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
 import { api } from '../../../utils/api';
 import { mensagemDoErro } from '../../../utils/api_erro';
 import { usePermissions } from '../../../hooks/usePermissions';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, ModalHeader, ModalBody, ModalSection, ModalFields, ModalFooter } from '../../../components/system/Modal';
 import { Button } from '../../../components/system/Button';
-import { Input } from '../../../components/inputs/input';
+import { Input } from '../../../components/inputs/Input';
 import { FILTROS_VAZIOS, chaveCategoria, contarFiltrosAtivos } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos } from '../../../utils/financeiro_utils';
 import { LABEL_CATEGORIA_ENTRADA, LABEL_CATEGORIA_SAIDA, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';

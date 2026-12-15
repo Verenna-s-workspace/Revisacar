@@ -16,8 +16,8 @@ import { inicioDaSemana } from './agendamentosComum';
 // Sub-components
 import { AgendamentosDesktop } from './AgendamentosDesktop';
 import { AgendamentoFiltrosModal, FILTROS_PADRAO } from './AgendamentoFiltrosModal';
-import { AppointmentModal } from './AppointmentModal';
-import { NewAppointmentModal } from './NewAppointmentModal';
+import { AgendamentoDetailsModal } from './AgendamentoDetailsModal';
+import { AgendamentoFormModal } from './AgendamentoFormModal';
 import { AjustarHorarioModal } from './AjustarHorarioModal';
 import { AgendamentosMobile } from './AgendamentosMobile';
 
@@ -155,7 +155,7 @@ export function AgendamentosPage({ onNav, isMobile, onNewOS, initialSearch, init
   const modals = (
     <>
       {selectedAg && (
-        <AppointmentModal
+        <AgendamentoDetailsModal
           agendamento={selectedAg}
           onClose={() => setSelectedAg(null)}
           onEdit={ag => { setSelectedAg(null); setAjuste({ ag, modo: 'ajustar' }); }}
@@ -182,7 +182,7 @@ export function AgendamentosPage({ onNav, isMobile, onNewOS, initialSearch, init
         />
       )}
       {newModalOpen && (
-        <NewAppointmentModal
+        <AgendamentoFormModal
           reagendando={rescheduleId ? agendamentos.find(a => a.id === rescheduleId) : undefined}
           initialDate={newModalDate}
           getOcupados={getOcupados}

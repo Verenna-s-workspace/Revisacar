@@ -54,6 +54,11 @@
       "count": 3
     }
   },
+  "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
   "src/features/Dashboard/Agendamentos/AgendamentoLista.tsx": {
     "no-restricted-syntax": {
       "count": 4
@@ -97,11 +102,6 @@
   "src/features/Dashboard/Agendamentos/MobileWeeklyView.tsx": {
     "no-restricted-syntax": {
       "count": 2
-    }
-  },
-  "src/features/Dashboard/Agendamentos/NewAppointmentModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
     }
   },
   "src/features/Dashboard/Alertas/AlertasDesktop.tsx": {

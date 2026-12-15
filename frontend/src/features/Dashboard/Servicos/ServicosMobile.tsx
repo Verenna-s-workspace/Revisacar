@@ -8,7 +8,7 @@ import type { ServicosProps } from './servicosComum';
 import {
   ActionSheet, Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';
-import { Select } from '../../../components/inputs/select';
+import { Select } from '../../../components/inputs/Select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
 import './servicosMobile.css';
 

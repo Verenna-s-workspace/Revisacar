@@ -25,7 +25,7 @@ interface Props {
  * Fase FECHAMENTO. Sub-etapas: 1 Resumo · 2 Pagamento · 3 Entrega. A ação principal de cada uma fica no painel
  * (continuar, registrar pagamento, registrar entrega). O check da fase só vem com a OS quitada e a entrega registrada.
  */
-export default function FechamentoPage({ os, onBackToStart, onIrParaFase }: Props) {
+export function FechamentoPage({ os, onBackToStart, onIrParaFase }: Props) {
   const { can } = usePermissions();
   const podeEditar = can('ordens.editar');
   const podeMarcarAvisado = can('ordens.editar') || can('ordens.criar');

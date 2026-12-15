@@ -2,7 +2,7 @@ import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import './styles/comum.css';
-import App from './App';
+import { App } from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './components/Toast';
 import { ConfirmProvider } from './components/system';
@@ -12,8 +12,8 @@ import { telaSobDemanda } from './utils/telaSobDemanda';
 
 // Páginas abertas por link: só quem abre o link baixa o código delas.
 const OrcamentoPublicoPage = telaSobDemanda(
-  () => import('./features/OrcamentoPublico/OrcamentoPublicoPage').then((m) => m.default));
-const AcessoEquipePage = telaSobDemanda(() => import('./features/AcessoEquipe/AcessoEquipePage').then((m) => m.default));
+  () => import('./features/OrcamentoPublico/OrcamentoPublicoPage').then((m) => m.OrcamentoPublicoPage));
+const AcessoEquipePage = telaSobDemanda(() => import('./features/AcessoEquipe/AcessoEquipePage').then((m) => m.AcessoEquipePage));
 
 // ── Service Worker ────────────────────────────────────────────────────────────
 // In development: unregister any previously installed SW so it never

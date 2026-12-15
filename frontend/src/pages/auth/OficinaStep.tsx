@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Input } from '../../components/inputs/input';
+import { Input } from '../../components/inputs/Input';
 import { DEFAULT_HORA_ABERTURA, DEFAULT_HORA_FECHAMENTO } from '../../utils/agenda';
 import { salvarOficinaConfig, validarOficinaForm } from '../../utils/oficina_config';
 import type { OficinaFormValues } from '../../utils/oficina_config';

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { useResponsive } from "./ui";
-import { AppTopBar } from "./AppTopBar";
-import type { SaveStatus } from "../types";
-import "../styles/topbar.css";
+import { useEffect, useRef, useState } from 'react';
+import { useResponsive } from './ui';
+import { AppTopbar } from './AppTopbar';
+import type { SaveStatus } from '../types';
+import '../styles/topbar.css';
 
 interface TopbarProps {
   saveStatus: SaveStatus;
@@ -19,15 +19,7 @@ interface TopbarProps {
   backAriaLabel?: string;
 }
 
-export function Topbar({
-  saveStatus,
-  savedAt,
-  onReset,
-  onExportPDF,
-  onBackToStart,
-  onBackStep,
-  backAriaLabel,
-}: TopbarProps) {
+export function Topbar({ saveStatus, savedAt, onReset, onExportPDF, onBackToStart, onBackStep, backAriaLabel }: TopbarProps) {
   const { isDesktop, isMobile } = useResponsive();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -38,37 +30,32 @@ export function Topbar({
     const onDown = (e: MouseEvent | TouchEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("touchstart", onDown);
-    document.addEventListener("keydown", onKey);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('touchstart', onDown);
+    document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("touchstart", onDown);
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('touchstart', onDown);
+      document.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
 
   const saveIndicatorClass = [
-    "topbar-status",
+    'topbar-status',
     saveStatus ? `topbar-status--${saveStatus}` : undefined,
-    isDesktop ? "topbar-status--desktop" : undefined,
+    isDesktop ? 'topbar-status--desktop' : undefined,
   ]
     .filter(Boolean)
-    .join(" ");
+    .join(' ');
 
   const logoContent = (
     <>
       <div className="topbar__logo-mark" />
 
-      <img
-        src="/Logorevisavermelha.svg"
-        alt="RevisaCar"
-        width="70"
-        height="70"
-        loading="eager"
-        {...{ fetchpriority: 'high' }}
-      />
+      <img src="/Logorevisavermelha.svg" alt="RevisaCar" width="70" height="70" loading="eager" {...{ fetchpriority: 'high' }} />
       <div>
         <div className="topbar__title">
           Revisa<span>Car</span>
@@ -88,7 +75,18 @@ export function Topbar({
     >
       {/* Seta visível: antes o único sinal de que o logo voltava ao painel era o hover. */}
       <span className="topbar__voltar" aria-hidden="true">
-        <svg width={16} height={16} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M10 3 5 8l5 5" /></svg>
+        <svg
+          width={16}
+          height={16}
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M10 3 5 8l5 5" />
+        </svg>
       </span>
       {logoContent}
     </button>
@@ -98,23 +96,15 @@ export function Topbar({
 
   const SaveIndicator = (
     <div className={saveIndicatorClass} role="status" aria-live="polite">
-      {saveStatus === "saving" && (
+      {saveStatus === 'saving' && (
         <>
           <svg width={11} height={11} viewBox="0 0 11 11" className="topbar-icon-spin">
-            <circle
-              cx={5.5}
-              cy={5.5}
-              r={4}
-              fill="none"
-              stroke="var(--color-ghost)"
-              strokeWidth={1.5}
-              strokeDasharray="6 6"
-            />
+            <circle cx={5.5} cy={5.5} r={4} fill="none" stroke="var(--color-ghost)" strokeWidth={1.5} strokeDasharray="6 6" />
           </svg>
           <span>salvando...</span>
         </>
       )}
-      {saveStatus === "saved" && (
+      {saveStatus === 'saved' && (
         <>
           <svg
             width={11}
@@ -131,17 +121,9 @@ export function Topbar({
           <span>salvo às {savedAt}</span>
         </>
       )}
-      {saveStatus === "error" && (
+      {saveStatus === 'error' && (
         <>
-          <svg
-            width={11}
-            height={11}
-            viewBox="0 0 11 11"
-            fill="none"
-            stroke="var(--color-crit)"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-          >
+          <svg width={11} height={11} viewBox="0 0 11 11" fill="none" stroke="var(--color-crit)" strokeWidth={1.5} strokeLinecap="round">
             <circle cx={5.5} cy={5.5} r={4} />
             <line x1="5.5" y1="3.5" x2="5.5" y2="5.8" />
             <circle cx="5.5" cy="7.5" r="0.5" fill="var(--color-crit)" stroke="none" />
@@ -152,13 +134,8 @@ export function Topbar({
     </div>
   );
 
-  const buttonClass = (accent = false, small = false) => [
-    "topbar-button",
-    accent ? "topbar-button--accent" : undefined,
-    small ? "topbar-button--small" : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const buttonClass = (accent = false, small = false) =>
+    ['topbar-button', accent ? 'topbar-button--accent' : undefined, small ? 'topbar-button--small' : undefined].filter(Boolean).join(' ');
 
   if (isDesktop) {
     return (
@@ -174,15 +151,7 @@ export function Topbar({
             )}
             {onExportPDF && (
               <button className={buttonClass(true)} onClick={onExportPDF}>
-                <svg
-                  width={11}
-                  height={11}
-                  viewBox="0 0 11 11"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                >
+                <svg width={11} height={11} viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
                   <path d="M5.5 1v6.5M3 5l2.5 2.5L8 5M1 9.5h9" />
                 </svg>
                 Gerar PDF
@@ -213,7 +182,7 @@ export function Topbar({
   // levando à visão geral; "Voltar" à esquerda volta uma etapa. A ação principal
   // (PDF) fica visível; a destrutiva (Limpar tudo) vai para o menu "⋯".
   return (
-    <AppTopBar
+    <AppTopbar
       className="topbar topbar--mobile topbar-glass"
       onLogoClick={onBackToStart}
       onBack={onBackStep ?? onBackToStart}
@@ -221,50 +190,46 @@ export function Topbar({
       end={
         <>
           {onExportPDF && (
-            <button
-              type="button"
-              className={buttonClass(true)}
-              onClick={onExportPDF}
-              aria-label="Gerar PDF"
-            >
+            <button type="button" className={buttonClass(true)} onClick={onExportPDF} aria-label="Gerar PDF">
               {pdfIcon}
-              {isMobile ? "PDF" : "Gerar PDF"}
-             
+              {isMobile ? 'PDF' : 'Gerar PDF'}
             </button>
           )}
           {onReset && (
-          <div className="topbar-menu" ref={menuRef}>
-            
-            <button
-              type="button"
-              className="topbar-icon-btn"
-              onClick={() => setMenuOpen(o => !o)}
-              aria-label="Mais ações"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-            >
-              <svg width={18} height={18} viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-                <circle cx={4} cy={9} r={1.5} /><circle cx={9} cy={9} r={1.5} /><circle cx={14} cy={9} r={1.5} />
-              </svg>
-            </button>
-            {menuOpen && (
-              <div className="topbar-menu__panel" role="menu">
-                <button
-                  type="button"
-                  role="menuitem"
-                  className="topbar-menu__item topbar-menu__item--danger"
-                  onClick={() => { setMenuOpen(false); onReset(); }}
-                >
-                  Limpar tudo
-                </button>
-                
-              </div>
-            )}
-          </div>
+            <div className="topbar-menu" ref={menuRef}>
+              <button
+                type="button"
+                className="topbar-icon-btn"
+                onClick={() => setMenuOpen(o => !o)}
+                aria-label="Mais ações"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+              >
+                <svg width={18} height={18} viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <circle cx={4} cy={9} r={1.5} />
+                  <circle cx={9} cy={9} r={1.5} />
+                  <circle cx={14} cy={9} r={1.5} />
+                </svg>
+              </button>
+              {menuOpen && (
+                <div className="topbar-menu__panel" role="menu">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="topbar-menu__item topbar-menu__item--danger"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onReset();
+                    }}
+                  >
+                    Limpar tudo
+                  </button>
+                </div>
+              )}
+            </div>
           )}
         </>
       }
-   
     />
   );
 }

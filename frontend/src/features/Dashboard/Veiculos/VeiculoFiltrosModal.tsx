@@ -2,15 +2,15 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { CATEGORIA_OPTIONS, MARCAS_SUGERIDAS, emptyFiltros, filtrosAtivos } from '../../../utils/veiculos_utils';
 import { VEICULO_STATUS_ORDER, VEICULO_STATUS_CONFIG } from './StatusBadge';
-import { Input } from '../../../components/inputs/input';
-import { Select } from '../../../components/inputs/select';
+import { Input } from '../../../components/inputs/Input';
+import { Select } from '../../../components/inputs/Select';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFields, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';
 import type { VeiculoFiltros, VeiculoStatus, VeiculoVinculo, VeiculoCategoria } from '../../../types/veiculo';
 import { IcFiltros } from './icones';
 
-interface VehicleFilterModalProps {
+interface VeiculoFiltrosModalProps {
   filtros: VeiculoFiltros;
   onApply: (f: VeiculoFiltros) => void;
   onClose: () => void;
@@ -32,7 +32,7 @@ const STATUS_SELECT_OPTIONS = [
   ...VEICULO_STATUS_ORDER.map(s => ({ value: s, label: VEICULO_STATUS_CONFIG[s].label })),
 ];
 
-export function VehicleFilterModal({ filtros, onApply, onClose }: VehicleFilterModalProps) {
+export function VeiculoFiltrosModal({ filtros, onApply, onClose }: VeiculoFiltrosModalProps) {
   const [f, setF] = useState<VeiculoFiltros>(filtros);
 
   const set = <K extends keyof VeiculoFiltros>(key: K, value: VeiculoFiltros[K]) =>
