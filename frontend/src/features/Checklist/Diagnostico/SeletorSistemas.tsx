@@ -1,5 +1,5 @@
 import { SECTIONS } from '../../../constants';
-import { SectionIcon } from '../../../components/ui';
+import { SectionIcon } from './SectionIcon';
 import { Button } from '../../../components/system';
 import { IcCheck } from './icones';
 import './diagnostico.css';

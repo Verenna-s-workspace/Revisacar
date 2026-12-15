@@ -1,4 +1,4 @@
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { StatusOS } from '../../../components/system/SeloStatus';
 import { veiculoDaOrdem } from '../Ordens/ordensUtils';

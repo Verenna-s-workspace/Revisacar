@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { ActionSheet } from '../../../components/system';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
 import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { useOrdemServico } from '../hooks/useOrdemServico';
 import { Topbar } from '../components/Topbar';
 import { DesktopTopBar } from '../components/DesktopTopBar';
-import { Lightbox, useResponsive } from '../components/ui';
+import { Lightbox } from '../components/Lightbox';
+import { useResponsive } from '../hooks/useResponsive';
 import { useConfirm } from '../components/system';
 import {
   CabecalhoOS, GavetaOS, LayoutFaseOS, PainelResumo, RodapeEtapa, StepperFases, SubEtapas,

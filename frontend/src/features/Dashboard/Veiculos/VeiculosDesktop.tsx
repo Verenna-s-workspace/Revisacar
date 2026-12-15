@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
 import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';

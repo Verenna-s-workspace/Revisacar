@@ -1,7 +1,7 @@
 /* --- START OF FILE src/features/Dashboard/Alertas/AlertasMobile.tsx --- */
 
 import { useState } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Icons } from '../../../components/icons/Icons';
 import { ActionSheet } from '../../../components/system';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';

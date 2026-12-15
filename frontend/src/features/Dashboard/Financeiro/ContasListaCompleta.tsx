@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tokens } from '../../../constants';
-import { Card } from '../Primitives';
+import { Card } from '../../../components/Card';
 import { Icons } from '../../../components/icons/Icons';
 import { Input } from '../../../components/inputs/Input';
 import { Valor } from '../../../components/Privacidade';

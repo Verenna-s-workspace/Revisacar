@@ -1,7 +1,7 @@
 
 
 import { useEffect, useState } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
 import type { AlertaItem, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
