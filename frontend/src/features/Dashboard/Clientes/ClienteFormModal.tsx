@@ -15,7 +15,7 @@ import {
 import type { Cliente, NovoClienteInput, NovoVeiculoClienteInput } from '../../../types/cliente';
 import type { VeiculoCategoria } from '../../../types/veiculo';
 
-interface ClientFormModalProps {
+interface ClienteFormModalProps {
   /** Quando presente, o modal funciona em modo edição (apenas dados pessoais). */
   cliente?: Cliente;
   onSave: (input: NovoClienteInput, veiculosNovos: NovoVeiculoClienteInput[]) => void;
@@ -44,7 +44,7 @@ function buildEmptyVeiculo(): NovoVeiculoClienteInput {
   };
 }
 
-export function ClientFormModal({ cliente, onSave, onClose }: ClientFormModalProps) {
+export function ClienteFormModal({ cliente, onSave, onClose }: ClienteFormModalProps) {
   const isEdit = !!cliente;
   const [form, setForm] = useState<FormState>(() => buildInitialState(cliente));
   const [fotoPrincipal, setFotoPrincipal] = useState<string | undefined>(cliente?.fotoPrincipal);

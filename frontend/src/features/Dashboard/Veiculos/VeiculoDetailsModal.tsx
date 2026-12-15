@@ -9,7 +9,7 @@ import {
 import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 
-interface VehicleDetailsModalProps {
+interface VeiculoDetailsModalProps {
   veiculo: VeiculoCadastrado;
   onClose: () => void;
   onEdit: () => void;
@@ -26,7 +26,7 @@ function formatDate(iso: string): string {
 }
 
 /** Todas as informações de um veículo em modo leitura — mesma estrutura do modal de detalhes do produto. */
-export function VehicleDetailsModal({ veiculo: v, onClose, onEdit, onDelete, onNewOS }: VehicleDetailsModalProps) {
+export function VeiculoDetailsModal({ veiculo: v, onClose, onEdit, onDelete, onNewOS }: VeiculoDetailsModalProps) {
   const dono = v.proprietario;
 
   return (

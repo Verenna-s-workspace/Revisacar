@@ -9,7 +9,7 @@ import { formatLongDate, formatTimeRange } from '../../../utils/agenda';
 import type { Agendamento, AppointmentStatus } from '../../../types/agendamento';
 import { formatarData } from '../../../utils/formato';
 
-interface AppointmentModalProps {
+interface AgendamentoDetailsModalProps {
   agendamento: Agendamento;
   onClose: () => void;
   /** Abre o ajuste de data, início e duração. */
@@ -23,9 +23,9 @@ interface AppointmentModalProps {
 
 const OPCOES_STATUS = APPOINTMENT_STATUS_ORDER.map(st => ({ value: st, label: APPOINTMENT_STATUS_CONFIG[st].label }));
 
-export function AppointmentModal({
+export function AgendamentoDetailsModal({
   agendamento: ag, onClose, onEdit, onConfirmar, onReschedule, onCancel, onStatusChange,
-}: AppointmentModalProps) {
+}: AgendamentoDetailsModalProps) {
   const confirmar = useConfirm();
   const re = ag.reagendamento;
 

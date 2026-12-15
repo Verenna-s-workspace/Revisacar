@@ -10,7 +10,7 @@ import {
 import type { VeiculoFiltros, VeiculoStatus, VeiculoVinculo, VeiculoCategoria } from '../../../types/veiculo';
 import { IcFiltros } from './icones';
 
-interface VehicleFilterModalProps {
+interface VeiculoFiltrosModalProps {
   filtros: VeiculoFiltros;
   onApply: (f: VeiculoFiltros) => void;
   onClose: () => void;
@@ -32,7 +32,7 @@ const STATUS_SELECT_OPTIONS = [
   ...VEICULO_STATUS_ORDER.map(s => ({ value: s, label: VEICULO_STATUS_CONFIG[s].label })),
 ];
 
-export function VehicleFilterModal({ filtros, onApply, onClose }: VehicleFilterModalProps) {
+export function VeiculoFiltrosModal({ filtros, onApply, onClose }: VeiculoFiltrosModalProps) {
   const [f, setF] = useState<VeiculoFiltros>(filtros);
 
   const set = <K extends keyof VeiculoFiltros>(key: K, value: VeiculoFiltros[K]) =>

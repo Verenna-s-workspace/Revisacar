@@ -22,7 +22,7 @@ import type {
 
 interface Photo { src: string; name: string; }
 
-interface VehicleFormModalProps {
+interface VeiculoFormModalProps {
   /** Quando presente, o modal funciona em modo edição. */
   veiculo?: VeiculoCadastrado;
   /** Clientes da carteira — para vincular o veículo a um cliente já cadastrado. */
@@ -63,7 +63,7 @@ function buildInitialState(v?: VeiculoCadastrado): FormState {
 
 const PORTAS_SELECT_OPTIONS = PORTAS_OPTIONS.map(p => ({ value: String(p), label: `${p} portas` }));
 
-export function VehicleFormModal({ veiculo, clientes = [], onSave, onClose }: VehicleFormModalProps) {
+export function VeiculoFormModal({ veiculo, clientes = [], onSave, onClose }: VeiculoFormModalProps) {
   const isEdit = !!veiculo;
   const [form, setForm] = useState<FormState>(() => buildInitialState(veiculo));
   const [fotoPrincipal, setFotoPrincipal] = useState<string | undefined>(veiculo?.fotoPrincipal);

@@ -99,7 +99,7 @@
       "count": 2
     }
   },
-  "src/features/Dashboard/Agendamentos/NewAppointmentModal.tsx": {
+  "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
     "no-restricted-syntax": {
       "count": 4
     }
