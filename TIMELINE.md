@@ -1544,3 +1544,22 @@ Primeiro passo da troca dos `<button>` crus (367 em 76 arquivos). Aqui só o `Bu
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador. Olhar: telas que usam `Button` fora de modal/Configurações (altura 40→36 no desktop; no celular o `index.css` já força 44), danger agora contornado, desabilitados em cinza.
+## `dataBR` e `formatarDataBR` viram uma só (2026-12-15, branch `refactor/formato-data-br`)
+
+- Sobra só **`dataBR`** em `utils/formato.ts`. Ela ficou com o corpo de `formatarDataBR` (ISO lido como escrito, sem fuso; fora do ISO, converte pelo navegador; vazio se inválido) e aceita `undefined`.
+- `ProdutoDetalheModal` (Estoque), único uso de `formatarDataBR`, passa a chamar `dataBR`.
+- **Saída:** igual para datas ISO. Muda só para texto fora do ISO (ex.: `2026-1-5`), que antes dava resultado diferente conforme a função; nenhum chamador conhecido passa isso.
+
+## Moeda em `utils/formato.ts`, parte 2: padronizar `-R$` (2026-12-15, branch `refactor/formato-moeda-padrao`)
+
+Decisão 3 (opção A) da Fase 2, segunda metade: um só formato de moeda no sistema.
+
+- **`formatBRL`** passa a usar `style: 'currency'`: `R$ 1.234,50` e, para negativos, `-R$ 1.234,50` (antes `R$ -1.234,50`). O espaço depois do "R$" agora é não separável (U+00A0), então o valor não quebra linha no meio.
+- **`brl`** de `orcamento_utils.ts` removido (já era esse formato); usa `formatBRL`.
+- **`formatPreco`** removido; Serviços (desktop e mobile) usam `formatBRL(s.preco)` no lugar de `R$ {formatPreco(...)}`.
+- **`EstoqueLinha`** tira o "R$" com `/R\$\s*/` (sem `^`), para também funcionar com negativo.
+- `formatBRLMeta` e `formatBRLInteiro` ficam como variantes (sem centavos); já eram `style: 'currency'`.
+
+**Muda na tela:** só valores negativos e o espaço não separável. Positivos têm o mesmo aspecto.
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

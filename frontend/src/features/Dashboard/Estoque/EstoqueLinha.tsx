@@ -14,7 +14,7 @@ function Preco({ valor }: { valor?: number }) {
     <span className="es-preco">
       {IcDinheiro}
       <span className="rc-sr">R$ </span>
-      <Valor texto={formatBRL(valor).replace(/^R\$\s*/, '')} mascara={MASCARA_NUMERO} />
+      <Valor texto={formatBRL(valor).replace(/R\$\s*/, '')} mascara={MASCARA_NUMERO} />
     </span>
   );
 }

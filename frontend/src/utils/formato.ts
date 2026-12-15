@@ -16,15 +16,8 @@ export function formatarData(iso: string, formato: FormatoData): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-/** "2026-10-19" (ou ISO completo) → "19/10/2026". Lê o dia como escrito, sem fuso. Vazio se não houver data. */
-export function dataBR(iso: string | undefined): string {
-  if (!iso) return '';
-  const [a, m, d] = iso.slice(0, 10).split('-');
-  return a && m && d ? `${d}/${m}/${a}` : '';
-}
-
-/** "2026-10-15" (ou ISO completo) → "15/10/2026". Fora do padrão ISO, converte pelo relógio do navegador. */
-export function formatarDataBR(iso?: string): string {
+/** "2026-10-19" (ou ISO completo) → "19/10/2026". Lê o dia como escrito, sem fuso. Fora do padrão ISO, converte pelo relógio do navegador. Vazio se não houver data válida. */
+export function dataBR(iso?: string): string {
   if (!iso) return '';
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   if (m) return `${m[3]}/${m[2]}/${m[1]}`;
@@ -127,14 +120,9 @@ export function formatKmComUnidade(km: number | string | null | undefined): stri
 
 // ── Moeda ─────────────────────────────────────────────────────────────────────
 
-/** 1234.5 → "R$ 1.234,50". */
+/** 1234.5 → "R$ 1.234,50"; -1234.5 → "-R$ 1.234,50". O espaço após o "R$" não quebra linha. */
 export const formatBRL = (v: number) =>
-  'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** 1234.5 → "1.234,50" (sem o "R$", para quando o símbolo vem escrito ao lado). */
-export function formatPreco(preco: number): string {
-  return preco.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 /** 20000 → "R$ 20.000" (sem centavos quando o valor é inteiro); 20000.5 → "R$ 20.000,50". Para a meta mensal. */
 export function formatBRLMeta(meta: number): string {

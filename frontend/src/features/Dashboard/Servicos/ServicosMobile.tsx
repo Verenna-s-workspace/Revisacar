@@ -9,7 +9,7 @@ import {
 } from '../../../components/system';
 import { Select } from '../../../components/inputs/Select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
-import { formatPreco } from '../../../utils/formato';
+import { formatBRL } from '../../../utils/formato';
 import './servicosMobile.css';
 
 interface ServicosMobileProps extends ServicosProps {
@@ -192,7 +192,7 @@ export function ServicosMobile({
                         <span className="svm-nome">{s.nome}</span>
                         {kitNome && <span className="svm-kit">Kit: {kitNome}</span>}
                       </div>
-                      <span className="svm-preco">R$ {formatPreco(s.preco)}</span>
+                      <span className="svm-preco">{formatBRL(s.preco)}</span>
                     </div>
 
                     <div className="svm-linha2">
