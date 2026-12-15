@@ -36,7 +36,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 
 | Componente | O que faz |
 |---|---|
-| `Input` (`input.tsx`) | Campo de texto com os tipos do app (CPF/CNPJ, placa, moeda…) |
+| `Input` (`Input.tsx`) | Campo de texto com os tipos do app (CPF/CNPJ, placa, moeda…) |
 | `Select` | Lista de opções, com grupos |
 | `Textarea` | Texto longo |
 | `masks.ts` | Máscaras e validações. Não reimplemente numa tela |
