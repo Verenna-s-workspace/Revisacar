@@ -16,15 +16,8 @@ export function formatarData(iso: string, formato: FormatoData): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-/** "2026-10-19" (ou ISO completo) → "19/10/2026". Lê o dia como escrito, sem fuso. Vazio se não houver data. */
-export function dataBR(iso: string | undefined): string {
-  if (!iso) return '';
-  const [a, m, d] = iso.slice(0, 10).split('-');
-  return a && m && d ? `${d}/${m}/${a}` : '';
-}
-
-/** "2026-10-15" (ou ISO completo) → "15/10/2026". Fora do padrão ISO, converte pelo relógio do navegador. */
-export function formatarDataBR(iso?: string): string {
+/** "2026-10-19" (ou ISO completo) → "19/10/2026". Lê o dia como escrito, sem fuso. Fora do padrão ISO, converte pelo relógio do navegador. Vazio se não houver data válida. */
+export function dataBR(iso?: string): string {
   if (!iso) return '';
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   if (m) return `${m[3]}/${m[2]}/${m[1]}`;
