@@ -1683,3 +1683,10 @@ Troca dos botões de ação crus (6) por `Button`, com a cor da marca e a fonte 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Remove `.rc-btn` do `comum.css` (2026-12-15, branch `refactor/button-limpa-rc-btn`)
+
+Depois das trocas por área, nenhum arquivo usa mais `rc-btn` nem `rc-btn--sm`; as regras saíram de `styles/comum.css`. Só CSS removido.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
