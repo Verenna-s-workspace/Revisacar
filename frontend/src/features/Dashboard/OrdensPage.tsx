@@ -18,12 +18,12 @@ import { formatBRL } from '../../utils/dashboard';
 import { ROTULO_STATUS_ORCAMENTO, versaoAtual } from '../../utils/orcamento_utils'
 import { fusoDoNavegador } from '../../utils/fuso';
 import type { Orcamento } from '../../types/orcamento';
-import { formatCpfCnpj, formatPhoneBR, formatKm } from '../../components/inputs/masks';
+import { formatCpfCnpj, formatPhoneBR } from '../../components/inputs/masks';
 import type { AbrirRegistro } from '../../types/busca';
 import type { OrdemRow, NavPage } from '../../types/dashboard';
 import { OrdensDesktop } from './Ordens/OrdensDesktop';
 import { OrdensMobile } from './Ordens/OrdensMobile';
-import { dataBR, formatarDiaOuHoje } from '../../utils/formato';
+import { dataBR, formatKmComUnidade, formatarDiaOuHoje } from '../../utils/formato';
 import type { FiltroStatus } from './Ordens/ordensUtils';
 // ── OSRow ─────────────────────────────────────────────────────────────────────
 
@@ -153,7 +153,7 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
             <ModalDetail label="Nº OS">{h.os_num || ordem.os_num}</ModalDetail>
             <ModalDetail label="Data">{dataBR(h.os_date)}</ModalDetail>
             <ModalDetail label="Hora">{h.os_time}</ModalDetail>
-            <ModalDetail label="KM">{formatKm(h.os_km)}</ModalDetail>
+            <ModalDetail label="KM">{formatKmComUnidade(h.os_km)}</ModalDetail>
           </ModalDetails>
         </ModalSection>
 
@@ -184,7 +184,7 @@ export function OSModal({ ordem, onClose, onEdit }: OSModalProps) {
               <ModalDetail label="Nome">{tec.nome}</ModalDetail>
               <ModalDetail label="Registro">{tec.registro}</ModalDetail>
               <ModalDetail label="Data de saída">{dataBR(ordem.entrega_data || tec.data_saida)}</ModalDetail>
-              <ModalDetail label="KM de saída">{formatKm(ordem.entrega_data ? ordem.entrega_km ?? '' : tec.km_saida)}</ModalDetail>
+              <ModalDetail label="KM de saída">{formatKmComUnidade(ordem.entrega_data ? ordem.entrega_km ?? '' : tec.km_saida)}</ModalDetail>
               {tec.parecer_geral && <ModalDetail label="Parecer geral" wide>{tec.parecer_geral}</ModalDetail>}
             </ModalDetails>
           </ModalSection>

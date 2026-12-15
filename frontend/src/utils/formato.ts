@@ -113,3 +113,14 @@ export function dataPorExtensoCurta(d: Date = new Date()): string {
   const mes = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
   return `${dia.charAt(0).toUpperCase()}${dia.slice(1)}, ${d.getDate()} de ${mes}`;
 }
+
+/**
+ * Quilometragem para exibir: 6334343 (ou "6334343", ou "6.334.343") → "6.334.343 km".
+ * Vazio ou sem número → "" (quem precisar de um traço põe `|| '—'`).
+ */
+export function formatKmComUnidade(km: number | string | null | undefined): string {
+  if (km === null || km === undefined) return '';
+  if (typeof km === 'number') return Number.isFinite(km) ? `${km.toLocaleString('pt-BR')} km` : '';
+  const digitos = km.replace(/\D/g, '');
+  return digitos ? `${Number(digitos).toLocaleString('pt-BR')} km` : '';
+}

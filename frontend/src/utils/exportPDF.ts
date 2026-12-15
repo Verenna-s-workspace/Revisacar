@@ -1,6 +1,7 @@
 import { nowDate, escapeHtml } from './index';
-import { formatCpfCnpj, formatPhoneBR, formatKm } from '../components/inputs/masks';
+import { formatCpfCnpj, formatPhoneBR } from '../components/inputs/masks';
 import type { OSHeader, Cliente, Veiculo, Tecnico, Photo, Section } from '../types';
+import { formatKmComUnidade } from './formato';
 
 /**
  * Gera a janela de impressão/PDF da OS.
@@ -86,7 +87,7 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
     <div class="os-meta">
       <strong>OS Nº ${escapeHtml(osHeader.os_num)}</strong>
       Entrada: ${escapeHtml(osHeader.os_date)} às ${escapeHtml(osHeader.os_time)}<br>
-      Quilometragem: ${escapeHtml(formatKm(osHeader.os_km)) || '—'}
+      Quilometragem: ${escapeHtml(formatKmComUnidade(osHeader.os_km)) || '—'}
     </div>
   </div>
 
@@ -129,7 +130,7 @@ body{font-family:'DM Sans',sans-serif;font-size:9.5px;color:#1a1a1a;background:#
         <div class="field"><span class="field-label">Data saída</span><span class="field-value">${escapeHtml(tecnico.data_saida) || '—'}</span></div>
         <div class="field"><span class="field-label">Hora saída</span><span class="field-value">${escapeHtml(tecnico.hora_saida) || '—'}</span></div>
       </div>
-      <div class="field"><span class="field-label">Km saída</span><span class="field-value">${escapeHtml(formatKm(tecnico.km_saida)) || '—'}</span></div>
+      <div class="field"><span class="field-label">Km saída</span><span class="field-value">${escapeHtml(formatKmComUnidade(tecnico.km_saida)) || '—'}</span></div>
     </div>
 
 

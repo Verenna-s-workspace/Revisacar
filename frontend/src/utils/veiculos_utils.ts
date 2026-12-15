@@ -37,10 +37,6 @@ export const MARCAS_SUGERIDAS = [
 
 // ── Formatadores ───────────────────────────────────────────────────────────────
 
-export function formatKm(km: number): string {
-  return `${km.toLocaleString('pt-BR')} km`;
-}
-
 export function ownerInitial(nome: string): string {
   return nome.trim().charAt(0).toUpperCase() || '?';
 }

@@ -10,7 +10,7 @@ import {
   Button, Modal, ModalBadge, ModalBody, ModalColumns, ModalDetail, ModalDetails, ModalFooter, ModalHeader,
   ModalHighlight, ModalHighlights, ModalRow, ModalRows, ModalSection, ModalTabs, ModalValue,
 } from '../../../components/system';
-import { ownerInitial, formatKm } from '../../../utils/veiculos_utils';
+import { ownerInitial } from '../../../utils/veiculos_utils';
 import { formatAgendadoBadge } from '../../../utils/clientes_utils';
 import { formatBRL } from '../../../utils/dashboard';
 import { usePermissions } from '../../../hooks/usePermissions';
@@ -19,7 +19,7 @@ import type { ClienteComDados } from '../../../types/cliente';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 import type { Agendamento } from '../../../types/agendamento';
 import type { OrdemRow } from '../../../types/dashboard';
-import { formatarData, formatarDataExtensa } from '../../../utils/formato';
+import { formatKmComUnidade, formatarData, formatarDataExtensa } from '../../../utils/formato';
 
 interface ClienteDetailsModalProps {
   cliente: ClienteComDados;
@@ -128,7 +128,7 @@ export function ClienteDetailsModal({ cliente: c, onClose, onEdit, onDelete, onV
                     key={v.id}
                     leading={<span className="sys-modal__row-icon">{Icons.car}</span>}
                     title={`${v.marca} ${v.modelo}`}
-                    subtitle={`${v.placa} · ${v.ano} · ${formatKm(v.quilometragem)}`}
+                    subtitle={`${v.placa} · ${v.ano} · ${formatKmComUnidade(v.quilometragem)}`}
                     aside={<ModalBadge tone={VEICULO_STATUS_TOM[v.status]}>{VEICULO_STATUS_CONFIG[v.status].label}</ModalBadge>}
                     onSelect={() => onViewVeiculo(v)}
                   />

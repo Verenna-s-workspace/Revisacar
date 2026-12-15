@@ -4,7 +4,7 @@ import { ActionSheet } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
-import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
+import { CATEGORIA_LABEL } from '../../../utils/veiculos_utils';
 import type { VeiculoCadastrado, VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';
 import { CLASSE_STATUS, ROTULO_STATUS, resumoFiltros, useUltimaOSPorVeiculo } from './veiculosComum';
@@ -25,6 +25,7 @@ import {
 import { formatarDataOS } from '../../../utils/formato';
 import '../../../components/system/Status.css';
 import './veiculosMobile.css';
+import { formatKmComUnidade } from '../../../utils/formato';
 
 const POR_PAGINA = 20;
 const LARGURA_ACOES = 144;
@@ -224,7 +225,7 @@ export function VeiculosMobile({
                 const titulo = `${[v.marca, v.modelo].filter(Boolean).join(' ')}${v.ano ? ` · ${v.ano}` : ''}`;
                 const ultimaOS = ultimaOSPorVeiculo(v);
                 const dataOS = formatarDataOS(ultimaOS?.created_at);
-                const metaTopo = [formatKm(v.quilometragem), dataOS ? `OS ${dataOS}` : null].filter(Boolean).join(' · ');
+                const metaTopo = [formatKmComUnidade(v.quilometragem), dataOS ? `OS ${dataOS}` : null].filter(Boolean).join(' · ');
                 const detalhe = [v.proprietario?.nome || 'Sem proprietário', CATEGORIA_LABEL[v.categoria]].filter(Boolean).join(' · ');
                 const statusLabel = ROTULO_STATUS[v.status] ?? VEICULO_STATUS_CONFIG[v.status].label;
 
