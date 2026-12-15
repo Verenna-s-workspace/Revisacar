@@ -11,12 +11,10 @@ import { toISODate } from '../../../utils/agenda';
 import { DESTINOS_VISAO_GERAL } from '../../../utils/destaque';
 import type { VisaoGeral } from '../../../types/visao_geral';
 import { IcAgendar, IcCheckGrande, IcMais, iconeDaFonte } from './icones';
-import {
-  FILTROS_PATIO, ROTULO_FILTRO_PATIO, agendaDeHoje, carrosNaOficina, dataPorExtenso,
-  detalheDoGrupo, linhaDoGrupo, maisAntigoTexto, plural, totalAReceber, valorDaLinha,
-} from './visaoGeralUtils';
+import { FILTROS_PATIO, ROTULO_FILTRO_PATIO, agendaDeHoje, carrosNaOficina, detalheDoGrupo, linhaDoGrupo, maisAntigoTexto, plural, totalAReceber, valorDaLinha } from './visaoGeralUtils';
 import type { FiltroPatio } from './visaoGeralUtils';
 import { usePatioDaOficina } from './visaoGeralComum';
+import { dataPorExtenso } from '../../../utils/formato';
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralDesktop.css';
 

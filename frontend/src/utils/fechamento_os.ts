@@ -1,8 +1,8 @@
 // Regras da fase FECHAMENTO da OS (sem React): estado das sub-etapas, validação da entrega e mensagem ao cliente.
 import type { EtapaFase } from './os_fases';
-import { dataBR } from './orcamento_utils';
 import { onlyDigits } from '../components/inputs/masks';
 import { validarData, validarKm } from './campos_checklist';
+import { dataBR } from './formato';
 import type { Entrega, Pagamento } from '../types/pagamento';
 
 export const ETAPA_FEC = { resumo: 1, pagamento: 2, entrega: 3 } as const;

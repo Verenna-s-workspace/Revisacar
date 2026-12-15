@@ -16,11 +16,11 @@ import { SeletorSistemas } from '../features/Checklist/Diagnostico/SeletorSistem
 import { tokens } from '../constants';
 import { montarCabecalhoOS } from '../utils/cabecalho_os';
 import { eventosDaOS } from '../utils/historico_os';
-import { formatarQuando } from '../utils/fotos_obrigatorias';
 import {
   ETAPA_DIAG, contagemDoSistema, criticosSemObs, etapasDoDiagnostico, nomeDaChave, sistemasSelecionados,
   type ContagemSistema,
 } from '../utils/diagnostico_os';
+import { formatarQuando } from '../utils/formato';
 
 interface ChecklistDiagnosticoProps {
   /** Estado da OS — o mesmo da Entrada e do orçamento (vive no App). */

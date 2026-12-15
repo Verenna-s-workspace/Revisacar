@@ -25,7 +25,7 @@ import { AvisoCadastro } from '../features/Checklist/Entrada/CadastroExistente';
 import { ETAPA, clienteVeiculoCompleto, etapasDaEntrada, resumoDaEntrada } from '../utils/entrada_os';
 import { eventosDaOS } from '../utils/historico_os';
 import { montarCabecalhoOS } from '../utils/cabecalho_os';
-import { formatarQuando } from '../utils/fotos_obrigatorias';
+import { formatarQuando } from '../utils/formato';
 
 interface ChecklistEntradaProps {
   /** Estado da OS — vive no App e é compartilhado entre as fases (entrada, diagnóstico, orçamento). */

@@ -6,7 +6,8 @@ import { CameraCapture } from '../../../components/Camera/CameraCapture';
 import { PhotoGrid } from '../../../components/PhotoGrid';
 import { PularFotoSheet } from './PularFotoSheet';
 import { IconeCamera } from './IconesFoto';
-import { SLOTS_FOTO, formatarQuando, type SlotFoto } from '../../../utils/fotos_obrigatorias';
+import { SLOTS_FOTO, type SlotFoto } from '../../../utils/fotos_obrigatorias';
+import { formatarQuando } from '../../../utils/formato';
 import '../../../components/os/os-fase.css';
 
 /** Nomes curtos dos slots na tela nova (os ids e a ordem são os do servidor; o rótulo do PDF não muda). */

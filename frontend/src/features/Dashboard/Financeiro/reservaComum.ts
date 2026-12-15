@@ -15,11 +15,6 @@ export interface ReservaProps {
   onDesfazer: (id: string) => Promise<void>;
 }
 
-export function dataCurta(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
-}
-
 export function textoDoMovimento(m: MovimentoReserva): string {
   if (m.tipo === 'retirada') return m.descricao || 'Retirada da reserva';
   const origem = LABEL_CATEGORIA_RESERVA[m.categoria ?? ''] ?? 'Pagamento';

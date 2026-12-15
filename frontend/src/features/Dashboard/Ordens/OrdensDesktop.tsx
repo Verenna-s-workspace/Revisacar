@@ -9,11 +9,8 @@ import { StatusOS } from '../../../components/system/SeloStatus';
 import {
   IcAbrir, IcBuscar, IcEditar, IcFiltros, IcLixeira, IcMais, IcReticencias, IcSetaDir, IcSetaEsq,
 } from './icones';
-import {
-  FILTROS, ITENS_POR_PAGINA, ROTULO_FILTRO, ROTULO_PERIODO,
-  formatarEntrada, maisRecentesPrimeiro, mecanicoDaOrdem, noFiltro, noPatio, noPeriodo, ordemCombinaComBusca,
-  valorDaLinha, veiculoDaOrdem,
-} from './ordensUtils';
+import { FILTROS, ITENS_POR_PAGINA, ROTULO_FILTRO, ROTULO_PERIODO, maisRecentesPrimeiro, mecanicoDaOrdem, noFiltro, noPatio, noPeriodo, ordemCombinaComBusca, valorDaLinha, veiculoDaOrdem } from './ordensUtils';
+import { formatarEntrada } from '../../../utils/formato';
 import type { FiltroStatus, PeriodoEntrada } from './ordensUtils';
 import './ordensDesktop.css';
 

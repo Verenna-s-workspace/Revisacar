@@ -48,12 +48,6 @@ export function valorDaLinha(o: OSAtendimento): number | null {
 
 // ── Textos ───────────────────────────────────────────────────────────────────
 
-/** "Sábado, 21 de novembro" */
-export function dataPorExtenso(d: Date = new Date()): string {
-  const t = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  return t.charAt(0).toUpperCase() + t.slice(1);
-}
-
 export function carrosNaOficina(n: number): string {
   if (n === 0) return 'Nenhum carro na oficina';
   return `${n} ${n === 1 ? 'carro' : 'carros'} na oficina`;

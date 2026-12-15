@@ -19,7 +19,7 @@ import type { ClienteComDados } from '../../../types/cliente';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 import type { Agendamento } from '../../../types/agendamento';
 import type { OrdemRow } from '../../../types/dashboard';
-import { formatarData } from '../../../utils/formato';
+import { formatarData, formatarDataExtensa } from '../../../utils/formato';
 
 interface ClienteDetailsModalProps {
   cliente: ClienteComDados;
@@ -33,14 +33,6 @@ interface ClienteDetailsModalProps {
 }
 
 type TabId = 'dados' | 'veiculos' | 'historico' | 'agendamentos';
-
-function formatDateLong(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  } catch {
-    return iso;
-  }
-}
 
 /** Agendamentos de um dia: rótulo da data + cartão clicável. */
 function GrupoAgendamento({ ag, onGo }: { ag: Agendamento; onGo: (a: Agendamento) => void }): ReactNode {
@@ -110,7 +102,7 @@ export function ClienteDetailsModal({ cliente: c, onClose, onEdit, onDelete, onV
 
             <ModalSection icon={Icons.cal} title="Relacionamento">
               <ModalDetails>
-                <ModalDetail label="Cliente desde">{formatDateLong(c.createdAt)}</ModalDetail>
+                <ModalDetail label="Cliente desde">{formatarDataExtensa(c.createdAt)}</ModalDetail>
                 <ModalDetail label="Última visita">{c.ultimaVisita ? formatarData(c.ultimaVisita, 'completa') : 'Ainda sem visitas'}</ModalDetail>
               </ModalDetails>
             </ModalSection>

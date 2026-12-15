@@ -1,11 +1,12 @@
 import { AvisoOS } from '../../components/os';
-import { dataBR, resumoEfeitos } from '../../utils/orcamento_utils';
+import { resumoEfeitos } from '../../utils/orcamento_utils';
 import { itensParaLeitura } from '../../utils/orcamento_os';
 import type { useOrcamento } from '../../hooks/useOrcamento';
 import type { Orcamento } from '../../types/orcamento';
 import { FaixaVersao } from './FaixaVersao';
 import { ItensLeitura } from './ItensLeitura';
 import { SeloStatusOrcamento, VersoesLista } from './VersoesLista';
+import { dataBR } from '../../utils/formato';
 
 interface Props {
   orc: ReturnType<typeof useOrcamento>;

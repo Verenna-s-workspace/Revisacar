@@ -73,12 +73,3 @@ export function validarMotivo(texto: string): { ok: true; motivo: string } | { o
   return { ok: true, motivo };
 }
 
-/** "22/10 14:32" (hora de Brasília). Vazio se a data for inválida. */
-export function formatarQuando(iso?: string): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleString('pt-BR', {
-    timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
-  }).replace(',', '');
-}

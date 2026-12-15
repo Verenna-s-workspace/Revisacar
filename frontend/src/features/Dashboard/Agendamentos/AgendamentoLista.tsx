@@ -3,7 +3,8 @@ import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
-import { CLASSE_STATUS, dataCurta, ordenarParaLista } from './agendamentosComum';
+import { CLASSE_STATUS, ordenarParaLista } from './agendamentosComum';
+import { formatarData } from '../../../utils/formato';
 import { IcCalendario, IcCarro, IcMais, IcRelogio, IcSetaDir, IcSetaEsq, IcUsuario } from './icones';
 
 const ITENS_POR_PAGINA = 10;
@@ -28,7 +29,7 @@ function AgendamentoLinha({ ag, onAbrir }: AgendamentoLinhaProps) {
         className="ag-linha"
         role="button"
         tabIndex={0}
-        aria-label={`Abrir agendamento: ${titulo}, ${ag.cliente}, placa ${ag.placa}, ${dataCurta(ag.data)} às ${ag.horaInicio}, ${status}`}
+        aria-label={`Abrir agendamento: ${titulo}, ${ag.cliente}, placa ${ag.placa}, ${formatarData(ag.data, 'completa')} às ${ag.horaInicio}, ${status}`}
         onClick={() => onAbrir(ag)}
         onKeyDown={e => {
           if (e.target !== e.currentTarget) return;
@@ -45,7 +46,7 @@ function AgendamentoLinha({ ag, onAbrir }: AgendamentoLinhaProps) {
         </div>
 
         <div className="ag-linha__meta">
-          <span className="ag-meta ag-meta--data">{IcCalendario}{dataCurta(ag.data)}</span>
+          <span className="ag-meta ag-meta--data">{IcCalendario}{formatarData(ag.data, 'completa')}</span>
           <span className="ag-meta ag-meta--hora">{IcRelogio}{ag.horaInicio} – {ag.horaFim}</span>
           <span className="ag-meta ag-meta--mecanico" title={ag.mecanico ?? 'Sem mecânico definido'}>
             {IcUsuario}

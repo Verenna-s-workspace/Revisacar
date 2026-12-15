@@ -69,15 +69,6 @@ export function veiculoDaOrdem(o: OrdemRow): string {
 /** Carro na oficina agora — a mesma regra da Visão Geral (utils/ordem_status.naOficina). */
 export const noPatio = (o: OrdemRow) => naOficina(o);
 
-/** "17/11 · 08:40" */
-export function formatarEntrada(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  const dia = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  return `${dia} · ${hora}`;
-}
-
 export type PeriodoEntrada = 'todos' | 'hoje' | '7d' | '30d';
 
 export const ROTULO_PERIODO: Record<PeriodoEntrada, string> = {

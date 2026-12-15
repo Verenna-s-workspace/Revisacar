@@ -16,7 +16,7 @@ import { isSameDay } from './agenda';
 import { formatDuracaoDesde, lerTodosOverlays, mesclarOverlayNaOrdem, momentoConclusao } from './atendimento_utils';
 import { formatBRL } from './dashboard';
 import { itemEstaBaixo, ordenarPorCriticidade } from './estoque_utils';
-import { dataBR } from './orcamento_utils';
+import { dataBR } from './formato';
 import type { OrdemRow, NavPage } from '../types/dashboard';
 import type { EstoqueItem } from '../types/estoque';
 import type { OverlayMap } from '../types/atendimento';
@@ -338,15 +338,6 @@ export function aplicarEscondidos(
     else visiveis.push(a);
   }
   return { visiveis, escondidos: fora };
-}
-
-/** "21/10 às 10:30" (horário do navegador). */
-export function formatarAte(ate: string): string {
-  const d = new Date(ate);
-  if (Number.isNaN(d.getTime())) return '';
-  const dia = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  return `${dia} às ${hora}`;
 }
 
 /** Bloco de GET /alertas (e origem de script) de que cada fonte do banco depende. */

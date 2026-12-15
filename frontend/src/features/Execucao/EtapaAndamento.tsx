@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { AvisoOS } from '../../components/os';
 import { Button } from '../../components/system';
 import { formatBRL } from '../../utils/dashboard';
-import { dataBR } from '../../utils/orcamento_utils';
 import { executavel } from '../../utils/execucao_os';
 import type { Fechamento } from '../../types/fechamento';
 import { ItensLeitura } from '../Orcamento/ItensLeitura';
+import { formatarDataHora } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
 
 interface Props {
@@ -16,12 +16,6 @@ interface Props {
   /** Bloco de Pagamento (sinal), só quando a pessoa tem financeiro.ver. */
   pagamento?: ReactNode;
 }
-
-const dataHora = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? dataBR(iso) : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-};
 
 /** Sub-etapa 1: em que ponto está o serviço, o que foi aprovado para fazer e (opcional) o sinal do cliente. */
 export function EtapaAndamento({ status, dados, podeEditar, onIrParaAprovacao, pagamento }: Props) {
@@ -46,7 +40,7 @@ export function EtapaAndamento({ status, dados, podeEditar, onIrParaAprovacao, p
       {status === 'aguardando' && <AvisoOS tom="warn">Serviço parado, aguardando peças ou resposta. Retome quando puder continuar.</AvisoOS>}
       {concluida && (
         <AvisoOS tom="ok">
-          Serviço concluído{dados.concluidaEm ? ` em ${dataHora(dados.concluidaEm)}` : ''}{dados.concluidaPorNome ? ` por ${dados.concluidaPorNome}` : ''}.
+          Serviço concluído{dados.concluidaEm ? ` em ${formatarDataHora(dados.concluidaEm)}` : ''}{dados.concluidaPorNome ? ` por ${dados.concluidaPorNome}` : ''}.
           {dados.obsConclusao && <div style={{ marginTop: 4 }}>“{dados.obsConclusao}”</div>}
         </AvisoOS>
       )}

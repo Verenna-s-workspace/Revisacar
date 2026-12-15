@@ -3,8 +3,8 @@ import { tokens } from '../../constants';
 import { btnAccent, btnGhost, btnSolid, btnDisabled, pfNote } from '../../components/estilos_botao';
 import { api } from '../../utils/api';
 import { mensagemDoErro } from '../../utils/api_erro';
-import { dataBR } from '../../utils/orcamento_utils';
 import { linkWhatsApp, mensagemDoWhatsApp, resumoAcessos, telefoneParaWhatsApp, urlDoLink } from '../../utils/orcamento_link_utils';
+import { dataBR, formatarDiaMesHora } from '../../utils/formato';
 import type { LinkOrcamento } from '../../types/orcamento_link';
 
 interface Props {
@@ -19,11 +19,7 @@ interface Props {
   onAtualizar: () => void;
 }
 
-const quando = (iso: string) => {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return dataBR(iso);
-  return `${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-};
+const quando = (iso: string) => formatarDiaMesHora(iso) || dataBR(iso);
 
 /** Link público do orçamento: a oficina copia ou manda por WhatsApp; o cliente aprova ou recusa sem conta. */
 export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, veiculo, onAtualizar }: Props) {

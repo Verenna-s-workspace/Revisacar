@@ -6,12 +6,12 @@ import { Lightbox } from '../Lightbox';
 import { useResponsive } from '../../hooks/useResponsive';
 import { montarCabecalhoOS } from '../../utils/cabecalho_os';
 import { eventosDaOS, type EventoOS } from '../../utils/historico_os';
-import { formatarQuando } from '../../utils/fotos_obrigatorias';
 import type { FaseId, SituacaoFases } from '../../utils/os_fases';
 import { CabecalhoOS, type AcaoMais } from './CabecalhoOS';
 import { GavetaOS } from './GavetaOS';
 import { LayoutFaseOS } from './LayoutFaseOS';
 import { StepperFases } from './StepperFases';
+import { formatarQuando } from '../../utils/formato';
 import './os-fase.css';
 
 interface PaginaFaseOSProps {

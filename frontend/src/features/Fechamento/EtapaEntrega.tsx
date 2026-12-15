@@ -2,8 +2,8 @@ import { Input } from '../../components/inputs/Input';
 import { Textarea } from '../../components/inputs/Textarea';
 import { AvisoOS } from '../../components/os';
 import { DATA_MIN, LIM, hojeISO } from '../../utils/campos_checklist';
-import { dataBR } from '../../utils/orcamento_utils';
 import { kmParaExibir } from '../../utils/fechamento_os';
+import { dataBR } from '../../utils/formato';
 import type { Entrega } from '../../types/pagamento';
 import type { FormularioEntrega } from './useEntregaForm';
 

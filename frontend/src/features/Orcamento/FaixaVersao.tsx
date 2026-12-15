@@ -1,5 +1,6 @@
 import { AvisoOS } from '../../components/os';
-import { dataBR, ROTULO_CANAL } from '../../utils/orcamento_utils';
+import { ROTULO_CANAL } from '../../utils/orcamento_utils';
+import { dataBR } from '../../utils/formato';
 import type { Orcamento } from '../../types/orcamento';
 
 /** Situação da versão em foco (aguardando, aprovada, recusada…) — a mesma frase nas fases Orçamento e Aprovação. */

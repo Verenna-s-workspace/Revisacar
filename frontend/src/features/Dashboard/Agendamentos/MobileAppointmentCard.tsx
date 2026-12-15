@@ -1,7 +1,8 @@
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
-import { CLASSE_STATUS, dataCurta } from './agendamentosComum';
+import { CLASSE_STATUS } from './agendamentosComum';
+import { formatarData } from '../../../utils/formato';
 import { IcCalendario, IcCarro, IcRelogio } from './icones';
 
 interface MobileAppointmentCardProps {
@@ -26,7 +27,7 @@ export function MobileAppointmentCard({ agendamento: ag, onClick, mostrarData = 
       className="agm-linha"
       role="button"
       tabIndex={0}
-      aria-label={`Abrir agendamento: ${titulo}, ${ag.cliente}, placa ${ag.placa}, ${dataCurta(ag.data)} às ${ag.horaInicio}, ${status}`}
+      aria-label={`Abrir agendamento: ${titulo}, ${ag.cliente}, placa ${ag.placa}, ${formatarData(ag.data, 'completa')} às ${ag.horaInicio}, ${status}`}
       onClick={onClick}
       onKeyDown={e => {
         if (e.target !== e.currentTarget) return;
@@ -45,7 +46,7 @@ export function MobileAppointmentCard({ agendamento: ag, onClick, mostrarData = 
       </div>
 
       <div className="agm-linha__base">
-        {mostrarData && <span className="agm-meta">{IcCalendario}{dataCurta(ag.data)}</span>}
+        {mostrarData && <span className="agm-meta">{IcCalendario}{formatarData(ag.data, 'completa')}</span>}
         <span className="agm-meta agm-meta--hora">{IcRelogio}{ag.horaInicio} – {ag.horaFim}</span>
         <span className={`ag-selo agm-linha__selo ${CLASSE_STATUS[ag.status]}`}>
           <span className="ag-selo__ponto" aria-hidden="true" />
