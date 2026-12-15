@@ -259,11 +259,6 @@
       "count": 5
     }
   },
-  "src/features/Dashboard/Primitives.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/features/Dashboard/Relatorios/RelatoriosVista.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -346,7 +341,7 @@
   },
   "src/pages/Dashboard.tsx": {
     "no-restricted-syntax": {
-      "count": 8
+      "count": 1
     }
   },
   "src/pages/FuncionarioLogin/FuncionarioLoginScreen.tsx": {

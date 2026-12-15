@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActionSheet } from '../../../components/system';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
 import { ownerInitial } from '../../../utils/veiculos_utils';

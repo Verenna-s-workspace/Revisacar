@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { tokens, COMBUSTIVEL_OPTIONS } from '../../../constants';
-import { Lightbox } from '../../../components/ui';
+import { Lightbox } from '../../../components/Lightbox';
 import { CATEGORIA_OPTIONS, CAMBIO_OPTIONS, PORTAS_OPTIONS } from '../../../utils/veiculos_utils';
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { VeiculoIcons } from './icones';

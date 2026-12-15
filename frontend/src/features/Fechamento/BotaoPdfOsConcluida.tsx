@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { btnAccent, btnDisabled } from '../../components/ui';
+import { btnAccent, btnDisabled } from '../../components/estilos_botao';
 import { Button } from '../../components/system';
 import { useToast } from '../../components/Toast';
 import { api } from '../../utils/api';

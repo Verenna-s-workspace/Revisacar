@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tokens } from '../constants';
-import { btnGhost } from './ui';
+import { btnGhost } from './estilos_botao';
 
 interface Props {
   /** Recebe o PNG (data URL) quando há traço; null quando está em branco. */

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 
 interface ColunaProps {
   titulo: string;

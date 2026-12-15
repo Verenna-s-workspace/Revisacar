@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { addDays, addMonths, toISODate } from '../../../utils/agenda';
 import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
 import { AgendaGrade } from './AgendaGrade';

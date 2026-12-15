@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Valor, GraficoPrivado, BotaoPrivacidade } from '../../../components/Privacidade';
 import { usePrivacidade } from '../../../context/PrivacidadeContext';
 import { formatBRL } from '../../../utils/dashboard';

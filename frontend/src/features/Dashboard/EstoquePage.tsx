@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { MobileNav, MobileSafeTop } from '../../components/layout/Navigation';
 import { DesktopShell } from '../../components/DesktopShell';
-import { Card, Skeleton } from './Primitives';
+import { Card } from '../../components/Card';
+import { Skeleton } from '../../components/Skeleton';
 import { useEstoque } from '../../hooks/useEstoque';
 import { usePermissions } from '../../hooks/usePermissions';
 import type { EstoqueItem, EstoqueKit, NovoEstoqueItemInput, NovoEstoqueKitInput } from '../../types/estoque';

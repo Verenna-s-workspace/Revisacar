@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import type { Agendamento } from '../../../types/agendamento';
 import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/atendimento';
 import { AlertaClientesNaoAvisados } from './AlertaClientesNaoAvisados';

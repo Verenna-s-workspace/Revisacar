@@ -30,12 +30,6 @@ export interface OrdemRow {
   concluida_em?: string | null;
 }
 
-export interface FaturamentoDia {
-  dia: string;
-  valor: number;
-  ordens: number;
-}
-
 export interface Alerta {
   tipo: 'crit' | 'warn' | 'info';
   msg: string;

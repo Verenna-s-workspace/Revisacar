@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { tokens } from '../../../constants';
-import { Card } from '../Primitives';
+import { Card } from '../../../components/Card';
 import { ContaLinha } from './ContaLinha';
 import { LIMITE_WIDGET_CONTAS, ordenarPorUrgencia } from './contasUtils';
 import type { Transacao } from './types';
