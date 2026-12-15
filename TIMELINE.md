@@ -1527,3 +1527,17 @@ Decisão 3 (opção A) da Fase 2, primeira metade: só mover, sem mudar a saída
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos; eram 44), `npm run knip`, `npm run build`; as quatro funções comparadas com o corpo antigo em 9 valores (0, negativo, inteiro, centavos, 1e7, `NaN`): saídas iguais.
 **NÃO validado:** navegador.
+
+## Moeda em `utils/formato.ts`, parte 2: padronizar `-R$` (2026-12-15, branch `refactor/formato-moeda-padrao`)
+
+Decisão 3 (opção A) da Fase 2, segunda metade: um só formato de moeda no sistema.
+
+- **`formatBRL`** passa a usar `style: 'currency'`: `R$ 1.234,50` e, para negativos, `-R$ 1.234,50` (antes `R$ -1.234,50`). O espaço depois do "R$" agora é não separável (U+00A0), então o valor não quebra linha no meio.
+- **`brl`** de `orcamento_utils.ts` removido (já era esse formato); usa `formatBRL`.
+- **`formatPreco`** removido; Serviços (desktop e mobile) usam `formatBRL(s.preco)` no lugar de `R$ {formatPreco(...)}`.
+- **`EstoqueLinha`** tira o "R$" com `/R\$\s*/` (sem `^`), para também funcionar com negativo.
+- `formatBRLMeta` e `formatBRLInteiro` ficam como variantes (sem centavos); já eram `style: 'currency'`.
+
+**Muda na tela:** só valores negativos e o espaço não separável. Positivos têm o mesmo aspecto.
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, igual à main), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
