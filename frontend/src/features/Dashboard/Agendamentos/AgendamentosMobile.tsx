@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
 import { toISODate } from '../../../utils/agenda';
 import { AgendamentoFiltrosModal, contarFiltros, FILTROS_PADRAO, PERIODOS } from './AgendamentoFiltrosModal';

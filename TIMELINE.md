@@ -1474,3 +1474,17 @@ Sem mudança de visual nem de comportamento. Um commit por item.
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos, mesmo total de `main`), `npm run knip`, `npm run build`; os 6 arquivos formatados geram JavaScript minificado igual ao de `main` (com `AppTopBar` → `AppTopbar`); CSS do `dist/` com o mesmo conteúdo.
 **NÃO validado:** navegador (nenhuma tela aberta, inclusive o carregamento sob demanda das telas renomeadas), backend real.
+
+## Blocos mortos da Visão Geral e divisão de `ui.tsx` / `Primitives.tsx` (2026-12-15, branch `refactor/blocos-mortos-ui`)
+
+Decisão 4 (opção A) da Fase 2. Sem mudança de visual nem de comportamento: o que sai nunca era desenhado.
+
+- **Removido de `pages/Dashboard.tsx`:** KPIs, gráfico, Top serviços, Resumo financeiro, Ordens recentes, Alertas e Acessos rápidos antigos (a tela só devolve `VisaoGeralDesktop`/`VisaoGeralMobile`), mais estado, `useMemo` e imports que só eles usavam.
+- **Removido por ficar sem uso:** `KpiCard`, `MetaCard`, `ProgressBar`, `HeatmapRow` (`Primitives.tsx`), `FaturamentoChart.tsx`, `utils/visao_geral.ts`, `SVC_ICON`, `HEAT_DAYS_*`, `BRL_COMPACTO`/`formatBRLCompacto`, o tipo `FaturamentoDia` e as regras de CSS `.visao-geral__kpi(s)`, `.visao-geral__link`, `.dashboard-card__header(-title)`, `.dashboard-heatmap-row*`, `.dashboard-progress-bar*`, `.dashboard-orders-empty`.
+- **Dividido:** `features/Dashboard/Primitives.tsx` → `components/Card.tsx` e `components/Skeleton.tsx`. `components/ui.tsx` → `hooks/useResponsive.ts`, `components/Lightbox.tsx`, `components/PhotoGrid.tsx`, `components/estilos_botao.ts` (estilos antigos de botão) e `features/Checklist/Diagnostico/SectionIcon.tsx`. Código copiado sem alteração; só mudaram os imports.
+- `eslint-suppressions.json`: `Primitives.tsx` saiu e `pages/Dashboard.tsx` foi de 8 para 1 botão cru.
+
+**Não mexido:** `KpiCards.tsx` e `ContasWidget.tsx` (continuam só como fonte de tipos), `utils/dashboard.ts` (`formatBRL` fica para o PR da moeda).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 44 avisos; eram 52), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (Visão Geral desktop e mobile, Estoque, Veículos, checklists e o Lightbox de fotos não foram abertos).

@@ -63,4 +63,6 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | `Toast` (`useToast`) | Aviso rápido que some sozinho |
 | `AssinaturaPad` | Área de assinatura |
 | `Camera/CameraCapture` | Captura de foto pela câmera |
-| `ui.tsx` | `useResponsive` e estilos antigos; não acrescente nada novo aqui |
+| `Card` / `Skeleton` | Cartão (clicável com `onNavegar`) e bloco de carregamento |
+| `Lightbox` / `PhotoGrid` | Foto em tela cheia e grade de fotos com envio |
+| `estilos_botao.ts` | Estilos antigos de botão; em botão novo use o `Button` |

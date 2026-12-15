@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { formatPreco } from '../../../utils/servicos_utils';
 import { useVistaServicos } from './servicosComum';
 import type { ServicosProps, StatusFiltro } from './servicosComum';

@@ -1,5 +1,5 @@
 import type { Section } from '../../../types';
-import { SectionIcon } from '../../../components/ui';
+import { SectionIcon } from './SectionIcon';
 import type { ContagemSistema } from '../../../utils/diagnostico_os';
 import { IcCheck, IcMais } from './icones';
 import './diagnostico.css';

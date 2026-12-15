@@ -16,7 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /**
  * Botão único do app. Um primário por tela · raio 8 · texto 14.
- * Os estilos antigos (btnAccent, btnGhost…) em components/ui.tsx apontam para estas mesmas regras.
+ * Os estilos antigos (btnAccent, btnGhost…) em components/estilos_botao.ts apontam para estas mesmas regras.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = 'secondary', size = 'md', block, loading, icon, className = '', children, disabled, type = 'button', ...rest },

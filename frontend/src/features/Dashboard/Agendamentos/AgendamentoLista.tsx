@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';

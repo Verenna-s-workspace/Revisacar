@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
 import { Button } from '../../../components/system';
 import { CameraCapture } from '../../../components/Camera/CameraCapture';
-import { PhotoGrid } from '../../../components/ui';
+import { PhotoGrid } from '../../../components/PhotoGrid';
 import { PularFotoSheet } from './PularFotoSheet';
 import { IconeCamera } from './IconesFoto';
 import { SLOTS_FOTO, formatarQuando, type SlotFoto } from '../../../utils/fotos_obrigatorias';

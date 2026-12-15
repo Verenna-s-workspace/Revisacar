@@ -1,4 +1,4 @@
-import { Card } from '../Primitives';
+import { Card } from '../../../components/Card';
 import { Icons } from '../../../components/icons/Icons';
 import { tokens } from '../../../constants';
 import type { OSAtendimento } from '../../../types/atendimento';

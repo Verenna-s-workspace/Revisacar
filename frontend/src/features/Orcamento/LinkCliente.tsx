@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tokens } from '../../constants';
-import { btnAccent, btnGhost, btnSolid, btnDisabled, pfNote } from '../../components/ui';
+import { btnAccent, btnGhost, btnSolid, btnDisabled, pfNote } from '../../components/estilos_botao';
 import { api } from '../../utils/api';
 import { mensagemDoErro } from '../../utils/api_erro';
 import { dataBR } from '../../utils/orcamento_utils';

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Skeleton } from '../Primitives';
+import { Skeleton } from '../../../components/Skeleton';
 import { formatPreco } from '../../../utils/servicos_utils';
 import type { ServicoItem } from '../../../types/servico';
 import { useVistaServicos } from './servicosComum';

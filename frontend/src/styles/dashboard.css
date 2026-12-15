@@ -604,13 +604,6 @@ body:has(.dashboard-modal-backdrop) { overflow: hidden; }
   overflow: hidden;
 }
 
-.dashboard-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
 .dashboard-sparkline {
   display: flex;
   align-items: flex-end;
@@ -636,38 +629,6 @@ body:has(.dashboard-modal-backdrop) { overflow: hidden; }
   cursor: crosshair;
 }
 
-.dashboard-heatmap-row {
-  display: flex;
-  gap: 4px;
-}
-
-.dashboard-heatmap-row__cell {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-}
-
-.dashboard-progress-bar {
-  flex: 1;
-  height: 7px;
-  border-radius: 4px;
-  background: var(--color-surface-high);
-  overflow: hidden;
-}
-
-.dashboard-progress-bar__fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 1s cubic-bezier(0.4,0,0.2,1);
-}
-
-
-.dashboard-card__header-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--color-text);
-  font-family: var(--font-sans);
-}
 
 .dashboard-card__toolbar {
   display: flex;
@@ -799,13 +760,6 @@ body:has(.dashboard-modal-backdrop) { overflow: hidden; }
   align-items: flex-end;
   gap: 5px;
   flex-shrink: 0;
-}
-
-.dashboard-orders-empty {
-  padding: 28px 0;
-  text-align: center;
-  color: var(--color-muted);
-  font-family: var(--font-sans);
 }
 
 .dashboard-topbar { padding: 16px 14px 0; }
@@ -1223,35 +1177,11 @@ body.dark .dashboard-mobile-bottom-nav {
  * Visão Geral — grades por faixa de largura
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Celular: indicadores em carrossel com "snap" (o próximo cartão aparece pela
- * metade, sinalizando que dá pra deslizar). */
-.visao-geral__kpis {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  margin: 0 -14px;
-  padding: 0 14px 6px;
-  scroll-padding-left: 14px;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-.visao-geral__kpi { flex: 0 0 min(82%, 340px); scroll-snap-align: start; min-width: 0; }
-.visao-geral__kpi--unico { flex: 1 1 100%; }
-
 .visao-geral__dupla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 
 /* Tablet (720–979px): tudo cabe lado a lado — carrossel vira grade e os pares
  * de cartões (Top serviços + Acessos, Ordens + Alertas) dividem a linha. */
 @media (min-width: 720px) {
-  .visao-geral__kpis {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
   .visao-geral__dupla { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
@@ -1284,18 +1214,6 @@ body.dark .dashboard-mobile-bottom-nav {
   .visao-geral__rodape--sem-financeiro { grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); }
   .visao-geral__rodape--sem-financeiro .visao-geral__ordens { grid-column: auto; }
 }
-
-/* Links de texto ("Ver todas", "Editar") com alvo de 44px no toque, sem
- * mudar o desenho: o padding cresce e a margem negativa compensa. */
-@media (max-width: 979px), (pointer: coarse) {
-  .visao-geral__link {
-    min-height: var(--tap-min);
-    min-width: var(--tap-min);
-    padding: 0 8px !important;
-    margin: -12px -8px;
-  }
-}
-
 
 /* ── Tabela de Ordens (desktop) ──────────────────────────────────────────────
  * Antes: 90px 1fr 110px 140px 150px 120px 80px ≈ 780px fixos — num notebook
@@ -1364,10 +1282,8 @@ body.dark .dashboard-mobile-bottom-nav {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
-.faixa-rolavel,
-.visao-geral__kpis { scrollbar-width: none; }
-.faixa-rolavel::-webkit-scrollbar,
-.visao-geral__kpis::-webkit-scrollbar { display: none; }
+.faixa-rolavel { scrollbar-width: none; }
+.faixa-rolavel::-webkit-scrollbar { display: none; }
 
 @media (max-width: 639px) {
   /* Indicadores de Clientes/Veículos/Estoque: 1 linha deslizante em vez de
