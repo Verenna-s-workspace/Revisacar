@@ -4,6 +4,7 @@ import { onlyDigits } from '../components/inputs/masks';
 import { validarData, validarKm } from './campos_checklist';
 import { dataBR } from './formato';
 import type { Entrega, Pagamento } from '../types/pagamento';
+import { formatKmComUnidade } from './formato';
 
 export const ETAPA_FEC = { resumo: 1, pagamento: 2, entrega: 3 } as const;
 const ROTULOS_FEC = ['Resumo', 'Pagamento', 'Entrega'] as const;
@@ -49,7 +50,7 @@ function validarKmSaida(kmEntrada: string | undefined, kmSaida: string): string 
   if (!e || !s) return undefined;
   const rodado = Number(s) - Number(e);
   if (rodado < 0) return 'Menor que o km de entrada.';
-  if (rodado > KM_RODADO_MAX) return `${rodado.toLocaleString('pt-BR')} km a mais que na entrada: confira os números.`;
+  if (rodado > KM_RODADO_MAX) return `${formatKmComUnidade(rodado)} a mais que na entrada: confira os números.`;
   return undefined;
 }
 
@@ -69,12 +70,6 @@ export function validarEntrega(c: CamposEntrega, entrada?: string, kmEntrada?: s
 }
 
 export const horaAgora = (d: Date = new Date()) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-
-/** "152.345" ou "152345" → "152.345 km" (só para exibir). */
-export function kmParaExibir(km: string | undefined): string {
-  const d = (km ?? '').replace(/\D/g, '');
-  return d ? `${Number(d).toLocaleString('pt-BR')} km` : '—';
-}
 
 export function mensagemCarroPronto(p: { cliente?: string; veiculo?: string }): string {
   const nome = (p.cliente ?? '').trim().split(/\s+/)[0];

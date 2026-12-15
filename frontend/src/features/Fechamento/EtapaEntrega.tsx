@@ -2,8 +2,7 @@ import { Input } from '../../components/inputs/Input';
 import { Textarea } from '../../components/inputs/Textarea';
 import { AvisoOS } from '../../components/os';
 import { DATA_MIN, LIM, hojeISO } from '../../utils/campos_checklist';
-import { kmParaExibir } from '../../utils/fechamento_os';
-import { dataBR } from '../../utils/formato';
+import { dataBR, formatKmComUnidade } from '../../utils/formato';
 import type { Entrega } from '../../types/pagamento';
 import type { FormularioEntrega } from './useEntregaForm';
 
@@ -28,7 +27,7 @@ export function EtapaEntrega({ form, entrega, concluida, podeEditar, dataEntrada
 
       {entrega && (
         <AvisoOS tom="ok">
-          Veículo entregue em <strong>{dataBR(entrega.data)} às {entrega.hora}</strong> · {kmParaExibir(entrega.kmSaida)}
+          Veículo entregue em <strong>{dataBR(entrega.data)} às {entrega.hora}</strong> · {(formatKmComUnidade(entrega.kmSaida) || '—')}
           {entrega.registradaPorNome ? ` · registrado por ${entrega.registradaPorNome}` : ''}.
         </AvisoOS>
       )}

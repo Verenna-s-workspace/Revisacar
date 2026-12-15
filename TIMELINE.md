@@ -1489,6 +1489,7 @@ Decisões 1 e 6 da Fase 2: todos os formatos de data e hora em um lugar, sem mud
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 52 avisos, igual à `main`), `npm run knip`, `npm run build`. Script comparando as funções antigas com as novas em 8 entradas (datas, instantes com fuso, vazio, texto inválido) com `TZ=America/Sao_Paulo`: saídas iguais.
 **NÃO validado:** navegador (Agendamentos, Reserva, Veículos, Clientes, Orçamento, Execução, Fechamento e Alertas não foram abertos).
+
 ## Blocos mortos da Visão Geral e divisão de `ui.tsx` / `Primitives.tsx` (2026-12-15, branch `refactor/blocos-mortos-ui`)
 
 Decisão 4 (opção A) da Fase 2. Sem mudança de visual nem de comportamento: o que sai nunca era desenhado.
@@ -1502,3 +1503,15 @@ Decisão 4 (opção A) da Fase 2. Sem mudança de visual nem de comportamento: o
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 44 avisos; eram 52), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (Visão Geral desktop e mobile, Estoque, Veículos, checklists e o Lightbox de fotos não foram abertos).
+
+## Quilometragem padrão: `formatKmComUnidade` (2026-12-15, branch `refactor/formato-km`)
+
+Decisão 2 (opção A) da Fase 2: um só formato de km para exibir, em `utils/formato.ts`: `6334343` → `6.334.343 km`. Aceita número ou texto (só os dígitos contam); vazio ou sem número devolve `""` (quem quer traço escreve `|| '—'`).
+
+- **Removidos:** `formatKm` de `utils/veiculos_utils.ts` e `kmParaExibir` de `utils/fechamento_os.ts`.
+- **Passaram a usar o padrão:** Veículos (lista desktop/mobile e detalhes), detalhes do Cliente, Ordens (detalhes), cabeçalho da OS, Fechamento (entrega e resumo), a mensagem de "km a mais que na entrada" e o PDF do checklist.
+- **A saída muda em dois lugares:** o detalhe da OS em Ordens e o PDF do checklist mostravam só `87.450` e agora mostram `87.450 km`. Nos demais a saída é a mesma.
+- **Não mexido:** `formatKm` de `components/inputs/masks.ts` (máscara do campo de km, com limite de 7 dígitos), usado só pelo `Input`. Continua com o nome antigo, que agora não colide com mais nada.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 44 avisos, igual à `main`), `npm run knip`, `npm run build`; função testada com número, texto com e sem pontos, 0, vazio, `null`, `undefined`, `NaN` e texto sem dígitos.
+**NÃO validado:** navegador e geração do PDF (nenhuma tela aberta).

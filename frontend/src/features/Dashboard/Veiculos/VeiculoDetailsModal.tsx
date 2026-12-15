@@ -6,8 +6,8 @@ import {
   Button, Modal, ModalBadge, ModalBody, ModalColumns, ModalDetail, ModalDetails, ModalFooter, ModalHeader,
   ModalHighlight, ModalHighlights, ModalSection, ModalValue,
 } from '../../../components/system';
-import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
-import { formatarDataExtensa } from '../../../utils/formato';
+import { CATEGORIA_LABEL } from '../../../utils/veiculos_utils';
+import { formatKmComUnidade, formatarDataExtensa } from '../../../utils/formato';
 import type { VeiculoCadastrado } from '../../../types/veiculo';
 
 interface VeiculoDetailsModalProps {
@@ -72,7 +72,7 @@ export function VeiculoDetailsModal({ veiculo: v, onClose, onEdit, onDelete, onN
               <ModalValue>{v.ano}</ModalValue>
             </ModalHighlight>
             <ModalHighlight label="Quilometragem" icon={VeiculoIcons.gauge} hint="Última leitura registrada">
-              <ModalValue>{formatKm(v.quilometragem)}</ModalValue>
+              <ModalValue>{formatKmComUnidade(v.quilometragem)}</ModalValue>
             </ModalHighlight>
           </ModalHighlights>
 

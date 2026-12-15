@@ -3,7 +3,7 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
-import { CATEGORIA_LABEL, formatKm } from '../../../utils/veiculos_utils';
+import { CATEGORIA_LABEL } from '../../../utils/veiculos_utils';
 import type { VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';
 import { CLASSE_STATUS, ROTULO_STATUS, resumoFiltros, useUltimaOSPorVeiculo } from './veiculosComum';
@@ -27,6 +27,7 @@ import {
 import { formatarDataOS } from '../../../utils/formato';
 import '../../../components/system/Status.css';
 import './veiculosDesktop.css';
+import { formatKmComUnidade } from '../../../utils/formato';
 
 const ITENS_POR_PAGINA = 12;
 
@@ -317,7 +318,7 @@ export function VeiculosDesktop({
                       </div>
 
                       <div role="cell" className="ve-cel ve-cel-num">
-                        {formatKm(v.quilometragem)}
+                        {formatKmComUnidade(v.quilometragem)}
                       </div>
 
                       <div role="cell" className="ve-cel">

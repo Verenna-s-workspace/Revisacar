@@ -1,10 +1,9 @@
 import { AvisoOS } from '../../components/os';
 import { formatBRL } from '../../utils/dashboard';
-import { kmParaExibir } from '../../utils/fechamento_os';
 import type { Fechamento } from '../../types/fechamento';
 import { ItensLeitura } from '../Orcamento/ItensLeitura';
 import { BotaoPdfOsConcluida } from './BotaoPdfOsConcluida';
-import { formatarDataHora } from '../../utils/formato';
+import { formatKmComUnidade, formatarDataHora } from '../../utils/formato';
 import '../Orcamento/orcamento.css';
 
 /** Sub-etapa 1: o que foi feito — conclusão, peças baixadas, km de saída, itens cobrados e o relatório final. */
@@ -30,7 +29,7 @@ export function EtapaResumo({ dados, ordemId }: { dados: Fechamento; ordemId: st
       <dl className="osf-kv">
         <div className="osf-kv__linha"><dt>Conclusão</dt><dd>{dados.concluidaEm ? formatarDataHora(dados.concluidaEm) : '—'}</dd></div>
         <div className="osf-kv__linha"><dt>Peças baixadas do estoque</dt><dd>{baixadas > 0 ? `${baixadas} ${baixadas === 1 ? 'item' : 'itens'}` : 'Nenhuma'}</dd></div>
-        <div className="osf-kv__linha"><dt>Km na saída</dt><dd>{kmParaExibir(dados.entrega?.kmSaida)}</dd></div>
+        <div className="osf-kv__linha"><dt>Km na saída</dt><dd>{(formatKmComUnidade(dados.entrega?.kmSaida) || '—')}</dd></div>
       </dl>
 
       {dados.orcamento && (
