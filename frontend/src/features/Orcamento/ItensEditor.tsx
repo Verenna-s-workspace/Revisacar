@@ -9,6 +9,7 @@ import type { ServicoItem } from '../../types/servico';
 import type { ItemRascunho } from '../../types/orcamento';
 import './orcamento.css';
 
+import { Button } from '../../components/system';
 interface Props {
   itens: ItemRascunho[];
   erros: ErrosItens;
@@ -60,7 +61,7 @@ export function ItensEditor({ itens, erros, mostrarErros, podeVerCusto, estoque,
               {ligadoEstoque && <span className="osf-selo" title="Ligada ao Estoque">Estoque: {ligadoEstoque.nome} · {ligadoEstoque.quantidade} un.</span>}
               {ligadoCatalogo && <span className="osf-selo" title="Ligado ao Catálogo">Catálogo: {ligadoCatalogo.nome}</span>}
               {(item.estoqueItemId || item.servicoId) && (
-                <button type="button" className="orc-link" onClick={() => onAtualizar(item.chave, { estoqueItemId: undefined, servicoId: undefined })}>desvincular</button>
+                <Button variant="link" size="lg" className="orc-link" onClick={() => onAtualizar(item.chave, { estoqueItemId: undefined, servicoId: undefined })}>desvincular</Button>
               )}
               <button type="button" className="osf-icbtn orc-item__rm" onClick={() => onRemover(item.chave)} aria-label={`Remover item ${n + 1}`} title="Remover item">{IcX}</button>
             </div>

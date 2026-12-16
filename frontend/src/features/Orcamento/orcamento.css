@@ -14,7 +14,7 @@
 .orc-item__erro { font-size: 0.8125rem; color: var(--color-crit); }
 .orc-item__falta { font-size: 0.8125rem; color: var(--color-warn); }
 .orc-vazio { padding: 28px 12px; text-align: center; color: var(--color-muted); font-size: 0.9375rem; }
-.orc-link { background: none; border: 0; min-height: 44px; padding: 0 8px; font-size: 0.8125rem; text-decoration: underline; color: var(--color-muted); cursor: pointer; }
+.sys-btn.orc-link { font-size: 0.8125rem; color: var(--color-muted); text-decoration: underline; }
 
 /* leitura: tabela a partir de 640px, cartões no celular */
 .orc-tabela { display: none; }

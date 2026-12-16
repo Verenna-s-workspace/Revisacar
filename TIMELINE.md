@@ -1847,3 +1847,15 @@ Troca de 9 botões crus `osf-link` (texto sublinhado sem caixa) pela variante `l
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (etapas de cliente/veículo e de fotos do checklist).
+
+## Link do editor de itens do Orçamento vira `Button` (2026-12-15, branch `refactor/button-links-orcamento`)
+
+Troca de 1 botão cru `orc-link` (texto sublinhado sem caixa, em `ItensEditor`) pela variante `link` com `size="lg"` (PR empilhado).
+
+- `.orc-link` ficou só com o que difere da variante (texto 0,8125rem, cor `--color-muted`, sublinhado sempre), com o prefixo `.sys-btn.`. Altura de toque 44 e padding 0 8: iguais.
+- **Muda na tela:** raio 4 (só aparece no foco); desabilitado, se existir, apaga o texto.
+- **Ficaram crus:** os botões sem classe do Orçamento e do Orçamento público (fora desta tarefa).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
