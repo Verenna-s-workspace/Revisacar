@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
@@ -152,10 +153,10 @@ export function ClientesDesktop({
             {loading ? <Skeleton w={210} h={16} r={4} /> : subtitulo}
           </div>
         </div>
-        <button type="button" className="rc-btn cl-btn cl-btn--primario" onClick={onNovoCliente}>
+        <Button variant="primary" onClick={onNovoCliente}>
           {IcMais}
           Cadastrar cliente
-        </button>
+        </Button>
       </header>
 
       {/* Erro de carregamento */}
@@ -163,9 +164,9 @@ export function ClientesDesktop({
         <div className="rc-aviso os-status--recusada" role="alert">
           <span className="rc-aviso__icone">{IcAlerta}</span>
           <p className="rc-aviso__texto">{erro}</p>
-          <button type="button" className="rc-btn cl-btn cl-btn--primario rc-btn--sm" onClick={onRecarregar}>
+          <Button variant="primary" size="sm" onClick={onRecarregar}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
 
@@ -225,16 +226,14 @@ export function ClientesDesktop({
             />
           </label>
 
-          <button
-            type="button"
-            className="rc-btn cl-btn cl-btn--secundario"
+          <Button
             onClick={onOpenFilters}
             aria-haspopup="dialog"
           >
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="cl-btn__contador">{qtdFiltros}</span>}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -365,14 +364,14 @@ export function ClientesDesktop({
               </span>
               <div className="rc-vazio-estado__acao">
                 {hasActiveFilters ? (
-                  <button type="button" className="rc-btn cl-btn cl-btn--secundario rc-btn--sm" onClick={onClearFilters}>
+                  <Button size="sm" onClick={onClearFilters}>
                     Limpar filtros
-                  </button>
+                  </Button>
                 ) : (
-                  <button type="button" className="rc-btn cl-btn cl-btn--primario rc-btn--sm" onClick={onNovoCliente}>
+                  <Button variant="primary" size="sm" onClick={onNovoCliente}>
                     {IcMais}
                     Cadastrar cliente
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -385,24 +384,20 @@ export function ClientesDesktop({
             <span className="cl-paginacao__resumo">
               Mostrando {inicio + 1}–{inicio + visiveis.length} de {clientes.length}
             </span>
-            <button
-              type="button"
-              className="rc-btn cl-btn cl-btn--secundario rc-btn--sm"
+            <Button size="sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
               {IcSetaEsq}
               Anterior
-            </button>
-            <button
-              type="button"
-              className="rc-btn cl-btn cl-btn--secundario rc-btn--sm"
+            </Button>
+            <Button size="sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >
               Próxima
               {IcSetaDir}
-            </button>
+            </Button>
           </footer>
         )}
       </section>
