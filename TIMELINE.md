@@ -1698,7 +1698,7 @@ PR 1 de uma série (um PR por tela, empilhados). Aqui só o `Button` e o `system
 - **`menu`** (item de menu/popover): largura total, 36 de altura, padding 0 10, gap 8, 14/20 peso 400, texto à esquerda, ícone em `--color-muted`, hover `--color-surface-high`. Estado perigo: prop `danger` (cores do `danger` do Button, claro e escuro). Medida tirada dos 5 menus do desktop (Clientes, Estoque, Ordens, Serviços, Veículos), que eram idênticos.
 - **`link`** (texto sem caixa): sem fundo, borda, sombra nem altura mínima, cor da marca, sublinhado no hover. Com `size="lg"` (toque) fica com 44 de altura. A cor e o sublinhado de cada tela continuam por `className`.
 - **`chip`** (opção de filtro): prop `selected` (também define `aria-pressed`; marcado = `--color-text` com texto `--color-surface`, que é o par que as telas já usavam em claro e escuro). Duas medidas, as mais comuns de cada contexto: **desktop 30 · raio 6 · padding 0 10 · 13/16 · peso 500** e **mobile (`size="lg"`) 36 · raio 18 · padding 0 14 · 14/18**. Contadores dentro do chip (`*__qtd`) acompanham a cor do chip marcado.
-- **Classes auxiliares** (por `className`): `sys-btn--removivel` (filtro ativo tracejado, com "×") e `sys-btn--pagina` ("Mostrar mais" em largura de cartão no mobile, com secondary + lg).
+- **Classes auxiliares** (por `className`): `sys-btn--removivel` (filtro ativo tracejado, com "×"), `sys-btn--pagina` ("Mostrar mais" em largura de cartão no mobile, com secondary + lg) e `sys-btn--fixo` (`flex: none` numa faixa rolável). O chip `lg` também já vem com `flex: none`.
 - **Desabilitado:** `menu` e `link` apagam só o texto (sem caixa cinza, que ficaria estranha numa lista); as demais variantes seguem o cinza de sempre.
 - `components/README.md` atualizado.
 

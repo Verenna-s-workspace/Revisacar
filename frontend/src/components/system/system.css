@@ -81,7 +81,7 @@ body.dark .sys-btn {
 /* Chip: opção de filtro. Desktop 30 · raio 6; no celular size="lg": 36 · raio 18. Marcado = prop `selected` */
 .sys-btn--chip { min-height: 30px; padding: 0 10px; gap: 6px; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); font-weight: 500; }
 .sys-btn--chip.sys-btn--sm { min-height: 30px; padding: 0 10px; }
-.sys-btn--chip.sys-btn--lg { min-height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px; line-height: 18px; }
+.sys-btn--chip.sys-btn--lg { flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px; line-height: 18px; }
 .sys-btn--chip:not(:disabled):hover { background: var(--color-surface-high); }
 .sys-btn--chip[aria-pressed='true'],
 .sys-btn--chip[aria-pressed='true']:not(:disabled):hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
@@ -91,6 +91,9 @@ body.dark .sys-btn {
 .sys-btn--chip.sys-btn--removivel.sys-btn--lg { padding: 0 12px; }
 .sys-btn--chip.sys-btn--removivel:not(:disabled):hover { background: var(--color-surface-high); color: var(--color-text); }
 .sys-btn--chip.sys-btn--removivel svg { flex: none; color: var(--color-subtle); }
+
+/* Não encolhe numa faixa rolável (className `sys-btn--fixo`) */
+.sys-btn--fixo { flex: none; }
 
 /* Lista mobile: “Mostrar mais” / paginação em largura de cartão (className `sys-btn--pagina`, com secondary + lg) */
 .sys-btn--pagina { display: flex; width: calc(100% - 32px); margin: 16px; }
