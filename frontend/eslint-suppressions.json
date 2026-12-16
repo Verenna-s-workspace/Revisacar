@@ -241,7 +241,7 @@
   },
   "src/features/Dashboard/Ordens/OrdensDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 10
+      "count": 5
     }
   },
   "src/features/Dashboard/Ordens/OrdensMobile.tsx": {
