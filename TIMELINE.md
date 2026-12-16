@@ -1808,3 +1808,16 @@ Troca de 12 botões crus de Visão Geral pelas variantes `link` e `chip` (PR emp
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (links do desktop e do mobile, chip).
+
+## "Ver mais" de Atendimento vira `Button` (2026-12-15, branch `refactor/button-chips-atendimento`)
+
+Troca de 2 botões crus de Atendimento pela variante `link` (PR empilhado).
+
+- **Trocados:** `at-vermais` (coluna do desktop) e `atm-vermais` (lista do mobile). Os dois eram texto sublinhado sem caixa, então viram `link`; margem, padding, cor `--at-link` e sublinhado seguem por `className` (`.sys-btn.at-vermais`, `.sys-btn.atm-vermais`).
+- Nada saiu do CSS (as classes continuam em uso). O anel de foco dessas classes continua como estava.
+- **Muda na tela:** o raio passa a 4 no desktop (antes sem raio, só aparece no foco); `atm-vermais` desabilitado não existe. Resto igual.
+- **Ficaram crus:** `at-segmentado__item`, `atm-segmentado__item` (segmentado), `atm-voltar` (ícone), `atm-btn*` (ação do cartão, variante própria) e os 2 botões sem classe de `AlertaClientesNaoAvisados` (que fica em Alertas).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

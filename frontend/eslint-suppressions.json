@@ -116,15 +116,10 @@
   },
   "src/features/Dashboard/Atendimento/AtendimentoMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/features/Dashboard/Atendimento/CartaoMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Atendimento/ColunaAtendimento.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
