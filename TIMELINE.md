@@ -1782,3 +1782,16 @@ Troca de 9 botões crus de Serviços pelas variantes `menu` e `chip` e pelo `sec
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (menu da linha, chips, Filtros e Mostrar mais).
+
+## Menu, chips e "Mostrar mais" de Ordens viram `Button` (2026-12-15, branch `refactor/button-chips-ordens`)
+
+Troca de 6 botões crus de Ordens pelas variantes `menu` e `chip` e pelo `secondary` (PR empilhado).
+
+- **Trocados:** 3 itens do menu da linha (`os-menu__item`, o de excluir com `danger`); chip do desktop (`os-chip`); chip e "Mostrar mais" do mobile (`osm-chip`, `osm-mais`).
+- Saíram do CSS: `.os-menu__item*`, `.os-chip`, `.osm-chip`, `.osm-mais` (e o comentário "Chips: uma linha que desliza"). Os anéis de foco passaram a valer para `.sys-btn`.
+- **Muda na tela:** "Mostrar mais" do mobile com rótulo 700→600 (altura igual, 44); item de menu desabilitado agora apaga só o texto (era opacidade 0,45). Chips: iguais (30 no desktop, 36 no mobile).
+- **Ficaram crus:** `osm-acao` (ícone), `os-mais` (ícone "⋯") e `rc-acoes__btn osm-acoes__btn*` (folha de ações).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (menu da linha, chips e Mostrar mais).

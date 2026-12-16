@@ -76,7 +76,7 @@ body.dark .os-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.os-page :is(.sys-btn, .os-chip, .os-mais, .os-menu__item):focus-visible,
+.os-page :is(.sys-btn, .os-mais):focus-visible,
 .os-page .os-linha:focus-visible {
   outline: 2px solid var(--os-foco); outline-offset: 2px;
 }
@@ -84,18 +84,7 @@ body.dark .os-page {
 /* ── Barra de filtros ────────────────────────────────────────────────────── */
 .os-toolbar { display: flex; align-items: center; gap: 8px; }
 .os-chips { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
-.os-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 6px 10px;
-  border: 1px solid var(--os-borda); border-radius: 6px;
-  background: var(--os-surface); color: var(--os-texto);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500;
-  cursor: pointer; transition: background 0.13s ease, border-color 0.13s ease;
-}
-.os-chip:hover { background: var(--os-surface-high); }
 .os-chip__qtd { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--os-mudo); font-variant-numeric: tabular-nums; }
-.os-chip[aria-pressed='true'] { background: var(--os-chip-ativo-bg); border-color: var(--os-chip-ativo-bg); color: var(--os-chip-ativo-fg); }
-.os-chip[aria-pressed='true'] .os-chip__qtd { color: var(--os-chip-ativo-fg); }
 
 .os-toolbar__ferramentas { flex: none; display: flex; align-items: center; gap: 8px; }
 
@@ -186,19 +175,7 @@ body.dark .os-page {
   background: var(--os-surface); border: 1px solid var(--os-borda); border-radius: 8px;
   box-shadow: var(--os-sombra-menu); font-family: var(--os-fonte);
 }
-.os-menu__item {
-  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px;
-  border: 0; border-radius: 6px; background: transparent; color: var(--os-texto);
-  font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; cursor: pointer;
-}
-.os-menu__item svg { flex: none; color: var(--os-mudo); }
-.os-menu__item:hover:not(:disabled) { background: var(--os-surface-high); }
-.os-menu__item:disabled { opacity: 0.5; cursor: not-allowed; }
 .os-menu__sep { height: 1px; margin: 4px 0; background: var(--os-borda); }
-.os-menu__item--perigo, .os-menu__item--perigo svg { color: #A50C34; }
-.os-menu__item--perigo:hover:not(:disabled) { background: #FFF0F3; }
-body.dark .os-menu__item--perigo, body.dark .os-menu__item--perigo svg { color: #fda4af; }
-body.dark .os-menu__item--perigo:hover:not(:disabled) { background: rgba(244,63,94,0.15); }
 
 /* Estados da lista */
 .os-carregando { display: flex; flex-direction: column; gap: 28px; padding: 24px 16px; }

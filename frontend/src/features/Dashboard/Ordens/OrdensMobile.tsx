@@ -15,6 +15,7 @@ import { formatBRL } from '../../../utils/formato';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
 import './ordensMobile.css';
 
+import { Button } from '../../../components/system';
 interface Props {
   ordens: OrdemRow[];
   loading: boolean;
@@ -106,16 +107,16 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
 
         <div className="rc-filtros" role="group" aria-label="Filtrar por status">
           {FILTROS_MOBILE.map(f => (
-            <button
+            <Button
+              variant="chip"
+              size="lg"
               key={f}
-              type="button"
-              className="osm-chip"
-              aria-pressed={!buscando && filtro === f}
+              selected={!buscando && filtro === f}
               onClick={() => { setBusca(''); setFiltro(f); }}
             >
               {ROTULO_FILTRO_MOBILE[f]}
               <span className="osm-chip__qtd">{contagem[f]}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </header>
@@ -201,9 +202,9 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
             ))}
 
             {restantes > 0 && (
-              <button type="button" className="osm-mais" onClick={() => setLimite(l => l + POR_PAGINA)}>
+              <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setLimite(l => l + POR_PAGINA)}>
                 Mostrar mais {Math.min(restantes, POR_PAGINA)}
-              </button>
+              </Button>
             )}
           </>
         )}
