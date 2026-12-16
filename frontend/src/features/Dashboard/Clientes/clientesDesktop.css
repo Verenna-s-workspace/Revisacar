@@ -98,7 +98,7 @@ body.dark .cl-page {
   font-weight: 500;
 }
 
-.cl-page :is(.sys-btn, .cl-chip, .cl-pilula, .cl-mais, .cl-menu__item):focus-visible,
+.cl-page :is(.sys-btn, .cl-mais):focus-visible,
 .cl-page .cl-linha:focus-visible {
   outline: 2px solid var(--cl-foco);
   outline-offset: 2px;
@@ -123,29 +123,6 @@ body.dark .cl-page {
   gap: 6px;
 }
 
-.cl-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 6px 10px;
-  border: 1px solid var(--cl-borda);
-  border-radius: 6px;
-  background: var(--cl-surface);
-  color: var(--cl-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-
-.cl-chip:hover {
-  background: var(--cl-surface-high);
-}
-
 .cl-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -153,44 +130,6 @@ body.dark .cl-page {
   letter-spacing: 0.01em;
   color: var(--cl-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.cl-chip[aria-pressed='true'] {
-  background: var(--cl-chip-ativo-bg);
-  border-color: var(--cl-chip-ativo-bg);
-  color: var(--cl-chip-ativo-fg);
-}
-
-.cl-chip[aria-pressed='true'] .cl-chip__qtd {
-  color: var(--cl-chip-ativo-fg);
-}
-
-.cl-pilula {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 8px 0 10px;
-  border: 1px dashed var(--cl-borda-forte);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--cl-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.cl-pilula:hover {
-  background: var(--cl-surface-high);
-  color: var(--cl-texto);
-}
-
-.cl-pilula svg {
-  flex: none;
-  color: var(--cl-sutil);
 }
 
 .cl-toolbar__ferramentas {
@@ -473,60 +412,10 @@ body.dark .cl-page {
   font-family: var(--cl-fonte);
 }
 
-.cl-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--cl-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
-}
-
-.cl-menu__item svg {
-  flex: none;
-  color: var(--cl-mudo);
-}
-
-.cl-menu__item:hover:not(:disabled) {
-  background: var(--cl-surface-high);
-}
-
-.cl-menu__item:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .cl-menu__sep {
   height: 1px;
   margin: 4px 0;
   background: var(--cl-borda);
-}
-
-.cl-menu__item--perigo,
-.cl-menu__item--perigo svg {
-  color: #A50C34;
-}
-
-.cl-menu__item--perigo:hover:not(:disabled) {
-  background: #FFF0F3;
-}
-
-body.dark .cl-menu__item--perigo,
-body.dark .cl-menu__item--perigo svg {
-  color: #fda4af;
-}
-
-body.dark .cl-menu__item--perigo:hover:not(:disabled) {
-  background: rgba(244, 63, 94, 0.15);
 }
 
 /* Estados da lista */

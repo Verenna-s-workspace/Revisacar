@@ -162,16 +162,16 @@ export function AgendamentosDesktop({
       <div className="ag-toolbar">
         <div className="ag-filtros-ativos">
           {filtros.periodo !== 'todos' && periodo && (
-            <button type="button" className="ag-pilula" onClick={() => onFiltros({ ...filtros, periodo: 'todos' })} aria-label={`Remover filtro de período: ${periodo.label}`}>
+            <Button variant="chip" className="sys-btn--removivel" onClick={() => onFiltros({ ...filtros, periodo: 'todos' })} aria-label={`Remover filtro de período: ${periodo.label}`}>
               {periodo.label}
               {IcFechar}
-            </button>
+            </Button>
           )}
           {filtros.status !== 'todos' && (
-            <button type="button" className="ag-pilula" onClick={() => onFiltros({ ...filtros, status: 'todos' })} aria-label={`Remover filtro de status: ${APPOINTMENT_STATUS_CONFIG[filtros.status].label}`}>
+            <Button variant="chip" className="sys-btn--removivel" onClick={() => onFiltros({ ...filtros, status: 'todos' })} aria-label={`Remover filtro de status: ${APPOINTMENT_STATUS_CONFIG[filtros.status].label}`}>
               {APPOINTMENT_STATUS_CONFIG[filtros.status].label}
               {IcFechar}
-            </button>
+            </Button>
           )}
           {temFiltros && (
             <Button variant="ghost" size="sm" onClick={limparTudo}>Limpar</Button>

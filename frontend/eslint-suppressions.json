@@ -49,11 +49,6 @@
       "count": 3
     }
   },
-  "src/features/Dashboard/Agendamentos/AgendamentoFiltrosModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
-    }
-  },
   "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
     "no-restricted-syntax": {
       "count": 4
@@ -61,12 +56,12 @@
   },
   "src/features/Dashboard/Agendamentos/AgendamentosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 1
     }
   },
   "src/features/Dashboard/Agendamentos/AgendamentosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 6
+      "count": 5
     }
   },
   "src/features/Dashboard/Agendamentos/MobileDiasTira.tsx": {
@@ -136,12 +131,12 @@
   },
   "src/features/Dashboard/Clientes/ClientesDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 8
+      "count": 1
     }
   },
   "src/features/Dashboard/Clientes/ClientesMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 12
+      "count": 7
     }
   },
   "src/features/Dashboard/Configuracoes/FuncionariosCard.tsx": {
