@@ -113,12 +113,6 @@ body.dark .agm {
 }
 .agm-busca input::placeholder { color: var(--agm-mudo); opacity: 1; }
 
-.agm-filtros-btn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px;
-  background: var(--agm-surface); border: 1px solid var(--agm-borda-forte); border-radius: 6px; box-shadow: var(--agm-sombra-sm);
-  color: var(--agm-texto); font-size: 13px; line-height: 16px; font-weight: 700; cursor: pointer;
-}
-.agm-filtros-btn:active { background: var(--agm-surface-high); }
 .agm-filtros-btn__contador {
   display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
   background: var(--agm-ativo-bg); color: var(--agm-ativo-fg); font-size: 12px; line-height: 16px; font-weight: 500;

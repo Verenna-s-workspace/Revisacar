@@ -113,7 +113,7 @@ body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255
 .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-surface); color: var(--ag-texto); box-shadow: var(--ag-sombra-sm); }
 body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda-forte); }
 
-.ag-page :is(.sys-btn, .ag-segmentado__item, .ag-pilula, .ag-dia-cab--botao, .ag-evento, .ag-linha, .ag-mes__num, .ag-mes__chip, .ag-mes__mais):focus-visible,
+.ag-page :is(.sys-btn, .ag-segmentado__item, .ag-dia-cab--botao, .ag-evento, .ag-linha, .ag-mes__num, .ag-mes__chip, .ag-mes__mais):focus-visible,
 .ag-page .ag-mes__dia:focus-visible {
   outline: 2px solid var(--ag-foco); outline-offset: 2px;
 }
@@ -124,14 +124,6 @@ body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda
 .ag-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ag-filtros-ativos { flex: 1 1 280px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ag-toolbar__ferramentas { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; }
-
-.ag-pilula {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 10px;
-  border: 1px dashed var(--ag-borda-forte); border-radius: 6px; background: transparent; color: var(--ag-texto-2);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; cursor: pointer; white-space: nowrap;
-}
-.ag-pilula:hover { background: var(--ag-surface-high); color: var(--ag-texto); }
-.ag-pilula svg { flex: none; color: var(--ag-sutil); }
 
 .ag-busca {
   display: flex; align-items: center; gap: 8px; width: clamp(200px, 24vw, 300px); height: 36px; padding: 0 12px;
@@ -346,18 +338,8 @@ body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda
 
 /* ── Modal de filtros (renderizado fora da página: usa os tokens --sm-* do modal) ── */
 .ag-opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.ag-opcao {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
-  border: 1px solid var(--sm-borda-forte, #C9CED6); border-radius: 6px; background: var(--sm-surface, #FFFFFF);
-  font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--sm-texto, #1A1D22);
-  cursor: pointer; white-space: nowrap; transition: background 0.13s ease, border-color 0.13s ease;
-}
-.ag-opcao:hover { background: var(--sm-surface-alta, #EEF0F3); }
-.ag-opcao[aria-pressed='true'] { background: var(--sm-ativo, #1A1D22); border-color: var(--sm-ativo, #1A1D22); color: #FFFFFF; }
-body.dark .ag-opcao[aria-pressed='true'] { color: #151518; }
-.ag-opcao:focus-visible { outline: 2px solid #3469EC; outline-offset: 2px; }
 .ag-opcao__ponto { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--st-ponto, #868D98); }
-.ag-opcao[aria-pressed='true'] .ag-opcao__ponto { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
+.sys-btn--chip[aria-pressed='true'] .ag-opcao__ponto { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 
 /* ── Desktop compacto (notebooks) ────────────────────────────────────────── */
 @media (max-width: 1280px) {

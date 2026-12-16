@@ -43,40 +43,38 @@ export function AgendamentoFiltrosModal({ filtros, onApply, onClose }: Agendamen
         <ModalSection title="Data" icon={IcCalendario} description="Mostra só os agendamentos do período escolhido.">
           <div className="ag-opcoes" role="group" aria-label="Período">
             {PERIODOS.map(p => (
-              <button
+              <Button
+                variant="chip"
                 key={p.val}
-                type="button"
-                className="ag-opcao"
-                aria-pressed={rascunho.periodo === p.val}
+                selected={rascunho.periodo === p.val}
                 onClick={() => setRascunho(r => ({ ...r, periodo: p.val }))}
               >
                 {p.label}
-              </button>
+              </Button>
             ))}
           </div>
         </ModalSection>
 
         <ModalSection title="Status" description="Em que etapa está cada agendamento.">
           <div className="ag-opcoes" role="group" aria-label="Status">
-            <button
-              type="button"
-              className="ag-opcao"
-              aria-pressed={rascunho.status === 'todos'}
+            <Button
+              variant="chip"
+              selected={rascunho.status === 'todos'}
               onClick={() => setRascunho(r => ({ ...r, status: 'todos' }))}
             >
               Todos
-            </button>
+            </Button>
             {APPOINTMENT_STATUS_ORDER.map((s: AppointmentStatus) => (
-              <button
+              <Button
+                variant="chip"
+                className={CLASSE_STATUS[s]}
                 key={s}
-                type="button"
-                className={`ag-opcao ${CLASSE_STATUS[s]}`}
-                aria-pressed={rascunho.status === s}
+                selected={rascunho.status === s}
                 onClick={() => setRascunho(r => ({ ...r, status: s }))}
               >
                 <span className="ag-opcao__ponto" aria-hidden="true" />
                 {APPOINTMENT_STATUS_CONFIG[s].label}
-              </button>
+              </Button>
             ))}
           </div>
         </ModalSection>

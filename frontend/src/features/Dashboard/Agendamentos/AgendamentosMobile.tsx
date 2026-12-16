@@ -12,7 +12,7 @@ import { MobileAppointmentCard } from './MobileAppointmentCard';
 import { MobileDailyView } from './MobileDailyView';
 import { MobileMonthlyView } from './MobileMonthlyView';
 import { MobileWeeklyView } from './MobileWeeklyView';
-// Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso, .ag-opcao).
+// Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso).
 import '../../../components/system/Status.css';
 import './agendamentosDesktop.css';
 import './agendamentosMobile.css';
@@ -110,11 +110,11 @@ export function AgendamentosMobile({
               enterKeyHint="search"
             />
           </label>
-          <button type="button" className="agm-filtros-btn" aria-haspopup="dialog" onClick={() => setFiltrosAbertos(true)}>
+          <Button variant="secondary" size="lg" className="sys-btn--fixo" aria-haspopup="dialog" onClick={() => setFiltrosAbertos(true)}>
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="agm-filtros-btn__contador">{qtdFiltros}</span>}
-          </button>
+          </Button>
         </div>
 
         {temFiltros && (
