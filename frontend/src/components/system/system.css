@@ -64,9 +64,47 @@ body.dark .sys-btn {
 .sys-btn--icon.sys-btn--lg { width: 44px; }
 .sys-btn--icon:not(:disabled):hover { background: var(--color-surface-high); }
 
-/* Desabilitado: o mesmo em todas as variantes */
+/* Item de menu/popover: linha de 36, ícone + rótulo à esquerda. Perigo = prop `danger` */
+.sys-btn--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 0 10px; background: transparent; color: var(--color-text); font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; white-space: normal; }
+.sys-btn--menu svg { flex: none; color: var(--color-muted); }
+.sys-btn--menu:not(:disabled):hover { background: var(--color-surface-high); }
+.sys-btn--menu.is-danger,
+.sys-btn--menu.is-danger svg { color: var(--btn-erro-texto); }
+.sys-btn--menu.is-danger:not(:disabled):hover { background: var(--btn-erro-bg); }
+
+/* Link: texto clicável sem caixa. A cor e o sublinhado de cada tela vêm por className */
+.sys-btn--link { min-height: 0; padding: 0; gap: 4px; border-radius: 4px; background: transparent; color: var(--color-ferrari); white-space: normal; }
+.sys-btn--link.sys-btn--sm { min-height: 0; padding: 0; }
+.sys-btn--link.sys-btn--lg { min-height: 44px; padding: 0 8px; }
+.sys-btn--link:not(:disabled):hover { text-decoration: underline; }
+
+/* Chip: opção de filtro. Desktop 30 · raio 6; no celular size="lg": 36 · raio 18. Marcado = prop `selected` */
+.sys-btn--chip { min-height: 30px; padding: 0 10px; gap: 6px; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); font-weight: 500; }
+.sys-btn--chip.sys-btn--sm { min-height: 30px; padding: 0 10px; }
+.sys-btn--chip.sys-btn--lg { flex: none; min-height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px; line-height: 18px; }
+.sys-btn--chip:not(:disabled):hover { background: var(--color-surface-high); }
+.sys-btn--chip[aria-pressed='true'],
+.sys-btn--chip[aria-pressed='true']:not(:disabled):hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-surface); }
+.sys-btn--chip[aria-pressed='true'] [class*='__qtd'] { color: inherit; }
+/* Filtro ativo que se remove com um toque (className `sys-btn--removivel`): tracejado, com o “×” no fim */
+.sys-btn--chip.sys-btn--removivel { padding: 0 8px 0 10px; border-style: dashed; border-color: var(--color-border-high); background: transparent; color: var(--color-muted); }
+.sys-btn--chip.sys-btn--removivel.sys-btn--lg { padding: 0 12px; }
+.sys-btn--chip.sys-btn--removivel:not(:disabled):hover { background: var(--color-surface-high); color: var(--color-text); }
+.sys-btn--chip.sys-btn--removivel svg { flex: none; color: var(--color-subtle); }
+
+/* Não encolhe numa faixa rolável (className `sys-btn--fixo`) */
+.sys-btn--fixo { flex: none; }
+
+/* Lista mobile: “Mostrar mais” / paginação em largura de cartão (className `sys-btn--pagina`, com secondary + lg) */
+.sys-btn--pagina { display: flex; width: calc(100% - 32px); margin: 16px; }
+
+/* Desabilitado: o mesmo em todas as variantes (menu, link e chip não ganham caixa cinza: só o texto apaga) */
 button.sys-btn:disabled,
 button.sys-btn:disabled:hover { background: var(--color-surface-high); color: var(--color-subtle); border-color: transparent; box-shadow: none; }
+button.sys-btn--menu:disabled,
+button.sys-btn--menu:disabled:hover,
+button.sys-btn--link:disabled,
+button.sys-btn--link:disabled:hover { background: transparent; text-decoration: none; }
 
 .sys-btn__spinner {
   width: 14px; height: 14px; border-radius: 50%;
