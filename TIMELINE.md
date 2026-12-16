@@ -1756,3 +1756,16 @@ Troca de 12 botões crus de Financeiro pelas variantes `link` e `chip` e pelo `s
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (filtros, pílulas, Exportar, Ver mais e Mostrar mais).
+
+## Menu, chips e "Mostrar mais" de Estoque viram `Button` (2026-12-15, branch `refactor/button-chips-estoque`)
+
+Troca de 7 botões crus de Estoque pelas variantes `menu` e `chip` e pelo `secondary` (PR empilhado).
+
+- **Trocados:** 2 itens do menu da linha (`es-menu__item`, o de excluir com `danger`); chip e pílula do desktop (`es-chip`, `es-pilula`); chip, pílula e "Mostrar mais" do mobile (`esm-chip`, `esm-pilula`, `esm-mais`).
+- Saíram do CSS: `.es-menu__item*`, `.es-chip`, `.es-pilula`, `.esm-chip`, `.esm-pilula`, `.esm-mais` (e os comentários dessas regras). Os anéis de foco passaram a valer para `.sys-btn`. Ficaram `.es-chip__qtd` e `.esm-chip__qtd`.
+- **Muda na tela:** pílula do mobile 13 → 14 de fonte (altura igual, 36); "Mostrar mais" com rótulo 700→600 (altura igual, 44); item de menu desabilitado agora apaga só o texto (era opacidade 0,45). Alturas e raios dos chips e pílulas: iguais.
+- **Ficaram crus:** `esm-acao*` (3, ícone/ação; inclui `esm-filtro-btn`, que é só ícone com um ponto), `es-mais` (2, ícone "⋯"), `esm-cartao` (cartão clicável) e `sys-modal__pick` (seleção de item no modal de kit).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (menu da linha, chips, pílula e Mostrar mais).

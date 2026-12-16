@@ -117,22 +117,22 @@ export function EstoqueMobile({
 
             <div className="rc-filtros" role="group" aria-label="Filtrar o estoque">
               {FILTROS.map(f => (
-                <button
+                <Button
+                  variant="chip"
+                  size="lg"
                   key={f}
-                  type="button"
-                  className="esm-chip"
-                  aria-pressed={filtro === f}
+                  selected={filtro === f}
                   onClick={() => escolherFiltro(f)}
                 >
                   {ROTULO_FILTRO[f]}
                   <span className="esm-chip__qtd">{contagem[f]}</span>
-                </button>
+                </Button>
               ))}
               {categoria && !emKits && (
-                <button type="button" className="esm-pilula" onClick={() => setCategoria('')} aria-label={`Remover filtro da categoria ${categoria}`}>
+                <Button variant="chip" size="lg" className="sys-btn--removivel" onClick={() => setCategoria('')} aria-label={`Remover filtro da categoria ${categoria}`}>
                   {categoria}
                   {IcFechar}
-                </button>
+                </Button>
               )}
             </div>
           </>
@@ -185,9 +185,9 @@ export function EstoqueMobile({
                   : itensVisiveis.map(i => <ProdutoCartao key={i.id} item={i} onAbrir={onAbrirProduto} />)}
               </ul>
               {restantes > 0 && (
-                <button type="button" className="esm-mais" onClick={() => setLimite(l => l + POR_PAGINA)}>
+                <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setLimite(l => l + POR_PAGINA)}>
                   Mostrar mais {Math.min(restantes, POR_PAGINA)}
-                </button>
+                </Button>
               )}
             </>
           )}

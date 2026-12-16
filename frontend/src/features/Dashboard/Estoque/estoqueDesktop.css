@@ -94,7 +94,7 @@ body.dark .es-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.es-page :is(.sys-btn, .es-chip, .es-pilula, .es-mais, .es-menu__item):focus-visible,
+.es-page :is(.sys-btn, .es-mais):focus-visible,
 .es-page .es-linha:focus-visible {
   outline: 2px solid var(--es-foco); outline-offset: 2px;
 }
@@ -105,29 +105,7 @@ body.dark .es-page {
 /* ── Barra de filtros ────────────────────────────────────────────────────── */
 .es-toolbar { display: flex; align-items: center; gap: 8px; }
 .es-chips { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
-.es-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 6px 10px;
-  border: 1px solid var(--es-borda); border-radius: 6px;
-  background: var(--es-surface); color: var(--es-texto);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500;
-  cursor: pointer; transition: background 0.13s ease, border-color 0.13s ease;
-}
-.es-chip:hover { background: var(--es-surface-high); }
 .es-chip__qtd { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--es-mudo); font-variant-numeric: tabular-nums; }
-.es-chip[aria-pressed='true'] { background: var(--es-chip-ativo-bg); border-color: var(--es-chip-ativo-bg); color: var(--es-chip-ativo-fg); }
-.es-chip[aria-pressed='true'] .es-chip__qtd { color: var(--es-chip-ativo-fg); }
-
-/* Categoria escolhida nos Filtros: aparece ao lado dos chips e se remove com um clique */
-.es-pilula {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 0 8px 0 10px;
-  border: 1px dashed var(--es-borda-forte); border-radius: 6px;
-  background: transparent; color: var(--es-texto-2);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; cursor: pointer;
-}
-.es-pilula:hover { background: var(--es-surface-high); color: var(--es-texto); }
-.es-pilula svg { flex: none; color: var(--es-sutil); }
 
 .es-toolbar__ferramentas { flex: none; display: flex; align-items: center; gap: 8px; }
 
@@ -283,18 +261,7 @@ body.dark .es-page {
   background: var(--es-surface); border: 1px solid var(--es-borda); border-radius: 8px;
   box-shadow: var(--es-sombra-menu); font-family: var(--es-fonte);
 }
-.es-menu__item {
-  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px;
-  border: 0; border-radius: 6px; background: transparent; color: var(--es-texto);
-  font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; cursor: pointer;
-}
-.es-menu__item svg { flex: none; color: var(--es-mudo); }
-.es-menu__item:hover:not(:disabled) { background: var(--es-surface-high); }
 .es-menu__sep { height: 1px; margin: 4px 0; background: var(--es-borda); }
-.es-menu__item--perigo, .es-menu__item--perigo svg { color: #A50C34; }
-.es-menu__item--perigo:hover:not(:disabled) { background: #FFF0F3; }
-body.dark .es-menu__item--perigo, body.dark .es-menu__item--perigo svg { color: #fda4af; }
-body.dark .es-menu__item--perigo:hover:not(:disabled) { background: rgba(244, 63, 94, 0.15); }
 
 /* Estados da lista */
 .es-vazio-estado {

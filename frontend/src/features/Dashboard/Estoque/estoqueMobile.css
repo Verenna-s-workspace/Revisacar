@@ -92,24 +92,9 @@ body.dark .esm-page {
 }
 .esm-busca input::placeholder { color: var(--esm-mudo); opacity: 1; }
 
-/* Chips: uma linha que desliza */
-.esm-chip {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; box-sizing: border-box;
-  background: var(--esm-surface); border: 1px solid var(--esm-borda); border-radius: 18px; color: var(--esm-texto);
-  font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
 .esm-chip__qtd { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--esm-mudo); font-variant-numeric: tabular-nums; }
-.esm-chip[aria-pressed='true'] { background: var(--esm-chip-ativo-bg); border-color: var(--esm-chip-ativo-bg); color: var(--esm-chip-ativo-fg); }
-.esm-chip[aria-pressed='true'] .esm-chip__qtd { color: var(--esm-chip-ativo-fg); }
-.esm-pilula {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 14px; box-sizing: border-box;
-  background: transparent; border: 1px dashed var(--esm-borda-forte); border-radius: 18px; color: var(--esm-texto-2);
-  font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer;
-}
-.esm-pilula svg { flex: none; color: var(--esm-sutil); }
 
-.esm-page :is(.esm-chip, .esm-pilula, .esm-acao, .esm-mais, .sys-btn):focus-visible,
+.esm-page :is(.sys-btn, .esm-acao):focus-visible,
 .esm-page .esm-cartao:focus-visible { outline: 2px solid var(--esm-foco); outline-offset: -2px; }
 
 /* ── Avisos ──────────────────────────────────────────────────────────────── */
@@ -172,8 +157,3 @@ body.dark .esm-page {
 .esm-vazio strong { font-weight: 700; color: var(--esm-texto); }
 .esm-vazio__icone { display: inline-flex; margin-bottom: 8px; color: var(--esm-sutil); }
 .esm-vazio__icone svg { width: 24px; height: 24px; }
-.esm-mais {
-  display: block; width: calc(100% - 32px); height: 44px; margin: 16px; background: var(--esm-surface);
-  border: 1px solid var(--esm-borda); border-radius: 6px; color: var(--esm-texto);
-  font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; cursor: pointer;
-}
