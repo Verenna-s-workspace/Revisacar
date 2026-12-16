@@ -62,21 +62,7 @@ body.dark .vg-page {
 .vg-titulo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; }
 .vg-subtitulo { margin: 0; font-size: 14px; line-height: 20px; color: var(--vg-texto-2); }
 
-.vg-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; flex: none;
-  transition: background 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.vg-btn svg { flex: none; }
-.vg-btn--primario { background: var(--vg-marca); color: #fff; }
-.vg-btn--primario:hover { background: var(--vg-marca-hover); }
-.vg-btn--secundario { background: var(--vg-surface); color: var(--vg-texto); border-color: var(--vg-borda-forte); box-shadow: var(--vg-sombra-sm); }
-.vg-btn--secundario:hover { background: var(--vg-surface-high); }
-.vg-btn--sm { height: 32px; padding: 0 12px; }
-
-.vg-page :is(.vg-btn, .vg-chip, .vg-link, .vg-kpi--clicavel, .vg-tr--linha):focus-visible { outline: 2px solid var(--vg-foco); outline-offset: 2px; }
+.vg-page :is(.sys-btn, .vg-chip, .vg-link, .vg-kpi--clicavel, .vg-tr--linha):focus-visible { outline: 2px solid var(--vg-foco); outline-offset: 2px; }
 
 .vg-link {
   padding: 0; border: 0; background: transparent; cursor: pointer;
