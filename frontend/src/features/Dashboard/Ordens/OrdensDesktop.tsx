@@ -138,16 +138,15 @@ export function OrdensDesktop({
       <div className="os-toolbar">
         <div className="os-chips" role="group" aria-label="Filtrar por status">
           {FILTROS.map(f => (
-            <button
+            <Button
+              variant="chip"
               key={f}
-              type="button"
-              className="os-chip"
-              aria-pressed={filtro === f}
+              selected={filtro === f}
               onClick={() => onFiltro(f)}
             >
               {ROTULO_FILTRO[f]}
               <span className="os-chip__qtd">{contagem[f]}</span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -331,20 +330,21 @@ export function OrdensDesktop({
           role="menu"
           style={{ top: menu.top, right: menu.right }}
         >
-          <button type="button" role="menuitem" className="os-menu__item" onClick={() => { setMenu(null); onAbrir(ordemDoMenu); }}>
+          <Button variant="menu" role="menuitem" onClick={() => { setMenu(null); onAbrir(ordemDoMenu); }}>
             {IcAbrir} Ver detalhes
-          </button>
-          <button type="button" role="menuitem" className="os-menu__item" onClick={() => { setMenu(null); onEditar(ordemDoMenu.id); }}>
+          </Button>
+          <Button variant="menu" role="menuitem" onClick={() => { setMenu(null); onEditar(ordemDoMenu.id); }}>
             {IcEditar} Editar
-          </button>
+          </Button>
           <div className="os-menu__sep" role="separator" />
-          <button
-            type="button" role="menuitem" className="os-menu__item os-menu__item--perigo"
+          <Button
+            variant="menu"
+            danger role="menuitem"
             disabled={excluindoId === ordemDoMenu.id}
             onClick={() => { setMenu(null); onExcluir(ordemDoMenu.id); }}
           >
             {IcLixeira} Excluir
-          </button>
+          </Button>
         </div>
       )}
     </div>
