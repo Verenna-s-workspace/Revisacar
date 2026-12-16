@@ -161,30 +161,6 @@ body.dark .clm-sheet-backdrop {
   opacity: 1;
 }
 
-.clm-filtros-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--clm-borda-forte);
-  border-radius: 6px;
-  background: var(--clm-surface);
-  color: var(--clm-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: var(--clm-sombra-sm);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.clm-filtros-btn:active {
-  background: var(--clm-surface-high);
-}
-
 .clm-filtros-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -200,29 +176,6 @@ body.dark .clm-sheet-backdrop {
   font-weight: 500;
 }
 
-/* ── Chips horizontais ───────────────────────────────────────────────────── */
-
-.clm-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  box-sizing: border-box;
-  background: var(--clm-surface);
-  border: 1px solid var(--clm-borda);
-  border-radius: 18px;
-  color: var(--clm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .clm-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -230,34 +183,6 @@ body.dark .clm-sheet-backdrop {
   letter-spacing: 0.01em;
   color: var(--clm-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.clm-chip[aria-pressed='true'] {
-  background: var(--clm-chip-ativo-bg);
-  border-color: var(--clm-chip-ativo-bg);
-  color: var(--clm-chip-ativo-fg);
-}
-
-.clm-chip[aria-pressed='true'] .clm-chip__qtd {
-  color: var(--clm-chip-ativo-fg);
-}
-
-.clm-pilula {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px dashed var(--clm-borda-forte);
-  border-radius: 18px;
-  background: transparent;
-  color: var(--clm-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
@@ -506,22 +431,6 @@ body.dark .clm-acoes__btn--perigo {
   color: #FFFFFF;
 }
 
-.clm-mais-pag {
-  display: block;
-  width: calc(100% - 32px);
-  height: 44px;
-  margin: 16px;
-  background: var(--clm-surface);
-  border: 1px solid var(--clm-borda-forte);
-  border-radius: 6px;
-  color: var(--clm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 /* ── Bottom Sheet de ações do cliente ────────────────────────────────────── */
 .clm-sheet-backdrop {
   position: fixed;
@@ -632,7 +541,7 @@ body.dark .clm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.clm-page :is(.clm-acao, .clm-filtros-btn, .clm-chip, .clm-pilula, .clm-mais-btn, .clm-acoes__btn, .clm-mais-pag):focus-visible,
+.clm-page :is(.clm-acao, .sys-btn, .clm-mais-btn, .clm-acoes__btn):focus-visible,
 .clm-page .clm-cartao:focus-visible {
   outline: 2px solid var(--clm-foco);
   outline-offset: -2px;

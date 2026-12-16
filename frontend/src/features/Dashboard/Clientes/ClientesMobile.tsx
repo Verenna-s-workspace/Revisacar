@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActionSheet } from '../../../components/system';
+import { ActionSheet, Button } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
@@ -127,52 +127,55 @@ export function ClientesMobile({
             />
           </label>
 
-          <button
-            type="button"
-            className="clm-filtros-btn"
+          <Button
+            variant="secondary"
+            size="lg"
+            className="sys-btn--fixo"
             aria-haspopup="dialog"
             onClick={onOpenFilters}
           >
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="clm-filtros-btn__contador">{qtdFiltros}</span>}
-          </button>
+          </Button>
         </div>
 
         <div className="rc-filtros" role="group" aria-label="Filtrar clientes por situação">
           {chips.map(c => (
-            <button
+            <Button
+              variant="chip"
+              size="lg"
               key={c.id}
-              type="button"
-              className="clm-chip"
-              aria-pressed={filtros.status === c.id}
+              selected={filtros.status === c.id}
               onClick={() => onFiltros({ ...filtros, status: c.id })}
             >
               {c.rotulo}
               <span className="clm-chip__qtd">{c.qtd}</span>
-            </button>
+            </Button>
           ))}
 
           {statusForaDosChips && (
-            <button
-              type="button"
-              className="clm-pilula"
+            <Button
+              variant="chip"
+              size="lg"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, status: 'todos' })}
             >
               {CLIENTE_STATUS_CONFIG[filtros.status as 'agendado' | 'disponivel'].label}
               {IcFechar}
-            </button>
+            </Button>
           )}
 
           {filtros.semVeiculos && (
-            <button
-              type="button"
-              className="clm-pilula"
+            <Button
+              variant="chip"
+              size="lg"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, semVeiculos: false })}
             >
               Sem veículos
               {IcFechar}
-            </button>
+            </Button>
           )}
         </div>
       </header>
@@ -315,9 +318,9 @@ export function ClientesMobile({
             </ul>
 
             {restantes > 0 && (
-              <button type="button" className="clm-mais-pag" onClick={() => setLimite(l => l + POR_PAGINA)}>
+              <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setLimite(l => l + POR_PAGINA)}>
                 Mostrar mais {Math.min(restantes, POR_PAGINA)}
-              </button>
+              </Button>
             )}
           </>
         )}
