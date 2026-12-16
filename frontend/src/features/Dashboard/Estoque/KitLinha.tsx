@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { EstoqueFoto } from './EstoqueFoto';
@@ -64,15 +65,13 @@ export function KitLinha({ kit, itensPorId, disponibilidade, aplicando, erro, me
       </div>
 
       <div role="cell" className="es-cel es-cel-acoes es-cel-acoes--kit">
-        <button
-          type="button"
-          className="rc-btn es-btn es-btn--secundario rc-btn--sm"
+        <Button size="sm"
           disabled={indisponivel || aplicando}
           onClick={e => { e.stopPropagation(); onAplicar(kit); }}
           onKeyDown={e => e.stopPropagation()}
         >
           {aplicando ? 'Aplicando...' : 'Aplicar kit'}
-        </button>
+        </Button>
         <button
           type="button"
           className="es-mais"

@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
@@ -143,14 +144,14 @@ export function EstoqueDesktop({
         </div>
         {!erro && (
           <>
-            <button type="button" className="rc-btn es-btn es-btn--secundario" onClick={onNovoKit}>
+            <Button onClick={onNovoKit}>
               {IcCaixa}
               Novo kit
-            </button>
-            <button type="button" className="rc-btn es-btn es-btn--primario" onClick={() => onNovoProduto(categoria || undefined)}>
+            </Button>
+            <Button variant="primary" onClick={() => onNovoProduto(categoria || undefined)}>
               {IcMais}
               Novo produto
-            </button>
+            </Button>
           </>
         )}
       </header>
@@ -160,7 +161,7 @@ export function EstoqueDesktop({
         <div className="rc-aviso es-aviso os-status--recusada" role="alert">
           <span className="rc-aviso__icone">{IcAlerta}</span>
           <p className="rc-aviso__texto es-aviso__texto">{erroExcluir}</p>
-          <button type="button" className="rc-btn es-btn es-btn--secundario rc-btn--sm" onClick={onFecharErroExcluir}>Fechar</button>
+          <Button size="sm" onClick={onFecharErroExcluir}>Fechar</Button>
         </div>
       )}
 
@@ -169,7 +170,7 @@ export function EstoqueDesktop({
         <div className="rc-aviso es-aviso os-status--recusada" role="alert">
           <span className="rc-aviso__icone">{IcAlerta}</span>
           <p className="rc-aviso__texto es-aviso__texto">{erro}</p>
-          <button type="button" className="rc-btn es-btn es-btn--primario rc-btn--sm" onClick={onRecarregar}>Tentar novamente</button>
+          <Button variant="primary" size="sm" onClick={onRecarregar}>Tentar novamente</Button>
         </div>
       )}
 
@@ -216,9 +217,7 @@ export function EstoqueDesktop({
               </label>
 
               <div className="es-filtros" ref={filtrosRef}>
-                <button
-                  type="button"
-                  className="rc-btn es-btn es-btn--secundario"
+                <Button
                   aria-expanded={filtrosAbertos}
                   aria-haspopup="dialog"
                   disabled={emKits}
@@ -228,7 +227,7 @@ export function EstoqueDesktop({
                   {IcFiltros}
                   Filtros
                   {categoria && <span className="es-btn__contador">1</span>}
-                </button>
+                </Button>
                 {filtrosAbertos && (
                   <div className="es-popover" role="dialog" aria-label="Filtros">
                     <label className="es-campo">
@@ -245,14 +244,12 @@ export function EstoqueDesktop({
                       </select>
                     </label>
                     <div className="es-popover__rodape">
-                      <button
-                        type="button"
-                        className="rc-btn es-btn es-btn--secundario rc-btn--sm"
+                      <Button size="sm"
                         disabled={!categoria}
                         onClick={() => setCategoria('')}
                       >
                         Limpar
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}
@@ -347,24 +344,20 @@ export function EstoqueDesktop({
                 <span className="es-paginacao__resumo">
                   Mostrando {inicio + 1}–{inicio + qtdVisiveis} de {total}
                 </span>
-                <button
-                  type="button"
-                  className="rc-btn es-btn es-btn--secundario rc-btn--sm"
+                <Button size="sm"
                   disabled={paginaAtual <= 1}
                   onClick={() => setPagina(paginaAtual - 1)}
                 >
                   {IcSetaEsq}
                   Anterior
-                </button>
-                <button
-                  type="button"
-                  className="rc-btn es-btn es-btn--secundario rc-btn--sm"
+                </Button>
+                <Button size="sm"
                   disabled={paginaAtual >= totalPaginas}
                   onClick={() => setPagina(paginaAtual + 1)}
                 >
                   Próxima
                   {IcSetaDir}
-                </button>
+                </Button>
               </footer>
             )}
           </section>
