@@ -4,7 +4,7 @@ import { Topbar } from '../components/Topbar';
 import { DesktopTopBar } from '../components/DesktopTopBar';
 import { Lightbox } from '../components/Lightbox';
 import { useResponsive } from '../hooks/useResponsive';
-import { useConfirm } from '../components/system';
+import { useConfirm, Button } from '../components/system';
 import {
   CabecalhoOS, GavetaOS, LayoutFaseOS, PainelResumo, RodapeEtapa, StepperFases, SubEtapas,
 } from '../components/os';
@@ -240,7 +240,7 @@ export function ChecklistEntradaPage({ os, prefill, onBackToStart, onNextCheckli
             <div className="osf-aviso" data-tom="crit" role="alert">
               {os.saveError ?? 'Não foi possível criar o rascunho da OS.'}
               <div style={{ marginTop: 10 }}>
-                <button type="button" className="osf-link" onClick={criarRascunho}>Tentar salvar de novo</button>
+                <Button variant="link" size="lg" className="osf-link" onClick={criarRascunho}>Tentar salvar de novo</Button>
               </div>
             </div>
           )}
@@ -248,7 +248,7 @@ export function ChecklistEntradaPage({ os, prefill, onBackToStart, onNextCheckli
             <div className="osf-aviso" data-tom="crit" role="alert">
               {falhaVinculo} A OS foi criada, mas o agendamento ainda aparece sem OS.
               <div style={{ marginTop: 10 }}>
-                <button type="button" className="osf-link" onClick={() => vincularAgendamento(prefill.agendamentoId!, os.orderId!)}>Tentar ligar de novo</button>
+                <Button variant="link" size="lg" className="osf-link" onClick={() => vincularAgendamento(prefill.agendamentoId!, os.orderId!)}>Tentar ligar de novo</Button>
               </div>
             </div>
           )}

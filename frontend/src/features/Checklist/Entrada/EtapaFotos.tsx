@@ -102,13 +102,13 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
                 <div className="osf-slot__rotulo">{rotulo}</div>
                 {item.situacao !== 'pendente' && quando && <div className="osf-slot__dica">{item.porNome ? `${item.porNome} · ` : ''}{quando}</div>}
                 {erro && <div className="osf-slot__erro" role="alert">{erro}</div>}
-                {fotosObrig.falhas[item.slot] && <button type="button" className="osf-link" style={{ minHeight: 44 }} onClick={() => void fotosObrig.reenviar(item.slot)}>Tentar de novo</button>}
+                {fotosObrig.falhas[item.slot] && <Button variant="link" size="lg" className="osf-link" style={{ minHeight: 44 }} onClick={() => void fotosObrig.reenviar(item.slot)}>Tentar de novo</Button>}
                 {!travado && (
                   <div className="osf-slot__acoes">
-                    <button type="button" className="osf-link" disabled={ocupado} onClick={() => abrirArquivos(item.slot)}>Escolher arquivo</button>
-                    {item.situacao === 'pendente' && <button type="button" className="osf-link" onClick={() => setPularSlot(item.slot)}>Não consigo tirar</button>}
-                    {item.situacao !== 'pendente' && <button type="button" className="osf-link" onClick={() => setCameraSlot(item.slot)}>Refazer</button>}
-                    {item.situacao === 'pulada' && <button type="button" className="osf-link" onClick={() => setPularSlot(item.slot)}>Alterar motivo</button>}
+                    <Button variant="link" size="lg" className="osf-link" disabled={ocupado} onClick={() => abrirArquivos(item.slot)}>Escolher arquivo</Button>
+                    {item.situacao === 'pendente' && <Button variant="link" size="lg" className="osf-link" onClick={() => setPularSlot(item.slot)}>Não consigo tirar</Button>}
+                    {item.situacao !== 'pendente' && <Button variant="link" size="lg" className="osf-link" onClick={() => setCameraSlot(item.slot)}>Refazer</Button>}
+                    {item.situacao === 'pulada' && <Button variant="link" size="lg" className="osf-link" onClick={() => setPularSlot(item.slot)}>Alterar motivo</Button>}
                   </div>
                 )}
               </div>
@@ -119,7 +119,7 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
 
       {!modoAntigo && !travado && pendentes.length > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button type="button" className="osf-link" onClick={() => { setErroLote(undefined); setPularTodas(true); }}>Dispensar todas as fotos pendentes</button>
+          <Button variant="link" size="lg" className="osf-link" onClick={() => { setErroLote(undefined); setPularTodas(true); }}>Dispensar todas as fotos pendentes</Button>
         </div>
       )}
 
