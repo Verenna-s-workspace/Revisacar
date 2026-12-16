@@ -7,7 +7,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 
 | Componente | O que faz | Quando usar |
 |---|---|---|
-| `Button` | Botão único do app (primary, secondary, ghost, danger, icon; md 36, sm 32, lg 44) | Todo botão novo. Um primary por tela |
+| `Button` | Botão único do app (primary, secondary, ghost, danger, icon, menu, link, chip; md 36, sm 32, lg 44) | Todo botão novo. Um primary por tela |
 | `Modal` (+ `ModalHeader`, `ModalBody`…) | Janela padrão, vira folha inferior no celular | Todo modal novo |
 | `ConfirmDialog` / `ConfirmDeleteDialog` / `useConfirm` | Confirmação e exclusão de cadastro | Antes de ação que perde dados |
 | `ActionSheet` | Lista de ações de um item | O "⋯" das listas no celular |
