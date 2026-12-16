@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
@@ -165,7 +166,7 @@ export function AgendamentosMobile({
               <span className="agm-vazio__icone">{IcCalendario}</span>
               <strong>{total > 0 ? 'Nenhum agendamento encontrado' : 'Nenhum agendamento ainda'}</strong>
               <span>{total > 0 ? 'Ajuste a busca ou os filtros aplicados.' : 'Comece agendando o primeiro serviço da sua oficina.'}</span>
-              <button type="button" className="agm-btn agm-btn--secundario" onClick={limparTudo}>Limpar filtros</button>
+              <Button size="lg" onClick={limparTudo}>Limpar filtros</Button>
             </div>
           ) : (
             <section aria-label="Lista de agendamentos">
@@ -176,9 +177,9 @@ export function AgendamentosMobile({
               </ul>
               {restantes > 0 && (
                 <div className="agm-livre">
-                  <button type="button" className="agm-btn agm-btn--secundario agm-btn--bloco" onClick={() => setLimite(l => l + POR_PAGINA)}>
+                  <Button size="lg" className="agm-btn--bloco" onClick={() => setLimite(l => l + POR_PAGINA)}>
                     Mostrar mais {Math.min(restantes, POR_PAGINA)}
-                  </button>
+                  </Button>
                 </div>
               )}
             </section>

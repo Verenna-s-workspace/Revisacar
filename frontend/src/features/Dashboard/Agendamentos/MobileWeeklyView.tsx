@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useMemo } from 'react';
 import { addDays, toISODate } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
@@ -70,10 +71,10 @@ export function MobileWeeklyView({ date, agendamentos, onDateChange, onCardClick
       )}
 
       <div className="agm-livre">
-        <button type="button" className="agm-btn agm-btn--secundario agm-btn--bloco" onClick={() => onNew()}>
+        <Button size="lg" className="agm-btn--bloco" onClick={() => onNew()}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
           Novo agendamento
-        </button>
+        </Button>
       </div>
     </div>
   );
