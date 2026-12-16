@@ -276,7 +276,7 @@
   },
   "src/features/Orcamento/ItensEditor.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Orcamento/LinkCliente.tsx": {
