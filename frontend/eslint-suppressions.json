@@ -291,7 +291,7 @@
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 13
+      "count": 10
     }
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
