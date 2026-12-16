@@ -11,6 +11,7 @@ import { mensagemDoErro } from '../../utils/api_erro';
 import { isValidCNPJ } from '../../components/inputs/masks';
 import { DEVICE_OFICINA_KEY, codigoValido, normalizarCodigo } from '../../utils/acesso_equipe_utils';
 
+import { Button } from '../../components/system';
 type Step = 'pareamento' | 'login' | 'esqueci-solicitar' | 'esqueci-enviado';
 
 interface Props {
@@ -217,13 +218,13 @@ export function FuncionarioLoginScreen({ onAuthenticated, onProgress }: Props) {
             {verificando ? 'Verificando…' : 'Continuar'}
           </button>
           <p className="auth-foot">
-            <button
-              type="button"
+            <Button
+              variant="link"
               className="auth-link"
               onClick={() => { setErro(''); setModoPareamento(m => (m === 'codigo' ? 'cnpj' : 'codigo')); }}
             >
               {modoPareamento === 'codigo' ? 'Não tenho o código — usar o CNPJ' : 'Usar o código da oficina'}
-            </button>
+            </Button>
           </p>
         </form>
       )}
@@ -251,9 +252,9 @@ export function FuncionarioLoginScreen({ onAuthenticated, onProgress }: Props) {
               <PinEntry value={pin} onChange={setPin} disabled={enviando} />
 
               <div className="auth-center" style={{ marginTop: 12 }}>
-                <button type="button" className="auth-link" onClick={() => setStep('esqueci-solicitar')}>
+                <Button variant="link" className="auth-link" onClick={() => setStep('esqueci-solicitar')}>
                   Esqueceu o PIN?
-                </button>
+                </Button>
               </div>
 
               {erro && <p className="auth-inline-error">{erro}</p>}
@@ -274,7 +275,7 @@ export function FuncionarioLoginScreen({ onAuthenticated, onProgress }: Props) {
 
           <p className="auth-foot">
             Não é a sua oficina?
-            <button type="button" className="auth-link" onClick={handleTrocarOficina}>Trocar</button>
+            <Button variant="link" className="auth-link" onClick={handleTrocarOficina}>Trocar</Button>
           </p>
         </div>
       )}
@@ -298,7 +299,7 @@ export function FuncionarioLoginScreen({ onAuthenticated, onProgress }: Props) {
             {enviando ? 'Enviando…' : 'Solicitar novo PIN'}
           </button>
           <p className="auth-foot">
-            <button type="button" className="auth-link" onClick={voltarAoLogin}>Voltar ao login</button>
+            <Button variant="link" className="auth-link" onClick={voltarAoLogin}>Voltar ao login</Button>
           </p>
         </form>
       )}
@@ -309,12 +310,12 @@ export function FuncionarioLoginScreen({ onAuthenticated, onProgress }: Props) {
           <p className="auth-subtitle">
             Enviamos um novo PIN para <strong style={{ color: 'var(--color-text)' }}>{emailRecuperacao}</strong>
           </p>
-          <button type="button" className="auth-link" onClick={solicitarPin} disabled={enviando}>
+          <Button variant="link" className="auth-link" onClick={solicitarPin} disabled={enviando}>
             Não recebeu? Reenviar
-          </button>
+          </Button>
           {erro && <p className="auth-inline-error">{erro}</p>}
           <p className="auth-foot">
-            <button type="button" className="auth-link" onClick={voltarAoLogin}>Voltar ao login</button>
+            <Button variant="link" className="auth-link" onClick={voltarAoLogin}>Voltar ao login</Button>
           </p>
         </div>
       )}
