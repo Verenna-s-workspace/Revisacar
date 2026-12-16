@@ -16,6 +16,7 @@ import { dataPorExtensoCurta, formatBRL, formatBRLInteiro } from '../../../utils
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
+import { Button } from '../../../components/system';
 /** Quantas OS aparecem em "Na oficina agora" (o resto está em "Ver todas"). */
 const LIMITE_LINHAS = 6;
 
@@ -92,7 +93,7 @@ export function VisaoGeralMobile({
       {(vgErro || atErro) && (
         <div className="vgm-erro" role="alert">
           <span>{atErro ?? vgErro}</span>
-          <button type="button" className="vgm-link" onClick={() => { if (atErro) reload(); if (vgErro) onRecarregarVg(); }}>Tentar novamente</button>
+          <Button variant="link" className="vgm-link" onClick={() => { if (atErro) reload(); if (vgErro) onRecarregarVg(); }}>Tentar novamente</Button>
         </div>
       )}
 
@@ -141,7 +142,7 @@ export function VisaoGeralMobile({
       <section className="vgm-secao" aria-label="Na oficina agora">
         <div className="vgm-secao__cab">
           <h2>Na oficina agora</h2>
-          <button type="button" className="vgm-link vgm-link--escuro" onClick={() => onNav('atendimento')}>Ver todas</button>
+          <Button variant="link" className="vgm-link vgm-link--escuro" onClick={() => onNav('atendimento')}>Ver todas</Button>
         </div>
         <ul className="vgm-lista">
           {carregando && Array.from({ length: 3 }).map((_, i) => <li key={i} className="vgm-os"><Skeleton h={58} r={4} /></li>)}

@@ -269,14 +269,9 @@
       "count": 8
     }
   },
-  "src/features/Dashboard/VisaoGeral/VisaoGeralDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 10
-    }
-  },
   "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 5
     }
   },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {
