@@ -23,44 +23,6 @@
   display: none;
 }
 
-/* Botão do desktop: as cores e variações continuam na classe de cada tela */
-.rc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-  transition:
-    background 0.13s ease,
-    border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.rc-btn svg {
-  flex: none;
-}
-
-.rc-btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  gap: 6px;
-}
-
-.rc-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 /* Cabeçalho das telas no desktop */
 .rc-header {
   display: flex;
