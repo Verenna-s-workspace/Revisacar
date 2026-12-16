@@ -83,26 +83,6 @@ body.dark .ve-page {
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
 
-.ve-btn--primario {
-  background: var(--ve-marca);
-  color: #FFFFFF;
-}
-
-.ve-btn--primario:hover:not(:disabled) {
-  background: var(--ve-marca-hover);
-}
-
-.ve-btn--secundario {
-  background: var(--ve-surface);
-  color: var(--ve-texto);
-  border-color: var(--ve-borda-forte);
-  box-shadow: var(--ve-sombra-sm);
-}
-
-.ve-btn--secundario:hover:not(:disabled) {
-  background: var(--ve-surface-high);
-}
-
 .ve-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -118,7 +98,7 @@ body.dark .ve-page {
   font-weight: 500;
 }
 
-.ve-page :is(.ve-btn, .ve-chip, .ve-pilula, .ve-mais, .ve-menu__item):focus-visible,
+.ve-page :is(.sys-btn, .ve-chip, .ve-pilula, .ve-mais, .ve-menu__item):focus-visible,
 .ve-page .ve-linha:focus-visible {
   outline: 2px solid var(--ve-foco);
   outline-offset: 2px;

@@ -1587,3 +1587,15 @@ Troca dos botões de ação crus (7) por `Button`, com a cor da marca e a fonte 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de ação de Veículos viram `Button` (2026-12-15, branch `refactor/button-veiculos`)
+
+Troca dos botões de ação crus (7) por `Button`, com a cor da marca e a fonte do código (#CC1400, DM Sans). Desktop em md/sm; botões de mobile em `lg`.
+
+- Saíram do CSS as classes de botão que ficaram sem uso: `.ve-btn--primario`, `.ve-btn--secundario`; o anel de foco da tela passou a valer para `.sys-btn`.
+- **Muda na tela:** o primário passa a usar a cor da marca do código (#CC1400; a variável da tela era #E01500), rótulo 700→600, o secundário/fantasma seguem o `Button`.
+- Pílulas, chips, itens de menu, ícones e demais botões da tela ficaram crus (a definir).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
