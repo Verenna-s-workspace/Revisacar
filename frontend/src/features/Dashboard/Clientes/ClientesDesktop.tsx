@@ -174,40 +174,39 @@ export function ClientesDesktop({
       <div className="cl-toolbar">
         <div className="cl-chips" role="group" aria-label="Filtrar clientes por situação">
           {chips.map(c => (
-            <button
+            <Button
+              variant="chip"
               key={c.id}
-              type="button"
-              className="cl-chip"
-              aria-pressed={filtros.status === c.id}
+              selected={filtros.status === c.id}
               onClick={() => selecionarChipStatus(c.id)}
             >
               {c.rotulo}
               <span className="cl-chip__qtd">{c.qtd}</span>
-            </button>
+            </Button>
           ))}
 
           {statusForaDosChips && (
-            <button
-              type="button"
-              className="cl-pilula"
+            <Button
+              variant="chip"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, status: 'todos' })}
               aria-label={`Remover filtro de status ${CLIENTE_STATUS_CONFIG[filtros.status as 'agendado' | 'disponivel'].label}`}
             >
               {CLIENTE_STATUS_CONFIG[filtros.status as 'agendado' | 'disponivel'].label}
               {IcFechar}
-            </button>
+            </Button>
           )}
 
           {filtros.semVeiculos && (
-            <button
-              type="button"
-              className="cl-pilula"
+            <Button
+              variant="chip"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, semVeiculos: false })}
               aria-label="Remover filtro de clientes sem veículos"
             >
               Sem veículos
               {IcFechar}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -410,10 +409,9 @@ export function ClientesDesktop({
           role="menu"
           style={{ top: menu.top, right: menu.right }}
         >
-          <button
-            type="button"
+          <Button
+            variant="menu"
             role="menuitem"
-            className="cl-menu__item"
             onClick={() => {
               setMenu(null);
               onView(clienteDoMenu);
@@ -421,11 +419,10 @@ export function ClientesDesktop({
           >
             {IcOlho}
             Visualizar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="cl-menu__item"
             onClick={() => {
               setMenu(null);
               onEdit(clienteDoMenu);
@@ -433,11 +430,10 @@ export function ClientesDesktop({
           >
             {IcEditar}
             Editar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="cl-menu__item"
             onClick={() => {
               setMenu(null);
               onSchedule(clienteDoMenu);
@@ -445,12 +441,12 @@ export function ClientesDesktop({
           >
             {IcCalendario}
             Agendar
-          </button>
+          </Button>
           <div className="cl-menu__sep" role="separator" />
-          <button
-            type="button"
+          <Button
+            variant="menu"
+            danger
             role="menuitem"
-            className="cl-menu__item cl-menu__item--perigo"
             onClick={() => {
               setMenu(null);
               onDelete(clienteDoMenu);
@@ -458,7 +454,7 @@ export function ClientesDesktop({
           >
             {IcLixeira}
             Excluir
-          </button>
+          </Button>
         </div>
       )}
     </div>

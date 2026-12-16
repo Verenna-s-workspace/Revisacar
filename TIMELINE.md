@@ -1717,3 +1717,16 @@ Primeira tela da troca de itens de menu, links, "ver mais" e chips (variantes `m
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (modal de filtros, pílulas no desktop e o botão Filtros no mobile).
+
+## Menu, chips e filtros de Clientes viram `Button` (2026-12-15, branch `refactor/button-chips-clientes`)
+
+Troca de 12 botões crus de Clientes pelas variantes `menu` e `chip` e pelo `secondary` (PR empilhado na série de Agendamentos).
+
+- **Trocados:** 4 itens do menu da linha (`cl-menu__item`, o de excluir com `danger`); chip e 2 pílulas do desktop (`cl-chip`, `cl-pilula`); chip, 2 pílulas, "Filtros" e "Mostrar mais" do mobile (`clm-chip`, `clm-pilula`, `clm-filtros-btn`, `clm-mais-pag`).
+- Saíram do CSS: `.cl-menu__item*`, `.cl-chip`, `.cl-pilula`, `.clm-chip`, `.clm-pilula`, `.clm-filtros-btn`, `.clm-mais-pag` (e o cabeçalho "Chips horizontais"). Os anéis de foco passaram a valer para `.sys-btn`. Ficaram `.cl-chip__qtd` e `.clm-chip__qtd`.
+- **Muda na tela:** pílulas do mobile 13 → 14 de fonte (altura igual, 36); "Filtros" e "Mostrar mais" do mobile com rótulo 700→600 (altura igual, 44) e "Filtros" com sombra xs (era sm); item de menu desabilitado agora apaga só o texto (era opacidade 0,45). Alturas e raios dos chips e pílulas: iguais.
+- **Ficaram crus:** `clm-acao` (ícone), `clm-mais-btn` e `cl-mais` (ícone "⋯"), `clm-aviso__btn`, `clm-vazio__btn*` (ação com variante própria) e `rc-acoes__btn clm-acoes__btn*` (linhas da folha de ações).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (menu da linha, chips, pílulas, Filtros e Mostrar mais).
