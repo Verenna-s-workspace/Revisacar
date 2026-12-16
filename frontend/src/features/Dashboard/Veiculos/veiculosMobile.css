@@ -174,30 +174,6 @@ body.dark .vem-page {
   opacity: 1;
 }
 
-.vem-filtros-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--vem-borda-forte);
-  border-radius: 6px;
-  background: var(--vem-surface);
-  color: var(--vem-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: var(--vem-sombra-sm);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.vem-filtros-btn:active {
-  background: var(--vem-surface-high);
-}
-
 .vem-filtros-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -213,29 +189,6 @@ body.dark .vem-page {
   font-weight: 500;
 }
 
-/* ── Chips horizontais ───────────────────────────────────────────────────── */
-
-.vem-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  box-sizing: border-box;
-  background: var(--vem-surface);
-  border: 1px solid var(--vem-borda);
-  border-radius: 18px;
-  color: var(--vem-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .vem-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -243,34 +196,6 @@ body.dark .vem-page {
   letter-spacing: 0.01em;
   color: var(--vem-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.vem-chip[aria-pressed='true'] {
-  background: var(--vem-chip-ativo-bg);
-  border-color: var(--vem-chip-ativo-bg);
-  color: var(--vem-chip-ativo-fg);
-}
-
-.vem-chip[aria-pressed='true'] .vem-chip__qtd {
-  color: var(--vem-chip-ativo-fg);
-}
-
-.vem-pilula {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px dashed var(--vem-borda-forte);
-  border-radius: 18px;
-  background: transparent;
-  color: var(--vem-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
@@ -504,22 +429,6 @@ body.dark .vem-acoes__btn--perigo {
   color: #FFFFFF;
 }
 
-.vem-mais-pag {
-  display: block;
-  width: calc(100% - 32px);
-  height: 44px;
-  margin: 16px;
-  background: var(--vem-surface);
-  border: 1px solid var(--vem-borda-forte);
-  border-radius: 6px;
-  color: var(--vem-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 /* ── Bottom Sheet de ações do veículo ────────────────────────────────────── */
 .vem-sheet-backdrop {
   position: fixed;
@@ -630,7 +539,7 @@ body.dark .vem-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.vem-page :is(.vem-voltar, .vem-acao, .vem-filtros-btn, .vem-chip, .vem-pilula, .vem-mais-btn, .vem-acoes__btn, .vem-mais-pag):focus-visible,
+.vem-page :is(.vem-voltar, .vem-acao, .sys-btn, .vem-mais-btn, .vem-acoes__btn):focus-visible,
 .vem-page .vem-cartao:focus-visible {
   outline: 2px solid var(--vem-foco);
   outline-offset: -2px;

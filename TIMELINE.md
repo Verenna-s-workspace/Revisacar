@@ -1730,3 +1730,16 @@ Troca de 12 botões crus de Clientes pelas variantes `menu` e `chip` e pelo `sec
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (menu da linha, chips, pílulas, Filtros e Mostrar mais).
+
+## Menu, chips e filtros de Veículos viram `Button` (2026-12-15, branch `refactor/button-chips-veiculos`)
+
+Troca de 15 botões crus de Veículos pelas variantes `menu` e `chip` e pelo `secondary` (PR empilhado).
+
+- **Trocados:** 6 itens do menu da linha (`ve-menu__item`, o de excluir com `danger`); chip e 3 pílulas do desktop (`ve-chip`, `ve-pilula`); chip, 2 pílulas, "Filtros" e "Mostrar mais" do mobile (`vem-chip`, `vem-pilula`, `vem-filtros-btn`, `vem-mais-pag`).
+- Saíram do CSS: `.ve-menu__item*`, `.ve-chip`, `.ve-pilula`, `.vem-chip`, `.vem-pilula`, `.vem-filtros-btn`, `.vem-mais-pag` (e o cabeçalho "Chips horizontais"). Os anéis de foco passaram a valer para `.sys-btn`. Ficaram `.ve-chip__qtd` e `.vem-chip__qtd`.
+- **Muda na tela:** pílulas do mobile 13 → 14 de fonte (altura igual, 36); "Filtros" e "Mostrar mais" do mobile com rótulo 700→600 (altura igual, 44) e "Filtros" com sombra xs (era sm); item de menu desabilitado agora apaga só o texto (era opacidade 0,45). Alturas e raios dos chips e pílulas: iguais.
+- **Ficaram crus:** `vem-voltar`, `vem-acao` (ícone), `vem-mais-btn` e `ve-mais` (ícone "⋯"), `vem-aviso__btn`, `vem-vazio__btn*` (ação com variante própria), `rc-acoes__btn vem-acoes__btn*` (folha de ações) e os 4 botões sem classe do `OwnerPicker`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (menu da linha, chips, pílulas, Filtros e Mostrar mais).
