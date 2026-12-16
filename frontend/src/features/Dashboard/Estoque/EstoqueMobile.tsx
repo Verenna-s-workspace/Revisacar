@@ -145,7 +145,7 @@ export function EstoqueMobile({
           <div className="rc-aviso es-aviso os-status--recusada" role="alert">
             <span className="rc-aviso__icone">{IcAlerta}</span>
             <p className="rc-aviso__texto es-aviso__texto">{erroExcluir}</p>
-            <button type="button" className="esm-btn" onClick={onFecharErroExcluir}>Fechar</button>
+            <Button onClick={onFecharErroExcluir}>Fechar</Button>
           </div>
         </div>
       )}
@@ -154,7 +154,7 @@ export function EstoqueMobile({
           <div className="rc-aviso es-aviso os-status--recusada" role="alert">
             <span className="rc-aviso__icone">{IcAlerta}</span>
             <p className="rc-aviso__texto es-aviso__texto">{erro}</p>
-            <button type="button" className="esm-btn esm-btn--primario" onClick={onRecarregar}>Tentar novamente</button>
+            <Button variant="primary" onClick={onRecarregar}>Tentar novamente</Button>
           </div>
         </div>
       )}

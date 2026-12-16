@@ -109,21 +109,14 @@ body.dark .esm-page {
 }
 .esm-pilula svg { flex: none; color: var(--esm-sutil); }
 
-.esm-page :is(.esm-chip, .esm-pilula, .esm-acao, .esm-mais, .esm-btn):focus-visible,
+.esm-page :is(.esm-chip, .esm-pilula, .esm-acao, .esm-mais, .sys-btn):focus-visible,
 .esm-page .esm-cartao:focus-visible { outline: 2px solid var(--esm-foco); outline-offset: -2px; }
 
 /* ── Avisos ──────────────────────────────────────────────────────────────── */
 .esm-aviso-wrap { padding: 12px 16px 0; background: var(--esm-surface); }
 .esm-aviso-wrap:last-of-type { padding-bottom: 12px; }
 .esm-aviso-wrap .es-aviso { padding: 10px 12px; gap: 10px; align-items: flex-start; }
-.esm-aviso-wrap .es-aviso .esm-btn { align-self: center; }
 .esm-aviso-wrap .es-aviso__texto { font-size: 13px; line-height: 18px; }
-.esm-btn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; box-sizing: border-box;
-  background: var(--esm-surface); border: 1px solid var(--esm-borda-forte); border-radius: 6px; color: var(--esm-texto);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700; cursor: pointer;
-}
-.esm-btn--primario { background: var(--esm-marca); border-color: var(--esm-marca); color: #fff; }
 
 /* ── Lista ───────────────────────────────────────────────────────────────── */
 .esm-lista { background: var(--esm-surface); border-top: 1px solid var(--esm-borda); margin-top: 0; }
