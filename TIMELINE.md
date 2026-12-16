@@ -1834,3 +1834,16 @@ Troca de 5 botões crus de Alertas pelas variantes `menu` e `chip` e pelo `ghost
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (popover do desktop, chips e Ver mais do mobile).
+
+## Links do checklist de entrada viram `Button` (2026-12-15, branch `refactor/button-links-checklist`)
+
+Troca de 9 botões crus `osf-link` (texto sublinhado sem caixa) pela variante `link` com `size="lg"` (PR empilhado).
+
+- **Trocados:** 1 em `EtapaClienteVeiculo`, 6 em `EtapaFotos` e 2 em `InitialChecklist`.
+- `.osf-link` ficou só com o que difere da variante (padding 8, texto 0,875rem na cor do texto, sublinhado sempre), com o prefixo `.sys-btn.`; saiu o `:disabled` (agora o texto apaga em vez de opacidade 0,5). Altura de toque 44: igual.
+- **Muda na tela:** desabilitado apaga o texto em vez de opacidade 0,5; raio 4 (só aparece no foco). Resto igual.
+- **Ficaram crus:** `osf-opcao*` (3, em `EtapaClienteVeiculo`): são cartões de escolha de cliente/veículo de 52 de altura, com avatar e duas linhas de texto, então não cabem num chip.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (etapas de cliente/veículo e de fotos do checklist).

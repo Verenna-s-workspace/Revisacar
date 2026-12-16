@@ -31,12 +31,12 @@
   },
   "src/features/Checklist/Entrada/EtapaClienteVeiculo.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/features/Checklist/Entrada/EtapaFotos.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 1
     }
   },
   "src/features/Dashboard/Agendamentos/AgendaGrade.tsx": {
@@ -317,11 +317,6 @@
   "src/pages/FuncionarioLogin/PinEntry.tsx": {
     "no-restricted-syntax": {
       "count": 3
-    }
-  },
-  "src/pages/InitialChecklist.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "src/pages/ResetPasswordScreen.tsx": {
