@@ -119,10 +119,9 @@ body.dark .at-segmentado__item[aria-pressed='true'] { background: var(--at-borda
   padding: 16px 12px; border: 1px dashed var(--at-borda-forte); border-radius: 8px;
   font-size: 12px; line-height: 16px; color: var(--at-mudo);
 }
-.at-vermais {
-  align-self: flex-start; margin: 2px 0 2px 4px; padding: 4px; border: 0; background: transparent;
-  font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--at-link);
-  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+.sys-btn.at-vermais {
+  align-self: flex-start; margin: 2px 0 2px 4px; padding: 4px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--at-link);
+  text-decoration: underline; text-underline-offset: 2px;
 }
 
 /* ── Cartão ──────────────────────────────────────────────────────────────── */

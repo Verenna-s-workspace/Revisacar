@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 
+import { Button } from '../../../components/system';
 interface ColunaProps {
   titulo: string;
   /** Cor do ponto ao lado do título (tom da coluna). */
@@ -42,14 +43,14 @@ export function ColunaAtendimento({ titulo, cor, total, cartoes, loading, textoV
         <>
           {visiveis}
           {excede && (
-            <button
-              type="button"
+            <Button
+              variant="link"
               className="at-vermais"
               aria-expanded={expandida}
               onClick={() => setExpandida(v => !v)}
             >
               {expandida ? 'Mostrar menos' : `Ver mais ${ocultos}`}
-            </button>
+            </Button>
           )}
         </>
       )}

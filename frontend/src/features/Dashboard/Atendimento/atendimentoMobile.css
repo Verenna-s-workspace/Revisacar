@@ -84,10 +84,9 @@ body.dark .atm-segmentado__item[aria-pressed='true'] { background: var(--at-bord
 .atm-btn:active { background: var(--at-surface-high); }
 .atm-btn--bloco { flex-basis: 100%; }
 
-.atm-vermais {
-  display: block; margin: 0; padding: 12px 16px 14px; border: 0; background: transparent;
-  font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--at-link);
-  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+.sys-btn.atm-vermais {
+  display: block; margin: 0; padding: 12px 16px 14px; border-radius: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--at-link);
+  text-decoration: underline; text-underline-offset: 2px;
 }
 
 .atm-page :is(.atm-btn, .atm-voltar, .atm-vermais, .atm-segmentado__item):focus-visible {
