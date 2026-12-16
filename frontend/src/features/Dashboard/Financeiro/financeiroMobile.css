@@ -175,31 +175,6 @@ body.dark .finm-sheet-backdrop {
   display: none;
 }
 
-.finm-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  box-sizing: border-box;
-  background: var(--finm-surface);
-  border: 1px solid var(--finm-borda);
-  border-radius: 18px;
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-chip svg {
-  flex: none;
-}
-
 .finm-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -209,41 +184,7 @@ body.dark .finm-sheet-backdrop {
   font-variant-numeric: tabular-nums;
 }
 
-.finm-chip[aria-pressed='true'] {
-  background: var(--finm-chip-ativo-bg);
-  border-color: var(--finm-chip-ativo-bg);
-  color: var(--finm-chip-ativo-fg);
-}
-
-.finm-chip[aria-pressed='true'] .finm-chip__qtd {
-  color: var(--finm-chip-ativo-fg);
-}
-
-/* Critério ligado nos Filtros: pílula tracejada que se remove com um toque */
-.finm-pilula {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px dashed var(--finm-borda-forte);
-  border-radius: 18px;
-  background: transparent;
-  color: var(--finm-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.finm-pilula svg {
-  flex: none;
-  color: var(--finm-sutil);
-}
-
-.finm-pilula--limpar {
+.sys-btn.sys-btn--removivel.finm-pilula--limpar {
   border-style: solid;
   border-color: transparent;
   font-weight: 700;
@@ -522,30 +463,6 @@ body.dark .finm-sheet-backdrop {
   opacity: 1;
 }
 
-.finm-filtros-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--finm-borda-forte);
-  border-radius: 6px;
-  background: var(--finm-surface);
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: var(--finm-sombra-sm);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-filtros-btn:active {
-  background: var(--finm-surface-high);
-}
-
 .finm-filtros-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -580,30 +497,16 @@ body.dark .finm-sheet-backdrop {
   font-variant-numeric: tabular-nums;
 }
 
-.finm-link-btn {
-  display: inline-flex;
-  align-items: center;
+.sys-btn.finm-link-btn {
   gap: 6px;
-  min-height: 44px;
   padding: 0 12px;
-  border: 0;
   border-radius: 6px;
-  background: transparent;
   color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .finm-link-btn:active:not(:disabled) {
   background: var(--finm-surface-high);
-}
-
-.finm-link-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .finm-lista-nota {
@@ -1167,22 +1070,6 @@ body.dark .finm-sheet-backdrop {
   cursor: pointer;
 }
 
-.finm-mais-pag {
-  display: block;
-  width: calc(100% - 32px);
-  height: 44px;
-  margin: 16px;
-  background: var(--finm-surface);
-  border: 1px solid var(--finm-borda-forte);
-  border-radius: 6px;
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 /* ── Bottom sheet (lançamento e reserva) ─────────────────────────────────── */
 .finm-sheet-backdrop {
   position: fixed;
@@ -1453,7 +1340,7 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
-.finm-page :is(.finm-acao, .finm-chip, .finm-pilula, .finm-filtros-btn, .finm-link-btn, .finm-aba, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-mais-pag, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
+.finm-page :is(.finm-acao, .sys-btn, .finm-link-btn, .finm-aba, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
 .finm-page .finm-cartao:focus-visible,
 .finm-sheet :is(.finm-sheet__opt, .finm-sheet__cancel, .finm-movimento__desfazer):focus-visible {
   outline: 2px solid var(--finm-foco);
@@ -1482,10 +1369,7 @@ body.dark .finm-sheet-backdrop {
     min-height: 36px;
   }
 
-  .fin-chip {
-    min-height: 36px;
   }
-}
 
 @media (max-width: 480px) {
   .fin-opcao__datas {
