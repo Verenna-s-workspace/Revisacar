@@ -181,30 +181,6 @@ body.dark .svm-page {
   opacity: 1;
 }
 
-.svm-filtros-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--svm-borda-forte);
-  border-radius: 6px;
-  background: var(--svm-surface);
-  color: var(--svm-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: var(--svm-sombra-sm);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.svm-filtros-btn:active {
-  background: var(--svm-surface-high);
-}
-
 .svm-filtros-btn__contador {
   display: inline-flex;
   align-items: center;
@@ -220,45 +196,12 @@ body.dark .svm-page {
   font-weight: 500;
 }
 
-/* ── Chips (somente Ativos / Inativos) ───────────────────────────────────── */
-
-.svm-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 0 14px;
-  box-sizing: border-box;
-  background: var(--svm-surface);
-  border: 1px solid var(--svm-borda);
-  border-radius: 19px;
-  color: var(--svm-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .svm-chip__qtd {
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
   color: var(--svm-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.svm-chip[aria-pressed='true'] {
-  background: var(--svm-chip-ativo-bg);
-  border-color: var(--svm-chip-ativo-bg);
-  color: var(--svm-chip-ativo-fg);
-}
-
-.svm-chip[aria-pressed='true'] .svm-chip__qtd {
-  color: var(--svm-chip-ativo-fg);
 }
 
 /* ── Avisos ──────────────────────────────────────────────────────────────── */
@@ -486,26 +429,6 @@ body.dark .svm-situacao-btn[aria-checked='true'] .svm-switch__thumb {
   color: var(--svm-texto);
 }
 
-.svm-mais-pag {
-  display: block;
-  width: calc(100% - 32px);
-  height: 44px;
-  margin: 16px;
-  background: var(--svm-surface);
-  border: 1px solid var(--svm-borda-forte);
-  border-radius: 6px;
-  color: var(--svm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.svm-mais-pag:active {
-  background: var(--svm-surface-high);
-}
-
 /* ── Bottom Sheet (Filtros / Ações do item) ──────────────────────────────── */
 .svm-sheet-backdrop {
   position: fixed;
@@ -643,7 +566,7 @@ body.dark .svm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.svm-page :is(.svm-voltar, .svm-novo-btn, .svm-filtros-btn, .svm-chip, .svm-situacao-btn, .svm-mais, .svm-mais-pag):focus-visible {
+.svm-page :is(.svm-voltar, .svm-novo-btn, .sys-btn, .svm-situacao-btn, .svm-mais):focus-visible {
   outline: 2px solid var(--svm-foco);
   outline-offset: 2px;
 }

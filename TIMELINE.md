@@ -1769,3 +1769,16 @@ Troca de 7 botões crus de Estoque pelas variantes `menu` e `chip` e pelo `secon
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (menu da linha, chips, pílula e Mostrar mais).
+
+## Menu, chips e filtros de Serviços viram `Button` (2026-12-15, branch `refactor/button-chips-servicos`)
+
+Troca de 9 botões crus de Serviços pelas variantes `menu` e `chip` e pelo `secondary` (PR empilhado).
+
+- **Trocados:** 3 itens do menu da linha (`sv-menu__item`, o de excluir com `danger`); 2 chips do desktop (`sv-chip`, Ativos/Inativos); 2 chips, "Filtros" e "Mostrar mais" do mobile (`svm-chip`, `svm-filtros-btn`, `svm-mais-pag`).
+- Saíram do CSS: `.sv-menu__item*`, `.sv-chip`, `.svm-chip`, `.svm-filtros-btn`, `.svm-mais-pag` (e o cabeçalho "Chips"). Os anéis de foco passaram a valer para `.sys-btn`. Ficaram `.sv-chip__qtd` e `.svm-chip__qtd` (se existirem) e `.svm-filtros-btn__contador`.
+- **Muda na tela:** chips do mobile **38 → 36 de altura (−2)** e raio 19 → 18 (−1); "Filtros" e "Mostrar mais" do mobile com rótulo 700→600 (altura igual, 44) e "Filtros" com sombra xs (era sm); item de menu desabilitado agora apaga só o texto (era opacidade 0,45). Chips do desktop: iguais (30, raio 6).
+- **Ficaram crus:** `svm-voltar` (ícone), `svm-novo-btn` (ação com variante própria), `svm-aviso__fechar`, `svm-situacao-btn`, `svm-mais` e `sv-mais` (ícone "⋯") e `sv-switch` (interruptor).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (menu da linha, chips, Filtros e Mostrar mais).
