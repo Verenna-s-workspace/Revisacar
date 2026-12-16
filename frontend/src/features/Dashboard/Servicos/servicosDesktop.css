@@ -100,7 +100,7 @@ body.dark .sv-page {
   font-weight: 500;
 }
 
-.sv-page :is(.sys-btn, .sv-chip, .sv-mais, .sv-menu__item, .sv-switch):focus-visible,
+.sv-page :is(.sys-btn, .sv-mais, .sv-switch):focus-visible,
 .sv-page .sv-linha:focus-visible {
   outline: 2px solid var(--sv-foco);
   outline-offset: 2px;
@@ -140,29 +140,6 @@ body.dark .sv-page {
   gap: 6px;
 }
 
-.sv-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 6px 10px;
-  border: 1px solid var(--sv-borda);
-  border-radius: 6px;
-  background: var(--sv-surface);
-  color: var(--sv-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-
-.sv-chip:hover {
-  background: var(--sv-surface-high);
-}
-
 .sv-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -170,16 +147,6 @@ body.dark .sv-page {
   letter-spacing: 0.01em;
   color: var(--sv-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.sv-chip[aria-pressed='true'] {
-  background: var(--sv-chip-ativo-bg);
-  border-color: var(--sv-chip-ativo-bg);
-  color: var(--sv-chip-ativo-fg);
-}
-
-.sv-chip[aria-pressed='true'] .sv-chip__qtd {
-  color: var(--sv-chip-ativo-fg);
 }
 
 .sv-toolbar__ferramentas {
@@ -524,60 +491,10 @@ body.dark .sv-switch[aria-checked='true'] .sv-switch__thumb {
   font-family: var(--sv-fonte);
 }
 
-.sv-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--sv-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sv-menu__item svg {
-  flex: none;
-  color: var(--sv-mudo);
-}
-
-.sv-menu__item:hover:not(:disabled) {
-  background: var(--sv-surface-high);
-}
-
-.sv-menu__item:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .sv-menu__sep {
   height: 1px;
   margin: 4px 0;
   background: var(--sv-borda);
-}
-
-.sv-menu__item--perigo,
-.sv-menu__item--perigo svg {
-  color: #A50C34;
-}
-
-.sv-menu__item--perigo:hover:not(:disabled) {
-  background: #FFF0F3;
-}
-
-body.dark .sv-menu__item--perigo,
-body.dark .sv-menu__item--perigo svg {
-  color: #fda4af;
-}
-
-body.dark .sv-menu__item--perigo:hover:not(:disabled) {
-  background: rgba(244, 63, 94, 0.15);
 }
 
 /* Estados da lista */
