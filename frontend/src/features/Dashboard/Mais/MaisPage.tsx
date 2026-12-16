@@ -8,6 +8,7 @@ import { useAtendimento } from '../../../hooks/useAtendimento';
 import { useEstoque } from '../../../hooks/useEstoque';
 import { rotuloDoCargo } from '../../../utils/cargo';
 import { Icons } from '../../../components/icons/Icons';
+import { Button } from '../../../components/system';
 import { ICONES_PAGINA, ICONES_SIDEBAR } from '../../../components/layout/SidebarIcons';
 import { AgendaIcons } from '../Agendamentos/icones';
 import { IcInstalar } from '../Configuracoes/icones';
@@ -178,10 +179,11 @@ export function MaisPage({ onNav }: MaisPageProps) {
           <h2 className="mais-secao">{secao.titulo}</h2>
           <div className="mais-grupo">
             {secao.itens.map(item => (
-              <button
+              <Button
                 key={item.key}
-                type="button"
-                className={`mais-item${item.perigo ? ' mais-item--perigo' : ''}`}
+                variant="menu"
+                danger={item.perigo}
+                className="mais-item"
                 onClick={item.onClick}
               >
                 <span className="mais-item__icone" aria-hidden="true">
@@ -194,7 +196,7 @@ export function MaisPage({ onNav }: MaisPageProps) {
                     {AgendaIcons.chevR}
                   </span>
                 )}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

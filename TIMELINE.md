@@ -1872,3 +1872,15 @@ Troca de 12 botões crus `auth-link` (texto na cor da marca, sem caixa) pela var
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (login do dono, login da equipe e redefinição de senha, no desktop e a 390 px).
+
+## Linhas da página "Mais" viram `Button` (2026-12-15, branch `refactor/button-menu-mais`)
+
+Troca do botão cru `mais-item` (linha de acesso da página Mais, mobile) pela variante `menu` (PR empilhado, o último da série).
+
+- `<button className="mais-item mais-item--perigo">` vira `<Button variant="menu" danger className="mais-item">`.
+- `.mais-item` ficou só com o que difere do `menu` (linha de 52, padding, borda superior, sem raio, texto 15/22, fundo só ao pressionar e, com mouse, no hover), com o prefixo `.sys-btn.`. Saiu `.mais-item--perigo`: o perigo usa `.is-danger` com a cor `--mais-perigo` de sempre.
+- **Muda na tela:** nada de visível previsto (o hover do `menu` foi neutralizado no toque, como era). Desabilitado não existe nesta lista.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (página Mais a 390 px: linha comum, linha de perigo, pressionar e foco).
