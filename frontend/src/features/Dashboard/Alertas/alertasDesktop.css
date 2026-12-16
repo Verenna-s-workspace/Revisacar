@@ -123,28 +123,6 @@ body.dark .al-page {
   gap: 6px;
 }
 
-.al-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 6px 10px;
-  border: 1px solid var(--al-borda);
-  border-radius: 6px;
-  background: var(--al-surface);
-  color: var(--al-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-
-.al-chip:hover {
-  background: var(--al-surface-high);
-}
-
 .al-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -152,16 +130,6 @@ body.dark .al-page {
   letter-spacing: 0.01em;
   color: var(--al-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.al-chip[aria-pressed='true'] {
-  background: var(--al-chip-ativo-bg);
-  border-color: var(--al-chip-ativo-bg);
-  color: var(--al-chip-ativo-fg);
-}
-
-.al-chip[aria-pressed='true'] .al-chip__qtd {
-  color: var(--al-chip-ativo-fg);
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
@@ -216,7 +184,7 @@ body.dark .al-page {
   color: var(--al-texto);
 }
 
-.al-page :is(.al-btn, .al-chip, .al-popover__item):focus-visible {
+.al-page :is(.al-btn, .sys-btn, .al-popover__item):focus-visible {
   outline: 2px solid var(--al-foco);
   outline-offset: 2px;
 }
@@ -390,40 +358,18 @@ body.dark .al-page {
   color: var(--al-mudo);
 }
 
-.al-popover__item {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 34px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+.sys-btn.al-popover__item {
+  min-height: 34px;
   color: var(--al-texto);
-  font-family: inherit;
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-
-.al-popover__item:hover {
-  background: var(--al-surface-high);
 }
 
 .al-popover__sep {
   height: 1px;
   margin: 4px 0;
   background: var(--al-borda);
-}
-
-.al-popover__item--perigo {
-  color: var(--al-crit-icone);
-}
-
-.al-popover__item--perigo:hover {
-  background: var(--al-crit-bg);
 }
 
 /* ── Estado vazio / carregando ───────────────────────────────────────────── */
