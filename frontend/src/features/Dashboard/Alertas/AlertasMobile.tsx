@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Icons } from '../../../components/icons/Icons';
-import { ActionSheet } from '../../../components/system';
+import { ActionSheet, Button } from '../../../components/system';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
 import type { AlertaItem, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
@@ -93,16 +93,16 @@ export function AlertasMobile({
         {!erro && (loading || alertas.length > 0 || escondidos.length > 0) && (
           <div className="alm-filtros" role="group" aria-label="Filtrar por urgência">
             {filtros.map(f => (
-              <button
+              <Button
+                variant="chip"
+                size="lg"
                 key={f.id}
-                type="button"
-                className="alm-chip"
-                aria-pressed={filtro === f.id}
+                selected={filtro === f.id}
                 onClick={() => setFiltro(f.id)}
               >
                 {f.rotulo}
                 <span className="alm-chip__qtd">{loading ? '–' : f.n}</span>
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -200,14 +200,16 @@ export function AlertasMobile({
 
               {excede && (
                 <div className="alm-grupo__mais">
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
+                    size="lg"
+                    block
                     className="alm-mais-btn"
                     aria-expanded={aberto}
                     onClick={() => setExpandidos(prev => ({ ...prev, [g.fonte.id]: !aberto }))}
                   >
                     {aberto ? 'Mostrar menos' : textoVerMais(g.fonte.id, ocultos)}
-                  </button>
+                  </Button>
                 </div>
               )}
             </section>

@@ -91,12 +91,12 @@
   },
   "src/features/Dashboard/Alertas/AlertasDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 2
     }
   },
   "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 10
+      "count": 8
     }
   },
   "src/features/Dashboard/Alertas/alertasComum.tsx": {
