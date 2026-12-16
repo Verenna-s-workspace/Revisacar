@@ -235,7 +235,7 @@ export function EtapaClienteVeiculo({ os, identificado, onIdentificar, onTrocarV
             <span className="osf-opcao__d">{cliente.id ? 'Cliente cadastrado · vinculado a esta OS' : 'Cliente novo nesta OS'}</span>
           </span>
         </div>
-        <button type="button" className="osf-link" onClick={onTrocarVeiculo}>Trocar veículo</button>
+        <Button variant="link" size="lg" className="osf-link" onClick={onTrocarVeiculo}>Trocar veículo</Button>
       </div>
 
       {!completo && (
