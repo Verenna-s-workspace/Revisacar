@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { useEffect, useRef, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { useVistaServicos } from './servicosComum';
@@ -123,10 +124,10 @@ export function ServicosDesktop({
           <h1 className="sv-titulo">Catálogo de serviços</h1>
           <p className="sv-subtitulo">{loading ? 'Carregando serviços…' : subtitulo}</p>
         </div>
-        <button type="button" className="rc-btn sv-btn sv-btn--primario" onClick={onNovo}>
+        <Button variant="primary" onClick={onNovo}>
           {IcMais}
           Novo serviço
-        </button>
+        </Button>
       </header>
 
       {erro && (
@@ -138,9 +139,9 @@ export function ServicosDesktop({
       {erroAcao && (
         <div className="sv-aviso" role="alert">
           <span>{erroAcao}</span>
-          <button type="button" className="rc-btn sv-btn sv-btn--secundario rc-btn--sm" onClick={onLimparErroAcao}>
+          <Button size="sm" onClick={onLimparErroAcao}>
             Fechar
-          </button>
+          </Button>
         </div>
       )}
 
@@ -184,9 +185,7 @@ export function ServicosDesktop({
           </label>
 
           <div className="sv-filtros" ref={filtrosRef}>
-            <button
-              type="button"
-              className="rc-btn sv-btn sv-btn--secundario"
+            <Button
               aria-expanded={filtrosAbertos}
               aria-haspopup="dialog"
               onClick={() => setFiltrosAbertos(v => !v)}
@@ -194,7 +193,7 @@ export function ServicosDesktop({
               {IcFiltros}
               Filtros
               {filtrosAtivosCount > 0 && <span className="sv-btn__contador">{filtrosAtivosCount}</span>}
-            </button>
+            </Button>
 
             {filtrosAbertos && (
               <div className="sv-popover" role="dialog" aria-label="Filtros do catálogo">
@@ -223,9 +222,7 @@ export function ServicosDesktop({
                 </label>
 
                 <div className="sv-popover__rodape">
-                  <button
-                    type="button"
-                    className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
+                  <Button size="sm"
                     disabled={filtrosAtivosCount === 0}
                     onClick={() => {
                       setStatusFiltro('todos');
@@ -233,7 +230,7 @@ export function ServicosDesktop({
                     }}
                   >
                     Limpar
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -353,24 +350,20 @@ export function ServicosDesktop({
             <span className="sv-paginacao__resumo">
               Mostrando {inicio + 1}–{inicio + visiveis.length} de {filtrados.length}
             </span>
-            <button
-              type="button"
-              className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
+            <Button size="sm"
               disabled={paginaAtual <= 1}
               onClick={() => setPagina(paginaAtual - 1)}
             >
               {IcSetaEsq}
               Anterior
-            </button>
-            <button
-              type="button"
-              className="rc-btn sv-btn sv-btn--secundario rc-btn--sm"
+            </Button>
+            <Button size="sm"
               disabled={paginaAtual >= totalPaginas}
               onClick={() => setPagina(paginaAtual + 1)}
             >
               Próxima
               {IcSetaDir}
-            </button>
+            </Button>
           </footer>
         )}
       </section>
