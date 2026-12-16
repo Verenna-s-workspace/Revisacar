@@ -159,11 +159,6 @@
       "count": 2
     }
   },
-  "src/features/Dashboard/Estoque/EstoqueDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
   "src/features/Dashboard/Estoque/EstoqueLinha.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -171,7 +166,7 @@
   },
   "src/features/Dashboard/Estoque/EstoqueMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 6
+      "count": 3
     }
   },
   "src/features/Dashboard/Estoque/KitLinha.tsx": {
