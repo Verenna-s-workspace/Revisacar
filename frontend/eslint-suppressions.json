@@ -221,12 +221,12 @@
   },
   "src/features/Dashboard/Ordens/OrdensDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 1
     }
   },
   "src/features/Dashboard/Ordens/OrdensMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 3
     }
   },
   "src/features/Dashboard/Relatorios/RelatoriosVista.tsx": {
