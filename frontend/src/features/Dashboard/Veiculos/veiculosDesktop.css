@@ -98,7 +98,7 @@ body.dark .ve-page {
   font-weight: 500;
 }
 
-.ve-page :is(.sys-btn, .ve-chip, .ve-pilula, .ve-mais, .ve-menu__item):focus-visible,
+.ve-page :is(.sys-btn, .ve-mais):focus-visible,
 .ve-page .ve-linha:focus-visible {
   outline: 2px solid var(--ve-foco);
   outline-offset: 2px;
@@ -123,29 +123,6 @@ body.dark .ve-page {
   gap: 6px;
 }
 
-.ve-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 6px 10px;
-  border: 1px solid var(--ve-borda);
-  border-radius: 6px;
-  background: var(--ve-surface);
-  color: var(--ve-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-
-.ve-chip:hover {
-  background: var(--ve-surface-high);
-}
-
 .ve-chip__qtd {
   font-size: 12px;
   line-height: 16px;
@@ -153,44 +130,6 @@ body.dark .ve-page {
   letter-spacing: 0.01em;
   color: var(--ve-mudo);
   font-variant-numeric: tabular-nums;
-}
-
-.ve-chip[aria-pressed='true'] {
-  background: var(--ve-chip-ativo-bg);
-  border-color: var(--ve-chip-ativo-bg);
-  color: var(--ve-chip-ativo-fg);
-}
-
-.ve-chip[aria-pressed='true'] .ve-chip__qtd {
-  color: var(--ve-chip-ativo-fg);
-}
-
-.ve-pilula {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 8px 0 10px;
-  border: 1px dashed var(--ve-borda-forte);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ve-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.ve-pilula:hover {
-  background: var(--ve-surface-high);
-  color: var(--ve-texto);
-}
-
-.ve-pilula svg {
-  flex: none;
-  color: var(--ve-sutil);
 }
 
 .ve-toolbar__ferramentas {
@@ -498,60 +437,10 @@ body.dark .ve-page {
   font-family: var(--ve-fonte);
 }
 
-.ve-menu__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ve-texto);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
-}
-
-.ve-menu__item svg {
-  flex: none;
-  color: var(--ve-mudo);
-}
-
-.ve-menu__item:hover:not(:disabled) {
-  background: var(--ve-surface-high);
-}
-
-.ve-menu__item:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .ve-menu__sep {
   height: 1px;
   margin: 4px 0;
   background: var(--ve-borda);
-}
-
-.ve-menu__item--perigo,
-.ve-menu__item--perigo svg {
-  color: #A50C34;
-}
-
-.ve-menu__item--perigo:hover:not(:disabled) {
-  background: #FFF0F3;
-}
-
-body.dark .ve-menu__item--perigo,
-body.dark .ve-menu__item--perigo svg {
-  color: #fda4af;
-}
-
-body.dark .ve-menu__item--perigo:hover:not(:disabled) {
-  background: rgba(244, 63, 94, 0.15);
 }
 
 /* Estados da lista */

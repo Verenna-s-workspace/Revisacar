@@ -271,12 +271,12 @@
   },
   "src/features/Dashboard/Veiculos/VeiculosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 11
+      "count": 1
     }
   },
   "src/features/Dashboard/Veiculos/VeiculosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 13
+      "count": 8
     }
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralDesktop.tsx": {

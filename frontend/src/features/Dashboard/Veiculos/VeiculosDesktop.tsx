@@ -176,52 +176,51 @@ export function VeiculosDesktop({
       <div className="ve-toolbar">
         <div className="ve-chips" role="group" aria-label="Filtrar veículos por situação">
           {chips.map(c => (
-            <button
+            <Button
+              variant="chip"
               key={c.id}
-              type="button"
-              className="ve-chip"
-              aria-pressed={filtros.status === c.id}
+              selected={filtros.status === c.id}
               onClick={() => selecionarChipStatus(c.id)}
             >
               {c.rotulo}
               <span className="ve-chip__qtd">{c.qtd}</span>
-            </button>
+            </Button>
           ))}
 
           {filtros.categoria !== 'todas' && (
-            <button
-              type="button"
-              className="ve-pilula"
+            <Button
+              variant="chip"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, categoria: 'todas' })}
               aria-label={`Remover filtro da categoria ${CATEGORIA_LABEL[filtros.categoria]}`}
             >
               {CATEGORIA_LABEL[filtros.categoria]}
               {IcFechar}
-            </button>
+            </Button>
           )}
 
           {filtros.vinculo !== 'todos' && (
-            <button
-              type="button"
-              className="ve-pilula"
+            <Button
+              variant="chip"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, vinculo: 'todos' })}
               aria-label="Remover filtro de vínculo com proprietário"
             >
               {filtros.vinculo === 'com' ? 'Com proprietário' : 'Sem proprietário'}
               {IcFechar}
-            </button>
+            </Button>
           )}
 
           {filtros.marca && (
-            <button
-              type="button"
-              className="ve-pilula"
+            <Button
+              variant="chip"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, marca: '' })}
               aria-label={`Remover filtro da marca ${filtros.marca}`}
             >
               {filtros.marca}
               {IcFechar}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -421,10 +420,9 @@ export function VeiculosDesktop({
           role="menu"
           style={{ top: menu.top, right: menu.right }}
         >
-          <button
-            type="button"
+          <Button
+            variant="menu"
             role="menuitem"
-            className="ve-menu__item"
             onClick={() => {
               setMenu(null);
               onView(veiculoDoMenu);
@@ -432,11 +430,10 @@ export function VeiculosDesktop({
           >
             {IcOlho}
             Visualizar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="ve-menu__item"
             onClick={() => {
               setMenu(null);
               onEdit(veiculoDoMenu);
@@ -444,11 +441,10 @@ export function VeiculosDesktop({
           >
             {IcEditar}
             Editar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="ve-menu__item"
             onClick={() => {
               setMenu(null);
               onNovaOS(veiculoDoMenu);
@@ -456,12 +452,11 @@ export function VeiculosDesktop({
           >
             {IcMais}
             Nova OS
-          </button>
+          </Button>
           <div className="ve-menu__sep" role="separator" />
-          <button
-            type="button"
+          <Button
+            variant="menu"
             role="menuitem"
-            className="ve-menu__item"
             onClick={() => {
               setMenu(null);
               onChangeOwner(veiculoDoMenu);
@@ -469,11 +464,10 @@ export function VeiculosDesktop({
           >
             {IcUsuario}
             {veiculoDoMenu.proprietario ? 'Alterar proprietário' : 'Vincular proprietário'}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="ve-menu__item"
             disabled={!veiculoDoMenu.proprietario}
             onClick={() => {
               setMenu(null);
@@ -482,12 +476,12 @@ export function VeiculosDesktop({
           >
             {IcDesvincular}
             Desvincular proprietário
-          </button>
+          </Button>
           <div className="ve-menu__sep" role="separator" />
-          <button
-            type="button"
+          <Button
+            variant="menu"
+            danger
             role="menuitem"
-            className="ve-menu__item ve-menu__item--perigo"
             onClick={() => {
               setMenu(null);
               onDelete(veiculoDoMenu);
@@ -495,7 +489,7 @@ export function VeiculosDesktop({
           >
             {IcLixeira}
             Excluir
-          </button>
+          </Button>
         </div>
       )}
     </div>

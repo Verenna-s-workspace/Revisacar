@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
-import { ActionSheet } from '../../../components/system';
+import { ActionSheet, Button } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
@@ -135,52 +135,55 @@ export function VeiculosMobile({
             />
           </label>
 
-          <button
-            type="button"
-            className="vem-filtros-btn"
+          <Button
+            variant="secondary"
+            size="lg"
+            className="sys-btn--fixo"
             aria-haspopup="dialog"
             onClick={onOpenFilters}
           >
             {IcFiltros}
             Filtros
             {qtdFiltros > 0 && <span className="vem-filtros-btn__contador">{qtdFiltros}</span>}
-          </button>
+          </Button>
         </div>
 
         <div className="rc-filtros" role="group" aria-label="Filtrar veículos por situação">
           {chips.map(c => (
-            <button
+            <Button
+              variant="chip"
+              size="lg"
               key={c.id}
-              type="button"
-              className="vem-chip"
-              aria-pressed={filtros.status === c.id}
+              selected={filtros.status === c.id}
               onClick={() => onFiltros({ ...filtros, status: c.id })}
             >
               {c.rotulo}
               <span className="vem-chip__qtd">{c.qtd}</span>
-            </button>
+            </Button>
           ))}
 
           {filtros.categoria !== 'todas' && (
-            <button
-              type="button"
-              className="vem-pilula"
+            <Button
+              variant="chip"
+              size="lg"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, categoria: 'todas' })}
             >
               {CATEGORIA_LABEL[filtros.categoria]}
               {IcFechar}
-            </button>
+            </Button>
           )}
 
           {filtros.vinculo !== 'todos' && (
-            <button
-              type="button"
-              className="vem-pilula"
+            <Button
+              variant="chip"
+              size="lg"
+              className="sys-btn--removivel"
               onClick={() => onFiltros({ ...filtros, vinculo: 'todos' })}
             >
               {filtros.vinculo === 'com' ? 'Com proprietário' : 'Sem proprietário'}
               {IcFechar}
-            </button>
+            </Button>
           )}
         </div>
       </header>
@@ -307,9 +310,9 @@ export function VeiculosMobile({
             </ul>
 
             {restantes > 0 && (
-              <button type="button" className="vem-mais-pag" onClick={() => setLimite(l => l + POR_PAGINA)}>
+              <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setLimite(l => l + POR_PAGINA)}>
                 Mostrar mais {Math.min(restantes, POR_PAGINA)}
-              </button>
+              </Button>
             )}
           </>
         )}
