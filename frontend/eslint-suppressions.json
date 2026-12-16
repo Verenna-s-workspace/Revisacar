@@ -296,7 +296,7 @@
   },
   "src/pages/AuthScreen.tsx": {
     "no-restricted-syntax": {
-      "count": 6
+      "count": 1
     }
   },
   "src/pages/Dashboard.tsx": {
@@ -306,7 +306,7 @@
   },
   "src/pages/FuncionarioLogin/FuncionarioLoginScreen.tsx": {
     "no-restricted-syntax": {
-      "count": 9
+      "count": 3
     }
   },
   "src/pages/FuncionarioLogin/FuncionarioPicker.tsx": {
@@ -321,7 +321,7 @@
   },
   "src/pages/ResetPasswordScreen.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/pages/auth/AuthShell.tsx": {

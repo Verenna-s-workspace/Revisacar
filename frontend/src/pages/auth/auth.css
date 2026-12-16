@@ -400,15 +400,7 @@
 .auth-btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 .auth-btn:focus-visible { outline: 2px solid var(--color-ferrari); outline-offset: 3px; }
 
-.auth-link {
-  background: none;
-  border: 0;
-  padding: 2px 0;
-  color: var(--color-ferrari);
-  font: 600 0.82rem var(--font-sans);
-  cursor: pointer;
-}
-.auth-link:hover { text-decoration: underline; }
+.sys-btn.auth-link { padding: 2px 0; font-size: 0.82rem; line-height: normal; }
 
 .auth-foot {
   margin: 16px 0 0;
@@ -710,11 +702,9 @@
   .auth-btn { height: 54px; margin-top: 20px; font-size: 1.05rem; touch-action: manipulation; }
 
   /* Links com área de toque de 44px (antes ~20px) */
-  .auth-link {
+  .sys-btn.auth-link {
     min-height: 44px;
     padding: 0 6px;
-    display: inline-flex;
-    align-items: center;
     font-size: 0.92rem;
     touch-action: manipulation;
   }

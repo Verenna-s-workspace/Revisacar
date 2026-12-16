@@ -1859,3 +1859,16 @@ Troca de 1 botão cru `orc-link` (texto sublinhado sem caixa, em `ItensEditor`) 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Links de login e redefinição de senha viram `Button` (2026-12-15, branch `refactor/button-links-login`)
+
+Troca de 12 botões crus `auth-link` (texto na cor da marca, sem caixa) pela variante `link` (PR empilhado). `auth-btn`, `auth-pin-key` e `auth-picker-*` **não foram tocados**.
+
+- **Trocados:** 5 em `AuthScreen`, 1 em `ResetPasswordScreen` e 6 em `FuncionarioLoginScreen`.
+- `.auth-link` ficou só com o que difere da variante: padding `2px 0` e texto 0,82rem no desktop; no celular (regra que já existia) altura de toque 44, padding `0 6px` e texto 0,92rem. Saiu o `:hover` (a variante já sublinha). As regras `.auth-foot .auth-link` não mudaram.
+- **Muda na tela:** desabilitado, se existir, apaga o texto; raio 4 (só aparece no foco). Cor da marca, peso 600 e tamanhos: iguais.
+- **Ficaram crus:** `auth-btn`, `auth-pin-key`, `auth-picker-*` (login e PIN, por decisão sua).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (login do dono, login da equipe e redefinição de senha, no desktop e a 390 px).

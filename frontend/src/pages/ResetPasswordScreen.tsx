@@ -5,6 +5,7 @@ import { mensagemDoErro } from '../utils/api_erro';
 import { Input } from '../components/inputs/Input';
 import { AuthShell } from './auth/AuthShell';
 
+import { Button } from '../components/system';
 interface ResetPasswordScreenProps {
   /** Token vindo do link do e-mail (/reset-password?token=...). Sem ele, o link é inválido. */
   token?: string | null;
@@ -108,7 +109,7 @@ export function ResetPasswordScreen({ token, onVoltar }: ResetPasswordScreenProp
         </button>
 
         <p className="auth-foot">
-          <button type="button" className="auth-link" onClick={onVoltar}>Voltar ao login</button>
+          <Button variant="link" className="auth-link" onClick={onVoltar}>Voltar ao login</Button>
         </p>
       </form>
     </AuthShell>

@@ -10,6 +10,7 @@ import type { AuthFlow } from './auth/authFlows';
 import { IgnicaoBoasVindas, prepararAudioIgnicao } from './auth/Animations/ignicao';
 import { OficinaStep } from './auth/OficinaStep';
 
+import { Button } from '../components/system';
 interface AuthScreenProps {
   onAuthenticated: (result: AuthResult) => void;
   /** Avisa o painel da marca em qual fluxo/etapa esta tela está (acende o quadrado). */
@@ -218,9 +219,9 @@ export function AuthScreen({ onAuthenticated, onProgress, onIrParaFuncionario }:
 
         {mode === 'login' && (
           <div className="auth-row-end">
-            <button type="button" className="auth-link" onClick={() => switchMode('forgot')}>
+            <Button variant="link" className="auth-link" onClick={() => switchMode('forgot')}>
               Esqueci minha senha
-            </button>
+            </Button>
           </div>
         )}
 
@@ -230,20 +231,20 @@ export function AuthScreen({ onAuthenticated, onProgress, onIrParaFuncionario }:
 
         <p className="auth-foot">
           {mode === 'login' && (
-            <>Ainda não tem conta?<button type="button" className="auth-link" onClick={() => switchMode('register')}>Cadastre-se</button></>
+            <>Ainda não tem conta?<Button variant="link" className="auth-link" onClick={() => switchMode('register')}>Cadastre-se</Button></>
           )}
           {mode === 'register' && (
-            <>Já tem uma conta?<button type="button" className="auth-link" onClick={() => switchMode('login')}>Entrar</button></>
+            <>Já tem uma conta?<Button variant="link" className="auth-link" onClick={() => switchMode('login')}>Entrar</Button></>
           )}
           {mode === 'forgot' && (
-            <button type="button" className="auth-link" onClick={() => switchMode('login')}>Voltar ao login</button>
+            <Button variant="link" className="auth-link" onClick={() => switchMode('login')}>Voltar ao login</Button>
           )}
         </p>
 
         {mode === 'login' && onIrParaFuncionario && (
           <p className="auth-foot">
             É funcionário?
-            <button type="button" className="auth-link" onClick={onIrParaFuncionario}>Entre com seu PIN</button>
+            <Button variant="link" className="auth-link" onClick={onIrParaFuncionario}>Entre com seu PIN</Button>
           </p>
         )}
       </form>
