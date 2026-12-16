@@ -8,6 +8,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | Componente | O que faz | Quando usar |
 |---|---|---|
 | `Button` | Botão único do app (primary, secondary, ghost, danger, icon, menu, link, chip; md 36, sm 32, lg 44) | Todo botão novo. Um primary por tela |
+| `Segmentado` | Botões em grupo em que só um fica ativo (Dia/Semana/Mês, Todos/Só os meus, abas); `radiogroup` (padrão) ou `tablist` (`mode="tabs"`), setas no teclado; 36 no desktop, 44 no celular (`size="lg"`) | Todo controle de "um entre poucos". Para filtros de seleção múltipla use o chip do `Button` |
 | `Modal` (+ `ModalHeader`, `ModalBody`…) | Janela padrão, vira folha inferior no celular | Todo modal novo |
 | `ConfirmDialog` / `ConfirmDeleteDialog` / `useConfirm` | Confirmação e exclusão de cadastro | Antes de ação que perde dados |
 | `ActionSheet` | Lista de ações de um item | O "⋯" das listas no celular |

@@ -1,5 +1,7 @@
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
+export { Segmentado } from './Segmentado';
+export type { SegmentadoProps, SegmentadoOption } from './Segmentado';
 export { SeloStatus, StatusOS } from './SeloStatus';
 export { ConfirmDialog, ConfirmDeleteDialog, ConfirmProvider, useConfirm } from './ConfirmDialog';
 export type { ConfirmDialogProps, ConfirmDeleteDialogProps, ConfirmOptions } from './ConfirmDialog';

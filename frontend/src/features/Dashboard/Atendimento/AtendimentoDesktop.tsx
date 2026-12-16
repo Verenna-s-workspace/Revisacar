@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
+import { Segmentado } from '../../../components/system';
 import type { Agendamento } from '../../../types/agendamento';
 import type { ColunasKanban, ItemKanban, KanbanColunaId, OSAtendimento } from '../../../types/atendimento';
 import { CartaoOS } from './CartaoOS';
@@ -90,14 +91,12 @@ export function AtendimentoDesktop({
               </span>
             </div>
           )}
-          <div className="at-segmentado" role="group" aria-label="Quais carros mostrar">
-            <button type="button" className="at-segmentado__item" aria-pressed={escopo === 'todos'} onClick={() => setEscopo('todos')}>
-              Todos
-            </button>
-            <button type="button" className="at-segmentado__item" aria-pressed={escopo === 'meus'} onClick={() => setEscopo('meus')}>
-              Só os meus
-            </button>
-          </div>
+          <Segmentado
+            ariaLabel="Quais carros mostrar"
+            value={escopo}
+            onChange={setEscopo}
+            options={[{ value: 'todos', label: 'Todos' }, { value: 'meus', label: 'Só os meus' }]}
+          />
         </div>
       </header>
 
