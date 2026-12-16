@@ -182,22 +182,21 @@ export function EstoqueDesktop({
           <div className="es-toolbar">
             <div className="es-chips" role="group" aria-label="Filtrar o estoque">
               {FILTROS.map(f => (
-                <button
+                <Button
+                  variant="chip"
                   key={f}
-                  type="button"
-                  className="es-chip"
-                  aria-pressed={filtro === f}
+                  selected={filtro === f}
                   onClick={() => escolherFiltro(f)}
                 >
                   {ROTULO_FILTRO[f]}
                   <span className="es-chip__qtd">{contagem[f]}</span>
-                </button>
+                </Button>
               ))}
               {categoria && !emKits && (
-                <button type="button" className="es-pilula" onClick={() => setCategoria('')} aria-label={`Remover filtro da categoria ${categoria}`}>
+                <Button variant="chip" className="sys-btn--removivel" onClick={() => setCategoria('')} aria-label={`Remover filtro da categoria ${categoria}`}>
                   {categoria}
                   {IcFechar}
-                </button>
+                </Button>
               )}
             </div>
 
@@ -367,19 +366,20 @@ export function EstoqueDesktop({
       {/* Menu ⋯ da linha: posição fixa pra não ser cortado pela rolagem da tabela */}
       {menu && (itemDoMenu || kitDoMenu) && (
         <div ref={menuRef} className="es-menu" role="menu" style={{ top: menu.top, right: menu.right }}>
-          <button
-            type="button" role="menuitem" className="es-menu__item"
+          <Button
+            variant="menu" role="menuitem"
             onClick={() => { setMenu(null); if (itemDoMenu) onEditarProduto(itemDoMenu); else if (kitDoMenu) onEditarKit(kitDoMenu); }}
           >
             {IcEditar} Editar
-          </button>
+          </Button>
           <div className="es-menu__sep" role="separator" />
-          <button
-            type="button" role="menuitem" className="es-menu__item es-menu__item--perigo"
+          <Button
+            variant="menu"
+            danger role="menuitem"
             onClick={() => { setMenu(null); if (itemDoMenu) onExcluirProduto(itemDoMenu); else if (kitDoMenu) onExcluirKit(kitDoMenu); }}
           >
             {IcLixeira} Excluir
-          </button>
+          </Button>
         </div>
       )}
     </div>
