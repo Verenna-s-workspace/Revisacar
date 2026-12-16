@@ -209,11 +209,6 @@
       "count": 5
     }
   },
-  "src/features/Dashboard/Mais/MaisPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Ordens/OrdensDesktop.tsx": {
     "no-restricted-syntax": {
       "count": 1

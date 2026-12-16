@@ -87,32 +87,30 @@ body.dark .mais-page {
 }
 
 /* ── Linha de acesso ─────────────────────────────────────────────────────── */
-.mais-item {
-  display: flex;
-  align-items: center;
+.sys-btn.mais-item {
   gap: 14px;
-  width: 100%;
   min-height: 52px;
   padding: 0 12px 0 16px;
   border: 0;
   border-top: 1px solid var(--mais-borda);
-  background: transparent;
+  border-radius: 0;
   color: var(--mais-texto);
-  font-family: inherit;
   font-size: 15px;
   line-height: 22px;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.12s ease;
 }
 
-.mais-item:first-child {
+.sys-btn.mais-item:first-child {
   border-top: 0;
 }
 
-.mais-item:active {
+/* No toque o fundo só aparece ao pressionar; o hover do menu vale só com mouse */
+.sys-btn.mais-item:not(:disabled):hover {
+  background: transparent;
+}
+
+.sys-btn.mais-item:not(:disabled):active {
   background: var(--mais-hover);
 }
 
@@ -122,7 +120,7 @@ body.dark .mais-page {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mais-item:hover {
+  .sys-btn.mais-item:not(:disabled):hover {
     background: var(--mais-hover);
   }
 }
@@ -137,8 +135,9 @@ body.dark .mais-page {
   color: var(--mais-texto-2);
 }
 
-.mais-item__icone svg {
+.sys-btn.mais-item .mais-item__icone svg {
   display: block;
+  color: inherit;
   width: 22px;
   height: 22px;
 }
@@ -176,8 +175,8 @@ body.dark .mais-page {
   height: 18px;
 }
 
-.mais-item--perigo,
-.mais-item--perigo .mais-item__icone {
+.sys-btn.mais-item.is-danger,
+.sys-btn.mais-item.is-danger .mais-item__icone {
   color: var(--mais-perigo);
 }
 
