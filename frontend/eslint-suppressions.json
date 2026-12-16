@@ -246,12 +246,12 @@
   },
   "src/features/Dashboard/Servicos/ServicosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 2
     }
   },
   "src/features/Dashboard/Servicos/ServicosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 9
+      "count": 5
     }
   },
   "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {

@@ -107,9 +107,10 @@ export function ServicosMobile({
             />
           </label>
 
-          <button
-            type="button"
-            className="svm-filtros-btn"
+          <Button
+            variant="secondary"
+            size="lg"
+            className="sys-btn--fixo"
             aria-haspopup="dialog"
             onClick={() => setFiltrosSheetAberto(true)}
           >
@@ -118,29 +119,29 @@ export function ServicosMobile({
             {filtrosAtivosCount > 0 && (
               <span className="svm-filtros-btn__contador">{filtrosAtivosCount}</span>
             )}
-          </button>
+          </Button>
         </div>
 
         <div className="rc-filtros" role="group" aria-label="Filtros rápidos">
-          <button
-            type="button"
-            className="svm-chip"
-            aria-pressed={statusFiltro === 'ativos'}
+          <Button
+            variant="chip"
+            size="lg"
+            selected={statusFiltro === 'ativos'}
             onClick={() => setStatusFiltro(prev => (prev === 'ativos' ? 'todos' : 'ativos'))}
           >
             Ativos
             <span className="svm-chip__qtd">{ativosCount}</span>
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className="svm-chip"
-            aria-pressed={statusFiltro === 'inativos'}
+          <Button
+            variant="chip"
+            size="lg"
+            selected={statusFiltro === 'inativos'}
             onClick={() => setStatusFiltro(prev => (prev === 'inativos' ? 'todos' : 'inativos'))}
           >
             Inativos
             <span className="svm-chip__qtd">{inativosCount}</span>
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -232,13 +233,14 @@ export function ServicosMobile({
             </ul>
 
             {restantes > 0 && (
-              <button
-                type="button"
-                className="svm-mais-pag"
+              <Button
+                variant="secondary"
+                size="lg"
+                className="sys-btn--pagina"
                 onClick={() => setLimite(l => l + POR_PAGINA)}
               >
                 Mostrar mais {Math.min(restantes, POR_PAGINA)}
-              </button>
+              </Button>
             )}
           </>
         )}

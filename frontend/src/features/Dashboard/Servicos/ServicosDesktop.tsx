@@ -148,25 +148,23 @@ export function ServicosDesktop({
       {/* Barra de filtros */}
       <div className="sv-toolbar">
         <div className="sv-chips" role="group" aria-label="Filtros rápidos">
-          <button
-            type="button"
-            className="sv-chip"
-            aria-pressed={statusFiltro === 'ativos'}
+          <Button
+            variant="chip"
+            selected={statusFiltro === 'ativos'}
             onClick={() => setStatusFiltro(prev => (prev === 'ativos' ? 'todos' : 'ativos'))}
           >
             Ativos
             <span className="sv-chip__qtd">{ativosCount}</span>
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className="sv-chip"
-            aria-pressed={statusFiltro === 'inativos'}
+          <Button
+            variant="chip"
+            selected={statusFiltro === 'inativos'}
             onClick={() => setStatusFiltro(prev => (prev === 'inativos' ? 'todos' : 'inativos'))}
           >
             Inativos
             <span className="sv-chip__qtd">{inativosCount}</span>
-          </button>
+          </Button>
         </div>
 
         <div className="sv-toolbar__ferramentas">
@@ -376,10 +374,9 @@ export function ServicosDesktop({
           role="menu"
           style={{ top: menu.top, right: menu.right }}
         >
-          <button
-            type="button"
+          <Button
+            variant="menu"
             role="menuitem"
-            className="sv-menu__item"
             onClick={() => {
               setMenu(null);
               onEditar(servicoDoMenu);
@@ -387,11 +384,10 @@ export function ServicosDesktop({
           >
             {IcEditar}
             Editar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="menu"
             role="menuitem"
-            className="sv-menu__item"
             onClick={() => {
               setMenu(null);
               onToggleAtivo(servicoDoMenu.id);
@@ -399,12 +395,12 @@ export function ServicosDesktop({
           >
             {IcCheck}
             {servicoDoMenu.ativo ? 'Desativar' : 'Ativar'}
-          </button>
+          </Button>
           <div className="sv-menu__sep" role="separator" />
-          <button
-            type="button"
+          <Button
+            variant="menu"
+            danger
             role="menuitem"
-            className="sv-menu__item sv-menu__item--perigo"
             onClick={() => {
               setMenu(null);
               onExcluir(servicoDoMenu);
@@ -412,7 +408,7 @@ export function ServicosDesktop({
           >
             {IcLixeira}
             Excluir
-          </button>
+          </Button>
         </div>
       )}
     </div>
