@@ -1743,3 +1743,16 @@ Troca de 15 botões crus de Veículos pelas variantes `menu` e `chip` e pelo `se
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (menu da linha, chips, pílulas, Filtros e Mostrar mais).
+
+## Links, chips e filtros de Financeiro viram `Button` (2026-12-15, branch `refactor/button-chips-financeiro`)
+
+Troca de 12 botões crus de Financeiro pelas variantes `link` e `chip` e pelo `secondary` (PR empilhado).
+
+- **Trocados:** chip do modal de filtros e pílula do desktop (`fin-chip`, `fin-pilula`); "Ver mais" das reservas (`fin-link`, `link`); no mobile, 3 chips, 2 pílulas (uma é "Limpar tudo", `finm-pilula--limpar`), "Filtros", `finm-link-btn` ("Exportar", `link` `lg`) e 2 "Mostrar mais" (`finm-mais-pag`).
+- Saíram do CSS: `.fin-chip`, `.fin-pilula`, `.finm-chip`, `.finm-pilula`, `.finm-filtros-btn`, `.finm-mais-pag`; `.fin-link`, `.finm-link-btn` e `.finm-pilula--limpar` ficaram só com o que difere da variante (cor, peso, sublinhado). Os anéis de foco passaram a valer para `.sys-btn`.
+- **Muda na tela:** pílula de filtro do desktop **28 → 30 de altura (+2)**; pílulas do mobile 13 → 14 de fonte (altura igual, 36); "Filtros" e "Mostrar mais" do mobile com rótulo 700→600 e "Filtros" com sombra xs (era sm); "Exportar" ganha sublinhado no hover e, desabilitado, o texto apaga em vez de opacidade 0,5. Chips: iguais (30 no desktop, 36 no mobile).
+- **Ficaram crus:** `finm-aba` (aba), `finm-acao`, `finm-reserva`, `finm-contas-tipo`, `finm-mais-btn` (ícone "⋯"), `finm-aviso__btn`, `finm-vazio__btn`, `rc-acoes__btn finm-acoes__btn*`, `finm-conta__btn`, `finm-conta__corpo` (linha clicável), `finm-sheet__opt*`, `finm-sheet__cancel`, `finm-movimento__desfazer`, `fin-acao*` (ícone) e os botões sem classe de `ContasWidget`, `ContaLinha`, `ContasListaCompleta` e `FiltrosLancamentosModal`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (filtros, pílulas, Exportar, Ver mais e Mostrar mais).

@@ -91,7 +91,7 @@ body.dark .fin-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.fin-page :is(.sys-btn, .fin-chip, .fin-pilula, .fin-acao, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
+.fin-page :is(.sys-btn, .fin-acao, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
 
 /* ── Aviso ───────────────────────────────────────────────────────────────── */
 .fin-aviso {
@@ -154,9 +154,8 @@ body.dark .fin-page {
 .fin-resumo__linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 20px; color: var(--fin-texto-2); }
 .fin-resumo__linha dd { margin: 0; font-weight: 500; color: var(--fin-texto); font-variant-numeric: tabular-nums; }
 .fin-resumo__linha--ok dd { color: var(--fin-ok); }
-.fin-link {
-  align-self: flex-start; padding: 0; border: 0; background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--fin-texto); text-decoration: underline; text-underline-offset: 3px;
+.sys-btn.fin-link {
+  align-self: flex-start; line-height: 18px; font-weight: 700; color: var(--fin-texto); text-decoration: underline; text-underline-offset: 3px;
 }
 
 /* ── Contas a receber / pagar ────────────────────────────────────────────── */
@@ -202,15 +201,6 @@ body.dark .fin-page {
   font-family: inherit; font-size: 14px; line-height: 20px; color: var(--fin-texto); -webkit-appearance: none; appearance: none;
 }
 .fin-busca input::placeholder { color: var(--fin-mudo); opacity: 1; }
-
-/* Critério ligado nos Filtros: aparece como pílula e se remove com um clique */
-.fin-pilula {
-  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 10px;
-  border: 1px dashed var(--fin-borda-forte); border-radius: 6px; background: transparent; color: var(--fin-texto-2);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; cursor: pointer;
-}
-.fin-pilula:hover { background: var(--fin-surface-high); color: var(--fin-texto); }
-.fin-pilula svg { flex: none; color: var(--fin-sutil); }
 
 .fin-tabela-rolagem { overflow-x: auto; }
 .fin-tabela { --fin-cols: minmax(0, 1fr) 150px 96px 120px 140px 96px; display: flex; flex-direction: column; min-width: 860px; }
@@ -294,15 +284,7 @@ body.dark .fin-page {
   font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--sm-texto-2);
 }
 .fin-seg button[aria-pressed='true'] { background: var(--sm-surface); color: var(--sm-texto); box-shadow: var(--sm-sombra-sm); }
-.fin-seg button:focus-visible, .fin-chip:focus-visible { outline: 2px solid #3469EC; outline-offset: 2px; }
-.fin-chip {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 6px 10px;
-  border: 1px solid var(--sm-borda); border-radius: 6px; background: var(--sm-surface); color: var(--sm-texto);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; cursor: pointer;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-.fin-chip:hover { background: var(--sm-surface-alta); }
-.fin-chip[aria-pressed='true'] { background: var(--sm-ativo); border-color: var(--sm-ativo); color: var(--sm-surface); }
+.fin-seg button:focus-visible { outline: 2px solid #3469EC; outline-offset: 2px; }
 
 /* Movimentos da reserva (modal) */
 .fin-movimentos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
