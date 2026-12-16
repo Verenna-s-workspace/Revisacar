@@ -149,7 +149,7 @@ body.dark .at-segmentado__item[aria-pressed='true'] { background: var(--at-borda
 .at-cartao__chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .at-cartao__metas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
 
-.at-cartao:focus-visible, .at-vermais:focus-visible, .at-segmentado__item:focus-visible, .at-btn:focus-visible {
+.at-cartao:focus-visible, .at-vermais:focus-visible, .at-segmentado__item:focus-visible {
   outline: 2px solid var(--at-foco); outline-offset: 2px;
 }
 
@@ -191,11 +191,5 @@ body.dark .at-chip--critico { background: rgba(244,63,94,0.14); border-color: rg
 .at-progresso__barra--estourou { background: var(--at-progresso-estouro); }
 
 /* Botão (secundário, largura total no cartão) */
-.at-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px;
-  background: var(--at-surface); color: var(--at-texto); border: 1px solid var(--at-borda-forte); border-radius: 6px;
-  box-shadow: var(--at-sombra-sm); font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700;
-  white-space: nowrap; cursor: pointer; transition: background 0.13s ease;
-}
-.at-btn:hover { background: var(--at-surface-high); }
+
 .at-btn--bloco { width: 100%; }

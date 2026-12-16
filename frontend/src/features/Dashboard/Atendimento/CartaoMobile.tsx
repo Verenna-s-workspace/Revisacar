@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import type { ReactNode } from 'react';
 import { statusEmExecucao } from '../../../utils/ordem_status';
 import { momentoConclusao } from '../../../utils/atendimento_utils';
@@ -60,9 +61,9 @@ export function CartaoMobile({
           {mecanicoMeta}
         </div>
         <div className="atm-acoes">
-          <button type="button" className="atm-btn atm-btn--bloco" onClick={() => onIniciarAtendimento(ag)}>
+          <Button size="lg" className="atm-btn atm-btn--bloco" onClick={() => onIniciarAtendimento(ag)}>
             Iniciar atendimento
-          </button>
+          </Button>
         </div>
       </article>
     );
@@ -162,13 +163,13 @@ export function CartaoMobile({
           Ver OS
         </button>
         {coluna === 'fila' && (
-          <button type="button" className="atm-btn" onClick={() => onContinuarChecklist(ordem)}>Iniciar</button>
+          <Button size="lg" className="atm-btn" onClick={() => onContinuarChecklist(ordem)}>Iniciar</Button>
         )}
         {coluna === 'em_execucao' && (
-          <button type="button" className="atm-btn" onClick={() => onContinuarChecklist(ordem)}>Concluir</button>
+          <Button size="lg" className="atm-btn" onClick={() => onContinuarChecklist(ordem)}>Concluir</Button>
         )}
         {coluna === 'bloqueado' && (
-          <button type="button" className="atm-btn" onClick={() => onPecaChegou(ordem.id)}>Peça chegou</button>
+          <Button size="lg" className="atm-btn" onClick={() => onPecaChegou(ordem.id)}>Peça chegou</Button>
         )}
       </div>
     </article>

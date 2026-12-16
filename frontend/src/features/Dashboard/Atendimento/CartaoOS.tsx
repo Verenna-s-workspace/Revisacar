@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system/Button';
 import { statusEmExecucao } from '../../../utils/ordem_status';
 import { momentoConclusao } from '../../../utils/atendimento_utils';
 import type { ReactNode } from 'react';
@@ -55,9 +56,9 @@ export function CartaoOS({ item, coluna, agora, vinculado, qtdPecas, possivelRet
         </div>
         {ag.titulo && <p className="at-cartao__detalhe">{ag.titulo}</p>}
         <div className="at-cartao__metas">{mecanicoMeta}</div>
-        <button type="button" className="at-btn at-btn--bloco" onClick={() => onIniciarAtendimento(ag)}>
+        <Button size="sm" className="at-btn--bloco" onClick={() => onIniciarAtendimento(ag)}>
           Iniciar atendimento
-        </button>
+        </Button>
       </article>
     );
   }
