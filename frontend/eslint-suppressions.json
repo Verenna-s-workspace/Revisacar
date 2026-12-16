@@ -281,7 +281,7 @@
   },
   "src/features/Dashboard/Veiculos/VeiculosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 18
+      "count": 11
     }
   },
   "src/features/Dashboard/Veiculos/VeiculosMobile.tsx": {
