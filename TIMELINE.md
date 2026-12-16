@@ -1821,3 +1821,16 @@ Troca de 2 botões crus de Atendimento pela variante `link` (PR empilhado).
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Menu, chips e "Ver mais" de Alertas viram `Button` (2026-12-15, branch `refactor/button-chips-alertas`)
+
+Troca de 5 botões crus de Alertas pelas variantes `menu` e `chip` e pelo `ghost` (PR empilhado).
+
+- **Trocados:** chip do desktop (`al-chip`); 2 itens do popover de adiar/dispensar (`al-popover__item`, o de dispensar com `danger`); chip do mobile (`alm-chip`, `lg`) e "Ver mais/Mostrar menos" do mobile (`alm-mais-btn`, `ghost` + `lg` + `block`).
+- Saíram do CSS: `.al-chip`, `.alm-chip`, `.al-popover__item--perigo*` e o hover do item. `.al-popover__item` e `.alm-mais-btn` ficaram só com o que difere da variante (altura 34 e texto 13/18 peso 500 no popover; texto à esquerda e cor na lista), com o prefixo `.sys-btn.`. Ficou `.al-chip__qtd` (se existir).
+- **Muda na tela:** chip do mobile **44 → 36 de altura (−8)** e raio 22 → 18 (−4), fonte igual à dos outros chips do mobile (14/18); "Ver mais" do mobile com rótulo 700→600; no popover, o "Dispensar" usa a cor de perigo do `Button` (`#A50C34`, e a do modo escuro) em vez de `--al-crit-icone`. Chip do desktop: igual (30, raio 6).
+- **Ficaram crus:** `classes.ghost`/`classes.secondary` de `alertasComum.tsx` (10; o ghost do mobile tem fundo preenchido), `alm-btn alm-btn--secondary`, `alm-voltar`, `alm-atualizar` (3), `alm-cartao__menu-btn`, `alm-escondidos-toggle`, `alm-desfazer__btn`, `al-desfazer__btn`, `al-btn al-btn--icone` e os 2 botões sem classe de `AlertaClientesNaoAvisados`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (popover do desktop, chips e Ver mais do mobile).

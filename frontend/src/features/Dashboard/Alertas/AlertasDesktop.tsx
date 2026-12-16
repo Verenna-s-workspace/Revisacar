@@ -109,25 +109,26 @@ export function AlertasDesktop({
           <div className="al-popover" role="menu">
             <div className="al-popover__rotulo">Adiar alerta</div>
             {OPCOES_ADIAR.map(o => (
-              <button
-                key={o.dias}
-                type="button"
-                role="menuitem"
+              <Button
+                variant="menu"
                 className="al-popover__item"
+                key={o.dias}
+                role="menuitem"
                 onClick={() => void handleAdiar(alerta.id, o.dias)}
               >
                 Adiar por {o.rotulo}
-              </button>
+              </Button>
             ))}
             <div className="al-popover__sep" role="separator" />
-            <button
-              type="button"
+            <Button
+              variant="menu"
+              danger
+              className="al-popover__item"
               role="menuitem"
-              className="al-popover__item al-popover__item--perigo"
               onClick={() => void handleDispensar(alerta.id)}
             >
               Dispensar
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -188,16 +189,15 @@ export function AlertasDesktop({
         <div className="al-toolbar">
           <div className="al-chips" role="group" aria-label="Filtrar por urgência">
             {filtros.map(f => (
-              <button
+              <Button
+                variant="chip"
                 key={f.id}
-                type="button"
-                className="al-chip"
-                aria-pressed={filtro === f.id}
+                selected={filtro === f.id}
                 onClick={() => setFiltro(f.id)}
               >
                 {f.rotulo}
                 <span className="al-chip__qtd">{loading ? '–' : f.n}</span>
-              </button>
+              </Button>
             ))}
           </div>
 
