@@ -196,27 +196,22 @@
   },
   "src/features/Dashboard/Financeiro/FiltrosLancamentosModal.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Financeiro/FinanceiroDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 19
+      "count": 10
     }
   },
   "src/features/Dashboard/Financeiro/LancamentoSheet.tsx": {
     "no-restricted-syntax": {
       "count": 4
-    }
-  },
-  "src/features/Dashboard/Financeiro/ReservaDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
     }
   },
   "src/features/Dashboard/Financeiro/ReservaMobile.tsx": {

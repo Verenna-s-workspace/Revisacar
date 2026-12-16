@@ -30,12 +30,13 @@ import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
 import '../../../components/system/Status.css';
-// Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg / .fin-chip, que vivem no CSS do desktop.
+// Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
 import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
+import { Button } from '../../../components/system';
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
 const ATALHOS_PERIODO: PeriodoId[] = ['este-mes', 'mes-passado', 'esta-semana', 'ultima-semana', 'trimestre'];
@@ -214,26 +215,26 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
 
         <div className="finm-periodos" role="group" aria-label="Período">
           {ATALHOS_PERIODO.map(id => (
-            <button
+            <Button
+              variant="chip"
+              size="lg"
               key={id}
-              type="button"
-              className="finm-chip"
-              aria-pressed={p.periodo.id === id}
+              selected={p.periodo.id === id}
               onClick={() => p.onPeriodo({ id })}
             >
               {ROTULO_PERIODO[id]}
-            </button>
+            </Button>
           ))}
-          <button
-            type="button"
-            className="finm-chip"
-            aria-pressed={periodoPersonalizado}
+          <Button
+            variant="chip"
+            size="lg"
+            selected={periodoPersonalizado}
             aria-haspopup="dialog"
             onClick={() => setModalPeriodo(true)}
           >
             {IcCalendario}
             {periodoPersonalizado ? intervaloCurto(p.de, p.ate) : 'Personalizado'}
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -320,22 +321,22 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                     enterKeyHint="search"
                   />
                 </label>
-                <button type="button" className="finm-filtros-btn" aria-haspopup="dialog" onClick={() => setModalFiltros(true)}>
+                <Button variant="secondary" size="lg" className="sys-btn--fixo" aria-haspopup="dialog" onClick={() => setModalFiltros(true)}>
                   {IcFiltros}
                   Filtros
                   {nFiltros > 0 && <span className="finm-filtros-btn__contador">{nFiltros}</span>}
-                </button>
+                </Button>
               </div>
 
               {pilulas.length > 0 && (
                 <div className="finm-filtros" role="group" aria-label="Filtros ligados">
                   {pilulas.map(x => (
-                    <button key={x.chave} type="button" className="finm-pilula" onClick={x.remover} aria-label={`Remover filtro ${x.texto}`}>
+                    <Button variant="chip" size="lg" className="sys-btn--removivel" key={x.chave} onClick={x.remover} aria-label={`Remover filtro ${x.texto}`}>
                       {x.texto}
                       {IcFechar}
-                    </button>
+                    </Button>
                   ))}
-                  <button type="button" className="finm-pilula finm-pilula--limpar" onClick={() => setFiltros(FILTROS_VAZIOS)}>Limpar tudo</button>
+                  <Button variant="chip" size="lg" className="finm-pilula--limpar sys-btn--removivel" onClick={() => setFiltros(FILTROS_VAZIOS)}>Limpar tudo</Button>
                 </div>
               )}
 
@@ -345,13 +346,15 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                     ? `${p.transacoes.length} ${p.transacoes.length === 1 ? 'lançamento' : 'lançamentos'}`
                     : `${filtrados.length} de ${p.transacoes.length} lançamentos`}
                 </span>
-                <button
-                  type="button" className="finm-link-btn" onClick={exportar} disabled={filtrados.length === 0}
+                <Button
+                  variant="link"
+                  size="lg"
+                  className="finm-link-btn" onClick={exportar} disabled={filtrados.length === 0}
                   title="Baixa em CSV os lançamentos exibidos na lista"
                 >
                   {IcExportar}
                   Exportar
-                </button>
+                </Button>
               </div>
 
               <section className="finm-lista" aria-label="Lançamentos do período">
@@ -453,9 +456,9 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                     </ul>
 
                     {restantes > 0 && (
-                      <button type="button" className="finm-mais-pag" onClick={() => setLimite(l => l + POR_PAGINA)}>
+                      <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setLimite(l => l + POR_PAGINA)}>
                         Mostrar mais {Math.min(restantes, POR_PAGINA)}
-                      </button>
+                      </Button>
                     )}
                   </>
                 )}
@@ -489,10 +492,10 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
 
               <div className="finm-filtros" role="group" aria-label="Filtrar contas">
                 {chipsConta.map(c => (
-                  <button key={c.id} type="button" className="finm-chip" aria-pressed={contasFiltro === c.id} onClick={() => setContasFiltro(c.id)}>
+                  <Button variant="chip" size="lg" key={c.id} selected={contasFiltro === c.id} onClick={() => setContasFiltro(c.id)}>
                     {c.rotulo}
                     <span className="finm-chip__qtd">{c.qtd}</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
 
@@ -543,9 +546,9 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                       ))}
                     </ul>
                     {restantesContas > 0 && (
-                      <button type="button" className="finm-mais-pag" onClick={() => setContasLimite(l => l + POR_PAGINA)}>
+                      <Button variant="secondary" size="lg" className="sys-btn--pagina" onClick={() => setContasLimite(l => l + POR_PAGINA)}>
                         Mostrar mais {Math.min(restantesContas, POR_PAGINA)}
-                      </button>
+                      </Button>
                     )}
                   </>
                 )}

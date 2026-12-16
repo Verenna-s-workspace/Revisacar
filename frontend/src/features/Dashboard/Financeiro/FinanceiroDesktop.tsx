@@ -277,9 +277,9 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
               {pilulas.length > 0 && (
                 <div className="fin-barra__chips">
                   {pilulas.map(x => (
-                    <button key={x.chave} type="button" className="fin-pilula" onClick={x.remover} aria-label={`Remover filtro ${x.texto}`}>
+                    <Button variant="chip" className="sys-btn--removivel" key={x.chave} onClick={x.remover} aria-label={`Remover filtro ${x.texto}`}>
                       {x.texto}{IcFechar}
-                    </button>
+                    </Button>
                   ))}
                   <Button variant="ghost" size="sm" onClick={() => setFiltros(FILTROS_VAZIOS)}>Limpar tudo</Button>
                 </div>

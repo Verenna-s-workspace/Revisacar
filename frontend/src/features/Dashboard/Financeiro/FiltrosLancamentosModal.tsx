@@ -38,9 +38,9 @@ function Chips({ rotulo, itens, marcados, onToggle }: {
       <h4 className="fin-grupo__titulo">{rotulo}</h4>
       <div className="fin-grupo__chips">
         {itens.map(i => (
-          <button key={i.id} type="button" className="fin-chip" aria-pressed={marcados.includes(i.id)} onClick={() => onToggle(i.id)}>
+          <Button variant="chip" key={i.id} selected={marcados.includes(i.id)} onClick={() => onToggle(i.id)}>
             {i.texto}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

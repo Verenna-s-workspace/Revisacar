@@ -47,9 +47,9 @@ export function ReservaDesktop({ reserva, erro, podeRetirar, onRetirar, onDesfaz
               Retirar da reserva
             </Button>
           )}
-          <button type="button" className="fin-link" onClick={() => setMovimentos(true)}>
+          <Button variant="link" className="fin-link" onClick={() => setMovimentos(true)}>
             Ver movimentos{reserva.movimentos.length > 0 ? ` (${reserva.movimentos.length}${reserva.truncado ? '+' : ''})` : ''}
-          </button>
+          </Button>
         </div>
       </div>
 
