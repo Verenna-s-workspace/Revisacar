@@ -75,8 +75,8 @@ body.dark .vgm-page {
 .vgm-secao { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
 .vgm-secao__cab { display: flex; align-items: center; gap: 8px; padding: 0 16px; min-height: 24px; }
 .vgm-secao__cab h2 { flex: 1 1 auto; margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.005em; }
-.vgm-link { padding: 0; border: 0; background: transparent; cursor: pointer; font-size: 14px; line-height: 18px; font-weight: 700; color: var(--vgm-marca); }
-.vgm-link--escuro { color: var(--vgm-texto); font-weight: 500; min-height: 44px; margin: -10px 0; padding: 0 2px; }
+.sys-btn.vgm-link { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--vgm-marca); }
+.sys-btn.vgm-link--escuro { color: var(--vgm-texto); font-weight: 500; min-height: 44px; margin: -10px 0; padding: 0 2px; }
 .vgm-lista { list-style: none; margin: 0; padding: 0; background: var(--vgm-surface); border-top: 1px solid var(--vgm-borda); border-bottom: 1px solid var(--vgm-borda); }
 .vgm-lista > li + li { border-top: 1px solid var(--vgm-borda); }
 .vgm-vazio { padding: 20px 16px; font-size: 14px; line-height: 20px; color: var(--vgm-mudo); text-align: center; }

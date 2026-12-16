@@ -62,16 +62,11 @@ body.dark .vg-page {
 .vg-titulo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.015em; }
 .vg-subtitulo { margin: 0; font-size: 14px; line-height: 20px; color: var(--vg-texto-2); }
 
-.vg-page :is(.sys-btn, .vg-chip, .vg-link, .vg-kpi--clicavel, .vg-tr--linha):focus-visible { outline: 2px solid var(--vg-foco); outline-offset: 2px; }
+.vg-page :is(.sys-btn, .vg-link, .vg-kpi--clicavel, .vg-tr--linha):focus-visible { outline: 2px solid var(--vg-foco); outline-offset: 2px; }
 
-.vg-link {
-  padding: 0; border: 0; background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700; color: var(--vg-marca);
-}
-.vg-link:hover:not(:disabled) { text-decoration: underline; }
-.vg-link:disabled { opacity: 0.5; cursor: not-allowed; }
-.vg-link--mudo { color: var(--vg-mudo); }
-.vg-link--topo, .vg-link--acao { color: var(--vg-texto); }
+.sys-btn.vg-link { line-height: 16px; font-weight: 700; color: var(--vg-marca); }
+.sys-btn.vg-link--mudo { color: var(--vg-mudo); }
+.sys-btn.vg-link--topo, .sys-btn.vg-link--acao { color: var(--vg-texto); }
 
 .vg-erro {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -110,15 +105,7 @@ body.dark .vg-page {
 
 /* chips */
 .vg-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.vg-chip {
-  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; box-sizing: border-box;
-  border: 1px solid var(--vg-borda); border-radius: 6px; background: var(--vg-surface); color: var(--vg-texto-2);
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; cursor: pointer; white-space: nowrap;
-  transition: background 0.13s ease;
-}
-.vg-chip:hover { background: var(--vg-surface-high); }
 .vg-chip__qtd { font-variant-numeric: tabular-nums; }
-.vg-chip[aria-pressed='true'] { background: var(--vg-chip-ativo-bg); border-color: var(--vg-chip-ativo-bg); color: var(--vg-chip-ativo-fg); }
 
 /* tabela */
 .vg-tabela { --vg-cols: 80px minmax(120px, 1fr) 80px minmax(150px, 176px); display: flex; flex-direction: column; }
@@ -154,7 +141,7 @@ body.dark .vg-page {
 .vg-alerta__icone--crit { color: var(--vg-crit-fg); }
 .vg-alerta__icone--warn { color: var(--vg-warn-fg); }
 .vg-alerta__icone--info { color: var(--vg-info-fg); }
-.vg-link--acao { flex: none; margin-left: auto; }
+.sys-btn.vg-link--acao { flex: none; margin-left: auto; }
 
 /* O desktop usa este layout; abaixo de 980px a tela mobile antiga continua valendo. */
 @media (max-width: 1320px) {
