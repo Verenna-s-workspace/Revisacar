@@ -11,6 +11,7 @@ import './atendimento.css';
 import './atendimentoMobile.css';
 import { semAcento } from '../../../utils/texto';
 
+import { Button } from '../../../components/system';
 interface Props {
   colunas: ColunasKanban;
   agendamentos: Agendamento[];
@@ -168,14 +169,14 @@ export function AtendimentoMobile({
                 ))}
               </div>
               {excede && (
-                <button
-                  type="button"
+                <Button
+                  variant="link"
                   className="atm-vermais"
                   aria-expanded={aberta}
                   onClick={() => setExpandidas(e => ({ ...e, [secao.id]: !aberta }))}
                 >
                   {aberta ? 'Mostrar menos' : `Ver mais ${secao.itens.length - LIMITE_POR_SECAO}`}
-                </button>
+                </Button>
               )}
             </section>
           );
