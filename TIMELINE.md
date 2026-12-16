@@ -1795,3 +1795,16 @@ Troca de 6 botões crus de Ordens pelas variantes `menu` e `chip` e pelo `second
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (menu da linha, chips e Mostrar mais).
+
+## Links e chip de Visão Geral viram `Button` (2026-12-15, branch `refactor/button-chips-visao-geral`)
+
+Troca de 12 botões crus de Visão Geral pelas variantes `link` e `chip` (PR empilhado).
+
+- **Trocados:** 9 `vg-link` do desktop (com os sub-estilos `--mudo`, `--topo` e `--acao`, que seguem por `className`), o chip `vg-chip` e 2 `vgm-link` do mobile (um com `--escuro`).
+- Saíram do CSS: `.vg-chip`, `.vg-link:hover` e `.vg-link:disabled`. `.vg-link`, `.vg-link--*`, `.vgm-link` e `.vgm-link--escuro` ficaram só com o que difere da variante (cor, peso, tamanho do texto), com o prefixo `.sys-btn.` para valer sobre o `link`. Ficou `.vg-chip__qtd`.
+- **Muda na tela:** chip do desktop **26 → 30 de altura (+4)**; links desabilitados apagam o texto em vez de opacidade 0,5. Links: mesmas cores, pesos e tamanhos (o sublinhado no hover já existia no desktop; no mobile passa a existir).
+- **Ficaram crus:** `vgm-kpi`, `vgm-alerta`, `vgm-os` (cartões clicáveis), `vgm-btn-icone` e `vgm-fab` (ícone).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (links do desktop e do mobile, chip).

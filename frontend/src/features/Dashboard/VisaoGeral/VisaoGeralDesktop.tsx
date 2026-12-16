@@ -90,9 +90,9 @@ function KpiFaturamento({ vg, loading, onSalvarMeta, onAbrir }: {
         />
         {erro && <span className="vg-kpi__erro">{erro}</span>}
         <span className="vg-kpi__acoes">
-          <button type="button" className="vg-link" onClick={confirmar} disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar'}</button>
-          <button type="button" className="vg-link vg-link--mudo" onClick={() => setEditando(false)} disabled={salvando}>Cancelar</button>
-          {meta !== null && <button type="button" className="vg-link vg-link--mudo" onClick={() => void salvar(null)} disabled={salvando}>Remover meta</button>}
+          <Button variant="link" className="vg-link" onClick={confirmar} disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar'}</Button>
+          <Button variant="link" className="vg-link vg-link--mudo" onClick={() => setEditando(false)} disabled={salvando}>Cancelar</Button>
+          {meta !== null && <Button variant="link" className="vg-link vg-link--mudo" onClick={() => void salvar(null)} disabled={salvando}>Remover meta</Button>}
         </span>
       </div>
     );
@@ -100,7 +100,7 @@ function KpiFaturamento({ vg, loading, onSalvarMeta, onAbrir }: {
 
   const variacao = calcularVariacao(fat.atual, fat.anterior);
   const botaoMeta = (rotulo: string) => (
-    <button type="button" className="vg-link" onClick={e => { e.stopPropagation(); abrirEdicao(); }}>{rotulo}</button>
+    <Button variant="link" className="vg-link" onClick={e => { e.stopPropagation(); abrirEdicao(); }}>{rotulo}</Button>
   );
   let contexto: React.ReactNode;
   if (meta !== null && meta > 0) {
@@ -215,9 +215,9 @@ export function VisaoGeralDesktop({
             <h2 className="vg-card__titulo">Na oficina agora</h2>
             <div className="vg-chips" role="group" aria-label="Filtrar por situação">
               {FILTROS_PATIO.map(f => (
-                <button key={f} type="button" className="vg-chip" aria-pressed={filtro === f} onClick={() => setFiltro(f)}>
+                <Button variant="chip" key={f} selected={filtro === f} onClick={() => setFiltro(f)}>
                   {ROTULO_FILTRO_PATIO[f]} <span className="vg-chip__qtd">{contagem[f]}</span>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -269,9 +269,9 @@ export function VisaoGeralDesktop({
 
           {!carregando && filtradas.length > LIMITE_LINHAS && (
             <div className="vg-card__rodape">
-              <button type="button" className="vg-link" onClick={() => onNav('atendimento')}>
+              <Button variant="link" className="vg-link" onClick={() => onNav('atendimento')}>
                 Ver mais {filtradas.length - LIMITE_LINHAS} no Atendimento
-              </button>
+              </Button>
             </div>
           )}
         </section>
@@ -281,7 +281,7 @@ export function VisaoGeralDesktop({
           <section className="vg-card" aria-label="Agenda de hoje">
             <div className="vg-card__cab">
               <h2 className="vg-card__titulo">Agenda de hoje</h2>
-              <button type="button" className="vg-link vg-link--topo" onClick={() => onNav('agendamentos')}>Abrir agenda</button>
+              <Button variant="link" className="vg-link vg-link--topo" onClick={() => onNav('agendamentos')}>Abrir agenda</Button>
             </div>
             <ul className="vg-lista">
               {carregando && Array.from({ length: 3 }).map((_, i) => <li key={i} className="vg-item"><Skeleton h={34} r={4} /></li>)}
@@ -297,7 +297,7 @@ export function VisaoGeralDesktop({
               {!carregando && agenda.length === 0 && <li className="vg-vazio">Nenhum agendamento para hoje.</li>}
               {!carregando && agenda.length > LIMITE_AGENDA && (
                 <li className="vg-item vg-item--rodape">
-                  <button type="button" className="vg-link" onClick={() => onNav('agendamentos')}>+{agenda.length - LIMITE_AGENDA} na agenda de hoje</button>
+                  <Button variant="link" className="vg-link" onClick={() => onNav('agendamentos')}>+{agenda.length - LIMITE_AGENDA} na agenda de hoje</Button>
                 </li>
               )}
             </ul>
@@ -306,7 +306,7 @@ export function VisaoGeralDesktop({
           <section className="vg-card" aria-label="Precisa de você">
             <div className="vg-card__cab">
               <h2 className="vg-card__titulo">Precisa de você</h2>
-              <button type="button" className="vg-link vg-link--topo" onClick={() => onNav('alertas')}>Ver todos</button>
+              <Button variant="link" className="vg-link vg-link--topo" onClick={() => onNav('alertas')}>Ver todos</Button>
             </div>
             <ul className="vg-lista">
               {alertas.loading && Array.from({ length: 3 }).map((_, i) => <li key={i} className="vg-item"><Skeleton h={34} r={4} /></li>)}
@@ -328,9 +328,9 @@ export function VisaoGeralDesktop({
                           : detalheDoGrupo(grupo.itens)}
                       </small>
                     </span>
-                    <button type="button" className="vg-link vg-link--acao" onClick={() => (acao ? onAcaoAlerta(acao) : onNav('alertas'))}>
+                    <Button variant="link" className="vg-link vg-link--acao" onClick={() => (acao ? onAcaoAlerta(acao) : onNav('alertas'))}>
                       {rotulo}
-                    </button>
+                    </Button>
                   </li>
                 );
               })}
