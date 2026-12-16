@@ -141,7 +141,7 @@
   },
   "src/features/Dashboard/Clientes/ClientesDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 15
+      "count": 8
     }
   },
   "src/features/Dashboard/Clientes/ClientesMobile.tsx": {
