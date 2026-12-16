@@ -83,12 +83,7 @@ body.dark .fin-page {
 .fin-header__acoes { flex: none; display: flex; align-items: center; gap: 8px; }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.fin-btn--primario { background: var(--fin-marca); color: #fff; }
-.fin-btn--primario:hover:not(:disabled) { background: var(--fin-marca-hover); }
-.fin-btn--secundario { background: var(--fin-surface); color: var(--fin-texto); border-color: var(--fin-borda-forte); box-shadow: var(--fin-sombra-sm); }
-.fin-btn--secundario:hover:not(:disabled) { background: var(--fin-surface-high); }
-.fin-btn--ghost { background: transparent; color: var(--fin-texto); }
-.fin-btn--ghost:hover:not(:disabled) { background: var(--fin-surface-high); }
+
 .fin-btn__contador {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
@@ -96,7 +91,7 @@ body.dark .fin-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.fin-page :is(.fin-btn, .fin-chip, .fin-pilula, .fin-acao, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
+.fin-page :is(.sys-btn, .fin-chip, .fin-pilula, .fin-acao, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
 
 /* ── Aviso ───────────────────────────────────────────────────────────────── */
 .fin-aviso {
