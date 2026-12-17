@@ -1,4 +1,5 @@
 import type { TabelaPeca } from '../../../types';
+import { IconButton } from '../../../components/system';
 import { LIM } from '../../../utils/campos_checklist';
 import { IcX } from './icones';
 import './diagnostico.css';
@@ -65,9 +66,7 @@ export function TabelaPecas({ pecas, editavel = true, onAtualizar, onRemover }: 
 
             {editavel && (
               <div className="osd-cel osd-cel--acao" role="cell">
-                <button type="button" className="osd-ib osd-ib--rm" aria-label={`Remover ${nomeLinha}`} title="Remover linha" onClick={() => onRemover?.(p.id)}>
-                  <IcX size={16} />
-                </button>
+                <IconButton size="lg" variant="bordered" className="osd-ib--rm" aria-label={`Remover ${nomeLinha}`} title="Remover linha" onClick={() => onRemover?.(p.id)} icon={<IcX size={16} />} />
               </div>
             )}
           </div>

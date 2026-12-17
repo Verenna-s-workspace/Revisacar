@@ -6,7 +6,7 @@
   },
   "src/features/Checklist/Diagnostico/ItemInspecao.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 2
     }
   },
   "src/features/Checklist/Diagnostico/MenuSistemas.tsx": {
@@ -15,11 +15,6 @@
     }
   },
   "src/features/Checklist/Diagnostico/SeletorSistemas.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Checklist/Diagnostico/TabelaPecas.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }

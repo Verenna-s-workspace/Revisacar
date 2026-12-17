@@ -118,8 +118,8 @@
 .osd-ib:hover { background: var(--color-surface-high); }
 /* Ligado = escuro sólido: o vermelho da marca fica só no botão principal da tela */
 .osd-ib[aria-pressed='true'] { border-color: var(--color-text); background: var(--color-text); color: var(--color-surface); }
-.osd-ib--obs[data-tem='true'] { background: var(--color-warn-bg); border-color: var(--color-warn-border); color: var(--color-warn); }
-.osd-ib--rm:hover { color: var(--color-crit); background: var(--color-crit-bg); }
+.sys-icon-btn.osd-ib--obs[data-tem='true'] { background: var(--color-warn-bg); border-color: var(--color-warn-border); color: var(--color-warn); }
+.sys-icon-btn.osd-ib--rm:hover:not(:disabled) { color: var(--color-crit); background: var(--color-crit-bg); }
 
 /* O card tem espaço para tudo na mesma linha: nome | status | ações */
 @container osd (min-width: 640px) {
@@ -128,6 +128,7 @@
   .osd-item__acoes { grid-column: 3; }
   .osd-st { flex-direction: row; gap: 6px; min-height: 36px; padding: 0 8px; font-size: 0.8125rem; }
   .osd-ib { min-height: 32px; min-width: 32px; padding: 0 8px; }
+  .sys-icon-btn.osd-ib--obs, .sys-icon-btn.osd-ib--rm { width: 32px; height: 32px; }
 }
 
 .osd-rodape-lista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }

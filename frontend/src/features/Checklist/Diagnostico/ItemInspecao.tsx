@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { STATUS_CONFIG } from '../../../constants';
 import { Textarea } from '../../../components/inputs/Textarea';
+import { IconButton } from '../../../components/system';
 import { LIM } from '../../../utils/campos_checklist';
 import { IcAlerta, IcCheck, IcCriticoX, IcLapis, IcMenos, IcTroca, IcX } from './icones';
 import './diagnostico.css';
@@ -82,17 +83,14 @@ export function ItemInspecao({ sid, name, data, onSetStatus, onSetObs, trocado, 
           <IcTroca size={16} />
           Trocar
         </button>
-        <button
-          type="button" className="osd-ib osd-ib--obs" data-tem={obs ? 'true' : 'false'} aria-expanded={editor}
+        <IconButton
+          size="lg" variant="bordered" className="osd-ib--obs" data-tem={obs ? 'true' : 'false'} aria-expanded={editor}
           aria-label={obs ? 'Editar observação' : 'Adicionar observação'} title={obs ? 'Editar observação' : 'Adicionar observação'}
           onClick={() => setEditor((o) => !o)}
-        >
-          <IcLapis size={16} />
-        </button>
+          icon={<IcLapis size={16} />}
+        />
         {onRemover && (
-          <button type="button" className="osd-ib osd-ib--rm" aria-label={`Remover ${name}`} title="Remover item" onClick={onRemover}>
-            <IcX size={16} />
-          </button>
+          <IconButton size="lg" variant="bordered" className="osd-ib--rm" aria-label={`Remover ${name}`} title="Remover item" onClick={onRemover} icon={<IcX size={16} />} />
         )}
       </div>
 

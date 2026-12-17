@@ -2014,3 +2014,14 @@ Troca de quatro botões crus `osf-icbtn` por `IconButton size="lg" variant="bord
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Observação e remover do Diagnóstico viram IconButton (2026-12-17, branch `refactor/icon-diagnostico`)
+
+Troca de três botões crus `osd-ib` só de ícone por `IconButton size="lg" variant="bordered"` (PR empilhado): observação e remover em `ItemInspecao` e remover linha em `TabelaPecas`. As cores de observação preenchida (aviso) e do hover de remover (crítico) e os 32 de lado na tela larga (`@container osd`) ficaram em `.sys-icon-btn.osd-ib--obs` e `--rm`.
+
+- **Muda na tela:** 44 × 44 (32 na tela larga) iguais; raio 7 → 6; borda `--color-border-md` → `--color-border-high` e sombra leve do `bordered`; foco deixa de ser preto (`--color-text`) e passa ao azul do `IconButton`.
+- **Ficou cru:** `osd-ib` "Trocar" (tem texto e estado ligado/desligado); fica para quando houver variante de alternar.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
