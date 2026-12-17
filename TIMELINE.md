@@ -1973,3 +1973,13 @@ Troca do botão cru `vem-acao` (cadastrar veículo) por `IconButton size="lg"` (
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Ações do Financeiro (mobile e desktop) viram IconButton (2026-12-17, branch `refactor/icon-financeiro`)
+
+Troca de `finm-acao` (novo lançamento, mobile) por `IconButton size="lg"` e das três `fin-acao` da linha de lançamento (marcar como pago, editar, cancelar; desktop) por `IconButton size="sm"` (PR empilhado). Saiu `.finm-acao`; `.fin-acao` ficou só com cor, opacidade (aparece no hover da linha) e as cores de hover, com o prefixo `.sys-icon-btn.`.
+
+- **Muda na tela:** mobile igual (44, ícone 22); desktop 28 → 32 de lado, ícone 20, raio 6 igual; foco passa a ser o do `IconButton`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

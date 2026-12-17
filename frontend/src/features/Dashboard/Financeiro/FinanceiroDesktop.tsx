@@ -28,6 +28,7 @@ import '../../../components/system/Status.css';
 import './financeiroDesktop.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 
+import { IconButton } from '../../../components/system';
 const POR_PAGINA = 20;
 
 const classeStatus = (t: Transacao) => (t.vencido ? 'os-status--recusada' : t.status === 'pago' ? 'os-status--finalizada' : 'os-status--pendente_aprovacao');
@@ -330,10 +331,10 @@ export function FinanceiroDesktop(p: FinanceiroProps) {
                       {p.podeEditar && (
                         <div className="fin-cel fin-cel--acoes" role="cell">
                           {t.status === 'pendente' && (
-                            <button type="button" className="fin-acao fin-acao--ok" onClick={() => p.onMarcarPago(t.id)} aria-label="Marcar como pago" title="Marcar como pago">{IcConfirmar}</button>
+                            <IconButton size="sm" className="fin-acao fin-acao--ok" onClick={() => p.onMarcarPago(t.id)} aria-label="Marcar como pago" title="Marcar como pago" icon={IcConfirmar} />
                           )}
-                          <button type="button" className="fin-acao" onClick={() => p.onEditar(t)} aria-label="Editar lançamento" title="Editar">{IcEditar}</button>
-                          <button type="button" className="fin-acao fin-acao--perigo" onClick={() => p.onCancelar(t)} aria-label="Cancelar lançamento" title="Cancelar">{IcLixeira}</button>
+                          <IconButton size="sm" className="fin-acao" onClick={() => p.onEditar(t)} aria-label="Editar lançamento" title="Editar" icon={IcEditar} />
+                          <IconButton size="sm" className="fin-acao fin-acao--perigo" onClick={() => p.onCancelar(t)} aria-label="Cancelar lançamento" title="Cancelar" icon={IcLixeira} />
                         </div>
                       )}
                     </div>

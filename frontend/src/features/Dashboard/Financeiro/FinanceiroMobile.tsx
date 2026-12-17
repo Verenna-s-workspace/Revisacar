@@ -36,7 +36,7 @@ import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
-import { Button, Segmentado } from '../../../components/system';
+import { Button, Segmentado, IconButton } from '../../../components/system';
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
 const ATALHOS_PERIODO: PeriodoId[] = ['este-mes', 'mes-passado', 'esta-semana', 'ultima-semana', 'trimestre'];
@@ -207,9 +207,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
           </div>
           <BotaoPrivacidade variante="mobile" />
           {p.podeEditar && (
-            <button type="button" className="finm-acao" onClick={p.onNovo} aria-label="Novo lançamento">
-              {IcMais}
-            </button>
+            <IconButton size="lg" onClick={p.onNovo} aria-label="Novo lançamento" icon={IcMais} />
           )}
         </div>
 
