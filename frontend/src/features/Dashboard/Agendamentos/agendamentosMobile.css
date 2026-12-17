@@ -93,13 +93,6 @@ body.dark .agm {
   font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-.agm-acao {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
-  border: 0; border-radius: 6px; background: transparent; color: var(--agm-texto); cursor: pointer;
-}
-.agm-acao svg { width: 22px; height: 22px; }
-.agm-acao:active { background: var(--agm-surface-high); }
-
 /* ── Busca + Filtros ─────────────────────────────────────────────────────── */
 .agm-busca {
   flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px;
@@ -308,7 +301,7 @@ body.dark .agm {
 .agm-vazio .sys-btn { margin-top: 10px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .agm-linha:hover, .agm-grupo__cab:hover, .agm-mes__dia:hover, .agm-nav-btn:hover, .agm-acao:hover { background: var(--agm-surface-high); }
+  .agm-linha:hover, .agm-grupo__cab:hover, .agm-mes__dia:hover, .agm-nav-btn:hover { background: var(--agm-surface-high); }
   .agm-evento:hover { filter: brightness(0.97); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1933,3 +1933,13 @@ Novo `components/system/IconButton.tsx` (CSS em `system.css`, documentado em `co
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (o Voltar das 4 telas a 390 px: tamanho, toque e foco).
+
+## Ação da barra da Agenda mobile vira IconButton (2026-12-17, branch `refactor/icon-agendamentos`)
+
+Troca do botão cru `agm-acao` (novo agendamento) por `IconButton size="lg"` (PR empilhado). Saiu `.agm-acao`.
+
+- **Muda na tela:** 44 × 44 e ícone 22 iguais; pressionar mantém o fundo; foco passa a ser o do `IconButton`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
