@@ -290,24 +290,14 @@ body.dark .alm-page {
   overflow-wrap: anywhere;
 }
 
-.alm-cartao__menu-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+.sys-icon-btn.alm-cartao__menu-btn {
   margin: -10px -10px -10px 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
   color: var(--alm-mudo);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.alm-cartao__menu-btn:active {
-  background: var(--alm-surface-high);
+.sys-icon-btn.alm-cartao__menu-btn svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* ── Ações da linha ──────────────────────────────────────────────────────── */
@@ -563,7 +553,7 @@ body.dark .alm-page {
   cursor: pointer;
 }
 
-.alm-page :is(.sys-btn, .alm-atualizar, .alm-btn, .alm-mais-btn, .alm-cartao__menu-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible {
+.alm-page :is(.sys-btn, .alm-atualizar, .alm-btn, .alm-mais-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible {
   outline: 2px solid var(--alm-foco);
   outline-offset: 2px;
 }

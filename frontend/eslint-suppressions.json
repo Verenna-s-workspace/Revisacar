@@ -86,12 +86,12 @@
   },
   "src/features/Dashboard/Alertas/AlertasDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 6
     }
   },
   "src/features/Dashboard/Alertas/alertasComum.tsx": {

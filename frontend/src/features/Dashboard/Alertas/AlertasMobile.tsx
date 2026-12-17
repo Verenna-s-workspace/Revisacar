@@ -182,15 +182,14 @@ export function AlertasMobile({
                       <div className="alm-cartao__titulo">{alerta.titulo}</div>
                       {alerta.detalhe && <div className="alm-cartao__detalhe">{alerta.detalhe}</div>}
                     </div>
-                    <button
-                      type="button"
+                    <IconButton
+                      size="lg"
                       className="alm-cartao__menu-btn"
                       aria-label={`Adiar ou dispensar: ${alerta.titulo}`}
                       aria-haspopup="dialog"
                       onClick={() => setSheetAlerta(alerta)}
-                    >
-                      {iconeMaisAcoes(18)}
-                    </button>
+                      icon={iconeMaisAcoes(18)}
+                    />
                   </div>
                   <div className="alm-acoes">{renderAcoesDaLinha(alerta)}</div>
                 </article>

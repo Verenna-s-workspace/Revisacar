@@ -1993,3 +1993,14 @@ Troca dos três botões crus `esm-acao` (novo kit, novo produto e filtros) por `
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Menu "⋯" dos cartões de Alertas vira IconButton (2026-12-17, branch `refactor/icon-alertas`)
+
+Troca dos botões crus `alm-cartao__menu-btn` (mobile, 44) e `al-btn al-btn--icone` (desktop, 32) por `IconButton` (PR empilhado). Cor (`--alm-mudo` / `--al-mudo`), margem negativa e tamanho do ícone (18 e 16) ficaram em `className`, com o prefixo `.sys-icon-btn.`. `al-btn` e `alm-btn` seguem em uso por outros botões (PR do ghost).
+
+- **Muda na tela:** mobile e desktop com o mesmo tamanho, ícone e cor; hover do desktop só troca a cor do ícone (o fundo vem do `IconButton`); foco passa a ser o do `IconButton`.
+- **Ficaram crus (têm texto):** `alm-atualizar` (Atualizar, Tentar de novo, Fechar) e `alm-escondidos-toggle`; vão para o PR de botões de ação.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
