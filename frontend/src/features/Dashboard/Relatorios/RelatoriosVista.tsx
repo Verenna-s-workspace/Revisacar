@@ -10,6 +10,7 @@ import { FaturamentoGraficoDesktop, OrdensGraficoDesktop } from './relatoriosGra
 import { DestaquesPeriodo } from './destaquesPeriodo';
 import { IcCaixa, IcChave, IcVazio } from './relatoriosIcones';
 import { formatBRL } from '../../../utils/formato';
+import { Button } from '../../../components/system';
 import '../../../components/system/Status.css';
 import './relatorios.css';
 
@@ -278,13 +279,9 @@ export function RelatoriosVista({
       {erro && !carregando && (
         <div className='rel-aviso os-status--recusada' role='alert'>
           <p>{erro}</p>
-          <button
-            type='button'
-            className={mobile ? 'rel-aviso__btn' : 'rel-btn rel-btn--secundario rel-btn--sm'}
-            onClick={onRecarregar}
-          >
+          <Button size={mobile ? 'lg' : 'sm'} onClick={onRecarregar}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
 

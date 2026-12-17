@@ -259,12 +259,6 @@ body.dark .rel-page {
   background: var(--rel-surface-high);
 }
 
-.rel-btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  gap: 6px;
-}
-
 .rel-page :is(.rel-btn, .rel-seg__btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
   outline: 2px solid var(--rel-foco);
   outline-offset: 2px;
@@ -972,19 +966,6 @@ body.dark .rel-page {
   font-weight: 500;
 }
 
-.rel-aviso__btn {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--st-borda);
-  border-radius: 6px;
-  background: var(--rel-surface);
-  color: inherit;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .rel-page--mobile .rel-aviso p {
   flex: 0 1 auto;
   min-width: auto;
@@ -1130,7 +1111,7 @@ body.dark .rel-page {
 
 /* ── Foco, modal de período em telas estreitas e movimento ──────────────── */
 
-.rel-page--mobile :is(.rel-topo__voltar, .rel-topo__filtros, .rel-aviso__btn, .rel-btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
+.rel-page--mobile :is(.rel-topo__voltar, .rel-topo__filtros, .sys-btn, .rel-btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
   outline: 2px solid var(--rel-foco);
   outline-offset: -2px;
 }
