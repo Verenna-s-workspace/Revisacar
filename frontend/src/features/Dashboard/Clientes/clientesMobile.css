@@ -87,31 +87,6 @@ body.dark .clm-sheet-backdrop {
   white-space: nowrap;
 }
 
-.clm-acao {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--clm-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.clm-acao svg {
-  width: 22px;
-  height: 22px;
-}
-
-.clm-acao:active {
-  background: var(--clm-surface-high);
-}
-
 /* ── Busca + Botão Filtros ───────────────────────────────────────────────── */
 
 .clm-busca {
@@ -541,7 +516,7 @@ body.dark .clm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.clm-page :is(.clm-acao, .sys-btn, .clm-mais-btn, .clm-acoes__btn):focus-visible,
+.clm-page :is(.sys-btn, .clm-mais-btn, .clm-acoes__btn):focus-visible,
 .clm-page .clm-cartao:focus-visible {
   outline: 2px solid var(--clm-foco);
   outline-offset: -2px;

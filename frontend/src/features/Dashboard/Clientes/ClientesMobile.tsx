@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActionSheet, Button } from '../../../components/system';
+import { ActionSheet, Button, IconButton } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
@@ -102,14 +102,7 @@ export function ClientesMobile({
             <p className="clm-subtitulo">{loading ? 'Carregando clientes…' : subtitulo}</p>
           </div>
 
-          <button
-            type="button"
-            className="clm-acao"
-            onClick={onNovoCliente}
-            aria-label="Cadastrar cliente"
-          >
-            {IcMais}
-          </button>
+          <IconButton size="lg" onClick={onNovoCliente} aria-label="Cadastrar cliente" icon={IcMais} />
         </div>
 
         <div className="rc-busca-linha">
