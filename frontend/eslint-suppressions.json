@@ -231,7 +231,7 @@
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 4
     }
   },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {

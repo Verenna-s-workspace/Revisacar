@@ -16,7 +16,7 @@ import { dataPorExtensoCurta, formatBRL, formatBRLInteiro } from '../../../utils
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
-import { Button } from '../../../components/system';
+import { Button, IconButton } from '../../../components/system';
 /** Quantas OS aparecem em "Na oficina agora" (o resto está em "Ver todas"). */
 const LIMITE_LINHAS = 6;
 
@@ -76,13 +76,16 @@ export function VisaoGeralMobile({
         <div className="vgm-barra">
           <span className="vgm-oficina">{nomeOficina || 'Oficina'}</span>
           <BotaoPrivacidade variante="mobile" />
-          <button
-            type="button" className="vgm-btn-icone" onClick={() => onNav('alertas')}
+          <IconButton
+            size="lg" className="vgm-btn-icone" onClick={() => onNav('alertas')}
             aria-label={totalAlertas > 0 ? `Ver alertas (${totalAlertas})` : 'Ver alertas'}
-          >
-            {IcSino}
-            {totalAlertas > 0 && <span className="vgm-badge">{totalAlertas > 99 ? '99+' : totalAlertas}</span>}
-          </button>
+            icon={(
+              <>
+                {IcSino}
+                {totalAlertas > 0 && <span className="vgm-badge">{totalAlertas > 99 ? '99+' : totalAlertas}</span>}
+              </>
+            )}
+          />
         </div>
         <div className="vgm-titulo-bloco">
           <h1 className="vgm-titulo">Hoje</h1>

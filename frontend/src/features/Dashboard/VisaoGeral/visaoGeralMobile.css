@@ -39,7 +39,7 @@ body.dark .vgm-page {
 .vgm-topo { background: var(--vgm-surface); padding-top: env(safe-area-inset-top, 0px); }
 .vgm-barra { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 4px 0 16px; }
 .vgm-oficina { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vgm-btn-icone,
+.sys-icon-btn.vgm-btn-icone { position: relative; }
 .vgm-barra .dashboard-mobile-topbar__button {
   position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent;
