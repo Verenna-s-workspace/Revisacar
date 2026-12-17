@@ -158,7 +158,6 @@ body.dark .agm {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0;
   border: 0; border-radius: 6px; background: transparent; color: var(--agm-texto); cursor: pointer;
 }
-.agm-nav-btn svg { width: 20px; height: 20px; }
 .agm-nav-btn--texto { padding: 0 10px; font-size: 13px; line-height: 16px; font-weight: 700; }
 .agm-nav-btn:active { background: var(--agm-surface-high); }
 

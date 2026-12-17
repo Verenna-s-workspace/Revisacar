@@ -4,9 +4,7 @@ import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icones';
 import { Input } from '../../../components/inputs/Input';
 import { Textarea } from '../../../components/inputs/Textarea';
-import {
-  Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
-} from '../../../components/system';
+import { Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection, IconButton } from '../../../components/system';
 import './novoAgendamento.css';
 import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento';
 import { DuracaoSelector } from './DuracaoSelector';
@@ -163,13 +161,9 @@ export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onCl
               aside={
                 <ModalSection icon={Icons.cal} title="Data">
                   <div className="na-cal__head">
-                    <button type="button" className="na-cal__nav" onClick={() => setCalDate(d => addMonths(d, -1))} aria-label="Mês anterior">
-                      {AgendaIcons.chevsL}
-                    </button>
+                    <IconButton variant="bordered" className="na-cal__nav" onClick={() => setCalDate(d => addMonths(d, -1))} aria-label="Mês anterior" icon={AgendaIcons.chevsL} />
                     <span className="na-cal__mes">{MONTHS[month]} {year}</span>
-                    <button type="button" className="na-cal__nav" onClick={() => setCalDate(d => addMonths(d, 1))} aria-label="Próximo mês">
-                      {AgendaIcons.chevsR}
-                    </button>
+                    <IconButton variant="bordered" className="na-cal__nav" onClick={() => setCalDate(d => addMonths(d, 1))} aria-label="Próximo mês" icon={AgendaIcons.chevsR} />
                   </div>
 
                   <div>

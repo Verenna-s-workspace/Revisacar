@@ -3,12 +3,9 @@
 
 .na-cal__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .na-cal__mes { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--sm-texto); }
-.na-cal__nav {
-  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
-  border: 1px solid var(--sm-borda-forte); border-radius: 6px; background: var(--sm-surface); color: var(--sm-mudo); cursor: pointer;
-}
-.na-cal__nav:hover { background: var(--sm-surface-alta); color: var(--sm-texto); }
-.na-cal__nav:focus-visible, .na-dia:focus-visible, .na-slot:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-icon-btn.na-cal__nav { color: var(--sm-mudo); }
+.sys-icon-btn.na-cal__nav:hover:not(:disabled) { background: var(--sm-surface-alta); color: var(--sm-texto); }
+.na-dia:focus-visible, .na-slot:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
 
 .na-cal__semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .na-cal__dow { padding: 4px 0; text-align: center; font-size: 11px; line-height: 16px; font-weight: 700; text-transform: uppercase; color: var(--sm-mudo); }

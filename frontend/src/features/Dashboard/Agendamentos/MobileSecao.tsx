@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { IconButton } from '../../../components/system';
 import { IcSetaDir, IcSetaEsq } from './icones';
 
 interface MobileSecaoProps {
@@ -22,8 +23,8 @@ export function MobileSecao({ titulo, periodo, onHoje, onAnterior, onProximo }: 
       <h2 className="agm-secao__titulo">{titulo}</h2>
       <div className="agm-secao__nav">
         <button type="button" className="agm-nav-btn agm-nav-btn--texto" onClick={onHoje}>Hoje</button>
-        <button type="button" className="agm-nav-btn" aria-label={anterior} onClick={onAnterior}>{IcSetaEsq}</button>
-        <button type="button" className="agm-nav-btn" aria-label={proximo} onClick={onProximo}>{IcSetaDir}</button>
+        <IconButton size="lg" aria-label={anterior} onClick={onAnterior} icon={IcSetaEsq} />
+        <IconButton size="lg" aria-label={proximo} onClick={onProximo} icon={IcSetaDir} />
       </div>
     </div>
   );
