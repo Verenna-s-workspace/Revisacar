@@ -15,7 +15,7 @@ import { formatBRL } from '../../../utils/formato';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
 import './ordensMobile.css';
 
-import { Button } from '../../../components/system';
+import { Button, IconButton } from '../../../components/system';
 interface Props {
   ordens: OrdemRow[];
   loading: boolean;
@@ -83,9 +83,7 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
               {ordens.length} {ordens.length === 1 ? 'ordem' : 'ordens'} · {noPatioAgora} na oficina
             </p>
           </div>
-          <button type="button" className="osm-acao" aria-label="Buscar ordens" onClick={focarBusca}>
-            {IcBuscar}
-          </button>
+          <IconButton size="lg" aria-label="Buscar ordens" onClick={focarBusca} icon={IcBuscar} />
         </div>
 
         <div className="osm-busca-linha">

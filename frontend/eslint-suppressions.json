@@ -201,7 +201,7 @@
   },
   "src/features/Dashboard/Ordens/OrdensMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 2
     }
   },
   "src/features/Dashboard/Relatorios/RelatoriosVista.tsx": {
