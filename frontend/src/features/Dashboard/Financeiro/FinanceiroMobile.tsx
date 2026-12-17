@@ -36,7 +36,7 @@ import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
-import { Button } from '../../../components/system';
+import { Button, Segmentado } from '../../../components/system';
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
 const ATALHOS_PERIODO: PeriodoId[] = ['este-mes', 'mes-passado', 'esta-semana', 'ultima-semana', 'trimestre'];
@@ -286,23 +286,26 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
           )}
 
           {/* Seções */}
-          <div className="finm-abas" role="tablist" aria-label="Seções do Financeiro">
-            {abas.map(a => (
-              <button
-                key={a.id}
-                type="button"
-                role="tab"
-                id={`finm-aba-${a.id}`}
-                aria-selected={aba === a.id}
-                aria-controls={`finm-painel-${a.id}`}
-                className="finm-aba"
-                onClick={() => setAba(a.id)}
-              >
-                {a.rotulo}
-                {a.qtd !== undefined && <span className={`finm-aba__qtd${a.alerta ? ' finm-aba__qtd--alerta' : ''}`}>{a.qtd}</span>}
-              </button>
-            ))}
-          </div>
+          <Segmentado
+            mode="tabs"
+            size="lg"
+            block
+            className="finm-abas"
+            ariaLabel="Seções do Financeiro"
+            value={aba}
+            onChange={setAba}
+            options={abas.map(a => ({
+              value: a.id,
+              id: `finm-aba-${a.id}`,
+              controls: `finm-painel-${a.id}`,
+              label: (
+                <>
+                  {a.rotulo}
+                  {a.qtd !== undefined && <span className={`finm-aba__qtd${a.alerta ? ' finm-aba__qtd--alerta' : ''}`}>{a.qtd}</span>}
+                </>
+              ),
+            }))}
+          />
 
           {/* ── Lançamentos ─────────────────────────────────────────────── */}
           {aba === 'lancamentos' && (
