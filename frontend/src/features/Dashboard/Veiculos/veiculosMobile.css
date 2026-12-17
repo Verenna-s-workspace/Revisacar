@@ -159,19 +159,6 @@ body.dark .vem-page {
 
 /* ── Aviso de erro ───────────────────────────────────────────────────────── */
 
-.vem-aviso__btn {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--st-borda);
-  border-radius: 6px;
-  background: var(--vem-surface);
-  color: inherit;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 /* ── Lista ───────────────────────────────────────────────────────────────── */
 .vem-lista {
   background: var(--vem-surface);
@@ -368,24 +355,8 @@ body.dark .vem-acoes__btn--perigo {
   color: var(--vem-texto);
 }
 
-.vem-vazio__btn {
+.sys-btn.vem-vazio__btn {
   margin-top: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 6px;
-  border: 1px solid var(--vem-borda-forte);
-  background: var(--vem-surface);
-  color: var(--vem-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.vem-vazio__btn--primario {
-  border-color: var(--vem-marca);
-  background: var(--vem-marca);
-  color: #FFFFFF;
 }
 
 /* ── Bottom Sheet de ações do veículo ────────────────────────────────────── */
