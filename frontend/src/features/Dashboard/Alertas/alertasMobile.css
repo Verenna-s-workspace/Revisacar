@@ -539,18 +539,11 @@ body.dark .alm-page {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.alm-desfazer__btn {
-  min-height: 44px;
+.sys-btn.alm-desfazer__btn {
   padding: 0 6px;
-  border: 0;
-  background: transparent;
   color: inherit;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
 
 .alm-page :is(.sys-btn, .alm-atualizar, .alm-btn, .alm-mais-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible {
