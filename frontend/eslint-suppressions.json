@@ -166,7 +166,7 @@
   },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 8
+      "count": 5
     }
   },
   "src/features/Dashboard/Financeiro/LancamentoSheet.tsx": {

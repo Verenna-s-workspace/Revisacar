@@ -239,7 +239,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
       {p.erro && (
         <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{p.erro}</span>
-          <button type="button" className="finm-aviso__btn" onClick={p.onRecarregar}>Tentar de novo</button>
+          <Button size="lg" onClick={p.onRecarregar}>Tentar de novo</Button>
         </div>
       )}
 
@@ -371,7 +371,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                       <>
                         <strong>Nenhum lançamento encontrado</strong>
                         <span>Ajuste a busca ou os filtros aplicados.</span>
-                        <button type="button" className="finm-vazio__btn" onClick={limparLancamentos}>Limpar filtros</button>
+                        <Button size="lg" className="finm-vazio__btn" onClick={limparLancamentos}>Limpar filtros</Button>
                       </>
                     )}
                   </div>
@@ -514,7 +514,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                         : 'Ajuste a busca ou o filtro aplicado.'}
                     </span>
                     {contasOrdenadas.length > 0 && (
-                      <button type="button" className="finm-vazio__btn" onClick={() => { setContasFiltro('todas'); setContasBusca(''); }}>Limpar filtros</button>
+                      <Button size="lg" className="finm-vazio__btn" onClick={() => { setContasFiltro('todas'); setContasBusca(''); }}>Limpar filtros</Button>
                     )}
                   </div>
                 ) : (
