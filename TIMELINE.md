@@ -2108,3 +2108,13 @@ O botão "Tentar novamente" de `RelatoriosVista`, que escolhia a classe por `mob
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de ação dos cartões de Alertas viram Button (ghost sem fundo) (2026-12-17, branch `refactor/alertas-ghost`)
+
+`botoesDoAlerta` (`alertasComum.tsx`) deixa de receber o parâmetro `classes` (`{ ghost, secondary }`) e passa a receber `visual: { size, className? }`; dentro usa `<Button variant="ghost">` e `<Button>` (secundário). Desktop passa `{ size: 'sm' }`; mobile, `{ size: 'lg', className: 'alm-btn' }` (`.sys-btn.alm-btn` guarda só `flex: 1 1 0; min-width: 0`). Também viraram `Button`: "Voltar a mostrar" (`alm-btn`) e os três `alm-atualizar` do mobile (Atualizar e Tentar de novo secundários; Fechar do aviso, `ghost`). Saíram `.al-btn*`, `.alm-btn--ghost`, `.alm-btn--secondary` e o miolo de `.alm-atualizar`.
+
+- **Muda na tela:** o ghost do mobile perde o fundo cinza (`--alm-surface-high`) e fica transparente como o do desktop; desktop 32 igual (13/700 → 13/600), mobile 44 igual; desabilitado passa a cinza do `Button` (era opacidade 50–55%); hover do mobile com mouse ganha o fundo do `Button`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

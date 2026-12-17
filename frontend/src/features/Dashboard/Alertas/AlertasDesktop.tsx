@@ -136,7 +136,7 @@ export function AlertasDesktop({
 
     return (
       <>
-        {botoesDoAlerta(alerta, { ghost: 'al-btn al-btn--ghost', secondary: 'al-btn al-btn--secondary' }, {
+        {botoesDoAlerta(alerta, { size: 'sm' }, {
           onAcao, handleAdiar, abrirRegistrarPagamento, abrirWhatsApp, abrirAjustarMinimo, abrirRegistrarCompra,
         })}
         {menuAdiarDispensar}

@@ -68,7 +68,7 @@ export function AlertasMobile({
 
 
   const renderAcoesDaLinha = (alerta: AlertaItem) =>
-    botoesDoAlerta(alerta, { ghost: 'alm-btn alm-btn--ghost', secondary: 'alm-btn alm-btn--secondary' }, {
+    botoesDoAlerta(alerta, { size: 'lg', className: 'alm-btn' }, {
       onAcao, handleAdiar, abrirRegistrarPagamento, abrirWhatsApp, abrirAjustarMinimo, abrirRegistrarCompra,
     });
 
@@ -83,9 +83,9 @@ export function AlertasMobile({
               {loading ? 'Verificando pendências…' : textoSubtituloResumo(gruposVisiveis, totalVisiveis)}
             </p>
           </div>
-          <button type="button" className="alm-atualizar" onClick={onRecarregar} disabled={loading}>
+          <Button size="lg" className="alm-atualizar" onClick={onRecarregar} disabled={loading}>
             {loading ? 'Atualizando…' : 'Atualizar'}
-          </button>
+          </Button>
         </div>
 
         {!erro && (loading || alertas.length > 0 || escondidos.length > 0) && (
@@ -110,20 +110,16 @@ export function AlertasMobile({
         {erro && (
           <div className="alm-aviso alm-aviso--crit" role="alert">
             <span>{erro}</span>
-            <button type="button" className="alm-atualizar" onClick={onRecarregar}>Tentar de novo</button>
+            <Button size="lg" className="alm-atualizar" onClick={onRecarregar}>Tentar de novo</Button>
           </div>
         )}
 
         {(erroAcao || avisoLocal) && (
           <div className="alm-aviso alm-aviso--crit" role="alert">
             <span>{erroAcao || avisoLocal}</span>
-            <button
-              type="button"
-              className="alm-atualizar"
-              onClick={() => { onLimparErroAcao(); setAvisoLocal(null); }}
-            >
+            <Button variant="ghost" size="lg" className="alm-atualizar" onClick={() => { onLimparErroAcao(); setAvisoLocal(null); }}>
               Fechar
-            </button>
+            </Button>
           </div>
         )}
 
@@ -240,9 +236,9 @@ export function AlertasMobile({
                       </div>
                     </div>
                     <div className="alm-acoes">
-                      <button type="button" className="alm-btn alm-btn--secondary" onClick={() => void handleRestaurar(a.id)}>
+                      <Button size="lg" className="alm-btn" onClick={() => void handleRestaurar(a.id)}>
                         Voltar a mostrar
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ))}
