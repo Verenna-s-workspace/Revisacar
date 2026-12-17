@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Valor } from '../../../components/Privacidade';
 import { Select } from '../../../components/inputs/Select';
-import { Button, Modal, ModalHeader, ModalBody, ModalSection, ModalFooter } from '../../../components/system';
+import { Button, Modal, ModalHeader, ModalBody, ModalSection, ModalFooter, IconButton } from '../../../components/system';
 import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { FILTROS, ROTULO_FILTRO, useVistaEstoque } from './estoqueComum';
 import type { EstoqueProps } from './estoqueComum';
@@ -75,12 +75,8 @@ export function EstoqueMobile({
           </div>
           {!erro && (
             <>
-              <button type="button" className="esm-acao esm-acao--borda" aria-label="Novo kit" onClick={onNovoKit}>
-                {IcCaixa}
-              </button>
-              <button type="button" className="esm-acao esm-acao--primaria" aria-label="Novo produto" onClick={() => onNovoProduto(categoria || undefined)}>
-                {IcMais}
-              </button>
+              <IconButton size="lg" variant="bordered" aria-label="Novo kit" onClick={onNovoKit} icon={IcCaixa} />
+              <IconButton size="lg" aria-label="Novo produto" onClick={() => onNovoProduto(categoria || undefined)} icon={IcMais} />
             </>
           )}
         </div>
@@ -102,17 +98,21 @@ export function EstoqueMobile({
                   enterKeyHint="search"
                 />
               </label>
-              <button
-                type="button"
-                className="esm-acao esm-acao--borda esm-filtro-btn"
+              <IconButton
+                size="lg"
+                variant="bordered"
+                className="esm-filtro-btn"
                 aria-label={categoria ? `Filtros (categoria: ${categoria})` : 'Filtros'}
                 aria-haspopup="dialog"
                 disabled={emKits}
                 onClick={() => setFiltrosAbertos(true)}
-              >
-                {IcFiltros}
-                {categoria && !emKits && <span className="esm-filtro-btn__ponto" aria-hidden="true" />}
-              </button>
+                icon={(
+                  <>
+                    {IcFiltros}
+                    {categoria && !emKits && <span className="esm-filtro-btn__ponto" aria-hidden="true" />}
+                  </>
+                )}
+              />
             </div>
 
             <div className="rc-filtros" role="group" aria-label="Filtrar o estoque">
