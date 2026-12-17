@@ -1,4 +1,5 @@
 import { Button } from '../../../components/system/Button';
+import { Segmentado } from '../../../components/system/Segmentado';
 import { useEffect, useMemo, useRef } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { addDays, addMonths, toISODate } from '../../../utils/agenda';
@@ -134,13 +135,12 @@ export function AgendamentosDesktop({
                 </Button>
               </div>
 
-              <div className="ag-segmentado" role="group" aria-label="Visão da agenda">
-                {VISOES.map(v => (
-                  <button key={v.modo} type="button" className="ag-segmentado__item" aria-pressed={viewMode === v.modo} onClick={() => onViewMode(v.modo)}>
-                    {v.rotulo}
-                  </button>
-                ))}
-              </div>
+              <Segmentado
+                ariaLabel="Visão da agenda"
+                value={viewMode}
+                onChange={onViewMode}
+                options={VISOES.map(v => ({ value: v.modo, label: v.rotulo }))}
+              />
             </>
           )}
 

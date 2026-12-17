@@ -54,14 +54,9 @@
       "count": 4
     }
   },
-  "src/features/Dashboard/Agendamentos/AgendamentosDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Agendamentos/AgendamentosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 4
     }
   },
   "src/features/Dashboard/Agendamentos/MobileDiasTira.tsx": {

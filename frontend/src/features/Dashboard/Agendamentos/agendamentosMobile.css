@@ -131,16 +131,6 @@ body.dark .agm {
 .agm-pilula__visual svg { color: var(--agm-sutil); }
 .agm-pilula--limpar .agm-pilula__visual { border-style: solid; border-color: transparent; padding: 0 12px; font-weight: 700; color: var(--agm-texto); }
 
-/* ── Controle segmentado: Dia | Semana | Mês ─────────────────────────────── */
-.agm-segmentado { display: flex; margin: 0 16px 12px; background: var(--agm-surface-high); border-radius: 8px; }
-.agm-segmentado__item { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 3px; border: 0; background: transparent; cursor: pointer; }
-.agm-segmentado__rotulo {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 6px;
-  font-size: 13px; line-height: 16px; font-weight: 500; color: var(--agm-texto-2); transition: background 0.13s ease, color 0.13s ease;
-}
-.agm-segmentado__item[aria-pressed='true'] .agm-segmentado__rotulo { background: var(--agm-surface); color: var(--agm-texto); font-weight: 700; box-shadow: var(--agm-sombra-sm); }
-body.dark .agm-segmentado__item[aria-pressed='true'] .agm-segmentado__rotulo { background: var(--agm-borda-forte); }
-
 /* ── Tira de dias (Seg 16 … Sáb 21) ──────────────────────────────────────── */
 .agm-tira { display: flex; gap: 4px; padding: 0 12px 12px; background: var(--agm-surface); }
 .agm-tira__dia {
@@ -323,5 +313,9 @@ body.dark .agm-segmentado__item[aria-pressed='true'] .agm-segmentado__rotulo { b
 }
 @media (prefers-reduced-motion: reduce) {
   .agm-troca { animation: none; }
-  .agm-segmentado__rotulo { transition: none; }
+}
+
+.sys-seg.agm-segmentado {
+  width: auto;
+  margin: 0 16px 12px;
 }
