@@ -84,31 +84,6 @@ body.dark .vem-page {
   white-space: nowrap;
 }
 
-.vem-acao {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--vem-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.vem-acao svg {
-  width: 22px;
-  height: 22px;
-}
-
-.vem-acao:active {
-  background: var(--vem-surface-high);
-}
-
 /* ── Busca + Botão Filtros ───────────────────────────────────────────────── */
 
 .vem-busca {
@@ -523,7 +498,7 @@ body.dark .vem-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.vem-page :is(.sys-btn, .vem-acao, .vem-mais-btn, .vem-acoes__btn):focus-visible,
+.vem-page :is(.sys-btn, .vem-mais-btn, .vem-acoes__btn):focus-visible,
 .vem-page .vem-cartao:focus-visible {
   outline: 2px solid var(--vem-foco);
   outline-offset: -2px;

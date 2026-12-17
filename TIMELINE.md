@@ -1963,3 +1963,13 @@ Troca do botão cru `osm-acao` (buscar ordens) por `IconButton size="lg"` (PR em
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Ação da barra de Veículos mobile vira IconButton (2026-12-17, branch `refactor/icon-veiculos`)
+
+Troca do botão cru `vem-acao` (cadastrar veículo) por `IconButton size="lg"` (PR empilhado). Saiu `.vem-acao`.
+
+- **Muda na tela:** 44 × 44 e ícone 22 iguais; foco passa a ser o do `IconButton`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
