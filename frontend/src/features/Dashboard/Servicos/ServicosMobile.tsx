@@ -5,7 +5,7 @@ import type { ServicoItem } from '../../../types/servico';
 import { useVistaServicos } from './servicosComum';
 import type { ServicosProps } from './servicosComum';
 import {
-  ActionSheet, Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
+  ActionSheet, Button, IconButton, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';
 import { Select } from '../../../components/inputs/Select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
@@ -68,14 +68,7 @@ export function ServicosMobile({
       {/* Topo */}
       <header className="svm-topo">
         <div className="svm-barra">
-          <button
-            type="button"
-            className="svm-voltar"
-            onClick={onVoltar}
-            aria-label="Voltar para a Visão Geral"
-          >
-            {IcSetaEsq}
-          </button>
+          <IconButton size="lg" onClick={onVoltar} aria-label="Voltar para a Visão Geral" icon={IcSetaEsq} />
 
           <div className="rc-barra__titulos">
             <h1 className="svm-titulo">Catálogo de serviços</h1>

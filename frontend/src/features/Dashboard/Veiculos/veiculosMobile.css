@@ -63,21 +63,6 @@ body.dark .vem-page {
   padding: 8px 4px 0 4px;
 }
 
-.vem-voltar {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--vem-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .vem-titulo {
   margin: 0;
   font-size: 18px;
@@ -120,8 +105,7 @@ body.dark .vem-page {
   height: 22px;
 }
 
-.vem-acao:active,
-.vem-voltar:active {
+.vem-acao:active {
   background: var(--vem-surface-high);
 }
 
@@ -539,7 +523,7 @@ body.dark .vem-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.vem-page :is(.vem-voltar, .vem-acao, .sys-btn, .vem-mais-btn, .vem-acoes__btn):focus-visible,
+.vem-page :is(.sys-btn, .vem-acao, .vem-mais-btn, .vem-acoes__btn):focus-visible,
 .vem-page .vem-cartao:focus-visible {
   outline: 2px solid var(--vem-foco);
   outline-offset: -2px;

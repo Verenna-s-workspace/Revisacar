@@ -11,7 +11,7 @@ import './atendimento.css';
 import './atendimentoMobile.css';
 import { semAcento } from '../../../utils/texto';
 
-import { Button, Segmentado } from '../../../components/system';
+import { Button, Segmentado, IconButton } from '../../../components/system';
 interface Props {
   colunas: ColunasKanban;
   agendamentos: Agendamento[];
@@ -93,9 +93,7 @@ export function AtendimentoMobile({
     <div className="atm-page">
       <header className="atm-topo">
         <div className="atm-barra">
-          <button type="button" className="atm-voltar" onClick={onVoltar} aria-label="Voltar para a Visão Geral">
-            {IcVoltar}
-          </button>
+          <IconButton size="lg" onClick={onVoltar} aria-label="Voltar para a Visão Geral" icon={IcVoltar} />
           <div className="rc-barra__titulos">
             <h1 className="atm-titulo">Atendimento</h1>
             <p className="atm-subtitulo">Quem está com cada carro e há quanto tempo</p>

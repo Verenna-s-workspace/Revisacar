@@ -66,21 +66,6 @@ body.dark .svm-page {
   padding: 8px 12px 4px 4px;
 }
 
-.svm-voltar {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--svm-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .svm-titulo {
   margin: 0;
   font-size: 18px;
@@ -566,7 +551,7 @@ body.dark .svm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.svm-page :is(.svm-voltar, .svm-novo-btn, .sys-btn, .svm-situacao-btn, .svm-mais):focus-visible {
+.svm-page :is(.sys-btn, .svm-novo-btn, .svm-situacao-btn, .svm-mais):focus-visible {
   outline: 2px solid var(--svm-foco);
   outline-offset: 2px;
 }
