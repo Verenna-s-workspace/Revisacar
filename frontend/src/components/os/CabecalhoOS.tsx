@@ -3,6 +3,7 @@ import { Placa } from '../placa/Placa';
 import { StatusOS } from '../system/SeloStatus';
 import './os-fase.css';
 
+import { IconButton } from '../system';
 export interface AcaoMais { rotulo: string; onClick: () => void; perigo?: boolean }
 
 interface CabecalhoOSProps {
@@ -56,11 +57,11 @@ export function CabecalhoOS({ identificado, placa, titulo, status, meta, onHisto
       {identificado && (onHistorico || acoesMais.length > 0) && (
         <div className="osf-cab__acoes" ref={raiz}>
           {onHistorico && (
-            <button type="button" className="osf-icbtn" aria-label="Abrir histórico da OS" onClick={onHistorico}>{IcRelogio}</button>
+            <IconButton size="lg" variant="bordered" aria-label="Abrir histórico da OS" onClick={onHistorico} icon={IcRelogio} />
           )}
           {acoesMais.length > 0 && (
             <>
-              <button type="button" className="osf-icbtn" aria-label="Mais ações" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}>{IcMais}</button>
+              <IconButton size="lg" variant="bordered" aria-label="Mais ações" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)} icon={IcMais} />
               {menu && (
                 <div className="osf-menu" role="menu">
                   {acoesMais.map((a) => (

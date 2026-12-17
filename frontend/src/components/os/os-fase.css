@@ -33,13 +33,6 @@
 .osf-cab__acoes { display: flex; gap: 8px; position: relative; }
 @media (min-width: 640px) { .osf-cab__titulo { font-size: 1.75rem; } }
 
-.osf-icbtn {
-  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-surface); color: var(--color-text);
-  border: 1px solid var(--color-border-md); border-radius: var(--radius-md); cursor: pointer;
-}
-.osf-icbtn:hover { background: var(--color-surface-high); }
-
 .osf-menu {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 220px; padding: 6px;
   background: var(--color-surface); border: 1px solid var(--color-border-md); border-radius: var(--radius-lg);
