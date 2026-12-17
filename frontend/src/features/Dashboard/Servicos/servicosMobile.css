@@ -86,31 +86,6 @@ body.dark .svm-page {
   white-space: nowrap;
 }
 
-.svm-novo-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--svm-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.svm-novo-btn svg {
-  width: 22px;
-  height: 22px;
-}
-
-.svm-novo-btn:active {
-  background: var(--svm-surface-high);
-}
-
 /* ── Busca + Botão Filtros ───────────────────────────────────────────────── */
 .svm-busca-linha {
   display: flex;
@@ -204,19 +179,6 @@ body.dark .svm-page {
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
-}
-
-.svm-aviso__fechar {
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--color-crit-border);
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 /* ── Lista e cartões ─────────────────────────────────────────────────────── */
@@ -551,7 +513,7 @@ body.dark .svm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.svm-page :is(.sys-btn, .svm-novo-btn, .svm-situacao-btn, .svm-mais):focus-visible {
+.svm-page :is(.sys-btn, .svm-situacao-btn, .svm-mais):focus-visible {
   outline: 2px solid var(--svm-foco);
   outline-offset: 2px;
 }
