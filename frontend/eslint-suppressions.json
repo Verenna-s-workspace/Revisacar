@@ -174,14 +174,9 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Financeiro/FinanceiroDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
-    }
-  },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 9
+      "count": 8
     }
   },
   "src/features/Dashboard/Financeiro/LancamentoSheet.tsx": {

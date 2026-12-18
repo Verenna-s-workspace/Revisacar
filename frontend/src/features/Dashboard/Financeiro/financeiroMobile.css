@@ -118,32 +118,6 @@ body.dark .finm-sheet-backdrop {
   white-space: nowrap;
 }
 
-/* Ação principal: só o ícone + preto, como os botões de ação das outras telas mobile */
-.finm-acao {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--finm-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-acao svg {
-  width: 22px;
-  height: 22px;
-}
-
-.finm-acao:active {
-  background: var(--finm-surface-high);
-}
-
 /* Olhinho do Modo Privacidade: mesmo tom do + (o estado ligado segue vermelho) */
 .finm-barra .dashboard-mobile-topbar__button {
   color: var(--finm-texto);
@@ -1313,7 +1287,7 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
-.finm-page :is(.finm-acao, .sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
+.finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
 .finm-page .finm-cartao:focus-visible,
 .finm-sheet :is(.finm-sheet__opt, .finm-sheet__cancel, .finm-movimento__desfazer):focus-visible {
   outline: 2px solid var(--finm-foco);

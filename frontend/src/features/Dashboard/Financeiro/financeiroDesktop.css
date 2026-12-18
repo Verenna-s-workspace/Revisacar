@@ -91,7 +91,7 @@ body.dark .fin-page {
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-.fin-page :is(.sys-btn, .fin-acao, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
+.fin-page :is(.sys-btn, .sys-icon-btn, .fin-link):focus-visible { outline: 2px solid var(--fin-foco); outline-offset: 2px; }
 
 /* ── Aviso ───────────────────────────────────────────────────────────────── */
 .fin-aviso {
@@ -230,15 +230,12 @@ body.dark .fin-page {
 .fin-selo__ponto { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--st-ponto, #868D98); }
 
 /* Ações da linha: aparecem no hover/foco; no toque ficam sempre visíveis */
-.fin-acao {
-  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px;
-  background: transparent; color: var(--fin-sutil); cursor: pointer; opacity: 0; transition: opacity 0.1s ease, background 0.1s ease;
-}
+.sys-icon-btn.fin-acao { color: var(--fin-sutil); opacity: 0; transition: opacity 0.1s ease, background 0.1s ease; }
 .fin-linha:hover .fin-acao, .fin-linha:focus-within .fin-acao { opacity: 1; }
-.fin-acao:hover { background: var(--fin-borda); color: var(--fin-texto); }
-.fin-acao--ok:hover { color: var(--fin-ok); }
-.fin-acao--perigo:hover { color: var(--fin-perigo); }
-@media (hover: none) { .fin-acao { opacity: 1; } }
+.sys-icon-btn.fin-acao:hover:not(:disabled) { background: var(--fin-borda); color: var(--fin-texto); }
+.sys-icon-btn.fin-acao--ok:hover:not(:disabled) { color: var(--fin-ok); }
+.sys-icon-btn.fin-acao--perigo:hover:not(:disabled) { color: var(--fin-perigo); }
+@media (hover: none) { .sys-icon-btn.fin-acao { opacity: 1; } }
 
 .fin-vazio {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 56px 20px; text-align: center;
