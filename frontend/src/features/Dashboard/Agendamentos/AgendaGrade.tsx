@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento';
 import { toISODate, WEEKDAYS_SHORT } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { IcCalendario } from './icones';
 import { AreaClicavel } from '../../../components/system';
 import {

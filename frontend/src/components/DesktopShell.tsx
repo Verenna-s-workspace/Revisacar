@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Sidebar } from './layout/Navigation';
-import { DesktopTopBar } from './DesktopTopBar';
+import { BarraTopoDesktop } from './BarraTopoDesktop';
 import type { NavPage } from '../types/dashboard';
 
 /**
@@ -33,7 +33,7 @@ export function DesktopShell({ page, onNav, onNewOS, recuo = false, children }: 
           background: 'var(--color-bg)',
         }}
       >
-        <DesktopTopBar page={page} onNav={onNav} />
+        <BarraTopoDesktop page={page} onNav={onNav} />
         {recuo ? <div style={{ padding: '18px 28px 32px' }}>{children}</div> : children}
       </main>
     </div>

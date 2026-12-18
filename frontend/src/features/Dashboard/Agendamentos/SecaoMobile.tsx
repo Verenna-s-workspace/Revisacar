@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Button, IconButton } from '../../../components/system';
 import { IcSetaDir, IcSetaEsq } from './icones';
 
-interface MobileSecaoProps {
+interface SecaoMobileProps {
   titulo: ReactNode;
   /** "dia" | "semana" | "mês" — só para os rótulos acessíveis dos botões. */
   periodo: 'dia' | 'semana' | 'mês';
@@ -15,7 +15,7 @@ interface MobileSecaoProps {
  * Linha de seção do Figma ("Terça, 17 · 3 agendamentos") com a navegação do período à direita:
  * Hoje · anterior · próximo — o mesmo trio do cabeçalho do desktop, em alvos de 44 px.
  */
-export function MobileSecao({ titulo, periodo, onHoje, onAnterior, onProximo }: MobileSecaoProps) {
+export function SecaoMobile({ titulo, periodo, onHoje, onAnterior, onProximo }: SecaoMobileProps) {
   const anterior = periodo === 'mês' ? 'Mês anterior' : `${periodo === 'dia' ? 'Dia' : 'Semana'} anterior`;
   const proximo = periodo === 'mês' ? 'Próximo mês' : `${periodo === 'dia' ? 'Próximo dia' : 'Próxima semana'}`;
   return (

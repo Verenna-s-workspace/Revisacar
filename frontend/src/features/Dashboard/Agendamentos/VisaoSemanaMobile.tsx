@@ -5,12 +5,12 @@ import type { Agendamento } from '../../../types/agendamento';
 import { IcCalendario, IcSetaDir } from './icones';
 import { diasDaSemana, rotuloIntervalo } from './agendamentosComum';
 import { agruparPorDia, contagem, diasDaTira, rotuloSecaoDia } from './agendamentosMobileUtils';
-import { MobileAppointmentCard } from './MobileAppointmentCard';
-import { MobileDiasTira } from './MobileDiasTira';
-import { MobileSecao } from './MobileSecao';
+import { CartaoAgendamentoMobile } from './CartaoAgendamentoMobile';
+import { TiraDiasMobile } from './TiraDiasMobile';
+import { SecaoMobile } from './SecaoMobile';
 
 import { AreaClicavel } from '../../../components/system';
-interface MobileWeeklyViewProps {
+interface VisaoSemanaMobileProps {
   date: Date;
   agendamentos: Agendamento[];
   onDateChange: (d: Date) => void;
@@ -24,7 +24,7 @@ interface MobileWeeklyViewProps {
  * Visão Semana: no celular não cabem 6 colunas, então a semana vira uma tira de dias (com pontos) e,
  * abaixo, os agendamentos agrupados por dia — Segunda a Sábado; o domingo só entra se tiver agendamento.
  */
-export function MobileWeeklyView({ date, agendamentos, onDateChange, onCardClick, onDayClick, onNew }: MobileWeeklyViewProps) {
+export function VisaoSemanaMobile({ date, agendamentos, onDateChange, onCardClick, onDayClick, onNew }: VisaoSemanaMobileProps) {
   const porDia = useMemo(() => agruparPorDia(agendamentos), [agendamentos]);
   const dias = useMemo(() => diasDaTira(date, agendamentos), [date, agendamentos]);
 
@@ -39,9 +39,9 @@ export function MobileWeeklyView({ date, agendamentos, onDateChange, onCardClick
 
   return (
     <div className="agm-view">
-      <MobileDiasTira dias={dias} porDia={porDia} onEscolher={onDayClick} />
+      <TiraDiasMobile dias={dias} porDia={porDia} onEscolher={onDayClick} />
 
-      <MobileSecao
+      <SecaoMobile
         titulo={`${intervalo} · ${contagem(total)}`}
         periodo="semana"
         onHoje={() => onDateChange(new Date())}
@@ -64,7 +64,7 @@ export function MobileWeeklyView({ date, agendamentos, onDateChange, onCardClick
             </AreaClicavel>
             <ul className="agm-lista">
               {lista.map(ag => (
-                <li key={ag.id}><MobileAppointmentCard agendamento={ag} onClick={() => onCardClick(ag)} /></li>
+                <li key={ag.id}><CartaoAgendamentoMobile agendamento={ag} onClick={() => onCardClick(ag)} /></li>
               ))}
             </ul>
           </section>

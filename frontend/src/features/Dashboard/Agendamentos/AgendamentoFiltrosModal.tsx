@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalSection } from '../../../components/system';
 import type { AgendaFiltros, AgendaPeriodo, AppointmentStatus } from '../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG, APPOINTMENT_STATUS_ORDER } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG, APPOINTMENT_STATUS_ORDER } from './statusAgendamento';
 import { CLASSE_STATUS } from './agendamentosComum';
 import { IcCalendario, IcFiltros } from './icones';
 import './agendamentosDesktop.css';

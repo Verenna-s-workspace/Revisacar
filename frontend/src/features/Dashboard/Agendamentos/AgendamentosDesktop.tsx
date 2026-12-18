@@ -8,7 +8,7 @@ import { AgendaGrade } from './AgendaGrade';
 import { AgendaMes } from './AgendaMes';
 import { AgendamentoLista } from './AgendamentoLista';
 import { contarFiltros, FILTROS_PADRAO, PERIODOS } from './AgendamentoFiltrosModal';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import {
   diasDaSemana,
   plural,

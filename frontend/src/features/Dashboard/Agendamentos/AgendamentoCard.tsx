@@ -1,6 +1,6 @@
 import { tokens } from '../../../constants';
 import { Icons } from '../../../components/icons/Icons';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { CLASSE_STATUS } from './agendamentosComum';
 import { SeloStatus } from '../../../components/system/SeloStatus';
 import { AgendaIcons } from './icones';

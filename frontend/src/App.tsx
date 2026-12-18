@@ -10,8 +10,8 @@ import { preCarregarQuandoOcioso, telaSobDemanda } from './utils/telaSobDemanda'
 import { faseDoStatus, type FaseId } from './utils/os_fases';
 
 // Cada tela é um arquivo à parte, baixado quando abre (ver utils/telaSobDemanda.ts).
-const ChecklistEntradaPage = telaSobDemanda(() => import('./pages/InitialChecklist').then((m) => m.ChecklistEntradaPage));
-const ChecklistDiagnosticoPage = telaSobDemanda(() => import('./pages/InspectionChecklist').then((m) => m.ChecklistDiagnosticoPage));
+const ChecklistEntradaPage = telaSobDemanda(() => import('./pages/ChecklistEntradaPage').then((m) => m.ChecklistEntradaPage));
+const ChecklistDiagnosticoPage = telaSobDemanda(() => import('./pages/ChecklistDiagnosticoPage').then((m) => m.ChecklistDiagnosticoPage));
 const OrcamentoPage = telaSobDemanda(() => import('./features/Orcamento/OrcamentoPage').then((m) => m.OrcamentoPage));
 const AprovacaoPage = telaSobDemanda(() => import('./features/Aprovacao/AprovacaoPage').then((m) => m.AprovacaoPage));
 const ExecucaoPage = telaSobDemanda(() => import('./features/Execucao/ExecucaoPage').then((m) => m.ExecucaoPage));
@@ -19,8 +19,8 @@ const FechamentoPage = telaSobDemanda(() => import('./features/Fechamento/Fecham
 const Dashboard = telaSobDemanda(() => import('./pages/Dashboard').then((m) => m.Dashboard));
 const AuthPage = telaSobDemanda(() => import('./pages/AuthPage').then((m) => m.AuthPage));
 const ResetPasswordScreen = telaSobDemanda(() => import('./pages/ResetPasswordScreen').then((m) => m.ResetPasswordScreen));
-const LearningCenterModal = telaSobDemanda(
-  () => import('./features/Dashboard/LearningCenter/LearningCenterModal').then((m) => m.LearningCenterModal));
+const CentroAprendizadoModal = telaSobDemanda(
+  () => import('./features/Dashboard/LearningCenter/CentroAprendizadoModal').then((m) => m.CentroAprendizadoModal));
 
 type View = 'dashboard' | 'os' | 'os2' | 'orcamento' | 'aprovacao' | 'execucao' | 'fechamento' | 'login' | 'reset-password';
 
@@ -260,7 +260,7 @@ export function App() {
 
         {showLearningCenter && (
           <Suspense fallback={null}>
-            <LearningCenterModal onClose={() => setShowLearningCenter(false)} />
+            <CentroAprendizadoModal onClose={() => setShowLearningCenter(false)} />
           </Suspense>
         )}
       </div>

@@ -6,7 +6,7 @@ import { CATEGORIA_OPTIONS, CAMBIO_OPTIONS, PORTAS_OPTIONS } from '../../../util
 import { comprimirImagem } from '../../../utils/estoque_utils';
 import { VeiculoIcons } from './icones';
 import { Icons } from '../../../components/icons/Icons';
-import { OwnerPicker, mesmoProprietario } from './OwnerPicker';
+import { SeletorDono, mesmoProprietario } from './SeletorDono';
 import { Input } from '../../../components/inputs/Input';
 import { Select } from '../../../components/inputs/Select';
 import { Textarea } from '../../../components/inputs/Textarea';
@@ -232,7 +232,7 @@ export function VeiculoFormModal({ veiculo, clientes = [], onSave, onClose }: Ve
               title="Proprietário"
               description="Opcional. Sem proprietário, o veículo fica cadastrado só na oficina e pode ser vinculado a um cliente depois."
             >
-              <OwnerPicker name="prop" clientes={clientes} value={proprietario} onChange={setProprietario} />
+              <SeletorDono name="prop" clientes={clientes} value={proprietario} onChange={setProprietario} />
             </ModalSection>
 
             <ModalSection title="Observações">

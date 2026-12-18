@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { useOrdemServico } from '../hooks/useOrdemServico';
 import { Topbar } from '../components/Topbar';
-import { DesktopTopBar } from '../components/DesktopTopBar';
+import { BarraTopoDesktop } from '../components/BarraTopoDesktop';
 import { Lightbox } from '../components/Lightbox';
 import { useResponsive } from '../hooks/useResponsive';
 import { useConfirm, Button } from '../components/system';
@@ -193,7 +193,7 @@ export function ChecklistEntradaPage({ os, prefill, onBackToStart, onNextCheckli
   return (
     <div style={{ fontFamily: tokens.fontSans, background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       {isDesktop ? (
-        <DesktopTopBar
+        <BarraTopoDesktop
           page="ordens"
           onNav={() => onBackToStart?.()}
           trilha={[

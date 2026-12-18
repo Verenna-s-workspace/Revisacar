@@ -3,7 +3,7 @@ import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
 import { ActionSheet, Button, IconButton, AcaoDeslize } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
-import { VEICULO_STATUS_CONFIG } from './StatusBadge';
+import { VEICULO_STATUS_CONFIG } from './statusVeiculo';
 import { CATEGORIA_LABEL } from '../../../utils/veiculos_utils';
 import type { VeiculoCadastrado, VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';

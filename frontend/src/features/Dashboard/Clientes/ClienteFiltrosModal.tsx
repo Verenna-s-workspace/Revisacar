@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { emptyFiltros, filtrosAtivos } from '../../../utils/clientes_utils';
-import { CLIENTE_STATUS_ORDER, CLIENTE_STATUS_CONFIG } from './StatusBadge';
+import { CLIENTE_STATUS_ORDER, CLIENTE_STATUS_CONFIG } from './statusCliente';
 import {
   Button, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection, ModalSwitch,
 } from '../../../components/system';

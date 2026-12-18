@@ -1,11 +1,11 @@
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { CLASSE_STATUS } from './agendamentosComum';
 import { formatarData } from '../../../utils/formato';
 import { IcCalendario, IcCarro, IcRelogio } from './icones';
 
-interface MobileAppointmentCardProps {
+interface CartaoAgendamentoMobileProps {
   agendamento: Agendamento;
   onClick: () => void;
   /** Mostra a data (dd/mm/aaaa) antes do horário — na lista de busca/filtros. Nos grupos por dia ela já está no título. */
@@ -17,7 +17,7 @@ interface MobileAppointmentCardProps {
  * moldura com ícone de carro · serviço e "cliente · veículo" · placa, e embaixo data, horário e status.
  * Linhas mais altas que as de Estoque e Veículos (mín. 104 px). Tudo em Flexbox.
  */
-export function MobileAppointmentCard({ agendamento: ag, onClick, mostrarData = false }: MobileAppointmentCardProps) {
+export function CartaoAgendamentoMobile({ agendamento: ag, onClick, mostrarData = false }: CartaoAgendamentoMobileProps) {
   const status = APPOINTMENT_STATUS_CONFIG[ag.status].label;
   const titulo = ag.titulo || 'Agendamento';
   const sub = [ag.cliente, ag.veiculo].filter(Boolean).join(' · ');

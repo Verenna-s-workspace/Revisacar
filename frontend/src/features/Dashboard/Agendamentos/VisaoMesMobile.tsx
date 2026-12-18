@@ -3,12 +3,12 @@ import { addMonths, toISODate } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
 import { CLASSE_STATUS, matrizDoMes, rotuloMes, SEMANA_CURTA_SEG } from './agendamentosComum';
 import { agruparPorDia, capitalizar, contagem } from './agendamentosMobileUtils';
-import { MobileSecao } from './MobileSecao';
+import { SecaoMobile } from './SecaoMobile';
 
 import { AreaClicavel } from '../../../components/system';
 const MAX_PONTOS = 3;
 
-interface MobileMonthlyViewProps {
+interface VisaoMesMobileProps {
   date: Date;
   agendamentos: Agendamento[];
   onDateChange: (d: Date) => void;
@@ -20,7 +20,7 @@ interface MobileMonthlyViewProps {
  * Visão Mês: grade de 7 colunas (segunda a domingo) em CSS Grid. Cada dia mostra o número e até 3
  * pontos na cor do status; o resumo exato fica na visão Dia, que abre ao tocar.
  */
-export function MobileMonthlyView({ date, agendamentos, onDateChange, onDayClick }: MobileMonthlyViewProps) {
+export function VisaoMesMobile({ date, agendamentos, onDateChange, onDayClick }: VisaoMesMobileProps) {
   const ano = date.getFullYear();
   const mes = date.getMonth();
   const hojeISO = toISODate(new Date());
@@ -33,7 +33,7 @@ export function MobileMonthlyView({ date, agendamentos, onDateChange, onDayClick
 
   return (
     <div className="agm-view">
-      <MobileSecao
+      <SecaoMobile
         titulo={`${capitalizar(rotuloMes(date))} · ${contagem(totalMes)}`}
         periodo="mês"
         onHoje={() => onDateChange(new Date())}

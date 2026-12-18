@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
-import { VEICULO_STATUS_CONFIG } from './StatusBadge';
+import { VEICULO_STATUS_CONFIG } from './statusVeiculo';
 import { CATEGORIA_LABEL } from '../../../utils/veiculos_utils';
 import type { VeiculoStatus } from '../../../types/veiculo';
 import { VeiculoFoto } from './VeiculoFoto';

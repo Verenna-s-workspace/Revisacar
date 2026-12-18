@@ -15,7 +15,7 @@ import { Button, AreaClicavel } from '../../../components/system';
 //                         exato, ou cadastra um de balcão na hora.
 // Usado no formulário do veículo e no modal "Alterar proprietário" — um componente só.
 
-interface OwnerPickerProps {
+interface SeletorDonoProps {
   /** Clientes da carteira da oficina (useClientes). */
   clientes: Cliente[];
   /** Valor atual: com `clienteId` = cliente cadastrado; sem = texto do "novo cliente"; null = nenhum. */
@@ -65,7 +65,7 @@ export function mesmoProprietario(a: VeiculoProprietario | null | undefined, b: 
 const resumoContato = (doc?: string, tel?: string, email?: string) =>
   [doc ? formatCpfCnpj(doc) : '', tel ? formatPhoneBR(tel) : '', email].filter(Boolean).join(' · ');
 
-export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: OwnerPickerProps) {
+export function SeletorDono({ clientes, value, onChange, name, autoFocus }: SeletorDonoProps) {
   const [modo, setModo] = useState<Modo>(() =>
     value?.clienteId ? 'cadastrado' : value ? 'novo' : clientes.length > 0 ? 'cadastrado' : 'novo',
   );

@@ -53,7 +53,7 @@ function iniciaisDe(nome?: string): string {
 /** Item da trilha própria (telas fora da navegação, como a OS): o último é a página atual. Com `onClick` vira botão. */
 export interface ItemTrilha { rotulo: string; onClick?: () => void }
 
-export function DesktopTopBar({ page, onNav, trilha }: { page: NavPage; onNav: (p: NavPage) => void; trilha?: ItemTrilha[] }) {
+export function BarraTopoDesktop({ page, onNav, trilha }: { page: NavPage; onNav: (p: NavPage) => void; trilha?: ItemTrilha[] }) {
   const { user, logout } = useAuth();
   const { total } = useAlertasResumo();
   const { abrir: abrirBusca } = useBuscaGlobal();

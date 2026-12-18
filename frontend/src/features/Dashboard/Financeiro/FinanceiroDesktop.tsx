@@ -15,7 +15,7 @@ import { IcBuscar, IcFiltros, IcMais, IcEditar, IcLixeira, IcSetaEsq, IcSetaDir,
 import { IcExportar, IcCalendario, IcConfirmar, IcReceber, IcPagar, IcVazio } from './icones';
 import { labelCategoria, PALETA_DONUT } from './categoriaLabels';
 import { LIMITE_WIDGET_CONTAS, ordenarPorUrgencia, dataLimiteConta, somaValores } from './contasUtils';
-import { nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
+import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import { FluxoCaixaBarras } from './FluxoCaixaBarras';
 import { ReservaDesktop } from './ReservaDesktop';
 import { PeriodoModal } from './PeriodoModal';
@@ -30,8 +30,6 @@ import { formatBRL, formatarData } from '../../../utils/formato';
 
 import { IconButton } from '../../../components/system';
 const POR_PAGINA = 20;
-
-const classeStatus = (t: Transacao) => (t.vencido ? 'os-status--recusada' : t.status === 'pago' ? 'os-status--finalizada' : 'os-status--pendente_aprovacao');
 
 export function FinanceiroDesktop(p: FinanceiroProps) {
   const { oculto } = usePrivacidade();

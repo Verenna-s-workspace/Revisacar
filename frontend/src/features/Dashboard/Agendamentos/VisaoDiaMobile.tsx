@@ -4,11 +4,11 @@ import { addDays, toISODate } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
 import { IcCalendario } from './icones';
 import { agruparPorDia, diasDaTira, rotuloSecaoDia } from './agendamentosMobileUtils';
-import { MobileDiasTira } from './MobileDiasTira';
-import { MobileGradeDia } from './MobileGradeDia';
-import { MobileSecao } from './MobileSecao';
+import { TiraDiasMobile } from './TiraDiasMobile';
+import { GradeDiaMobile } from './GradeDiaMobile';
+import { SecaoMobile } from './SecaoMobile';
 
-interface MobileDailyViewProps {
+interface VisaoDiaMobileProps {
   date: Date;
   agendamentos: Agendamento[];
   onDateChange: (d: Date) => void;
@@ -18,7 +18,7 @@ interface MobileDailyViewProps {
 }
 
 /** Visão Dia: tira da semana (Figma) → "Terça, 17 · 3 agendamentos" → grade de horários → agendar. */
-export function MobileDailyView({ date, agendamentos, onDateChange, onCardClick, onNew }: MobileDailyViewProps) {
+export function VisaoDiaMobile({ date, agendamentos, onDateChange, onCardClick, onNew }: VisaoDiaMobileProps) {
   const iso = toISODate(date);
   const hojeISO = toISODate(new Date());
   const passado = iso < hojeISO;
@@ -29,9 +29,9 @@ export function MobileDailyView({ date, agendamentos, onDateChange, onCardClick,
 
   return (
     <div className="agm-view">
-      <MobileDiasTira dias={dias} selecionado={date} porDia={porDia} onEscolher={onDateChange} />
+      <TiraDiasMobile dias={dias} selecionado={date} porDia={porDia} onEscolher={onDateChange} />
 
-      <MobileSecao
+      <SecaoMobile
         titulo={rotuloSecaoDia(date, doDia.length)}
         periodo="dia"
         onHoje={() => onDateChange(new Date())}
@@ -46,7 +46,7 @@ export function MobileDailyView({ date, agendamentos, onDateChange, onCardClick,
           <span>{passado ? 'Este dia já passou e não tem agendamentos.' : 'O dia está livre para novos agendamentos.'}</span>
         </div>
       ) : (
-        <MobileGradeDia dia={date} agendamentos={agendamentos} onCardClick={onCardClick} />
+        <GradeDiaMobile dia={date} agendamentos={agendamentos} onCardClick={onCardClick} />
       )}
 
       <div className="agm-livre">

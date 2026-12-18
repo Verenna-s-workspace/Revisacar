@@ -1,7 +1,7 @@
 import { Icons } from '../../../components/icons/Icons';
 import { VeiculoIcons } from './icones';
 import { CarroCategoriaSvg } from './ilustracoes';
-import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from './StatusBadge';
+import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from './statusVeiculo';
 import {
   Button, Modal, ModalBadge, ModalBody, ModalColumns, ModalDetail, ModalDetails, ModalFooter, ModalHeader,
   ModalHighlight, ModalHighlights, ModalSection, ModalValue,
