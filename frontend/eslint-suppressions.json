@@ -116,7 +116,7 @@
   },
   "src/features/Dashboard/Clientes/ClientesMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 6
     }
   },
   "src/features/Dashboard/Configuracoes/FuncionariosCard.tsx": {

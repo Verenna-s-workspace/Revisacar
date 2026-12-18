@@ -1943,3 +1943,13 @@ Troca do botão cru `agm-acao` (novo agendamento) por `IconButton size="lg"` (PR
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Ação da barra de Clientes mobile vira IconButton (2026-12-17, branch `refactor/icon-clientes`)
+
+Troca do botão cru `clm-acao` (cadastrar cliente) por `IconButton size="lg"` (PR empilhado). Saiu `.clm-acao`.
+
+- **Muda na tela:** 44 × 44 e ícone 22 iguais; foco passa a ser o do `IconButton`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
