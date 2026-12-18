@@ -154,12 +154,7 @@ body.dark .agm {
 .agm-secao { display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px 16px; background: var(--agm-surface); }
 .agm-secao__titulo { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 18px; font-weight: 700; color: var(--agm-texto-2); }
 .agm-secao__nav { flex: none; display: flex; align-items: center; gap: 0; }
-.agm-nav-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0;
-  border: 0; border-radius: 6px; background: transparent; color: var(--agm-texto); cursor: pointer;
-}
-.agm-nav-btn--texto { padding: 0 10px; font-size: 13px; line-height: 16px; font-weight: 700; }
-.agm-nav-btn:active { background: var(--agm-surface-high); }
+.sys-btn.agm-nav-hoje { padding: 0 10px; }
 
 /* ── Grade de horários (visão Dia) ───────────────────────────────────────── */
 .agm-grade-wrap { background: var(--agm-surface); border-block: 1px solid var(--agm-borda); margin-top: 8px; }
@@ -300,7 +295,7 @@ body.dark .agm {
 .agm-vazio .sys-btn { margin-top: 10px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .agm-linha:hover, .agm-grupo__cab:hover, .agm-mes__dia:hover, .agm-nav-btn:hover { background: var(--agm-surface-high); }
+  .agm-linha:hover, .agm-grupo__cab:hover, .agm-mes__dia:hover { background: var(--agm-surface-high); }
   .agm-evento:hover { filter: brightness(0.97); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -177,7 +177,7 @@ export function VisaoGeralMobile({
       </section>
 
       {/* ── Nova OS (botão flutuante, acima da barra de abas) ── */}
-      <button type="button" className="vgm-fab" onClick={onNewOS}>{IcMais}Nova OS</button>
+      <Button variant="fab" className="vgm-fab" icon={IcMais} onClick={onNewOS}>Nova OS</Button>
     </div>
   );
 }
