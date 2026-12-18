@@ -184,11 +184,6 @@
       "count": 2
     }
   },
-  "src/features/Dashboard/Relatorios/RelatoriosVista.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Relatorios/destaquesPeriodo.tsx": {
     "no-restricted-syntax": {
       "count": 4

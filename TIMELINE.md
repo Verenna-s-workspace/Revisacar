@@ -2098,3 +2098,13 @@ Troca dos botões crus `al-desfazer__btn` (desktop) e `alm-desfazer__btn` (mobil
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Tentar novamente de Relatórios vira Button (sem condicional) (2026-12-17, branch `refactor/acao-relatorios`)
+
+O botão "Tentar novamente" de `RelatoriosVista`, que escolhia a classe por `mobile ? 'rel-aviso__btn' : 'rel-btn rel-btn--secundario rel-btn--sm'`, vira um único `Button` secundário, `size={mobile ? 'lg' : 'sm'}` (PR empilhado). Saíram `.rel-aviso__btn` e, por ficar sem uso, `.rel-btn--sm`; `.rel-btn` e `.rel-btn--secundario` seguem no cabeçalho.
+
+- **Muda na tela:** desktop 32 igual; mobile 44 igual, 13/700 → 13/600, perde a cor do aviso.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
