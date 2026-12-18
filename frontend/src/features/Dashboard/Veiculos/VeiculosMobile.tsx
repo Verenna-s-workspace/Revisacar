@@ -103,14 +103,7 @@ export function VeiculosMobile({
             <p className="vem-subtitulo">{loading ? 'Carregando veículos…' : subtitulo}</p>
           </div>
 
-          <button
-            type="button"
-            className="vem-acao"
-            onClick={onNovoVeiculo}
-            aria-label="Cadastrar veículo"
-          >
-            {IcMais}
-          </button>
+          <IconButton size="lg" onClick={onNovoVeiculo} aria-label="Cadastrar veículo" icon={IcMais} />
         </div>
 
         <div className="rc-busca-linha">

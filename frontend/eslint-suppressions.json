@@ -241,7 +241,7 @@
   },
   "src/features/Dashboard/Veiculos/VeiculosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 6
     }
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
