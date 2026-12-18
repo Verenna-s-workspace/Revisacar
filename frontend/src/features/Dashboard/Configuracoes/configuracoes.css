@@ -301,13 +301,13 @@ button.cfg-interruptor.cfg-interruptor { min-width: 44px; min-height: 26px; flex
 .cfg-page .sys-btn--primary { background: var(--cfg-marca); color: #fff; }
 .cfg-page .sys-btn--primary:not(:disabled):hover { background: var(--cfg-marca-hover); }
 .cfg-page .sys-btn--secondary,
-.cfg-page .sys-btn--icon {
+.cfg-page .sys-icon-btn--bordered {
   background: var(--cfg-surface); color: var(--cfg-texto);
   border-color: var(--cfg-borda-forte); box-shadow: var(--cfg-sombra-sm);
 }
 .cfg-page .sys-btn--secondary:not(:disabled):hover,
-.cfg-page .sys-btn--icon:not(:disabled):hover { background: var(--cfg-surface-high); }
-.cfg-page .sys-btn:focus-visible { outline: 2px solid var(--cfg-foco); outline-offset: 2px; }
+.cfg-page .sys-icon-btn--bordered:not(:disabled):hover { background: var(--cfg-surface-high); }
+.cfg-page :is(.sys-btn, .sys-icon-btn):focus-visible { outline: 2px solid var(--cfg-foco); outline-offset: 2px; }
 .cfg-page a.sys-btn { text-decoration: none; }
 /* Destrutiva contornada (a sólida fica só no modal de confirmação) */
 .cfg-page .sys-btn.cfg-btn--risco { background: transparent; color: var(--color-crit); border-color: var(--color-crit); box-shadow: none; }

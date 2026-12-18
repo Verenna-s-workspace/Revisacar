@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
-  Button, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
+  Button, IconButton, Modal, ModalBody, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection,
 } from '../../../components/system';
 import { Aviso, EstadoMensagem } from './cfgUi';
 import { IcAlerta, IcLixeira, IcMais } from './icones';
@@ -157,8 +157,8 @@ export function FuncionariosCard() {
                 >
                   {f.ativo ? 'Ativo' : 'Inativo'}
                 </button>
-                <Button
-                  variant="icon"
+                <IconButton
+                  variant="bordered"
                   size="sm"
                   icon={IcLixeira}
                   title="Remover funcionário"

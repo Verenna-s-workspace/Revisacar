@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import './system.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'icon' | 'menu' | 'link' | 'chip';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'menu' | 'link' | 'chip';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** primary = a única ação principal da tela (cor de marca). */

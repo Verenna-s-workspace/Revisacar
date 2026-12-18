@@ -59,10 +59,6 @@ body.dark .sys-btn {
 .sys-btn--danger:not(:disabled):hover { background: var(--btn-erro-bg); }
 
 /* Quadrado só com ícone (ex.: “⋯”) */
-.sys-btn--icon { width: 36px; padding: 0; background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-high); box-shadow: var(--shadow-xs); }
-.sys-btn--icon.sys-btn--sm { width: 32px; }
-.sys-btn--icon.sys-btn--lg { width: 44px; }
-.sys-btn--icon:not(:disabled):hover { background: var(--color-surface-high); }
 
 /* Item de menu/popover: linha de 36, ícone + rótulo à esquerda. Perigo = prop `danger` */
 .sys-btn--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 0 10px; background: transparent; color: var(--color-text); font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; white-space: normal; }
