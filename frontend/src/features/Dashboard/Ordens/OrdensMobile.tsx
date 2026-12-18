@@ -15,7 +15,7 @@ import { formatBRL } from '../../../utils/formato';
 import type { FiltroMobile, SecaoData } from './ordensUtils';
 import './ordensMobile.css';
 
-import { Button, IconButton } from '../../../components/system';
+import { Button, IconButton, AcaoDeslize } from '../../../components/system';
 interface Props {
   ordens: OrdemRow[];
   loading: boolean;
@@ -145,19 +145,8 @@ export function OrdensMobile({ ordens, loading, onAbrir, onEditar, onExcluir, ex
                       <li key={o.id} className={`osm-item${aberto === o.id ? ' osm-item--aberta' : ''}`}>
                         {mostraAcoes && (
                           <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
-                            <button type="button" className="rc-acoes__btn osm-acoes__btn" onClick={() => { setAberto(null); onEditar(o.id); }}>
-                              {IcEditar}
-                              Editar
-                            </button>
-                            <button
-                              type="button"
-                              className="rc-acoes__btn osm-acoes__btn osm-acoes__btn--perigo"
-                              disabled={excluindoId === o.id}
-                              onClick={() => { setAberto(null); onExcluir(o.id); }}
-                            >
-                              {IcLixeira}
-                              Excluir
-                            </button>
+                            <AcaoDeslize icon={IcEditar} label="Editar" onClick={() => { setAberto(null); onEditar(o.id); }} />
+                            <AcaoDeslize tom="perigo" icon={IcLixeira} label="Excluir" disabled={excluindoId === o.id} onClick={() => { setAberto(null); onExcluir(o.id); }} />
                           </div>
                         )}
                         <div

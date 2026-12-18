@@ -66,7 +66,7 @@ body.dark .osm-page {
 
 .osm-chip__qtd { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--osm-mudo); font-variant-numeric: tabular-nums; }
 
-.osm-page :is(.sys-btn, .osm-acoes__btn):focus-visible,
+.osm-page :is(.sys-btn):focus-visible,
 .osm-page .osm-cartao:focus-visible { outline: 2px solid var(--osm-foco); outline-offset: -2px; }
 
 /* ── Lista ───────────────────────────────────────────────────────────────── */
@@ -93,17 +93,6 @@ body.dark .osm-page {
 .osm-cliente__nome { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--osm-texto); }
 .osm-cliente__detalhe { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--osm-mudo); }
 .osm-valor { flex: none; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--osm-texto); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* Ações reveladas ao deslizar (ficam atrás da linha, à direita) */
-.osm-acoes__btn {
-  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  min-width: 44px; border: 0; background: var(--osm-surface-high); color: var(--osm-texto);
-  font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 700; cursor: pointer;
-}
-.osm-acoes__btn--perigo { background: #FFF0F3; color: #A50C34; }
-.osm-acoes__btn:disabled { opacity: 0.5; }
-body.dark .osm-acoes__btn { background: rgba(255, 255, 255, 0.08); }
-body.dark .osm-acoes__btn--perigo { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
 
 /* Estados */
 .osm-vazio { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 56px 24px; text-align: center; color: var(--osm-mudo); font-size: 14px; line-height: 20px; }

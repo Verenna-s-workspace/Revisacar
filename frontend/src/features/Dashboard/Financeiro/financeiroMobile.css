@@ -593,36 +593,6 @@ body.dark .finm-sheet-backdrop {
   color: var(--finm-mudo);
 }
 
-/* Ações reveladas ao deslizar para a esquerda (mesmo padrão de Clientes/Ordens) */
-
-.finm-acoes__btn {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 44px;
-  border: 0;
-  background: var(--finm-surface-high);
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.finm-acoes__btn--ok {
-  background: var(--finm-ok-bg);
-  color: var(--finm-ok);
-}
-
-.finm-acoes__btn--perigo {
-  background: var(--finm-perigo-bg);
-  color: var(--finm-perigo);
-}
-
 /* ── Contas ──────────────────────────────────────────────────────────────── */
 .finm-contas-tipos {
   display: grid;
@@ -1246,7 +1216,7 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
-.finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo):focus-visible,
+.finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-conta__btn, .finm-conta__corpo):focus-visible,
 .finm-page .finm-cartao:focus-visible,
 .finm-sheet :is(.finm-sheet__opt, .finm-sheet__cancel, .finm-movimento__desfazer):focus-visible {
   outline: 2px solid var(--finm-foco);

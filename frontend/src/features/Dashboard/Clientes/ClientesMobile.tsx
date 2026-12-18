@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActionSheet, Button, IconButton } from '../../../components/system';
+import { ActionSheet, Button, IconButton, AcaoDeslize } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
@@ -224,22 +224,8 @@ export function ClientesMobile({
                   <li key={c.id} className={`clm-item${aberto === c.id ? ' clm-item--aberta' : ''}`}>
                     {mostraAcoes && (
                       <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
-                        <button
-                          type="button"
-                          className="rc-acoes__btn clm-acoes__btn"
-                          onClick={() => { setAberto(null); onEdit(c); }}
-                        >
-                          {IcEditar}
-                          Editar
-                        </button>
-                        <button
-                          type="button"
-                          className="rc-acoes__btn clm-acoes__btn clm-acoes__btn--perigo"
-                          onClick={() => { setAberto(null); onDelete(c); }}
-                        >
-                          {IcLixeira}
-                          Excluir
-                        </button>
+                        <AcaoDeslize icon={IcEditar} label="Editar" onClick={() => { setAberto(null); onEdit(c); }} />
+                        <AcaoDeslize tom="perigo" icon={IcLixeira} label="Excluir" onClick={() => { setAberto(null); onDelete(c); }} />
                       </div>
                     )}
 

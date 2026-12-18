@@ -94,11 +94,6 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Clientes/ClientesMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/features/Dashboard/Configuracoes/FuncionariosCard.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -141,7 +136,7 @@
   },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/features/Dashboard/Financeiro/LancamentoSheet.tsx": {
@@ -152,11 +147,6 @@
   "src/features/Dashboard/Financeiro/ReservaMobile.tsx": {
     "no-restricted-syntax": {
       "count": 5
-    }
-  },
-  "src/features/Dashboard/Ordens/OrdensMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "src/features/Dashboard/Relatorios/destaquesPeriodo.tsx": {
@@ -182,11 +172,6 @@
   "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {
     "no-restricted-syntax": {
       "count": 4
-    }
-  },
-  "src/features/Dashboard/Veiculos/VeiculosMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
