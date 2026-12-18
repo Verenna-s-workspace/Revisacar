@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
  * Sistema visual — componentes únicos
- * Button · Badge  (ConfirmDialog usa o Modal: ver modal.css)
+ * Button · Segmentado · Badge  (ConfirmDialog usa o Modal: ver modal.css)
  *
  * Regras (PDF de redesign, página 1):
  *  - uma cor de marca, só na ação principal e no item ativo (um primário por tela)
@@ -111,3 +111,17 @@ button.sys-btn--link:disabled:hover { background: transparent; text-decoration: 
   border: 2px solid currentColor; border-right-color: transparent;
   animation: spin 0.7s linear infinite;
 }
+
+/* ── Segmentado ──────────────────────────────────────────────────────────── */
+/* Altura 36 (desktop) · 44 com size="lg" (celular) · raio 6 · texto 13/16. A trilha tem 3px de folga. */
+.sys-seg { display: inline-flex; box-sizing: border-box; min-height: 36px; padding: 3px; gap: 0; border-radius: 6px; background: var(--color-surface-high); }
+.sys-seg--lg { min-height: 44px; }
+.sys-seg--block { display: flex; width: 100%; }
+.sys-seg__item { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 72px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-second); font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background 0.13s ease, color 0.13s ease; -webkit-tap-highlight-color: transparent; }
+.sys-seg--block .sys-seg__item { flex: 1 1 0; min-width: 0; }
+.sys-seg__item:not(:disabled):hover { color: var(--color-text); }
+.sys-seg__item.is-selected { background: var(--color-surface); color: var(--color-text); font-weight: 600; box-shadow: var(--shadow-sm); }
+body.dark .sys-seg__item.is-selected { background: var(--color-border-high); }
+.sys-seg__item:disabled { color: var(--color-subtle); cursor: not-allowed; }
+.sys-seg__item:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sys-seg__item { transition: none; } }

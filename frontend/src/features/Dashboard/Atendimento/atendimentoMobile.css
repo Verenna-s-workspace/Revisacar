@@ -29,15 +29,6 @@
 .atm-subtitulo { margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--at-mudo); }
 
 .atm-seg-linha { padding: 8px 16px 12px; }
-.atm-segmentado { display: flex; padding: 3px; background: var(--at-surface-high); border-radius: 8px; }
-.atm-segmentado__item {
-  flex: 1 1 0; height: 28px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--at-texto-2);
-  cursor: pointer; white-space: nowrap; transition: background 0.13s ease, color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.atm-segmentado__item[aria-pressed='true'] { background: var(--at-surface); color: var(--at-texto); box-shadow: var(--at-sombra-sm); }
-body.dark .atm-segmentado__item[aria-pressed='true'] { background: var(--at-borda-forte); }
 
 .atm-erro {
   margin: 0 16px 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px; line-height: 18px; font-weight: 500;
@@ -89,7 +80,7 @@ body.dark .atm-segmentado__item[aria-pressed='true'] { background: var(--at-bord
   text-decoration: underline; text-underline-offset: 2px;
 }
 
-.atm-page :is(.atm-btn, .atm-voltar, .atm-vermais, .atm-segmentado__item):focus-visible {
+.atm-page :is(.atm-btn, .atm-voltar, .atm-vermais):focus-visible {
   outline: 2px solid var(--at-foco); outline-offset: 2px;
 }
 

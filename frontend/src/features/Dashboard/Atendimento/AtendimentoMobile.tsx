@@ -11,7 +11,7 @@ import './atendimento.css';
 import './atendimentoMobile.css';
 import { semAcento } from '../../../utils/texto';
 
-import { Button } from '../../../components/system';
+import { Button, Segmentado } from '../../../components/system';
 interface Props {
   colunas: ColunasKanban;
   agendamentos: Agendamento[];
@@ -103,14 +103,14 @@ export function AtendimentoMobile({
         </div>
 
         <div className="atm-seg-linha">
-          <div className="atm-segmentado" role="group" aria-label="Quais carros mostrar">
-            <button type="button" className="atm-segmentado__item" aria-pressed={escopo === 'todos'} onClick={() => setEscopo('todos')}>
-              Todos
-            </button>
-            <button type="button" className="atm-segmentado__item" aria-pressed={escopo === 'meus'} onClick={() => setEscopo('meus')}>
-              Só os meus
-            </button>
-          </div>
+          <Segmentado
+            ariaLabel="Quais carros mostrar"
+            value={escopo}
+            onChange={setEscopo}
+            options={[{ value: 'todos', label: 'Todos' }, { value: 'meus', label: 'Só os meus' }]}
+            size="lg"
+            block
+          />
         </div>
       </header>
 

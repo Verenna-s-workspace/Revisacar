@@ -1884,3 +1884,16 @@ Troca do botão cru `mais-item` (linha de acesso da página Mais, mobile) pela v
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (página Mais a 390 px: linha comum, linha de perigo, pressionar e foco).
+
+## Componente `Segmentado` e seu primeiro uso, no Atendimento (2026-12-16, branch `refactor/segmentado-componente`)
+
+Novo `components/system/Segmentado.tsx` (CSS em `system.css`, documentado em `components/README.md`): grupo de botões em que só um fica ativo.
+
+- **Acessível:** `mode="radio"` (padrão, `radiogroup`/`radio`/`aria-checked`) ou `mode="tabs"` (`tablist`/`tab`/`aria-selected`, com `id` e `controls` por opção). Tabindex móvel; setas, Home e End movem a seleção e o foco, pulando opções desabilitadas.
+- **Medidas:** altura 36 no desktop (`md`) e 44 no celular (`size="lg"`), raio 6; `block` ocupa a largura toda.
+- **Usado em:** Atendimento desktop e mobile ("Todos" / "Só os meus"). Saíram `.at-segmentado*` e `.atm-segmentado*`.
+- **Muda na tela:** desktop 34 → 36; celular 34 → 44; largura mínima do item 88 → 72; opção selecionada passa de peso 500 para 600.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (Atendimento a 1280 e a 390 px, troca por clique e por setas, foco).
