@@ -177,9 +177,9 @@ export function VeiculosMobile({
       {erro && !loading && (
         <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{erro}</span>
-          <button type="button" className="vem-aviso__btn" onClick={onRecarregar}>
+          <Button size="lg" onClick={onRecarregar}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
 
@@ -198,13 +198,13 @@ export function VeiculosMobile({
                 : 'Comece cadastrando o primeiro veículo da oficina.'}
             </span>
             {hasActiveFilters ? (
-              <button type="button" className="vem-vazio__btn" onClick={onClearFilters}>
+              <Button size="lg" className="vem-vazio__btn" onClick={onClearFilters}>
                 Limpar filtros
-              </button>
+              </Button>
             ) : (
-              <button type="button" className="vem-vazio__btn vem-vazio__btn--primario" onClick={onNovoVeiculo}>
+              <Button variant="primary" size="lg" className="vem-vazio__btn" onClick={onNovoVeiculo}>
                 Cadastrar veículo
-              </button>
+              </Button>
             )}
           </div>
         ) : (
