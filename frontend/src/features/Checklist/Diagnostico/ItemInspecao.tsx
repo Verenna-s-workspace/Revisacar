@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { STATUS_CONFIG } from '../../../constants';
 import { Textarea } from '../../../components/inputs/Textarea';
-import { IconButton } from '../../../components/system';
+import { IconButton, AreaClicavel } from '../../../components/system';
 import { LIM } from '../../../utils/campos_checklist';
 import { IcAlerta, IcCheck, IcCriticoX, IcLapis, IcMenos, IcTroca, IcX } from './icones';
 import './diagnostico.css';
@@ -66,23 +66,22 @@ export function ItemInspecao({ sid, name, data, onSetStatus, onSetObs, trocado, 
 
       <div className="osd-item__status" role="radiogroup" aria-label={`Status: ${name}`}>
         {(Object.keys(STATUS_CONFIG) as string[]).map((val) => (
-          <button
-            key={val} type="button" role="radio" className="osd-st" data-tom={val} aria-checked={status === val} onClick={() => escolher(val)}
+          <AreaClicavel
+            key={val} role="radio" className="osd-st" data-tom={val} aria-checked={status === val} onClick={() => escolher(val)}
           >
             {ICONE_STATUS[val]}
             {STATUS_CONFIG[val].label}
-          </button>
+          </AreaClicavel>
         ))}
       </div>
 
       <div className="osd-item__acoes">
-        <button
-          type="button" className="osd-ib" aria-pressed={trocado} onClick={() => onToggleTroca(key, name)}
+        <AreaClicavel className="osd-ib" aria-pressed={trocado} onClick={() => onToggleTroca(key, name)}
           title={trocado ? 'Remover da lista de troca' : 'Marcar para troca'}
         >
           <IcTroca size={16} />
           Trocar
-        </button>
+        </AreaClicavel>
         <IconButton
           size="lg" variant="bordered" className="osd-ib--obs" data-tem={obs ? 'true' : 'false'} aria-expanded={editor}
           aria-label={obs ? 'Editar observação' : 'Adicionar observação'} title={obs ? 'Editar observação' : 'Adicionar observação'}

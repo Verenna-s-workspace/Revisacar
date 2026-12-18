@@ -159,9 +159,9 @@ export function CartaoMobile({
       )}
 
       <div className="atm-acoes">
-        <button type="button" className={`atm-btn${coluna === 'concluido' ? ' atm-btn--bloco' : ''}`} onClick={() => onVerOS(ordem)}>
+        <Button size="lg" className={`atm-btn${coluna === 'concluido' ? ' atm-btn--bloco' : ''}`} onClick={() => onVerOS(ordem)}>
           Ver OS
-        </button>
+        </Button>
         {coluna === 'fila' && (
           <Button size="lg" className="atm-btn" onClick={() => onContinuarChecklist(ordem)}>Iniciar</Button>
         )}

@@ -2246,3 +2246,13 @@ Troca de 14 botões (PR empilhado). `OrcamentoPublicoPage`: os 7 botões (Tentar
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## refactor(frontend): botões do Diagnóstico, versões do orçamento e "Ver OS" mobile (2026-12-17, branch `refactor/botoes-diagnostico-resto`)
+
+osd-st, osd-ib (Trocar), osd-sel, osd-sis (×2) e orc-vers__b viraram AreaClicavel (o estilo continua o da tela); atm-btn "Ver OS" virou Button lg.
+
+- **Muda na tela:** Nada deve mudar visualmente. Conferir o Diagnóstico (escolha de status, Trocar, seletor e menu de sistemas), a lista de versões do orçamento e o "Ver OS" no mobile do Atendimento.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
