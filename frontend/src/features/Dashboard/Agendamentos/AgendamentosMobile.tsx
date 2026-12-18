@@ -18,6 +18,7 @@ import '../../../components/system/Status.css';
 import './agendamentosDesktop.css';
 import './agendamentosMobile.css';
 
+import { IconButton } from '../../../components/system';
 const POR_PAGINA = 20;
 
 const VISOES: { modo: AgendaViewMode; rotulo: string }[] = [
@@ -92,9 +93,7 @@ export function AgendamentosMobile({
             <h1 className="agm-titulo">Agenda</h1>
             <div className="agm-subtitulo">{loading ? <Skeleton w={120} h={12} r={4} /> : subtitulo}</div>
           </div>
-          <button type="button" className="agm-acao" aria-label="Novo agendamento" onClick={novoAgendamento}>
-            {IcCalendarioPlus}
-          </button>
+          <IconButton size="lg" aria-label="Novo agendamento" onClick={novoAgendamento} icon={IcCalendarioPlus} />
         </div>
 
         <div className="rc-busca-linha">
