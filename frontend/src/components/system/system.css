@@ -46,6 +46,10 @@ body.dark .sys-btn {
 .sys-btn--primary { background: var(--color-ferrari); color: #fff; }
 .sys-btn--primary:not(:disabled):hover { background: var(--color-accent-hover); }
 
+/* FAB: ação principal flutuante (ex.: “Nova OS”). Primário elevado, 44; a posição (fixed) é da tela */
+.sys-btn--fab { min-height: 44px; padding: 0 20px; background: var(--color-ferrari); color: #fff; box-shadow: 0 4px 12px -2px rgba(17, 19, 23, 0.1), 0 0 0 1px rgba(17, 19, 23, 0.06); }
+.sys-btn--fab:not(:disabled):hover { background: var(--color-accent-hover); }
+
 /* Secundário: contorno neutro */
 .sys-btn--secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-high); box-shadow: var(--shadow-xs); }
 .sys-btn--secondary:not(:disabled):hover { background: var(--color-surface-high); }
@@ -58,7 +62,6 @@ body.dark .sys-btn {
 .sys-btn--danger { background: var(--color-surface); color: var(--btn-erro-texto); border-color: var(--btn-erro-borda); }
 .sys-btn--danger:not(:disabled):hover { background: var(--btn-erro-bg); }
 
-/* Quadrado só com ícone (ex.: “⋯”) */
 
 /* Item de menu/popover: linha de 36, ícone + rótulo à esquerda. Perigo = prop `danger` */
 .sys-btn--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 0 10px; background: transparent; color: var(--color-text); font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; white-space: normal; }

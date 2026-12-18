@@ -2159,3 +2159,13 @@ Novo `components/system/AcaoDeslize.tsx` (tom `neutro`/`ok`/`perigo`; ícone sob
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Variante fab do Button; Hoje e "+N agendamentos" viram Button (2026-12-17, branch `refactor/botao-fab-hoje-mais`)
+
+`Button` ganha a variante `fab` (primário elevado, 44; a posição fica na tela) e o botão "Nova OS" da Visão Geral mobile (`vgm-fab`) a usa. "Hoje" (`MobileSecao`) vira `Button ghost lg` e "+N agendamentos" (`AgendaMes`) vira `Button link sm` (PR empilhado). Saíram `.agm-nav-btn*`; `.vgm-fab` e `.ag-mes__mais` ficaram só com posição e cor/tipografia da tela.
+
+- **Muda na tela:** FAB: igual (44, cor da marca, sombra), 13/700 → 13/600 e hover/foco do sistema; Hoje: igual, perde o toque de cinza no pressionar por ser o hover do ghost; +N: cor, 12/700 e sublinhado no hover iguais.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

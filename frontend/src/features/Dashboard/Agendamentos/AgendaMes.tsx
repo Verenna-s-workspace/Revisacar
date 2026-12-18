@@ -1,3 +1,4 @@
+import { Button } from '../../../components/system';
 import { useMemo } from 'react';
 import type { Agendamento } from '../../../types/agendamento';
 import { toISODate } from '../../../utils/agenda';
@@ -80,13 +81,14 @@ export function AgendaMes({ date, agendamentos, onCardClick, onDayClick }: Agend
                     ))}
 
                     {resto > 0 && (
-                      <button
-                        type="button"
+                      <Button
+                        variant="link"
+                        size="sm"
                         className="ag-mes__mais"
                         onClick={e => { e.stopPropagation(); onDayClick(d); }}
                       >
                         +{resto} {resto === 1 ? 'agendamento' : 'agendamentos'}
-                      </button>
+                      </Button>
                     )}
                   </div>
                 );

@@ -254,11 +254,8 @@ body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255
 .ag-mes__chip:hover { filter: brightness(0.97); }
 .ag-mes__chip-hora { flex: none; font-family: var(--ag-mono); color: var(--ag-texto-2); font-variant-numeric: tabular-nums; }
 .ag-mes__chip-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ag-mes__mais {
-  align-self: flex-start; padding: 0 4px; border: 0; background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ag-texto-2);
-}
-.ag-mes__mais:hover { color: var(--ag-texto); text-decoration: underline; }
+.sys-btn.ag-mes__mais { align-self: flex-start; padding: 0 4px; font-size: 12px; font-weight: 700; color: var(--ag-texto-2); }
+.sys-btn.ag-mes__mais:not(:disabled):hover { color: var(--ag-texto); }
 
 /* ── Lista de agendamentos (linhas mais altas que as de Estoque/Veículos) ── */
 .ag-lista { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
