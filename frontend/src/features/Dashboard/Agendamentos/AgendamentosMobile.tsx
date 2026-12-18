@@ -120,18 +120,16 @@ export function AgendamentosMobile({
         {temFiltros && (
           <div className="agm-ativos" role="group" aria-label="Filtros ativos">
             {filtros.periodo !== 'todos' && periodo && (
-              <button type="button" className="agm-pilula" onClick={() => onFiltrosChange({ ...filtros, periodo: 'todos' })} aria-label={`Remover filtro de período: ${periodo.label}`}>
-                <span className="agm-pilula__visual">{periodo.label}{IcFechar}</span>
-              </button>
+              <Button variant="chip" size="lg" className="sys-btn--removivel" onClick={() => onFiltrosChange({ ...filtros, periodo: 'todos' })} aria-label={`Remover filtro de período: ${periodo.label}`}>
+                {periodo.label}{IcFechar}
+              </Button>
             )}
             {filtros.status !== 'todos' && (
-              <button type="button" className="agm-pilula" onClick={() => onFiltrosChange({ ...filtros, status: 'todos' })} aria-label={`Remover filtro de status: ${APPOINTMENT_STATUS_CONFIG[filtros.status].label}`}>
-                <span className="agm-pilula__visual">{APPOINTMENT_STATUS_CONFIG[filtros.status].label}{IcFechar}</span>
-              </button>
+              <Button variant="chip" size="lg" className="sys-btn--removivel" onClick={() => onFiltrosChange({ ...filtros, status: 'todos' })} aria-label={`Remover filtro de status: ${APPOINTMENT_STATUS_CONFIG[filtros.status].label}`}>
+                {APPOINTMENT_STATUS_CONFIG[filtros.status].label}{IcFechar}
+              </Button>
             )}
-            <button type="button" className="agm-pilula agm-pilula--limpar" onClick={limparTudo}>
-              <span className="agm-pilula__visual">Limpar</span>
-            </button>
+            <Button variant="ghost" size="lg" onClick={limparTudo}>Limpar</Button>
           </div>
         )}
 

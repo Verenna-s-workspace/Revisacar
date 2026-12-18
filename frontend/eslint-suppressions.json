@@ -26,7 +26,7 @@
   },
   "src/features/Checklist/Entrada/EtapaClienteVeiculo.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 2
     }
   },
   "src/features/Checklist/Entrada/EtapaFotos.tsx": {
@@ -47,11 +47,6 @@
   "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
     "no-restricted-syntax": {
       "count": 2
-    }
-  },
-  "src/features/Dashboard/Agendamentos/AgendamentosMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
     }
   },
   "src/features/Dashboard/Agendamentos/MobileDiasTira.tsx": {
@@ -85,11 +80,6 @@
     }
   },
   "src/features/Dashboard/Atendimento/CartaoMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Configuracoes/FuncionariosCard.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }

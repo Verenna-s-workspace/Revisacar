@@ -2191,3 +2191,14 @@ Troca de 10 botões crus (PR empilhado): `finm-sheet__opt` (5, em `LancamentoShe
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Filtros removíveis, status de funcionário e "Cadastrar novo cliente" viram Button (2026-12-17, branch `refactor/botoes-pilulas`)
+
+`agm-pilula` (2 filtros removíveis da Agenda mobile) vira `Button chip lg` com a classe `sys-btn--removivel` que já existia no sistema sem uso; `agm-pilula--limpar` vira `Button ghost lg`; `cfg-pilula` (Ativo/Inativo do funcionário) vira `Button chip` com `selected` e o verde de ativo por `.sys-btn.cfg-pilula.is-selected`; `osf-opcao--novo` (Cadastrar novo cliente) vira `Button block` com ícone (PR empilhado). Saíram `.agm-pilula*`, `.osf-opcao--novo` e o miolo de `.cfg-pilula`.
+
+- **Muda na tela:** pílulas da Agenda: altura 32 (visual) dentro de 44 de toque → chip de 36, tracejado do sistema; Limpar igual; Ativo/Inativo: 28 → 30, raio 999 → 6; Cadastrar novo cliente: tracejado vira `secondary` sólido de 36, largura toda.
+- **Ficaram crus:** as três linhas `osf-opcao` de resultado (avatar + dois textos) — são linhas clicáveis.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
