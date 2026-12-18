@@ -4,6 +4,7 @@ import type { EstoqueItem, EstoqueKit } from '../../../types/estoque';
 import { EstoqueFoto } from './EstoqueFoto';
 import { IcReticencias } from './icones';
 
+import { IconButton } from '../../../components/system';
 interface KitLinhaProps {
   kit: EstoqueKit;
   itensPorId: Map<string, EstoqueItem>;
@@ -72,18 +73,7 @@ export function KitLinha({ kit, itensPorId, disponibilidade, aplicando, erro, me
         >
           {aplicando ? 'Aplicando...' : 'Aplicar kit'}
         </Button>
-        <button
-          type="button"
-          className="es-mais"
-          data-es-menu-gatilho
-          aria-label={`Mais ações do kit ${kit.nome}`}
-          aria-haspopup="menu"
-          aria-expanded={menuAberto}
-          onClick={e => onMenu(e, kit.id)}
-          onKeyDown={e => e.stopPropagation()}
-        >
-          {IcReticencias}
-        </button>
+        <IconButton size="sm" className="es-mais" data-es-menu-gatilho aria-label={`Mais ações do kit ${kit.nome}`} aria-haspopup="menu" aria-expanded={menuAberto} onClick={e => onMenu(e, kit.id)} onKeyDown={e => e.stopPropagation()} icon={IcReticencias} />
       </div>
     </div>
   );

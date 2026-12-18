@@ -363,22 +363,7 @@ body.dark .cl-page {
   justify-content: center;
 }
 
-.cl-mais {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  flex: none;
-  background: transparent;
-  color: var(--cl-sutil);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.1s ease, background 0.1s ease;
-}
+.sys-icon-btn.cl-mais { color: var(--cl-sutil); opacity: 0; transition: opacity 0.1s ease, background 0.1s ease; }
 
 .cl-linha:hover .cl-mais,
 .cl-linha:focus-within .cl-mais,
@@ -386,15 +371,10 @@ body.dark .cl-page {
   opacity: 1;
 }
 
-.cl-mais:hover {
-  background: var(--cl-borda);
-  color: var(--cl-texto);
-}
+.sys-icon-btn.cl-mais:hover:not(:disabled) { background: var(--cl-borda); color: var(--cl-texto); }
 
 @media (hover: none) {
-  .cl-mais {
-    opacity: 1;
-  }
+  .sys-icon-btn.cl-mais { opacity: 1; }
 }
 
 /* Menu flutuante da linha */
@@ -496,7 +476,5 @@ body.dark .cl-page {
     min-width: 770px;
   }
 
-  .cl-mais {
-    opacity: 1;
-  }
+  .sys-icon-btn.cl-mais { opacity: 1; }
 }

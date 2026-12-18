@@ -2128,3 +2128,13 @@ O botão "Tentar novamente" de `RelatoriosVista`, que escolhia a classe por `mob
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Menu "⋯" das linhas das listas desktop vira IconButton (2026-12-17, branch `refactor/icon-mais-desktop`)
+
+Troca dos botões crus `ve-mais`, `cl-mais`, `os-mais`, `sv-mais` e `es-mais` (Estoque: linha de produto e linha de kit) por `IconButton size="sm"`, mantendo `aria-haspopup`, `aria-expanded`, `data-*-menu-gatilho` e `onKeyDown`. Cada classe ficou só com cor, opacidade (aparece no hover da linha) e hover, com o prefixo `.sys-icon-btn.`.
+
+- **Muda na tela:** 28 × 28 → 32 × 32, ícone 20; hover, opacidade e cores iguais; foco passa a ser o do `IconButton`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

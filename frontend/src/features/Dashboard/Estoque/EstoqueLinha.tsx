@@ -7,6 +7,7 @@ import { formatarQuantidade } from './estoqueFormat';
 import { IcAlerta, IcCaixa, IcDinheiro, IcReticencias } from './icones';
 import { formatBRL } from '../../../utils/formato';
 
+import { IconButton } from '../../../components/system';
 /** Valor sem o "R$": o ícone de dinheiro já faz o papel do símbolo (leitor de tela lê "R$"). */
 function Preco({ valor }: { valor?: number }) {
   if (valor === undefined || valor === null) return <span className="es-vazio">—</span>;
@@ -88,18 +89,7 @@ export function EstoqueLinha({ item, mostrarCusto, menuAberto, onAbrir, onMenu }
       <div role="cell" className="es-cel es-cel-num"><Preco valor={item.preco} /></div>
 
       <div role="cell" className="es-cel es-cel-acoes">
-        <button
-          type="button"
-          className="es-mais"
-          data-es-menu-gatilho
-          aria-label={`Mais ações de ${item.nome}`}
-          aria-haspopup="menu"
-          aria-expanded={menuAberto}
-          onClick={e => onMenu(e, item.id)}
-          onKeyDown={e => e.stopPropagation()}
-        >
-          {IcReticencias}
-        </button>
+        <IconButton size="sm" className="es-mais" data-es-menu-gatilho aria-label={`Mais ações de ${item.nome}`} aria-haspopup="menu" aria-expanded={menuAberto} onClick={e => onMenu(e, item.id)} onKeyDown={e => e.stopPropagation()} icon={IcReticencias} />
       </div>
     </div>
   );

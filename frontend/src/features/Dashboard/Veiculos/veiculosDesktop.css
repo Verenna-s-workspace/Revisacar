@@ -388,22 +388,7 @@ body.dark .ve-page {
   justify-content: center;
 }
 
-.ve-mais {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  flex: none;
-  background: transparent;
-  color: var(--ve-sutil);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.1s ease, background 0.1s ease;
-}
+.sys-icon-btn.ve-mais { color: var(--ve-sutil); opacity: 0; transition: opacity 0.1s ease, background 0.1s ease; }
 
 .ve-linha:hover .ve-mais,
 .ve-linha:focus-within .ve-mais,
@@ -411,15 +396,10 @@ body.dark .ve-page {
   opacity: 1;
 }
 
-.ve-mais:hover {
-  background: var(--ve-borda);
-  color: var(--ve-texto);
-}
+.sys-icon-btn.ve-mais:hover:not(:disabled) { background: var(--ve-borda); color: var(--ve-texto); }
 
 @media (hover: none) {
-  .ve-mais {
-    opacity: 1;
-  }
+  .sys-icon-btn.ve-mais { opacity: 1; }
 }
 
 /* Menu flutuante da linha */
@@ -526,7 +506,5 @@ body.dark .ve-page {
     min-width: 760px;
   }
 
-  .ve-mais {
-    opacity: 1;
-  }
+  .sys-icon-btn.ve-mais { opacity: 1; }
 }

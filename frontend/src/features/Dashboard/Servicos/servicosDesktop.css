@@ -443,21 +443,7 @@ body.dark .sv-switch[aria-checked='true'] .sv-switch__thumb {
   text-align: center;
 }
 
-.sv-mais {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--sv-sutil);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.1s ease, background 0.1s ease;
-}
+.sys-icon-btn.sv-mais { color: var(--sv-sutil); opacity: 0; transition: opacity 0.1s ease, background 0.1s ease; }
 
 .sv-linha:hover .sv-mais,
 .sv-linha:focus-within .sv-mais,
@@ -465,15 +451,10 @@ body.dark .sv-switch[aria-checked='true'] .sv-switch__thumb {
   opacity: 1;
 }
 
-.sv-mais:hover {
-  background: var(--sv-borda);
-  color: var(--sv-texto);
-}
+.sys-icon-btn.sv-mais:hover:not(:disabled) { background: var(--sv-borda); color: var(--sv-texto); }
 
 @media (hover: none) {
-  .sv-mais {
-    opacity: 1;
-  }
+  .sys-icon-btn.sv-mais { opacity: 1; }
 }
 
 /* Menu flutuante da linha */

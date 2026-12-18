@@ -14,6 +14,7 @@ import { formatBRL, formatarEntrada } from '../../../utils/formato';
 import type { FiltroStatus, PeriodoEntrada } from './ordensUtils';
 import './ordensDesktop.css';
 
+import { IconButton } from '../../../components/system';
 interface Props {
   ordens: OrdemRow[];
   loading: boolean;
@@ -264,18 +265,7 @@ export function OrdensDesktop({
                         </td>
                       )}
                       <td className="os-cel-acoes">
-                        <button
-                          type="button"
-                          className="os-mais"
-                          data-os-menu-gatilho
-                          aria-label={`Mais ações da OS ${o.os_num}`}
-                          aria-haspopup="menu"
-                          aria-expanded={menu?.id === o.id}
-                          onClick={e => abrirMenu(e, o.id)}
-                          onKeyDown={e => e.stopPropagation()}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="sm" className="os-mais" data-os-menu-gatilho aria-label={`Mais ações da OS ${o.os_num}`} aria-haspopup="menu" aria-expanded={menu?.id === o.id} onClick={e => abrirMenu(e, o.id)} onKeyDown={e => e.stopPropagation()} icon={IcReticencias} />
                       </td>
                     </tr>
                   );

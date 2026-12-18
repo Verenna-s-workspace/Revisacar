@@ -29,6 +29,7 @@ import '../../../components/system/Status.css';
 import './clientesDesktop.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 
+import { IconButton } from '../../../components/system';
 const ITENS_POR_PAGINA = 12;
 
 interface MenuAberto {
@@ -324,18 +325,7 @@ export function ClientesDesktop({
                       </div>
 
                       <div role="cell" className="cl-cel cl-cel-acoes">
-                        <button
-                          type="button"
-                          className="cl-mais"
-                          data-cl-menu-gatilho
-                          aria-label={`Mais ações de ${c.nome}`}
-                          aria-haspopup="menu"
-                          aria-expanded={menu?.id === c.id}
-                          onClick={e => abrirMenu(e, c.id)}
-                          onKeyDown={e => e.stopPropagation()}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="sm" className="cl-mais" data-cl-menu-gatilho aria-label={`Mais ações de ${c.nome}`} aria-haspopup="menu" aria-expanded={menu?.id === c.id} onClick={e => abrirMenu(e, c.id)} onKeyDown={e => e.stopPropagation()} icon={IcReticencias} />
                       </div>
                     </div>
                   );

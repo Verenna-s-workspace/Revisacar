@@ -30,6 +30,7 @@ import '../../../components/system/Status.css';
 import './veiculosDesktop.css';
 import { formatKmComUnidade } from '../../../utils/formato';
 
+import { IconButton } from '../../../components/system';
 const ITENS_POR_PAGINA = 12;
 
 interface MenuAberto {
@@ -335,18 +336,7 @@ export function VeiculosDesktop({
                       </div>
 
                       <div role="cell" className="ve-cel ve-cel-acoes">
-                        <button
-                          type="button"
-                          className="ve-mais"
-                          data-ve-menu-gatilho
-                          aria-label={`Mais ações de ${v.marca} ${v.modelo}`}
-                          aria-haspopup="menu"
-                          aria-expanded={menu?.id === v.id}
-                          onClick={e => abrirMenu(e, v.id)}
-                          onKeyDown={e => e.stopPropagation()}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="sm" className="ve-mais" data-ve-menu-gatilho aria-label={`Mais ações de ${v.marca} ${v.modelo}`} aria-haspopup="menu" aria-expanded={menu?.id === v.id} onClick={e => abrirMenu(e, v.id)} onKeyDown={e => e.stopPropagation()} icon={IcReticencias} />
                       </div>
                     </div>
                   );
