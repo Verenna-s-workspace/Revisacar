@@ -2118,3 +2118,13 @@ O botão "Tentar novamente" de `RelatoriosVista`, que escolhia a classe por `mob
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Button variant icon unificado com IconButton bordered (2026-12-17, branch `refactor/icon-unificar`)
+
+Único uso de `Button variant="icon"` (remover funcionário, em `FuncionariosCard`) passa a `IconButton variant="bordered" size="sm"`. Saíram a variante `icon` de `ButtonVariant`, as regras `.sys-btn--icon*` de `system.css` e a menção no README; em `configuracoes.css` as cores da tela agora miram `.sys-icon-btn--bordered`.
+
+- **Muda na tela:** 32 × 32, borda, cores da tela e hover iguais; ícone 20; foco igual (`--cfg-foco`).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
