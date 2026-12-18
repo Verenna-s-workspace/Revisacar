@@ -5,7 +5,7 @@ import type { ServicoItem } from '../../../types/servico';
 import { useVistaServicos } from './servicosComum';
 import type { ServicosProps } from './servicosComum';
 import {
-  ActionSheet, Button, IconButton, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
+  ActionSheet, Button, IconButton, Interruptor, Modal, ModalBody, ModalChoices, ModalFooter, ModalHeader, ModalSection,
 } from '../../../components/system';
 import { Select } from '../../../components/inputs/Select';
 import { IcBuscar, IcEditar, IcFiltros, IcLigar, IcLixeira, IcMais, IcReticencias, IcSetaEsq } from './icones';
@@ -188,19 +188,15 @@ export function ServicosMobile({
                       </span>
 
                       <div className="svm-controles" onClick={e => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={s.ativo}
-                          aria-label={`${s.nome}: ${s.ativo ? 'Ativo' : 'Inativo'}`}
+                        <Interruptor
+                          size="sm"
                           className="svm-situacao-btn"
-                          onClick={() => onToggleAtivo(s.id)}
+                          checked={s.ativo}
+                          aria-label={`${s.nome}: ${s.ativo ? 'Ativo' : 'Inativo'}`}
+                          onChange={() => onToggleAtivo(s.id)}
                         >
-                          <span className="svm-switch" aria-hidden="true">
-                            <span className="svm-switch__thumb" />
-                          </span>
-                          <span className="svm-situacao-rotulo">{s.ativo ? 'Ativo' : 'Inativo'}</span>
-                        </button>
+                          {s.ativo ? 'Ativo' : 'Inativo'}
+                        </Interruptor>
 
                         <IconButton size="lg" className="svm-mais" aria-label={`Mais ações de ${s.nome}`} aria-haspopup="dialog" onClick={() => setAcaoItem(s)} icon={IcReticencias} />
                       </div>

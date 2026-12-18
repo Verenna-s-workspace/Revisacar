@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '../../../components/system';
-import { Aviso, EstadoMensagem, Interruptor, RodapeAcoes } from './cfgUi';
+import { Aviso, EstadoMensagem, RodapeAcoes } from './cfgUi';
+import { Interruptor } from '../../../components/system';
 import { Input } from '../../../components/inputs/Input';
 import { api } from '../../../utils/api';
 import { ApiError, mensagemDoErro } from '../../../utils/api_erro';
@@ -115,9 +116,9 @@ export function ReservaCaixaCard() {
           </span>
         </div>
         <Interruptor
-          ligado={ativa}
-          rotulo="Usar reserva de caixa"
-          onAlternar={() => { setAtiva(a => !a); setSalvou(false); }}
+          checked={ativa}
+          aria-label="Usar reserva de caixa"
+          onChange={ligada => { setAtiva(ligada); setSalvou(false); }}
         />
       </div>
 

@@ -180,3 +180,58 @@ body.dark .sys-seg__item.is-selected { background: var(--color-border-high); }
 .sys-acao-deslize--perigo { background: var(--btn-erro-bg); color: var(--btn-erro-texto); }
 .sys-acao-deslize:disabled { opacity: 0.5; cursor: not-allowed; }
 .sys-acao-deslize:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: -2px; }
+
+/* ── Interruptor ─────────────────────────────────────────────────────────── */
+/* O index.css força 44 × 44 em todo <button>; o seletor duplicado vence essa regra.
+ * A área de toque de 44 px vem do ::before invisível. */
+button.sys-switch.sys-switch {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sys-switch::before { content: ''; position: absolute; inset: -9px 0; }
+.sys-switch--sm::before { inset: -13px -6px; }
+.sys-switch__trilho {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--color-border-high);
+  transition: background 0.15s ease;
+}
+.sys-switch--sm .sys-switch__trilho { width: 32px; height: 18px; }
+.sys-switch__bola {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease;
+}
+.sys-switch--sm .sys-switch__bola { top: 2px; left: 2px; width: 14px; height: 14px; box-shadow: none; }
+.sys-switch[aria-checked='true'] .sys-switch__trilho { background: var(--color-text); }
+.sys-switch[aria-checked='true'] .sys-switch__bola { transform: translateX(18px); }
+.sys-switch--sm[aria-checked='true'] .sys-switch__bola { transform: translateX(14px); }
+body.dark .sys-switch[aria-checked='true'] .sys-switch__bola { background: #151518; }
+/* Com texto: o botão todo é o alvo de toque */
+button.sys-switch.sys-switch.sys-switch--rotulo { min-height: 44px; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 18px; font-weight: 500; }
+.sys-switch--rotulo::before { display: none; }
+.sys-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.sys-switch:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sys-switch__trilho, .sys-switch__bola { transition: none; }
+}

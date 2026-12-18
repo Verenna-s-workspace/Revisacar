@@ -2169,3 +2169,14 @@ Novo `components/system/AcaoDeslize.tsx` (tom `neutro`/`ok`/`perigo`; ícone sob
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Componente Interruptor (liga/desliga) em Configurações e Serviços (2026-12-17, branch `refactor/interruptor`)
+
+Novo `components/system/Interruptor.tsx` (`role="switch"`; `md` 44 × 26 e `sm` 32 × 18; texto opcional clicável; alvo de toque de 44), no README. Troca os 3 botões crus: `cfg-interruptor` (ReservaCaixaCard; o `Interruptor` antigo de `cfgUi` foi removido), `sv-switch` (ServicosDesktop, `sm`) e `svm-situacao-btn` (ServicosMobile, `sm` com o texto Ativo/Inativo dentro). Saíram `.cfg-interruptor*`, `.sv-switch*`, `.svm-switch*`, `.svm-situacao-rotulo` e os tokens `--sv-switch-off`/`--svm-switch-off`.
+
+- **Muda na tela:** medidas iguais; cor desligado passa a `--color-border-high` e ligado a `--color-text` (mesmos tons do claro); foco azul; desabilitado a 50%; em Configurações a bola ganha a sombra do sistema.
+- **Atenção:** em ServicosDesktop o texto Ativo/Inativo continua fora do botão (clicar nele não alterna, como antes).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

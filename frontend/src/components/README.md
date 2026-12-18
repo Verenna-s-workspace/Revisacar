@@ -11,6 +11,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | `Segmentado` | Botões em grupo em que só um fica ativo (Dia/Semana/Mês, Todos/Só os meus, abas); `radiogroup` (padrão) ou `tablist` (`mode="tabs"`), setas no teclado; 36 no desktop, 44 no celular (`size="lg"`) | Todo controle de "um entre poucos". Para filtros de seleção múltipla use o chip do `Button` |
 | `IconButton` | Quadrado só com ícone (voltar, ações da barra, fechar, editar); `aria-label` obrigatório; 32/36/44 (`size`), `variant` ghost (padrão) ou `bordered` | Todo botão sem texto. Com texto use `Button`; card ou linha clicável não é botão de ícone |
 | `AcaoDeslize` | Ação atrás da linha ao deslizar (celular): ícone sobre o rótulo, tom neutro/ok/perigo | Editar/Excluir/Pagar reveladas em listas mobile; vai dentro de `.rc-acoes` |
+| `Interruptor` | Liga/desliga (`role="switch"`), md 44 × 26 ou sm 32 × 18, texto opcional clicável | Todo liga/desliga; nunca `<input type="checkbox">` estilizado nem botão com `aria-checked` à mão |
 | `Modal` (+ `ModalHeader`, `ModalBody`…) | Janela padrão, vira folha inferior no celular | Todo modal novo |
 | `ConfirmDialog` / `ConfirmDeleteDialog` / `useConfirm` | Confirmação e exclusão de cadastro | Antes de ação que perde dados |
 | `ActionSheet` | Lista de ações de um item | O "⋯" das listas no celular |

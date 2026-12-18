@@ -17,7 +17,7 @@ import {
 import { formatBRL } from '../../../utils/formato';
 import './servicosDesktop.css';
 
-import { IconButton } from '../../../components/system';
+import { IconButton, Interruptor } from '../../../components/system';
 interface MenuAberto {
   id: string;
   top: number;
@@ -290,16 +290,12 @@ export function ServicosDesktop({
                       <td className="sv-num sv-cel-num">{formatBRL(s.preco)}</td>
                       <td onClick={e => e.stopPropagation()}>
                         <div className="sv-situacao">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={s.ativo}
+                          <Interruptor
+                            size="sm"
+                            checked={s.ativo}
                             aria-label={`${s.nome}: ${s.ativo ? 'Ativo' : 'Inativo'}`}
-                            className="sv-switch"
-                            onClick={() => onToggleAtivo(s.id)}
-                          >
-                            <span className="sv-switch__thumb" aria-hidden="true" />
-                          </button>
+                            onChange={() => onToggleAtivo(s.id)}
+                          />
                           <span className="sv-situacao__rotulo">{s.ativo ? 'Ativo' : 'Inativo'}</span>
                         </div>
                       </td>

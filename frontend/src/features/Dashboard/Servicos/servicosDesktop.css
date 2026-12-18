@@ -21,7 +21,6 @@
 
   --sv-chip-ativo-bg: #1A1D22;
   --sv-chip-ativo-fg: #FFFFFF;
-  --sv-switch-off: #C9CED6;
   --sv-sombra-sm: 0 1px 2px rgba(17, 19, 23, 0.06);
   --sv-sombra-menu: 0 8px 24px rgba(17, 19, 23, 0.14), 0 2px 6px rgba(17, 19, 23, 0.08);
 
@@ -52,7 +51,6 @@ body.dark .sv-page {
   --sv-foco: #7aa2ff;
   --sv-chip-ativo-bg: #f4f4f5;
   --sv-chip-ativo-fg: #151518;
-  --sv-switch-off: rgba(255, 255, 255, 0.24);
   --sv-sombra-sm: none;
   --sv-sombra-menu: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
@@ -100,7 +98,7 @@ body.dark .sv-page {
   font-weight: 500;
 }
 
-.sv-page :is(.sys-btn, .sv-mais, .sv-switch):focus-visible,
+.sv-page :is(.sys-btn, .sv-mais):focus-visible,
 .sv-page .sv-linha:focus-visible {
   outline: 2px solid var(--sv-foco);
   outline-offset: 2px;
@@ -377,57 +375,6 @@ body.dark .sv-page {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.sv-switch {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: 32px;
-  height: 18px;
-  padding: 2px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--sv-switch-off);
-  cursor: pointer;
-  flex: none;
-  transition: background 0.15s ease;
-}
-
-/* O index.css força min 44×44 em todo <button> (celular/toque): sem isto o switch vira
- * um círculo. Tamanho fixo (especificidade maior que a regra global); o alvo de toque
- * de 44px vem do ::before invisível. */
-button.sv-switch.sv-switch {
-  min-width: 32px;
-  min-height: 18px;
-  flex-shrink: 0;
-}
-
-.sv-switch::before {
-  content: '';
-  position: absolute;
-  inset: -13px -6px;
-}
-
-.sv-switch[aria-checked='true'] {
-  background: var(--sv-chip-ativo-bg);
-}
-
-.sv-switch__thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  transform: translateX(0);
-  transition: transform 0.15s ease;
-}
-
-body.dark .sv-switch[aria-checked='true'] .sv-switch__thumb {
-  background: #151518;
-}
-
-.sv-switch[aria-checked='true'] .sv-switch__thumb {
-  transform: translateX(14px);
 }
 
 .sv-situacao__rotulo {

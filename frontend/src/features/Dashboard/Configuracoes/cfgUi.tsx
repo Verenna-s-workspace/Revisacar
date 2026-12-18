@@ -89,23 +89,4 @@ export function EstadoMensagem({ icone, titulo, acao, children }: {
   );
 }
 
-// ── Interruptor (liga/desliga) ───────────────────────────────────────────────
-
-export function Interruptor({ ligado, onAlternar, rotulo }: {
-  ligado: boolean;
-  onAlternar: () => void;
-  rotulo: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={ligado}
-      aria-label={rotulo}
-      className="cfg-interruptor"
-      onClick={onAlternar}
-    />
-  );
-}
-
 // ── Modal ────────────────────────────────────────────────────────────────────

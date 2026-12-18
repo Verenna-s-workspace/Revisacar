@@ -2,6 +2,8 @@ export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 export { AcaoDeslize } from './AcaoDeslize';
 export type { AcaoDeslizeProps } from './AcaoDeslize';
+export { Interruptor } from './Interruptor';
+export type { InterruptorProps } from './Interruptor';
 export { IconButton } from './IconButton';
 export type { IconButtonProps } from './IconButton';
 export { Segmentado } from './Segmentado';
