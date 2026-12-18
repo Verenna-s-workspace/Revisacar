@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icons } from '../../../components/icons/Icons';
 import { ClienteIcons } from './icones';
-import { CLIENTE_STATUS_CONFIG, CLIENTE_STATUS_TOM } from './StatusBadge';
-import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from '../Veiculos/StatusBadge';
+import { CLIENTE_STATUS_CONFIG, CLIENTE_STATUS_TOM } from './statusCliente';
+import { VEICULO_STATUS_CONFIG, VEICULO_STATUS_TOM } from '../Veiculos/statusVeiculo';
 import { AgendamentoCard } from '../Agendamentos/AgendamentoCard';
 import { OSRow } from '../OrdensPage';
 import {

@@ -63,7 +63,7 @@ export interface ColunasKanban {
  * Dados pra pré-preencher uma OS NOVA — a partir de um agendamento (Seção 8 —
  * "Iniciar Atendimento") ou de um veículo ("Nova OS" na tela de Veículos/Clientes).
  * Extensão mínima e opcional do ponto de entrada do checklist
- * (`pages/InitialChecklist.tsx`) — não altera a lógica interna dele.
+ * (`pages/ChecklistEntradaPage.tsx`) — não altera a lógica interna dele.
  */
 export interface OSPrefillInput {
   /** Vazio = sem cliente: o bloco "Dados do Cliente" fica como está (em branco). */

@@ -3,7 +3,7 @@ import { toISODate, WEEKDAYS_LONG, WEEKDAYS_SHORT, MONTHS } from '../../../utils
 import { contagem } from './agendamentosMobileUtils';
 
 import { AreaClicavel } from '../../../components/system';
-interface MobileDiasTiraProps {
+interface TiraDiasMobileProps {
   dias: Date[];
   /** Dia aberto (fundo escuro). Na visão Semana nenhum dia fica selecionado. */
   selecionado?: Date;
@@ -15,7 +15,7 @@ interface MobileDiasTiraProps {
  * Tira de dias da semana (Seg 16 … Sáb 21), como no Figma: cada dia é um botão de largura igual
  * (Flexbox), com ponto vermelho quando há agendamento. O dia aberto fica escuro; hoje, em destaque suave.
  */
-export function MobileDiasTira({ dias, selecionado, porDia, onEscolher }: MobileDiasTiraProps) {
+export function TiraDiasMobile({ dias, selecionado, porDia, onEscolher }: TiraDiasMobileProps) {
   const hojeISO = toISODate(new Date());
   const selecionadoISO = selecionado ? toISODate(selecionado) : null;
 

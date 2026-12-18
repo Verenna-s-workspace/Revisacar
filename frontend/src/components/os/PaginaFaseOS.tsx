@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { useOrdemServico } from '../../hooks/useOrdemServico';
 import { Topbar } from '../Topbar';
-import { DesktopTopBar } from '../DesktopTopBar';
+import { BarraTopoDesktop } from '../BarraTopoDesktop';
 import { Lightbox } from '../Lightbox';
 import { useResponsive } from '../../hooks/useResponsive';
 import { montarCabecalhoOS } from '../../utils/cabecalho_os';
@@ -59,7 +59,7 @@ export function PaginaFaseOS({
   return (
     <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--color-bg)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       {isDesktop ? (
-        <DesktopTopBar
+        <BarraTopoDesktop
           page="ordens"
           onNav={() => onBackToStart()}
           trilha={[

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActionSheet, Button, IconButton, AcaoDeslize } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
-import { CLIENTE_STATUS_CONFIG } from './StatusBadge';
+import { CLIENTE_STATUS_CONFIG } from './statusCliente';
 import { ownerInitial } from '../../../utils/veiculos_utils';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';

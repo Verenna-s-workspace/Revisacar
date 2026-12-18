@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento';
 import { toISODate } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { AreaClicavel } from '../../../components/system';
 import {
   CLASSE_STATUS,
@@ -12,7 +12,7 @@ import {
   posicionarEventosDoDia,
 } from './agendamentosComum';
 
-interface MobileGradeDiaProps {
+interface GradeDiaMobileProps {
   dia: Date;
   /** Já filtrados; a grade só usa os do `dia`. */
   agendamentos: Agendamento[];
@@ -25,7 +25,7 @@ interface MobileGradeDiaProps {
  * (grid-column), sem position:absolute. O posicionamento vem de posicionarEventosDoDia.
  * Cada linha mede 24 px (96 px por hora) para o bloco de 30 min ainda ter 44 px de toque.
  */
-export function MobileGradeDia({ dia, agendamentos, onCardClick }: MobileGradeDiaProps) {
+export function GradeDiaMobile({ dia, agendamentos, onCardClick }: GradeDiaMobileProps) {
   const { agendaHours: horas } = useHorarioFuncionamento();
   const aberturaMin = (horas[0] ?? 8) * 60;
   const totalLinhas = horas.length * LINHAS_POR_HORA;

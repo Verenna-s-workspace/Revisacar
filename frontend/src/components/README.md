@@ -61,7 +61,7 @@ Ao criar, mover ou remover um componente daqui, atualize a linha dele.
 | Componente | O que faz |
 |---|---|
 | `DesktopShell` | Casco do painel no desktop (sidebar e barra do topo) |
-| `DesktopTopBar` | Barra do topo com trilha e busca |
+| `BarraTopoDesktop` | Barra do topo com trilha e busca |
 | `AppTopbar` / `Topbar` | Barra do topo no celular e nos checklists |
 | `BuscaGlobal` | Paleta de busca (⌘K) |
 | `Privacidade` (`Valor`, `GraficoPrivado`) | Modo privacidade: todo valor em dinheiro passa por aqui |

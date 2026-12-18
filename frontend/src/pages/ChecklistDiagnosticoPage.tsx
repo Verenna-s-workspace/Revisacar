@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { useOrdemServico } from '../hooks/useOrdemServico';
 import { Topbar } from '../components/Topbar';
-import { DesktopTopBar } from '../components/DesktopTopBar';
+import { BarraTopoDesktop } from '../components/BarraTopoDesktop';
 import { Lightbox } from '../components/Lightbox';
 import { useResponsive } from '../hooks/useResponsive';
 import { Button, useConfirm } from '../components/system';
@@ -120,7 +120,7 @@ export function ChecklistDiagnosticoPage({ os, onBackToStart, onNextChecklist, o
   return (
     <div style={{ fontFamily: tokens.fontSans, background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       {isDesktop ? (
-        <DesktopTopBar
+        <BarraTopoDesktop
           page="ordens"
           onNav={() => onBackToStart?.()}
           trilha={[

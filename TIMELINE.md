@@ -2276,3 +2276,13 @@ LancamentoSheet e a folha de ReservaMobile viraram Modal padrão (cabeçalho, de
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## refactor(frontend): Cancelado neutro no Financeiro desktop, tsbuildinfo fora do git e nomes em português (2026-12-17, branch `refactor/pendencias-cancelado-tsbuildinfo-nomes`)
+
+(1) FinanceiroDesktop usa o classeStatus compartilhado (lancamentoUtils), então "Cancelado" deixa de ser pintado como pendente. (2) tsconfig.tsbuildinfo saiu do versionamento e *.tsbuildinfo entrou no .gitignore. (3) Renomeados com git mv: ChangeOwnerModal→TrocarDonoModal, OwnerPicker→SeletorDono, LearningCenterModal→CentroAprendizadoModal, DesktopTopBar→BarraTopoDesktop, pages/InitialChecklist→ChecklistEntradaPage, pages/InspectionChecklist→ChecklistDiagnosticoPage, os 3 StatusBadge→statusVeiculo/statusAgendamento/statusCliente, e os 7 Mobile* de Agendamentos→CartaoAgendamentoMobile, VisaoDiaMobile, VisaoSemanaMobile, VisaoMesMobile, TiraDiasMobile, GradeDiaMobile, SecaoMobile.
+
+- **Muda na tela:** Só uma coisa: lançamentos cancelados no Financeiro desktop ficam com o selo neutro (ponto cinza), como no mobile. O resto é interno. Auth (AuthScreen, AuthShell, ResetPasswordScreen) não foi renomeado: passam pelo redesign.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

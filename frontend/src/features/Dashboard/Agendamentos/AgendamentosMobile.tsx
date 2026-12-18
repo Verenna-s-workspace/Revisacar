@@ -5,14 +5,14 @@ import { Skeleton } from '../../../components/Skeleton';
 import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
 import { toISODate } from '../../../utils/agenda';
 import { AgendamentoFiltrosModal, contarFiltros, FILTROS_PADRAO, PERIODOS } from './AgendamentoFiltrosModal';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { ordenarParaLista, plural, rotuloMes } from './agendamentosComum';
 import { IcAlerta, IcBuscar, IcCalendario, IcCalendarioPlus, IcFechar, IcFiltros } from './icones';
 import { capitalizar } from './agendamentosMobileUtils';
-import { MobileAppointmentCard } from './MobileAppointmentCard';
-import { MobileDailyView } from './MobileDailyView';
-import { MobileMonthlyView } from './MobileMonthlyView';
-import { MobileWeeklyView } from './MobileWeeklyView';
+import { CartaoAgendamentoMobile } from './CartaoAgendamentoMobile';
+import { VisaoDiaMobile } from './VisaoDiaMobile';
+import { VisaoMesMobile } from './VisaoMesMobile';
+import { VisaoSemanaMobile } from './VisaoSemanaMobile';
 // Paleta dos selos/avisos (os-status--*) e peças compartilhadas com o desktop (.ag-selo, .rc-aviso).
 import '../../../components/system/Status.css';
 import './agendamentosDesktop.css';
@@ -172,7 +172,7 @@ export function AgendamentosMobile({
             <section aria-label="Lista de agendamentos">
               <ul className="agm-lista">
                 {visiveis.map(ag => (
-                  <li key={ag.id}><MobileAppointmentCard agendamento={ag} mostrarData onClick={() => onCardClick(ag)} /></li>
+                  <li key={ag.id}><CartaoAgendamentoMobile agendamento={ag} mostrarData onClick={() => onCardClick(ag)} /></li>
                 ))}
               </ul>
               {restantes > 0 && (
@@ -187,13 +187,13 @@ export function AgendamentosMobile({
         ) : (
           <div key={viewMode} className="agm-troca">
             {viewMode === 'diario' && (
-              <MobileDailyView date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onCardClick={onCardClick} onNew={onNew} />
+              <VisaoDiaMobile date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onCardClick={onCardClick} onNew={onNew} />
             )}
             {viewMode === 'semanal' && (
-              <MobileWeeklyView date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onCardClick={onCardClick} onDayClick={onDayClick} onNew={onNew} />
+              <VisaoSemanaMobile date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onCardClick={onCardClick} onDayClick={onDayClick} onNew={onNew} />
             )}
             {viewMode === 'mensal' && (
-              <MobileMonthlyView date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onDayClick={onDayClick} />
+              <VisaoMesMobile date={viewDate} agendamentos={agendamentos} onDateChange={onViewDateChange} onDayClick={onDayClick} />
             )}
           </div>
         )}

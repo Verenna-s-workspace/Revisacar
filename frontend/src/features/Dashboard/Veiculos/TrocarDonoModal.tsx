@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader, ModalSection } from '../../../components/system';
-import { OwnerPicker } from './OwnerPicker';
+import { SeletorDono } from './SeletorDono';
 import { IcUsuario } from './icones';
 import type { Cliente } from '../../../types/cliente';
 import type { VeiculoCadastrado, VeiculoProprietario } from '../../../types/veiculo';
 
-interface ChangeOwnerModalProps {
+interface TrocarDonoModalProps {
   veiculo: VeiculoCadastrado;
   /** Clientes da carteira — o proprietário é escolhido entre eles (ou cadastrado na hora). */
   clientes: Cliente[];
@@ -13,7 +13,7 @@ interface ChangeOwnerModalProps {
   onClose: () => void;
 }
 
-export function ChangeOwnerModal({ veiculo, clientes, onSave, onClose }: ChangeOwnerModalProps) {
+export function TrocarDonoModal({ veiculo, clientes, onSave, onClose }: TrocarDonoModalProps) {
   const [proprietario, setProprietario] = useState<VeiculoProprietario | null>(veiculo.proprietario ?? null);
   const valido = !!proprietario?.nome.trim();
 
@@ -29,7 +29,7 @@ export function ChangeOwnerModal({ veiculo, clientes, onSave, onClose }: ChangeO
     onClose();
   };
 
-  // Sem <form>: o campo de busca do OwnerPicker usa Enter para escolher, não para salvar.
+  // Sem <form>: o campo de busca do SeletorDono usa Enter para escolher, não para salvar.
   return (
     <Modal size="md" onClose={onClose}>
       <ModalHeader
@@ -40,7 +40,7 @@ export function ChangeOwnerModal({ veiculo, clientes, onSave, onClose }: ChangeO
 
       <ModalBody>
         <ModalSection title="Proprietário" description="Escolha um cliente da carteira ou cadastre um novo.">
-          <OwnerPicker name="proprietario" clientes={clientes} value={proprietario} onChange={setProprietario} autoFocus />
+          <SeletorDono name="proprietario" clientes={clientes} value={proprietario} onChange={setProprietario} autoFocus />
         </ModalSection>
       </ModalBody>
 

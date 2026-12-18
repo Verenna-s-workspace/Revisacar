@@ -17,7 +17,7 @@ import { VeiculosMobile } from './VeiculosMobile';
 import { VeiculoFiltrosModal } from './VeiculoFiltrosModal';
 import { VeiculoDetailsModal } from './VeiculoDetailsModal';
 import { VeiculoFormModal } from './VeiculoFormModal';
-import { ChangeOwnerModal } from './ChangeOwnerModal';
+import { TrocarDonoModal } from './TrocarDonoModal';
 import { ConfirmDeleteDialog } from '../../../components/system';
 
 interface VeiculosPageProps {
@@ -146,7 +146,7 @@ export function VeiculosPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, abri
         />
       )}
       {ownerTarget && (
-        <ChangeOwnerModal
+        <TrocarDonoModal
           veiculo={ownerTarget}
           clientes={clientes}
           onSave={handleSaveOwner}

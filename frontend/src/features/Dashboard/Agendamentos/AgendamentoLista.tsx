@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import type { Agendamento } from '../../../types/agendamento';
-import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { APPOINTMENT_STATUS_CONFIG } from './statusAgendamento';
 import { CLASSE_STATUS, ordenarParaLista } from './agendamentosComum';
 import { formatarData } from '../../../utils/formato';
 import { IcCalendario, IcCarro, IcMais, IcRelogio, IcSetaDir, IcSetaEsq, IcUsuario } from './icones';

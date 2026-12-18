@@ -6,11 +6,11 @@ import {
 import { LEARNING_MODULES } from './modules';
 import type { LearningModule } from './modules';
 
-interface LearningCenterModalProps {
+interface CentroAprendizadoModalProps {
   onClose: () => void;
 }
 
-export function LearningCenterModal({ onClose }: LearningCenterModalProps) {
+export function CentroAprendizadoModal({ onClose }: CentroAprendizadoModalProps) {
   // Sempre começa do módulo 1 — a central não guarda progresso entre aberturas.
   const [index, setIndex] = useState(0);
   const total = LEARNING_MODULES.length;
