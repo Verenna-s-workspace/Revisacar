@@ -4,7 +4,7 @@ import { useCadastrosExistentes } from '../../../hooks/useCadastrosExistentes';
 import { usePermissions } from '../../../hooks/usePermissions';
 import { Input } from '../../../components/inputs/Input';
 import { Select } from '../../../components/inputs/Select';
-import { Button } from '../../../components/system';
+import { Button, AreaClicavel } from '../../../components/system';
 import { COMBUSTIVEL_OPTIONS, NIVEL_COMBUSTIVEL_OPTIONS } from '../../../constants';
 import { Recolhivel } from '../../../components/os/Recolhivel';
 import { FILTRO, formatPlaca, isValidPlaca, onlyDigits } from '../../../components/inputs/masks';
@@ -176,22 +176,22 @@ export function EtapaClienteVeiculo({ os, identificado, onIdentificar, onTrocarV
                   <p className="osf-nota">Qual veículo de {clienteSel.nome}?</p>
                   <div className="osf-opcoes">
                     {veiculosDoCliente(veiculos, clienteSel.id).map((v) => (
-                      <button key={v.id} type="button" className="osf-opcao" onClick={() => usarVeiculo(v, clienteSel)}>
+                      <AreaClicavel key={v.id} className="osf-opcao" onClick={() => usarVeiculo(v, clienteSel)}>
                         <span className="osf-opcao__t"><span className="osf-opcao__n">{rotuloVeiculo(v)}</span><span className="osf-opcao__d">{v.placa}</span></span>
-                      </button>
+                      </AreaClicavel>
                     ))}
                   </div>
                 </div>
               ) : resultados.length > 0 ? (
                 <div className="osf-opcoes">
                   {resultados.map(({ cliente: c, qtdVeiculos }) => (
-                    <button key={c.id} type="button" className="osf-opcao" onClick={() => escolherCliente(c)}>
+                    <AreaClicavel key={c.id} className="osf-opcao" onClick={() => escolherCliente(c)}>
                       <span className="osf-avatar" aria-hidden="true">{iniciais(c.nome)}</span>
                       <span className="osf-opcao__t">
                         <span className="osf-opcao__n">{c.nome}</span>
                         <span className="osf-opcao__d">{qtdVeiculos === 1 ? '1 veículo' : `${qtdVeiculos} veículos`}</span>
                       </span>
-                    </button>
+                    </AreaClicavel>
                   ))}
                 </div>
               ) : termo.trim().length >= 2 && carregado ? (

@@ -16,7 +16,7 @@ import { dataPorExtensoCurta, formatBRL, formatBRLInteiro } from '../../../utils
 import type { VisaoGeralProps } from './visaoGeralComum';
 import './visaoGeralMobile.css';
 
-import { Button, IconButton } from '../../../components/system';
+import { Button, IconButton, AreaClicavel } from '../../../components/system';
 /** Quantas OS aparecem em "Na oficina agora" (o resto está em "Ver todas"). */
 const LIMITE_LINHAS = 6;
 
@@ -30,11 +30,11 @@ function Kpi({ rotulo, valor, contexto, loading, onAbrir }: {
   rotulo: string; valor: React.ReactNode; contexto: React.ReactNode; loading: boolean; onAbrir: () => void;
 }) {
   return (
-    <button type="button" className="vgm-kpi" onClick={onAbrir} disabled={loading} aria-label={`${rotulo} — abrir`}>
+    <AreaClicavel className="vgm-kpi" onClick={onAbrir} disabled={loading} aria-label={`${rotulo} — abrir`}>
       <span className="vgm-kpi__rotulo">{rotulo}</span>
       {loading ? <Skeleton h={28} w={60} r={6} /> : <span className="vgm-kpi__valor">{valor}</span>}
       {loading ? <Skeleton h={14} w="75%" r={4} /> : <span className="vgm-kpi__contexto">{contexto}</span>}
-    </button>
+    </AreaClicavel>
   );
 }
 
@@ -127,14 +127,14 @@ export function VisaoGeralMobile({
             const aReceber = totalAReceber(grupo, alertas.backend);
             return (
               <li key={grupo.fonte.id}>
-                <button type="button" className="vgm-alerta" onClick={() => (acao ? onAcaoAlerta(acao) : onNav('alertas'))}>
+                <AreaClicavel className="vgm-alerta" onClick={() => (acao ? onAcaoAlerta(acao) : onNav('alertas'))}>
                   <span className={`vgm-alerta__icone vgm-alerta__icone--${grupo.severidade}`}>{iconeDaFonte(grupo.fonte.id)}</span>
                   <span className="vgm-textos">
                     <strong>{grupo.fonte.resumo(n)}</strong>
                     <small>{aReceber !== null ? <Valor texto={`${formatBRL(aReceber)} a receber`} /> : detalheDoGrupo(grupo.itens)}</small>
                   </span>
                   <span className="vgm-seta">{IcSetaDir}</span>
-                </button>
+                </AreaClicavel>
               </li>
             );
           })}
@@ -154,7 +154,7 @@ export function VisaoGeralMobile({
             const valor = valorDaLinha(ordem);
             return (
               <li key={ordem.id}>
-                <button type="button" className="vgm-os" onClick={() => onAbrirOS(ordem)} aria-label={`Abrir OS ${ordem.os_num} de ${ordem.cliente}`}>
+                <AreaClicavel className="vgm-os" onClick={() => onAbrirOS(ordem)} aria-label={`Abrir OS ${ordem.os_num} de ${ordem.cliente}`}>
                   <span className="vgm-os__l1">
                     <span className="vgm-mono">#{ordem.os_num}</span>
                     <StatusOS status={ordem.status} />
@@ -169,7 +169,7 @@ export function VisaoGeralMobile({
                       <span className="vgm-valor">{valor === null ? '—' : <Valor texto={formatBRL(valor)} mascara={`R$ ${MASCARA_NUMERO}`} />}</span>
                     )}
                   </span>
-                </button>
+                </AreaClicavel>
               </li>
             );
           })}

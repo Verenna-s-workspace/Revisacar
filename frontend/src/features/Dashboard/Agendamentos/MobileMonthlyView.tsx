@@ -5,6 +5,7 @@ import { CLASSE_STATUS, matrizDoMes, rotuloMes, SEMANA_CURTA_SEG } from './agend
 import { agruparPorDia, capitalizar, contagem } from './agendamentosMobileUtils';
 import { MobileSecao } from './MobileSecao';
 
+import { AreaClicavel } from '../../../components/system';
 const MAX_PONTOS = 3;
 
 interface MobileMonthlyViewProps {
@@ -57,9 +58,8 @@ export function MobileMonthlyView({ date, agendamentos, onDateChange, onDayClick
                 iso === hojeISO ? 'agm-mes__dia--hoje' : '',
               ].filter(Boolean).join(' ');
               return (
-                <button
+                <AreaClicavel
                   key={iso}
-                  type="button"
                   className={classe}
                   aria-current={iso === hojeISO ? 'date' : undefined}
                   aria-label={`Abrir dia ${d.getDate()} de ${rotuloMes(d).split(' de ')[0]}, ${lista.length === 0 ? 'sem agendamentos' : contagem(lista.length)}`}
@@ -70,7 +70,7 @@ export function MobileMonthlyView({ date, agendamentos, onDateChange, onDayClick
                     {pontos.map(ag => <span key={ag.id} className={`agm-mes__ponto ${CLASSE_STATUS[ag.status]}`} />)}
                     {lista.length > MAX_PONTOS && <span className="agm-mes__mais">+</span>}
                   </span>
-                </button>
+                </AreaClicavel>
               );
             })}
           </div>

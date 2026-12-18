@@ -1,4 +1,4 @@
-import { Button } from '../../../components/system';
+import { Button, AreaClicavel } from '../../../components/system';
 import { useMemo } from 'react';
 import type { Agendamento } from '../../../types/agendamento';
 import { toISODate } from '../../../utils/agenda';
@@ -58,26 +58,24 @@ export function AgendaMes({ date, agendamentos, onCardClick, onDayClick }: Agend
                     className={`ag-mes__dia${foraDoMes ? ' ag-mes__dia--fora' : ''}`}
                     onClick={() => onDayClick(d)}
                   >
-                    <button
-                      type="button"
+                    <AreaClicavel
                       className={`ag-mes__num${hoje ? ' ag-mes__num--hoje' : ''}`}
                       onClick={e => { e.stopPropagation(); onDayClick(d); }}
                       aria-label={`Abrir dia ${d.getDate()}${doDia.length ? `, ${doDia.length} agendamentos` : ''}`}
                     >
                       {d.getDate()}
-                    </button>
+                    </AreaClicavel>
 
                     {visiveis.map(ag => (
-                      <button
+                      <AreaClicavel
                         key={ag.id}
-                        type="button"
                         className={`ag-mes__chip ${CLASSE_STATUS[ag.status]}`}
                         title={`${ag.horaInicio} · ${ag.titulo || 'Agendamento'} — ${ag.cliente}`}
                         onClick={e => { e.stopPropagation(); onCardClick(ag); }}
                       >
                         <span className="ag-mes__chip-hora">{ag.horaInicio}</span>
                         <span className="ag-mes__chip-texto">{ag.cliente}</span>
-                      </button>
+                      </AreaClicavel>
                     ))}
 
                     {resto > 0 && (

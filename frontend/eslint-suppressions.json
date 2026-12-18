@@ -24,51 +24,6 @@
       "count": 1
     }
   },
-  "src/features/Checklist/Entrada/EtapaClienteVeiculo.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Checklist/Entrada/EtapaFotos.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Agendamentos/AgendaGrade.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Agendamentos/AgendaMes.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Agendamentos/MobileDiasTira.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Agendamentos/MobileGradeDia.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Agendamentos/MobileMonthlyView.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Agendamentos/MobileWeeklyView.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -82,21 +37,6 @@
   "src/features/Dashboard/Atendimento/CartaoMobile.tsx": {
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "src/features/Dashboard/Configuracoes/cfgUi.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Estoque/CriarKitModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Estoque/EstoqueCartao.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
     }
   },
   "src/features/Dashboard/Financeiro/ContaLinha.tsx": {
@@ -119,16 +59,6 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Financeiro/ReservaMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Relatorios/destaquesPeriodo.tsx": {
     "no-restricted-syntax": {
       "count": 4
@@ -142,11 +72,6 @@
   "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {
     "no-restricted-syntax": {
       "count": 4
-    }
-  },
-  "src/features/Dashboard/VisaoGeral/VisaoGeralMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
     }
   },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {

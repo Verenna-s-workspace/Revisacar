@@ -5,6 +5,7 @@ import { toISODate, WEEKDAYS_SHORT } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
 import { IcCalendario } from './icones';
+import { AreaClicavel } from '../../../components/system';
 import {
   CLASSE_STATUS,
   LINHAS_POR_HORA,
@@ -69,9 +70,9 @@ export function AgendaGrade({ dias, agendamentos, onCardClick, onDayClick }: Age
             const rotulo = `${WEEKDAYS_SHORT[d.getDay()]} ${d.getDate()}${hoje ? ' · hoje' : ''}`;
             const classe = `ag-dia-cab${hoje ? ' ag-dia-cab--hoje' : ''}${onDayClick && !modoDia ? ' ag-dia-cab--botao' : ''}`;
             return onDayClick && !modoDia ? (
-              <button key={iso} type="button" className={classe} onClick={() => onDayClick(d)} aria-label={`Abrir ${rotulo}`}>
+              <AreaClicavel key={iso} className={classe} onClick={() => onDayClick(d)} aria-label={`Abrir ${rotulo}`}>
                 {rotulo}
-              </button>
+              </AreaClicavel>
             ) : (
               <div key={iso} className={classe}>{rotulo}</div>
             );
@@ -103,9 +104,8 @@ export function AgendaGrade({ dias, agendamentos, onCardClick, onDayClick }: Age
                   const titulo = ag.titulo || 'Agendamento';
                   const sub = [ag.cliente, ag.placa].filter(Boolean).join(' · ');
                   return (
-                    <button
+                    <AreaClicavel
                       key={ag.id}
-                      type="button"
                       className={`ag-evento ${CLASSE_STATUS[ag.status]}${span <= 2 ? ' ag-evento--curto' : ''}`}
                       style={{ gridRow: `${linha} / span ${span}`, gridColumn: `${colIni} / span ${colSpan}` }}
                       title={`${titulo} — ${ag.cliente} · ${ag.horaInicio} às ${ag.horaFim} · ${status}`}
@@ -114,7 +114,7 @@ export function AgendaGrade({ dias, agendamentos, onCardClick, onDayClick }: Age
                     >
                       <span className="ag-evento__titulo">{titulo}</span>
                       <span className="ag-evento__sub">{sub}</span>
-                    </button>
+                    </AreaClicavel>
                   );
                 })}
 

@@ -6,9 +6,7 @@ import { useServicos } from '../../../hooks/useServicos';
 import { Input } from '../../../components/inputs/Input';
 import { Select } from '../../../components/inputs/Select';
 import { Textarea } from '../../../components/inputs/Textarea';
-import {
-  Button, Modal, ModalBody, ModalColumns, ModalFooter, ModalHeader, ModalNotice, ModalSection,
-} from '../../../components/system';
+import { Button, Modal, ModalBody, ModalColumns, ModalFooter, ModalHeader, ModalNotice, ModalSection, AreaClicavel } from '../../../components/system';
 import { ProdutoFotoCampo } from './ProdutoFotoCampo';
 import type { EstoqueItem, EstoqueKit, EstoqueKitItemReceita, NovoEstoqueKitInput } from '../../../types/estoque';
 
@@ -152,10 +150,10 @@ export function CriarKitModal({ kit, itensDisponiveis, onSave, erro, salvando, o
               <ul className="sys-modal__pick-list">
                 {resultadosBusca.map(item => (
                   <li key={item.id}>
-                    <button type="button" className="sys-modal__pick" onClick={() => adicionarItem(item)}>
+                    <AreaClicavel className="sys-modal__pick" onClick={() => adicionarItem(item)}>
                       <span>{item.nome}</span>
                       <span className="sys-modal__pick-meta">{item.quantidade} un.</span>
-                    </button>
+                    </AreaClicavel>
                   </li>
                 ))}
               </ul>
