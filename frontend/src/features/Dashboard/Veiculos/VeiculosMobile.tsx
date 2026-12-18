@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
-import { ActionSheet, Button, IconButton } from '../../../components/system';
+import { ActionSheet, Button, IconButton, AcaoDeslize } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
@@ -224,22 +224,8 @@ export function VeiculosMobile({
                   <li key={v.id} className={`vem-item${aberto === v.id ? ' vem-item--aberta' : ''}`}>
                     {mostraAcoes && (
                       <div className="rc-acoes" style={{ width: LARGURA_ACOES }}>
-                        <button
-                          type="button"
-                          className="rc-acoes__btn vem-acoes__btn"
-                          onClick={() => { setAberto(null); onEdit(v); }}
-                        >
-                          {IcEditar}
-                          Editar
-                        </button>
-                        <button
-                          type="button"
-                          className="rc-acoes__btn vem-acoes__btn vem-acoes__btn--perigo"
-                          onClick={() => { setAberto(null); onDelete(v); }}
-                        >
-                          {IcLixeira}
-                          Excluir
-                        </button>
+                        <AcaoDeslize icon={IcEditar} label="Editar" onClick={() => { setAberto(null); onEdit(v); }} />
+                        <AcaoDeslize tom="perigo" icon={IcLixeira} label="Excluir" onClick={() => { setAberto(null); onDelete(v); }} />
                       </div>
                     )}
 

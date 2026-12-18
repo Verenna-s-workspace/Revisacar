@@ -151,3 +151,29 @@ body.dark .sys-seg__item.is-selected { background: var(--color-border-high); }
 }
 .sys-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .sys-icon-btn:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: 2px; }
+
+/* ── AcaoDeslize ─────────────────────────────────────────────────────────── */
+/* Tile atrás da linha ao deslizar (celular): ícone sobre o rótulo, altura toda. */
+.sys-acao-deslize {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  border: 0;
+  background: var(--color-surface-high);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sys-acao-deslize svg { width: 20px; height: 20px; }
+.sys-acao-deslize--ok { background: #EEFBF3; color: #12673D; }
+.sys-acao-deslize--perigo { background: var(--btn-erro-bg); color: var(--btn-erro-texto); }
+.sys-acao-deslize:disabled { opacity: 0.5; cursor: not-allowed; }
+.sys-acao-deslize:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: -2px; }

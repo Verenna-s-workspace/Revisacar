@@ -2148,3 +2148,14 @@ Troca de `vem-mais-btn`, `clm-mais-btn`, `finm-mais-btn` e `svm-mais` ("⋯" dos
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Componente AcaoDeslize: ações reveladas ao deslizar nas listas mobile (2026-12-17, branch `refactor/botoes-acoes-gaveta`)
+
+Novo `components/system/AcaoDeslize.tsx` (tom `neutro`/`ok`/`perigo`; ícone sobre o rótulo; ocupa a altura da linha; dentro de `.rc-acoes`), no README. Troca os 9 botões crus `rc-acoes__btn` de VeiculosMobile, ClientesMobile, OrdensMobile e FinanceiroMobile (PR empilhado sobre o dos "⋯"). Saíram `.vem/.clm/.osm/.finm-acoes__btn*` e `.rc-acoes__btn svg`.
+
+- **Muda na tela:** visual igual (flex 1, ícone 20 sobre rótulo 12/700); o verde do Financeiro e o vermelho passam a vir do componente (`#EEFBF3/#12673D` e `--btn-erro-*`, mesmos valores); foco passa a ser azul por dentro do tile; desabilitado a 50% como em Ordens.
+- **Aviso:** a lista de rótulos de `Financeiro` continua vindo de `acoes` (rótulo e ícone por ação).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

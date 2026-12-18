@@ -36,7 +36,7 @@ import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
-import { Button, Segmentado, IconButton } from '../../../components/system';
+import { Button, Segmentado, IconButton, AcaoDeslize } from '../../../components/system';
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
 const ATALHOS_PERIODO: PeriodoId[] = ['este-mes', 'mes-passado', 'esta-semana', 'ultima-semana', 'trimestre'];
@@ -390,15 +390,13 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                             {mostraAcoes && (
                               <div className="rc-acoes" style={{ width: largura }}>
                                 {acoes.map(a => (
-                                  <button
+                                  <AcaoDeslize
                                     key={a.id}
-                                    type="button"
-                                    className={`rc-acoes__btn finm-acoes__btn${a.perigo ? ' finm-acoes__btn--perigo' : ''}${a.ok ? ' finm-acoes__btn--ok' : ''}`}
+                                    tom={a.perigo ? 'perigo' : a.ok ? 'ok' : 'neutro'}
+                                    icon={a.icone}
+                                    label={a.rotulo}
                                     onClick={() => { setAberto(null); a.executar(); }}
-                                  >
-                                    {a.icone}
-                                    {a.rotulo}
-                                  </button>
+                                  />
                                 ))}
                               </div>
                             )}

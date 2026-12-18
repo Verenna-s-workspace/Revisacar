@@ -284,40 +284,6 @@ body.dark .vem-page {
   align-items: center;
 }
 
-/* Ações reveladas ao deslizar para a esquerda (mesmo padrão de OrdensMobile) */
-
-.vem-acoes__btn {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 44px;
-  border: 0;
-  background: var(--vem-surface-high);
-  color: var(--vem-texto);
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.vem-acoes__btn--perigo {
-  background: #FFF0F3;
-  color: #A50C34;
-}
-
-body.dark .vem-acoes__btn {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-body.dark .vem-acoes__btn--perigo {
-  background: rgba(244, 63, 94, 0.18);
-  color: #fda4af;
-}
-
 /* ── Estados e paginação ─────────────────────────────────────────────────── */
 
 .vem-vazio {
@@ -451,7 +417,7 @@ body.dark .vem-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.vem-page :is(.sys-btn, .vem-mais-btn, .vem-acoes__btn):focus-visible,
+.vem-page :is(.sys-btn, .vem-mais-btn):focus-visible,
 .vem-page .vem-cartao:focus-visible {
   outline: 2px solid var(--vem-foco);
   outline-offset: -2px;

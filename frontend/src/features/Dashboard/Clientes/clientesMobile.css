@@ -302,40 +302,6 @@ body.dark .clm-sheet-backdrop {
   color: var(--clm-mudo);
 }
 
-/* Ações reveladas ao deslizar para a esquerda (mesmo padrão de OrdensMobile) */
-
-.clm-acoes__btn {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 44px;
-  border: 0;
-  background: var(--clm-surface-high);
-  color: var(--clm-texto);
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.clm-acoes__btn--perigo {
-  background: #FFF0F3;
-  color: #A50C34;
-}
-
-body.dark .clm-acoes__btn {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-body.dark .clm-acoes__btn--perigo {
-  background: rgba(244, 63, 94, 0.18);
-  color: #fda4af;
-}
-
 /* ── Estados e paginação ─────────────────────────────────────────────────── */
 
 .clm-vazio {
@@ -469,7 +435,7 @@ body.dark .clm-sheet__opt--perigo {
   cursor: pointer;
 }
 
-.clm-page :is(.sys-btn, .clm-mais-btn, .clm-acoes__btn):focus-visible,
+.clm-page :is(.sys-btn, .clm-mais-btn):focus-visible,
 .clm-page .clm-cartao:focus-visible {
   outline: 2px solid var(--clm-foco);
   outline-offset: -2px;
