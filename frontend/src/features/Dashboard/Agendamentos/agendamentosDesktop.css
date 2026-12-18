@@ -103,17 +103,7 @@ body.dark .ag-tom-neutro { --st-bg: rgba(255,255,255,0.06); --st-borda: rgba(255
   font-size: 12px; line-height: 16px; font-weight: 500;
 }
 
-/* Controle segmentado: Dia | Semana | Mês */
-.ag-segmentado { display: inline-flex; padding: 3px; background: var(--ag-surface-high); border-radius: 8px; }
-.ag-segmentado__item {
-  min-width: 88px; height: 28px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ag-texto-2);
-  cursor: pointer; white-space: nowrap; transition: background 0.13s ease, color 0.13s ease;
-}
-.ag-segmentado__item[aria-pressed='true'] { background: var(--ag-surface); color: var(--ag-texto); box-shadow: var(--ag-sombra-sm); }
-body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda-forte); }
-
-.ag-page :is(.sys-btn, .ag-segmentado__item, .ag-dia-cab--botao, .ag-evento, .ag-linha, .ag-mes__num, .ag-mes__chip, .ag-mes__mais):focus-visible,
+.ag-page :is(.sys-btn, .ag-dia-cab--botao, .ag-evento, .ag-linha, .ag-mes__num, .ag-mes__chip, .ag-mes__mais):focus-visible,
 .ag-page .ag-mes__dia:focus-visible {
   outline: 2px solid var(--ag-foco); outline-offset: 2px;
 }
@@ -353,7 +343,6 @@ body.dark .ag-segmentado__item[aria-pressed='true'] { background: var(--ag-borda
 @media (max-width: 1100px) {
   .ag-page { padding: 18px 16px 28px; }
   .ag-header { flex-wrap: wrap; row-gap: 12px; }
-  .ag-segmentado__item { min-width: 72px; }
   .ag-grade { --ag-gutter: 56px; }
   .ag-hora { padding-left: 8px; }
   .ag-dia-cab { padding: 0 8px; }

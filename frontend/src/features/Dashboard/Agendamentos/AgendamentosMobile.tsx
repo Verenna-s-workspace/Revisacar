@@ -1,4 +1,5 @@
 import { Button } from '../../../components/system/Button';
+import { Segmentado } from '../../../components/system/Segmentado';
 import { useEffect, useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import type { Agendamento, AgendaFiltros, AgendaViewMode } from '../../../types/agendamento';
@@ -136,13 +137,15 @@ export function AgendamentosMobile({
         )}
 
         {!temFiltros && (
-          <div className="agm-segmentado" role="group" aria-label="Visão da agenda">
-            {VISOES.map(v => (
-              <button key={v.modo} type="button" className="agm-segmentado__item" aria-pressed={viewMode === v.modo} onClick={() => onViewModeChange(v.modo)}>
-                <span className="agm-segmentado__rotulo">{v.rotulo}</span>
-              </button>
-            ))}
-          </div>
+          <Segmentado
+            ariaLabel="Visão da agenda"
+            value={viewMode}
+            onChange={onViewModeChange}
+            options={VISOES.map(v => ({ value: v.modo, label: v.rotulo }))}
+          size="lg"
+          block
+          className="agm-segmentado"
+          />
         )}
       </header>
 

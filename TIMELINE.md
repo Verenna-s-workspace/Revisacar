@@ -1897,3 +1897,13 @@ Novo `components/system/Segmentado.tsx` (CSS em `system.css`, documentado em `co
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (Atendimento a 1280 e a 390 px, troca por clique e por setas, foco).
+
+## Seletor Dia/Semana/Mês da Agenda vira `Segmentado` (2026-12-16, branch `refactor/segmentado-agendamentos`)
+
+Troca do seletor de visão da Agenda (desktop e mobile) pelo componente `Segmentado` (PR empilhado sobre o do componente).
+
+- Saíram `.ag-segmentado*` e `.agm-segmentado*`. No celular ficou `.sys-seg.agm-segmentado` só com a margem `0 16px 12px` e `width: auto`.
+- **Muda na tela:** desktop 34 → 36; celular continua 44; opção selecionada passa de peso 500 para 600.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (Agenda a 1280 e a 390 px, troca de visão por clique e por setas).
