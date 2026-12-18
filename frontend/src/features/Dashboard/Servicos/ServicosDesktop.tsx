@@ -17,6 +17,7 @@ import {
 import { formatBRL } from '../../../utils/formato';
 import './servicosDesktop.css';
 
+import { IconButton } from '../../../components/system';
 interface MenuAberto {
   id: string;
   top: number;
@@ -303,17 +304,7 @@ export function ServicosDesktop({
                         </div>
                       </td>
                       <td className="sv-cel-acoes" onClick={e => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          className="sv-mais"
-                          data-sv-menu-gatilho
-                          aria-label={`Mais ações de ${s.nome}`}
-                          aria-haspopup="menu"
-                          aria-expanded={menu?.id === s.id}
-                          onClick={e => abrirMenu(e, s.id)}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="sm" className="sv-mais" data-sv-menu-gatilho aria-label={`Mais ações de ${s.nome}`} aria-haspopup="menu" aria-expanded={menu?.id === s.id} onClick={e => abrirMenu(e, s.id)} icon={IcReticencias} />
                       </td>
                     </tr>
                   );

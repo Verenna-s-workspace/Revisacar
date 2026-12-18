@@ -94,11 +94,6 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Clientes/ClientesDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Clientes/ClientesMobile.tsx": {
     "no-restricted-syntax": {
       "count": 3
@@ -122,16 +117,6 @@
   "src/features/Dashboard/Estoque/EstoqueCartao.tsx": {
     "no-restricted-syntax": {
       "count": 2
-    }
-  },
-  "src/features/Dashboard/Estoque/EstoqueLinha.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Estoque/KitLinha.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
     }
   },
   "src/features/Dashboard/Financeiro/ContaLinha.tsx": {
@@ -169,11 +154,6 @@
       "count": 5
     }
   },
-  "src/features/Dashboard/Ordens/OrdensDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Ordens/OrdensMobile.tsx": {
     "no-restricted-syntax": {
       "count": 2
@@ -191,7 +171,7 @@
   },
   "src/features/Dashboard/Servicos/ServicosDesktop.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Servicos/ServicosMobile.tsx": {
@@ -202,11 +182,6 @@
   "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {
     "no-restricted-syntax": {
       "count": 4
-    }
-  },
-  "src/features/Dashboard/Veiculos/VeiculosDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
     }
   },
   "src/features/Dashboard/Veiculos/VeiculosMobile.tsx": {

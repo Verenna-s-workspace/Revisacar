@@ -158,15 +158,10 @@ body.dark .os-page {
 
 /* Botão ⋯ da linha: aparece no hover / foco; no toque fica sempre visível */
 .os-cel-acoes { text-align: center; }
-.os-mais {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px;
-  background: transparent; color: var(--os-sutil); cursor: pointer;
-  opacity: 0; transition: opacity 0.1s ease, background 0.1s ease;
-}
+.sys-icon-btn.os-mais { color: var(--os-sutil); opacity: 0; transition: opacity 0.1s ease, background 0.1s ease; }
 .os-linha:hover .os-mais, .os-linha:focus-within .os-mais, .os-linha--menu .os-mais { opacity: 1; }
-.os-mais:hover { background: var(--os-borda); color: var(--os-texto); }
-@media (hover: none) { .os-mais { opacity: 1; } }
+.sys-icon-btn.os-mais:hover:not(:disabled) { background: var(--os-borda); color: var(--os-texto); }
+@media (hover: none) { .sys-icon-btn.os-mais { opacity: 1; } }
 
 /* Menu da linha */
 .os-menu {
