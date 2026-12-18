@@ -244,11 +244,6 @@
       "count": 1
     }
   },
-  "src/features/Orcamento/ItensEditor.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Orcamento/LinkCliente.tsx": {
     "no-restricted-syntax": {
       "count": 7

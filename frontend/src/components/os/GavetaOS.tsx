@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import './os-fase.css';
 
+import { IconButton } from '../system';
 interface GavetaOSProps {
   titulo: string;
   onFechar: () => void;
@@ -31,7 +32,7 @@ export function GavetaOS({ titulo, onFechar, children }: GavetaOSProps) {
       <div className="osf-gaveta__painel" role="dialog" aria-modal="true" aria-label={titulo}>
         <div className="osf-gaveta__topo">
           <h2 className="osf-gaveta__titulo">{titulo}</h2>
-          <button type="button" ref={fechar} className="osf-icbtn" aria-label={`Fechar ${titulo.toLowerCase()}`} onClick={onFechar}>{IcX}</button>
+          <IconButton size="lg" variant="bordered" ref={fechar} aria-label={`Fechar ${titulo.toLowerCase()}`} onClick={onFechar} icon={IcX} />
         </div>
         {children}
       </div>

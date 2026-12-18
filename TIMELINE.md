@@ -2004,3 +2004,13 @@ Troca dos botões crus `alm-cartao__menu-btn` (mobile, 44) e `al-btn al-btn--ico
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de ícone do cabeçalho e gaveta da OS e do Orçamento viram IconButton (2026-12-17, branch `refactor/icon-os-icbtn`)
+
+Troca de quatro botões crus `osf-icbtn` por `IconButton size="lg" variant="bordered"` (PR empilhado): histórico e "Mais ações" em `CabecalhoOS`, fechar em `GavetaOS` e remover item em `ItensEditor` (com `orc-item__rm` para a margem). Saiu `.osf-icbtn`; só `ItensEditor` estava na lista, mas as outras três usavam a mesma classe e a regra não podia ficar órfã.
+
+- **Muda na tela:** 44 × 44 igual; raio 7 → 6; borda `--color-border-md` → `--color-border-high`; ganha a sombra leve do `bordered`; ícone passa a 22.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
