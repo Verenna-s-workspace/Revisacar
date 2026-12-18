@@ -1,14 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════════════════
  * Tela "Financeiro" no celular — segue o layout e os padrões de clientesMobile.css
- * (topo com título + ação, chips horizontais, lista em cartões com deslize,
- * bottom sheet) e a paleta da versão desktop (.fin-page).
- * Tudo vive sob .finm-page (e .finm-sheet-backdrop para o portal no body).
+ * (topo com título + ação, chips horizontais, lista em cartões com deslize)
+ * e a paleta da versão desktop (.fin-page).
+ * Tudo vive sob .finm-page. Os detalhes do lançamento e da reserva usam o Modal padrão do sistema.
  * Cores de estado NÃO são definidas aqui: selos e avisos leem as variáveis
  * --st-* das classes os-status--* (components/system/Status.css).
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-.finm-page,
-.finm-sheet-backdrop {
+.finm-page {
   --finm-bg: #FFFFFF;
   --finm-surface: #FFFFFF;
   --finm-surface-high: #EEF0F3;
@@ -55,8 +54,7 @@
   font-family: var(--finm-fonte);
 }
 
-body.dark .finm-page,
-body.dark .finm-sheet-backdrop {
+body.dark .finm-page {
   --finm-bg: var(--color-bg, #09090b);
   --finm-surface: var(--color-surface, #151518);
   --finm-surface-high: var(--color-surface-high, #1c1c21);
@@ -163,12 +161,6 @@ body.dark .finm-sheet-backdrop {
   border-color: transparent;
   font-weight: 700;
   color: var(--finm-texto);
-}
-
-/* ── Aviso de erro ───────────────────────────────────────────────────────── */
-
-.finm-aviso--sheet {
-  margin: 0;
 }
 
 /* ── Indicadores ─────────────────────────────────────────────────────────── */
@@ -926,232 +918,32 @@ body.dark .finm-sheet-backdrop {
   margin-top: 8px;
 }
 
-/* ── Bottom sheet (lançamento e reserva) ─────────────────────────────────── */
-.finm-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-drawer-backdrop, 2000);
-  background: rgba(15, 23, 42, 0.45);
+/* Movimentos da reserva (dentro do modal padrão): o valor e o "Desfazer" ficam empilhados à direita da linha. */
+.sys-modal__row-aside:has(> .finm-movimento__valor) {
   display: flex;
+  flex-direction: column;
   align-items: flex-end;
-  justify-content: center;
-}
-
-.finm-sheet {
-  width: 100%;
-  max-width: 560px;
-  max-height: 88dvh;
-  overflow-y: auto;
-  background: var(--finm-surface);
-  border-radius: 20px 20px 0 0;
-  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 -10px 25px -5px rgba(15, 23, 42, 0.16);
-  font-family: var(--finm-fonte);
-  color: var(--finm-texto);
-}
-
-.finm-sheet__grab {
-  flex: none;
-  width: 38px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--finm-borda-forte);
-  margin: 0 auto 2px;
-}
-
-.finm-sheet__titulo {
-  margin: 0;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 700;
-  color: var(--finm-texto);
-  overflow-wrap: anywhere;
-}
-
-.finm-sheet__sub {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.finm-sheet__texto {
-  margin: 0;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--finm-texto-2);
-}
-
-.finm-sheet__texto--alerta {
-  color: var(--finm-perigo);
-}
-
-.finm-sheet__secao {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
-  color: var(--finm-texto);
-}
-
-.finm-sheet__valor {
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--finm-texto);
-}
-
-.finm-sheet__valor--entrada {
-  color: var(--finm-ok);
-}
-
-.finm-sheet__valor--negativo {
-  color: var(--finm-perigo);
-}
-
-.finm-sheet__lista {
-  margin: 0 0 4px;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--finm-borda);
-}
-
-.finm-sheet__linha {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--finm-borda);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.finm-sheet__linha dt {
-  flex: none;
-  color: var(--finm-texto-2);
-}
-
-.finm-sheet__linha dd {
-  margin: 0;
-  min-width: 0;
-  text-align: right;
-  font-weight: 500;
-  color: var(--finm-texto);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.finm-sheet__linha .finm-sheet__ok {
-  color: var(--finm-ok);
-}
-
-.sys-btn.finm-sheet__opt {
-  width: 100%;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 0 14px;
-  text-align: left;
-}
-
-.sys-btn.finm-sheet__opt svg {
-  flex: none;
-  color: var(--finm-mudo);
-}
-
-.sys-btn.finm-sheet__opt--ok,
-.sys-btn.finm-sheet__opt--ok svg {
-  color: var(--finm-ok);
-}
-
-.sys-btn.finm-sheet__opt--ok {
-  background: var(--finm-ok-bg);
-  border-color: var(--finm-ok-borda);
-}
-
-.sys-btn.finm-sheet__cancel {
-  flex: none;
-  width: 100%;
-  margin-top: 2px;
-  background: var(--finm-surface-high);
-  color: var(--finm-texto-2);
-  border-color: transparent;
-  box-shadow: none;
-}
-
-/* Movimentos da reserva (dentro da folha) */
-.finm-movimentos {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.finm-movimento {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid var(--finm-borda);
-}
-
-.finm-movimento:first-child {
-  border-top: 0;
-}
-
-.finm-movimento__texto {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
   gap: 2px;
 }
 
-.finm-movimento__titulo {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--finm-texto);
-  overflow-wrap: anywhere;
-}
-
-.finm-movimento__data {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--finm-mudo);
-}
-
 .finm-movimento__valor {
-  flex: none;
-  font-size: 14px;
-  line-height: 20px;
   font-weight: 700;
-  color: var(--finm-texto);
-  font-variant-numeric: tabular-nums;
 }
 
 .finm-movimento__valor--deposito {
-  color: var(--finm-ok);
+  color: var(--sm-ok-texto);
 }
 
-.sys-btn.finm-movimento__desfazer {
-  flex: none;
-  padding: 0 6px;
-  color: var(--finm-texto-2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.finm-reserva__vazio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-mudo);
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
 .finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-conta__corpo):focus-visible,
-.finm-page .finm-cartao:focus-visible,
-.finm-sheet .sys-btn:focus-visible {
+.finm-page .finm-cartao:focus-visible {
   outline: 2px solid var(--finm-foco);
   outline-offset: -2px;
 }

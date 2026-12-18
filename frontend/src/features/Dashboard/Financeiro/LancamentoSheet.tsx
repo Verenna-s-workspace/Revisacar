@@ -1,14 +1,15 @@
-import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { Valor } from '../../../components/Privacidade';
 import { IcEditar, IcLixeira } from '../Clientes/icones';
 import { IcConfirmar } from './icones';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO } from './categoriaLabels';
-import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
+import { nomeDoLancamento, rotuloStatus } from './lancamentoUtils';
 import type { Transacao } from './types';
 import { formatBRL, formatarData } from '../../../utils/formato';
+import {
+  Button, Modal, ModalBadge, ModalBody, ModalDetail, ModalDetails, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
+  ModalSection, ModalValue,
+} from '../../../components/system';
 
-import { Button } from '../../../components/system';
 interface Props {
   t: Transacao;
   podeEditar: boolean;
@@ -18,82 +19,65 @@ interface Props {
   onCancelar: () => void;
 }
 
+/** Cor do selo de estado no cabeçalho (vencido tem prioridade, como na lista). */
+const tomDoStatus = (t: Transacao) => {
+  if (t.vencido) return 'error' as const;
+  if (t.status === 'pago') return 'success' as const;
+  if (t.status === 'cancelado') return 'info' as const;
+  return 'attention' as const;
+};
+
 /**
- * Bottom sheet do lançamento (celular): mostra tudo que a lista esconde — taxa, líquido, forma de pagamento,
- * datas, cliente e origem — e reúne as ações. Quem não pode editar vê só os detalhes.
+ * Detalhes do lançamento (celular), no modal padrão — vira folha inferior em tela estreita. Mostra tudo que a
+ * lista esconde (taxa, líquido, forma de pagamento, datas, cliente e origem) e reúne as ações no rodapé.
+ * Quem não pode editar vê só os detalhes.
  */
 export function LancamentoSheet({ t, podeEditar, onFechar, onPagar, onEditar, onCancelar }: Props) {
-  useEffect(() => {
-    const aoTeclar = (e: KeyboardEvent) => { if (e.key === 'Escape') onFechar(); };
-    document.addEventListener('keydown', aoTeclar);
-    return () => document.removeEventListener('keydown', aoTeclar);
-  }, [onFechar]);
-
   const entrada = t.tipo === 'entrada';
-  const linhas: { rotulo: string; valor: React.ReactNode }[] = [
-    { rotulo: 'Tipo', valor: entrada ? 'Entrada' : 'Saída' },
-    { rotulo: 'Categoria', valor: labelCategoria(t.tipo, t.categoria) },
-    { rotulo: 'Data', valor: formatarData(t.data_competencia, 'completa') },
-  ];
-  if (t.data_vencimento) linhas.push({ rotulo: 'Vencimento', valor: formatarData(t.data_vencimento, 'completa') });
-  if (t.data_pagamento) linhas.push({ rotulo: 'Pagamento', valor: formatarData(t.data_pagamento, 'completa') });
-  if (t.forma_pagamento) linhas.push({ rotulo: 'Forma de pagamento', valor: LABEL_FORMA_PAGAMENTO[t.forma_pagamento] ?? t.forma_pagamento });
-  if (t.cliente_nome) linhas.push({ rotulo: 'Cliente', valor: t.cliente_nome });
-  linhas.push({ rotulo: 'Origem', valor: t.ordem_servico_id ? 'Ordem de serviço' : 'Lançamento manual' });
-  if (t.criado_por_nome) linhas.push({ rotulo: 'Registrado por', valor: t.criado_por_nome });
-
   const temTaxa = entrada && t.taxa > 0;
 
-  return createPortal(
-    <div className="finm-sheet-backdrop" onClick={onFechar}>
-      <div className="finm-sheet" role="dialog" aria-modal="true" aria-label={`Lançamento: ${nomeDoLancamento(t)}`} onClick={e => e.stopPropagation()}>
-        <div className="finm-sheet__grab" aria-hidden="true" />
-        <h2 className="finm-sheet__titulo">{nomeDoLancamento(t)}</h2>
-        <div className="finm-sheet__sub">
-          <span className={`os-status ${classeStatus(t)}`.trim()}>
-            <span className="os-status__dot" aria-hidden="true" />
-            {rotuloStatus(t)}
-          </span>
-        </div>
+  return (
+    <Modal size="sm" onClose={onFechar}>
+      <ModalHeader
+        title={nomeDoLancamento(t)}
+        description={labelCategoria(t.tipo, t.categoria)}
+        meta={<ModalBadge tone={tomDoStatus(t)}>{rotuloStatus(t)}</ModalBadge>}
+      />
 
-        <div className={`finm-sheet__valor${entrada ? ' finm-sheet__valor--entrada' : ''}`}>
-          {entrada ? '+ ' : '- '}<Valor texto={formatBRL(t.valor)} />
-        </div>
+      <ModalBody>
+        <ModalHighlights>
+          <ModalHighlight label={entrada ? 'Valor recebido' : 'Valor pago'}>
+            <ModalValue>{entrada ? '+ ' : '- '}<Valor texto={formatBRL(t.valor)} /></ModalValue>
+          </ModalHighlight>
+        </ModalHighlights>
 
-        <dl className="finm-sheet__lista">
-          {temTaxa && (
-            <>
-              <div className="finm-sheet__linha"><dt>Taxa da maquininha</dt><dd>- <Valor texto={formatBRL(t.taxa)} /></dd></div>
-              <div className="finm-sheet__linha"><dt>Líquido</dt><dd><Valor texto={formatBRL(t.valor_liquido)} /></dd></div>
-            </>
-          )}
-          {linhas.map(l => (
-            <div key={l.rotulo} className="finm-sheet__linha"><dt>{l.rotulo}</dt><dd>{l.valor}</dd></div>
-          ))}
-        </dl>
+        <ModalSection title="Detalhes">
+          <ModalDetails columns={1}>
+            <ModalDetail label="Tipo">{entrada ? 'Entrada' : 'Saída'}</ModalDetail>
+            <ModalDetail label="Categoria">{labelCategoria(t.tipo, t.categoria)}</ModalDetail>
+            <ModalDetail label="Data">{formatarData(t.data_competencia, 'completa')}</ModalDetail>
+            {t.data_vencimento && <ModalDetail label="Vencimento">{formatarData(t.data_vencimento, 'completa')}</ModalDetail>}
+            {t.data_pagamento && <ModalDetail label="Pagamento">{formatarData(t.data_pagamento, 'completa')}</ModalDetail>}
+            {t.forma_pagamento && <ModalDetail label="Forma de pagamento">{LABEL_FORMA_PAGAMENTO[t.forma_pagamento] ?? t.forma_pagamento}</ModalDetail>}
+            {temTaxa && <ModalDetail label="Taxa da maquininha">- <Valor texto={formatBRL(t.taxa)} /></ModalDetail>}
+            {temTaxa && <ModalDetail label="Líquido"><Valor texto={formatBRL(t.valor_liquido)} /></ModalDetail>}
+            {t.cliente_nome && <ModalDetail label="Cliente">{t.cliente_nome}</ModalDetail>}
+            <ModalDetail label="Origem">{t.ordem_servico_id ? 'Ordem de serviço' : 'Lançamento manual'}</ModalDetail>
+            {t.criado_por_nome && <ModalDetail label="Registrado por">{t.criado_por_nome}</ModalDetail>}
+          </ModalDetails>
+        </ModalSection>
+      </ModalBody>
 
-        {podeEditar && t.status === 'pendente' && (
-          <Button size="lg" className="finm-sheet__opt finm-sheet__opt--ok" onClick={onPagar}>
-            {IcConfirmar}
-            {entrada ? 'Marcar como recebido' : 'Marcar como pago'}
-          </Button>
-        )}
-        {podeEditar && (
-          <Button size="lg" className="finm-sheet__opt" onClick={onEditar}>
-            {IcEditar}
-            Editar lançamento
-          </Button>
-        )}
+      <ModalFooter>
+        <Button variant="ghost" onClick={onFechar}>Fechar</Button>
         {podeEditar && t.status !== 'cancelado' && (
-          <Button variant="danger" size="lg" className="finm-sheet__opt" onClick={onCancelar}>
-            {IcLixeira}
-            Cancelar lançamento
-          </Button>
+          <Button variant="danger" icon={IcLixeira} onClick={onCancelar}>Cancelar lançamento</Button>
         )}
-
-        <Button size="lg" className="finm-sheet__cancel" onClick={onFechar}>Fechar</Button>
-      </div>
-    </div>,
-    document.body,
+        {podeEditar && <Button icon={IcEditar} onClick={onEditar}>Editar</Button>}
+        {podeEditar && t.status === 'pendente' && (
+          <Button variant="primary" icon={IcConfirmar} onClick={onPagar}>{entrada ? 'Marcar como recebido' : 'Marcar como pago'}</Button>
+        )}
+      </ModalFooter>
+    </Modal>
   );
 }

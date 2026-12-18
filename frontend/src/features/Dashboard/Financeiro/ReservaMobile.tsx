@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { Valor } from '../../../components/Privacidade';
 import { LABEL_ESCOPO } from '../../../utils/reserva_utils';
 import { IcSetaDir } from '../Clientes/icones';
@@ -8,7 +7,11 @@ import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
 import { formatBRL, formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
-import { Button, AreaClicavel } from '../../../components/system';
+import { Icons } from '../../../components/icons/Icons';
+import {
+  AreaClicavel, Button, Modal, ModalBody, ModalDetail, ModalDetails, ModalFooter, ModalHeader, ModalHighlight, ModalHighlights,
+  ModalNotice, ModalRow, ModalRows, ModalSection, ModalValue,
+} from '../../../components/system';
 const MOSTRAR_INICIAL = 8;
 
 /**
@@ -27,13 +30,6 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
     ? `Guardando ${reserva.percentual}% dos pagamentos de ${LABEL_ESCOPO[reserva.escopo]}`
     : 'Reserva desligada — o histórico continua aqui';
 
-  useEffect(() => {
-    if (!aberta) return;
-    const aoTeclar = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberta(false); };
-    document.addEventListener('keydown', aoTeclar);
-    return () => document.removeEventListener('keydown', aoTeclar);
-  }, [aberta]);
-
   return (
     <>
       <AreaClicavel className="finm-reserva" aria-haspopup="dialog" onClick={() => setAberta(true)}>
@@ -47,35 +43,76 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
         <span className="finm-reserva__seta" aria-hidden="true">{IcSetaDir}</span>
       </AreaClicavel>
 
-      {aberta && createPortal(
-        <div className="finm-sheet-backdrop" onClick={() => setAberta(false)}>
-          <div className="finm-sheet" role="dialog" aria-modal="true" aria-label="Caixa de reserva" onClick={e => e.stopPropagation()}>
-            <div className="finm-sheet__grab" aria-hidden="true" />
-            <h2 className="finm-sheet__titulo">Caixa de reserva</h2>
-            <p className="finm-sheet__texto">{regra}. Já está dentro do Saldo do caixa; aqui você vê quanto dele está separado.</p>
+      {aberta && (
+        <Modal size="sm" onClose={() => setAberta(false)}>
+          <ModalHeader icon={Icons.dollar} title="Caixa de reserva" description={regra} />
 
+          <ModalBody>
             {(erro || erroAcao) && (
-              <div className="rc-aviso-mobile os-status--recusada finm-aviso--sheet" role="alert">
-                <span>{erroAcao || `${erro} Os valores abaixo podem estar desatualizados.`}</span>
-              </div>
+              <ModalNotice tone="error" role="alert">
+                {erroAcao || `${erro} Os valores abaixo podem estar desatualizados.`}
+              </ModalNotice>
             )}
 
-            <div className={`finm-sheet__valor${negativo ? ' finm-sheet__valor--negativo' : ''}`}><Valor texto={formatBRL(reserva.saldo)} /></div>
+            <ModalHighlights>
+              <ModalHighlight label="Saldo da reserva" icon={Icons.dollar} tone={negativo ? 'error' : 'default'}>
+                <ModalValue><Valor texto={formatBRL(reserva.saldo)} /></ModalValue>
+              </ModalHighlight>
+            </ModalHighlights>
+
             {negativo && (
-              <p className="finm-sheet__texto finm-sheet__texto--alerta">
+              <ModalNotice tone="attention">
                 O saldo ficou negativo porque um pagamento que já tinha reserva foi cancelado depois de parte dela ser retirada.
-              </p>
+              </ModalNotice>
             )}
 
-            <dl className="finm-sheet__lista">
-              <div className="finm-sheet__linha"><dt>Total guardado</dt><dd className="finm-sheet__ok"><Valor texto={formatBRL(reserva.totalGuardado)} /></dd></div>
-              <div className="finm-sheet__linha"><dt>Total retirado</dt><dd><Valor texto={formatBRL(reserva.totalRetirado)} /></dd></div>
-            </dl>
+            <ModalSection title="Resumo" description="A reserva já está dentro do Saldo do caixa; aqui você vê quanto dele está separado.">
+              <ModalDetails>
+                <ModalDetail label="Total guardado"><Valor texto={formatBRL(reserva.totalGuardado)} /></ModalDetail>
+                <ModalDetail label="Total retirado"><Valor texto={formatBRL(reserva.totalRetirado)} /></ModalDetail>
+              </ModalDetails>
+            </ModalSection>
 
+            <ModalSection title="Movimentos">
+              {reserva.movimentos.length === 0 ? (
+                <p className="finm-reserva__vazio">Nenhum valor guardado ainda. A reserva começa a encher quando um pagamento é marcado como pago.</p>
+              ) : (
+                <>
+                  <ModalRows label="Movimentos da reserva">
+                    {movimentos.map(m => (
+                      <ModalRow
+                        key={m.id}
+                        title={textoDoMovimento(m)}
+                        subtitle={`${formatarInstanteCurto(m.criadoEm)}${m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}`}
+                        aside={(
+                          <>
+                            <span className={`finm-movimento__valor${m.tipo === 'deposito' ? ' finm-movimento__valor--deposito' : ''}`}>
+                              {m.tipo === 'deposito' ? '+ ' : '- '}<Valor texto={formatBRL(m.valor)} />
+                            </span>
+                            {podeRetirar && m.tipo === 'retirada' && (
+                              <Button variant="link" size="sm" disabled={desfazendo === m.id} onClick={() => desfazer(m)}>Desfazer</Button>
+                            )}
+                          </>
+                        )}
+                      />
+                    ))}
+                  </ModalRows>
+                  {reserva.movimentos.length > MOSTRAR_INICIAL && (
+                    <Button variant="link" onClick={() => setVerTodos(v => !v)}>
+                      {verTodos ? 'Mostrar menos' : `Ver todos (${reserva.movimentos.length}${reserva.truncado ? '+' : ''})`}
+                    </Button>
+                  )}
+                  {reserva.truncado && <p className="finm-reserva__vazio">Mostrando os mais recentes; os totais somam todos.</p>}
+                </>
+              )}
+            </ModalSection>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button variant="ghost" onClick={() => setAberta(false)}>Fechar</Button>
             {podeRetirar && (
               <Button
-                size="lg"
-                className="finm-sheet__opt"
+                variant="primary"
                 disabled={reserva.saldo <= 0}
                 // Fecha a folha antes: o modal de retirada abre por cima de tudo.
                 onClick={() => { setAberta(false); setRetirando(true); }}
@@ -83,43 +120,8 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
                 Retirar da reserva
               </Button>
             )}
-
-            <h3 className="finm-sheet__secao">Movimentos</h3>
-            {reserva.movimentos.length === 0 ? (
-              <p className="finm-sheet__texto">Nenhum valor guardado ainda. A reserva começa a encher quando um pagamento é marcado como pago.</p>
-            ) : (
-              <>
-                <ul className="finm-movimentos">
-                  {movimentos.map(m => (
-                    <li key={m.id} className="finm-movimento">
-                      <div className="finm-movimento__texto">
-                        <span className="finm-movimento__titulo">{textoDoMovimento(m)}</span>
-                        <span className="finm-movimento__data">{formatarInstanteCurto(m.criadoEm)}{m.tipo === 'retirada' && m.criadoPorNome ? ` · ${m.criadoPorNome}` : ''}</span>
-                      </div>
-                      <span className={`finm-movimento__valor${m.tipo === 'deposito' ? ' finm-movimento__valor--deposito' : ''}`}>
-                        {m.tipo === 'deposito' ? '+ ' : '- '}<Valor texto={formatBRL(m.valor)} />
-                      </span>
-                      {podeRetirar && m.tipo === 'retirada' && (
-                        <Button variant="link" size="lg" className="finm-movimento__desfazer" disabled={desfazendo === m.id} onClick={() => desfazer(m)}>
-                          Desfazer
-                        </Button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                {reserva.movimentos.length > MOSTRAR_INICIAL && (
-                  <Button size="lg" className="finm-sheet__opt" onClick={() => setVerTodos(v => !v)}>
-                    {verTodos ? 'Mostrar menos' : `Ver todos (${reserva.movimentos.length}${reserva.truncado ? '+' : ''})`}
-                  </Button>
-                )}
-                {reserva.truncado && <p className="finm-sheet__texto">Mostrando os mais recentes; os totais somam todos.</p>}
-              </>
-            )}
-
-            <Button size="lg" className="finm-sheet__cancel" onClick={() => setAberta(false)}>Fechar</Button>
-          </div>
-        </div>,
-        document.body,
+          </ModalFooter>
+        </Modal>
       )}
 
       {retirando && <RetiradaReservaModal saldo={reserva.saldo} onFechar={() => setRetirando(false)} onRetirar={onRetirar} />}
