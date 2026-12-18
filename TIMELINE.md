@@ -2025,3 +2025,14 @@ Troca de três botões crus `osd-ib` só de ícone por `IconButton size="lg" var
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Setas de navegação da Agenda viram IconButton (2026-12-17, branch `refactor/icon-agenda-nav`)
+
+Troca dos botões crus `na-cal__nav` (mês anterior e próximo, no calendário do modal de agendamento) por `IconButton variant="bordered"` e das duas setas `agm-nav-btn` de `MobileSecao` por `IconButton size="lg"` (PR empilhado). `.na-cal__nav` ficou só com a cor do ícone e o hover (`.sys-icon-btn.`); saiu `.agm-nav-btn svg`.
+
+- **Muda na tela:** modal: 36 × 36 igual, ícone 20, foco passa do vermelho da marca ao azul do `IconButton`; mobile: 44 × 44 igual, ícone 20 → 22.
+- **Ficou cru:** `agm-nav-btn agm-nav-btn--texto` ("Hoje", tem texto; `.agm-nav-btn` segue só para ele).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

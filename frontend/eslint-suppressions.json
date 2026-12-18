@@ -46,7 +46,7 @@
   },
   "src/features/Dashboard/Agendamentos/AgendamentoFormModal.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 2
     }
   },
   "src/features/Dashboard/Agendamentos/AgendamentosMobile.tsx": {
@@ -71,7 +71,7 @@
   },
   "src/features/Dashboard/Agendamentos/MobileSecao.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 1
     }
   },
   "src/features/Dashboard/Agendamentos/MobileWeeklyView.tsx": {
