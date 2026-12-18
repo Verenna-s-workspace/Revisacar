@@ -1,9 +1,4 @@
 {
-  "src/features/AcessoEquipe/AcessoEquipePage.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/features/Checklist/Diagnostico/ItemInspecao.tsx": {
     "no-restricted-syntax": {
       "count": 2
@@ -15,11 +10,6 @@
     }
   },
   "src/features/Checklist/Diagnostico/SeletorSistemas.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Checklist/Entrada/CadastroExistente.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
@@ -49,11 +39,6 @@
       "count": 1
     }
   },
-  "src/features/Orcamento/LinkCliente.tsx": {
-    "no-restricted-syntax": {
-      "count": 7
-    }
-  },
   "src/features/Orcamento/VersoesLista.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -65,11 +50,6 @@
     }
   },
   "src/pages/AuthScreen.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/pages/Dashboard.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }

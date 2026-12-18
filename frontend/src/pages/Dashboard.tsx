@@ -42,6 +42,7 @@ const SUBPAGINAS = [AtendimentoPage, AgendamentosPage, AlertasPage, ClientesPage
 import type { NavPage, OrdemRow } from '../types/dashboard';
 import type { OSPrefillInput } from '../types/atendimento';
 
+import { Button } from '../components/system';
 // ── PlaceholderPage ───────────────────────────────────────────────────────────
 
 function PlaceholderPage({ page, onNav, isMobile, onNewOS }: { page: NavPage; onNav: (p: NavPage) => void; isMobile: boolean; onNewOS: () => void }) {
@@ -51,7 +52,7 @@ function PlaceholderPage({ page, onNav, isMobile, onNewOS }: { page: NavPage; on
       <div style={{ width: 72, height: 72, borderRadius: 20, background: 'rgba(204,20,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#CC1400' }}>{nav?.icon}</div>
       <div style={{ fontWeight: 700, fontSize: '1.1rem', color: tokens.color.text }}>{nav?.label}</div>
       <div style={{ color: tokens.color.muted, fontSize: '0.87rem', textAlign: 'center', maxWidth: 280 }}>Esta tela está em desenvolvimento.</div>
-      <button onClick={() => onNav('dashboard')} style={{ padding: '10px 22px', background: '#CC1400', color: 'white', border: 'none', borderRadius: 10, cursor: 'pointer', fontSize: '0.875rem', fontWeight: 600 }}>← Dashboard</button>
+      <Button variant="primary" onClick={() => onNav('dashboard')}>← Dashboard</Button>
     </div>
   );
   if (isMobile) return (

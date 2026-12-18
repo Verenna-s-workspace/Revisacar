@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tokens } from '../../constants';
-import { btnAccent, btnGhost, btnSolid, btnDisabled, pfNote } from '../../components/estilos_botao';
+import { btnAccent, pfNote } from '../../components/estilos_botao';
 import { api } from '../../utils/api';
 import { mensagemDoErro } from '../../utils/api_erro';
 import { linkWhatsApp, mensagemDoWhatsApp, resumoAcessos, telefoneParaWhatsApp, urlDoLink } from '../../utils/orcamento_link_utils';
 import { dataBR, formatarDiaMesHora } from '../../utils/formato';
 import type { LinkOrcamento } from '../../types/orcamento_link';
 
+import { Button } from '../../components/system';
 interface Props {
   orcamentoId: string;
   /** ordens.editar: gerar, renovar e desativar. Sem isso só dá pra ver. */
@@ -105,7 +106,7 @@ export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, 
       {erro && (
         <div role="alert" style={{ fontSize: '0.82rem', color: tokens.color.crit, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           <span>{erro}</span>
-          <button type="button" onClick={() => void carregar()} style={btnGhost}>Tentar de novo</button>
+          <Button size="sm" onClick={() => void carregar()}>Tentar de novo</Button>
         </div>
       )}
 
@@ -115,9 +116,9 @@ export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, 
             Gere um link para o cliente ver os valores no celular e aprovar ou recusar — sem precisar de conta nem de aplicativo.
           </p>
           {podeEditar ? (
-            <div><button type="button" onClick={() => void gerar(false)} disabled={ocupado !== null} style={ocupado ? btnDisabled : btnAccent}>
+            <div><Button size="sm" variant="primary" onClick={() => void gerar(false)} disabled={ocupado !== null}>
               {ocupado === 'gerando' ? 'Gerando…' : 'Gerar link para o cliente'}
-            </button></div>
+            </Button></div>
           ) : <span style={pfNote}>Seu cargo pode ver o link, mas não gerá-lo.</span>}
         </>
       )}
@@ -133,7 +134,7 @@ export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, 
             }}>
               <strong>O cliente {respondeu === 'aprovado' ? 'aprovou' : 'recusou'} pelo link</strong>
               {link.decisaoNome ? ` (${link.decisaoNome})` : ''}{link.decididoEm ? ` em ${quando(link.decididoEm)}` : ''}.
-              <div style={{ marginTop: 8 }}><button type="button" onClick={onAtualizar} style={btnSolid}>Atualizar o orçamento</button></div>
+              <div style={{ marginTop: 8 }}><Button size="sm" variant="primary" onClick={onAtualizar}>Atualizar o orçamento</Button></div>
             </div>
           )}
 
@@ -143,7 +144,7 @@ export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, 
                 <input ref={campoRef} readOnly value={url} aria-label="Link do orçamento" onFocus={e => e.currentTarget.select()}
                   style={{ flex: 1, minWidth: 0, boxSizing: 'border-box', padding: '9px 11px', fontFamily: tokens.fontMono, fontSize: '0.75rem',
                     color: tokens.color.text, background: tokens.color.surface, border: `1px solid ${tokens.color.border}`, borderRadius: tokens.radius.md }} />
-                <button type="button" onClick={() => void copiar()} style={btnSolid}>{copiado ? 'Copiado!' : 'Copiar'}</button>
+                <Button size="sm" variant="primary" onClick={() => void copiar()}>{copiado ? 'Copiado!' : 'Copiar'}</Button>
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <a href={linkWhatsApp(clienteTel, mensagem)} target="_blank" rel="noopener noreferrer"
@@ -161,13 +162,13 @@ export function LinkCliente({ orcamentoId, podeEditar, clienteNome, clienteTel, 
 
           {podeEditar && !respondeu && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" onClick={() => void gerar(true)} disabled={ocupado !== null} style={ocupado ? btnDisabled : btnGhost}>
+              <Button size="sm" onClick={() => void gerar(true)} disabled={ocupado !== null}>
                 {ocupado === 'renovando' ? 'Gerando…' : 'Gerar link novo'}
-              </button>
-              <button type="button" onClick={() => void desativar()} disabled={ocupado !== null} style={ocupado ? btnDisabled : btnGhost}>
+              </Button>
+              <Button size="sm" onClick={() => void desativar()} disabled={ocupado !== null}>
                 {ocupado === 'desativando' ? 'Desativando…' : 'Desativar link'}
-              </button>
-              <button type="button" onClick={() => void carregar()} disabled={carregando} style={btnGhost}>Ver se o cliente abriu</button>
+              </Button>
+              <Button size="sm" onClick={() => void carregar()} disabled={carregando}>Ver se o cliente abriu</Button>
             </div>
           )}
         </>

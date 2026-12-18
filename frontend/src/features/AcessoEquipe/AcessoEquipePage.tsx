@@ -4,6 +4,7 @@ import { api } from '../../utils/api';
 import { corpoDoErro } from '../../utils/api_erro';
 import { DEVICE_OFICINA_KEY, pedirAberturaComoFuncionario } from '../../utils/acesso_equipe_utils';
 
+import { Button } from '../../components/system';
 interface Props {
   /** Código do link /f/<código> (já normalizado). */
   codigo: string;
@@ -74,30 +75,19 @@ export function AcessoEquipePage({ codigo, children }: Props) {
         </p>
         {erro && (
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => setTentativa(t => t + 1)}
-              style={{
-                padding: '10px 18px', borderRadius: 10, border: '1px solid currentColor',
-                background: 'transparent', color: 'inherit', fontWeight: 700, cursor: 'pointer',
-              }}
-            >
+            <Button variant="ghost" onClick={() => setTentativa(t => t + 1)} style={{ color: 'inherit', borderColor: 'currentColor' }}>
               Tentar de novo
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="primary"
               onClick={() => {
                 pedirAberturaComoFuncionario();
                 window.history.replaceState(null, '', '/app/');
                 setEstado({ fase: 'pronto' });
               }}
-              style={{
-                padding: '10px 18px', borderRadius: 10, border: 'none',
-                background: 'var(--color-ferrari, #CC1400)', color: '#fff', fontWeight: 700, cursor: 'pointer',
-              }}
             >
               Ir para o login
-            </button>
+            </Button>
           </div>
         )}
       </div>

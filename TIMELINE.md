@@ -2224,3 +2224,14 @@ Troca de 12 botões crus (PR empilhado). Relatórios: `rel-btn rel-btn--secundar
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões sem classe: Link do cliente, Acesso à equipe, aviso de cadastro e placeholder (2026-12-17, branch `refactor/botoes-sem-classe-1`)
+
+Troca de 11 botões crus sem classe (PR empilhado) que você mandou abrir um a um: 7 em `LinkCliente` (`Button sm`; `primary` onde era `btnAccent`/`btnSolid`, `secondary` onde era `btnGhost`; o estado ocupado agora usa o cinza de desabilitado do `Button`), 2 em `AcessoEquipePage` (`ghost` e `primary`), o × de `CadastroExistente` (`IconButton lg`) e `← Dashboard` do placeholder de `pages/Dashboard.tsx` (`Button primary`).
+
+- **Muda na tela:** botões do Link do cliente 36 de altura (era ~34), raio 6 em vez de 10/8 e peso 600; Acesso à equipe: raio 10 → 6, 36 de altura, peso 700 → 600; o × mantém 44, ganha hover/foco do `IconButton`; `← Dashboard` raio 10 → 6.
+- **Ficou cru:** `BotaoPdfOsConcluida` (estilo dinâmico e `aria-disabled` próprio, deixado de propósito).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

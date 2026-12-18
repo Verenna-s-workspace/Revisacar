@@ -1,5 +1,6 @@
 import { tokens } from '../../../constants';
 
+import { IconButton } from '../../../components/system';
 // ── Aviso depois de salvar ────────────────────────────────────────────────────
 
 export interface CadastroInfo { clienteCriado: boolean; veiculoCriado: boolean; avisos: string[] }
@@ -19,10 +20,7 @@ export function AvisoCadastro({ info, onFechar, px }: { info: CadastroInfo | nul
         {criados.length > 0 && <span>{criados.length === 2 ? 'Cliente e veículo cadastrados' : `${criados[0] === 'cliente' ? 'Cliente cadastrado' : 'Veículo cadastrado'}`} automaticamente. Você pode completar os dados nas telas Clientes e Veículos.</span>}
         {info.avisos.map((a) => <span key={a}>{a}</span>)}
       </div>
-      <button type="button" onClick={onFechar} aria-label="Fechar aviso"
-        style={{ minWidth: 44, minHeight: 44, margin: '-10px -10px -10px 0', background: 'transparent', border: 'none', cursor: 'pointer', color: tokens.color.muted, fontSize: '1.125rem' }}>
-        ×
-      </button>
+      <IconButton size="lg" onClick={onFechar} aria-label="Fechar aviso" style={{ margin: '-10px -10px -10px 0', color: tokens.color.muted, fontSize: '1.125rem' }} icon={<span aria-hidden="true">×</span>} />
     </div>
   );
 }
