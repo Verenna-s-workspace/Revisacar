@@ -176,9 +176,9 @@ export function ClientesMobile({
       {erro && !loading && (
         <div className="rc-aviso-mobile os-status--recusada" role="alert">
           <span>{erro}</span>
-          <button type="button" className="clm-aviso__btn" onClick={onRecarregar}>
+          <Button size="lg" onClick={onRecarregar}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
 
@@ -197,13 +197,13 @@ export function ClientesMobile({
                 : 'Comece cadastrando o primeiro cliente da oficina.'}
             </span>
             {hasActiveFilters ? (
-              <button type="button" className="clm-vazio__btn" onClick={onClearFilters}>
+              <Button size="lg" className="clm-vazio__btn" onClick={onClearFilters}>
                 Limpar filtros
-              </button>
+              </Button>
             ) : (
-              <button type="button" className="clm-vazio__btn clm-vazio__btn--primario" onClick={onNovoCliente}>
+              <Button variant="primary" size="lg" className="clm-vazio__btn" onClick={onNovoCliente}>
                 Cadastrar cliente
-              </button>
+              </Button>
             )}
           </div>
         ) : (

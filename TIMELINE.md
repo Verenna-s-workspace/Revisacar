@@ -2047,3 +2047,13 @@ Troca do botão cru `vgm-btn-icone` (sino com contador) por `IconButton size="lg
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de aviso e de estado vazio de Clientes mobile viram Button (2026-12-17, branch `refactor/acao-clientes`)
+
+Troca de `clm-aviso__btn` (Tentar novamente) por `Button secondary lg` e dos dois `clm-vazio__btn` (Limpar filtros, `secondary lg`; Cadastrar cliente, `primary lg`) (PR empilhado). `.clm-vazio__btn` ficou só com `margin-top: 8px`. Saíram `.clm-aviso__btn` e `.clm-vazio__btn--primario`.
+
+- **Muda na tela:** o botão do aviso deixa de ter a cor do aviso e fica como `Button` secundário de 44 (era 36, 12/700); no estado vazio, 13/700 → 13/600 e raio 6 igual; o primário usa a cor da marca do `Button`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
