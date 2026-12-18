@@ -1,6 +1,7 @@
 
 
 import { Button } from '../../../components/system/Button';
+import { IconButton } from '../../../components/system/IconButton';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
@@ -95,16 +96,15 @@ export function AlertasDesktop({
 
     const menuAdiarDispensar = (
       <div className="al-adiar-wrap" data-al-menu>
-        <button
-          type="button"
-          className="al-btn al-btn--icone"
+        <IconButton
+          size="sm"
+          className="al-btn--icone"
           aria-label={`Adiar ou dispensar: ${alerta.titulo}`}
           aria-haspopup="menu"
           aria-expanded={menuAberto}
           onClick={() => setMenuAbertoId(menuAberto ? null : alerta.id)}
-        >
-          {iconeMaisAcoes(16)}
-        </button>
+          icon={iconeMaisAcoes(16)}
+        />
         {menuAberto && (
           <div className="al-popover" role="menu">
             <div className="al-popover__rotulo">Adiar alerta</div>

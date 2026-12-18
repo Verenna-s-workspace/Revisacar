@@ -173,14 +173,16 @@ body.dark .al-page {
   background: var(--al-surface-high);
 }
 
-.al-btn--icone {
-  width: 32px;
-  padding: 0;
+.sys-icon-btn.al-btn--icone {
   color: var(--al-mudo);
 }
 
-.al-btn--icone:hover:not(:disabled) {
-  background: var(--al-surface-high);
+.sys-icon-btn.al-btn--icone svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sys-icon-btn.al-btn--icone:hover:not(:disabled) {
   color: var(--al-texto);
 }
 
