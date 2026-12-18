@@ -2077,3 +2077,14 @@ Troca de `vem-aviso__btn` (Tentar novamente) por `Button secondary lg` e dos doi
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Novo serviço e fechar aviso de Serviços mobile viram IconButton e Button (2026-12-17, branch `refactor/acao-servicos`)
+
+`svm-novo-btn` ("Novo serviço") passa a `IconButton size="lg"` e `svm-aviso__fechar` (Fechar, no aviso de erro de ação) a `Button ghost lg` (PR empilhado). Saíram as duas classes.
+
+- **Muda na tela:** novo: 44 × 44 e ícone 22 iguais; fechar: perde a borda cor de crítico, fica com 44 (era 36) e 13/600 (era 12/700), texto na cor do aviso herdada do `ghost` (cor de texto padrão).
+- **Atenção (divergência da lista):** `svm-novo-btn` não é um botão primário com texto "Novo": é um ícone "+" transparente com `aria-label`; por isso virou `IconButton`, não `Button primary`. `svm-aviso__fechar` tem texto "Fechar", não é um ícone.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

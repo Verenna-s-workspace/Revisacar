@@ -75,14 +75,7 @@ export function ServicosMobile({
             <p className="svm-subtitulo">{loading ? 'Carregando serviços…' : subtitulo}</p>
           </div>
 
-          <button
-            type="button"
-            className="svm-novo-btn"
-            onClick={onNovo}
-            aria-label="Novo serviço"
-          >
-            {IcMais}
-          </button>
+          <IconButton size="lg" onClick={onNovo} aria-label="Novo serviço" icon={IcMais} />
         </div>
 
         <div className="svm-busca-linha">
@@ -147,9 +140,9 @@ export function ServicosMobile({
       {erroAcao && (
         <div className="svm-aviso" role="alert">
           <span>{erroAcao}</span>
-          <button type="button" className="svm-aviso__fechar" onClick={onLimparErroAcao}>
+          <Button variant="ghost" size="lg" onClick={onLimparErroAcao}>
             Fechar
-          </button>
+          </Button>
         </div>
       )}
 

@@ -211,7 +211,7 @@
   },
   "src/features/Dashboard/Servicos/ServicosMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 2
     }
   },
   "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {
