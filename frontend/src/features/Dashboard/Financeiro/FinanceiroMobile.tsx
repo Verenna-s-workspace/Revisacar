@@ -36,7 +36,7 @@ import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';
 import { semAcento } from '../../../utils/texto';
 
-import { Button, Segmentado, IconButton, AcaoDeslize } from '../../../components/system';
+import { Button, Segmentado, IconButton, AcaoDeslize, AreaClicavel } from '../../../components/system';
 const POR_PAGINA = 20;
 const LARGURA_ACAO = 72;
 const ATALHOS_PERIODO: PeriodoId[] = ['este-mes', 'mes-passado', 'esta-semana', 'ultima-semana', 'trimestre'];
@@ -174,9 +174,8 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
   const cartaoTipoConta = (tipo: TipoContas, itens: Transacao[]) => {
     const vencidos = itens.filter(t => t.vencido);
     return (
-      <button
+      <AreaClicavel
         key={tipo}
-        type="button"
         className="finm-contas-tipo"
         aria-pressed={contasTipo === tipo}
         onClick={() => { setContasTipo(tipo); setContasFiltro('todas'); }}
@@ -190,7 +189,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
               ? <><Valor texto={formatBRL(somaValores(vencidos))} /> vencido</>
               : `${itens.length} pendente${itens.length > 1 ? 's' : ''}`}
         </span>
-      </button>
+      </AreaClicavel>
     );
   };
 
@@ -514,12 +513,12 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                     <ul className="rc-itens">
                       {contasVisiveis.slice(0, contasLimite).map(t => (
                         <li key={t.id} className="finm-conta">
-                          <button type="button" className="finm-conta__corpo" onClick={() => setItemSheet(t)} aria-label={`Ver conta ${nomeDoLancamento(t)}`}>
+                          <AreaClicavel className="finm-conta__corpo" onClick={() => setItemSheet(t)} aria-label={`Ver conta ${nomeDoLancamento(t)}`}>
                             <span className="finm-conta__nome">{nomeDoLancamento(t)}{t.cliente_nome ? ` — ${t.cliente_nome}` : ''}</span>
                             <span className={`finm-conta__venc${t.vencido ? ' finm-conta__venc--vencida' : ''}`}>
                               {t.vencido ? 'Venceu em ' : t.data_vencimento ? 'Vence em ' : 'Competência '}{formatarData(dataLimiteConta(t), 'curta')}
                             </span>
-                          </button>
+                          </AreaClicavel>
                           <span className="finm-conta__valor"><Valor texto={formatBRL(t.valor)} /></span>
                           {p.podeEditar && (
                             <Button

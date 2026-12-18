@@ -9,6 +9,7 @@ import { MobileAppointmentCard } from './MobileAppointmentCard';
 import { MobileDiasTira } from './MobileDiasTira';
 import { MobileSecao } from './MobileSecao';
 
+import { AreaClicavel } from '../../../components/system';
 interface MobileWeeklyViewProps {
   date: Date;
   agendamentos: Agendamento[];
@@ -57,10 +58,10 @@ export function MobileWeeklyView({ date, agendamentos, onDateChange, onCardClick
       ) : (
         comItens.map(({ d, iso, lista }) => (
           <section key={iso} className="agm-grupo" aria-label={rotuloSecaoDia(d, lista.length)}>
-            <button type="button" className="agm-grupo__cab" onClick={() => onDayClick(d)} aria-label={`Abrir ${rotuloSecaoDia(d, lista.length)}`}>
+            <AreaClicavel className="agm-grupo__cab" onClick={() => onDayClick(d)} aria-label={`Abrir ${rotuloSecaoDia(d, lista.length)}`}>
               <span>{rotuloSecaoDia(d, lista.length)}</span>
               {IcSetaDir}
-            </button>
+            </AreaClicavel>
             <ul className="agm-lista">
               {lista.map(ag => (
                 <li key={ag.id}><MobileAppointmentCard agendamento={ag} onClick={() => onCardClick(ag)} /></li>

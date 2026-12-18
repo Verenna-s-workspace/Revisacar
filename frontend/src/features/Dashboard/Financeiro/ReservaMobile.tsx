@@ -8,7 +8,7 @@ import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
 import { formatBRL, formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
-import { Button } from '../../../components/system';
+import { Button, AreaClicavel } from '../../../components/system';
 const MOSTRAR_INICIAL = 8;
 
 /**
@@ -36,7 +36,7 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
 
   return (
     <>
-      <button type="button" className="finm-reserva" aria-haspopup="dialog" onClick={() => setAberta(true)}>
+      <AreaClicavel className="finm-reserva" aria-haspopup="dialog" onClick={() => setAberta(true)}>
         <span className="finm-reserva__texto">
           <span className="finm-reserva__titulo">Caixa de reserva</span>
           <span className={`finm-reserva__sub${erro ? ' finm-reserva__sub--alerta' : ''}`}>
@@ -45,7 +45,7 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
         </span>
         <span className={`finm-reserva__saldo${negativo ? ' finm-reserva__saldo--negativo' : ''}`}><Valor texto={formatBRL(reserva.saldo)} /></span>
         <span className="finm-reserva__seta" aria-hidden="true">{IcSetaDir}</span>
-      </button>
+      </AreaClicavel>
 
       {aberta && createPortal(
         <div className="finm-sheet-backdrop" onClick={() => setAberta(false)}>

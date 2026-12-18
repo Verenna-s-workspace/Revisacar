@@ -235,3 +235,21 @@ button.sys-switch.sys-switch.sys-switch--rotulo { min-height: 44px; padding: 0 8
 @media (prefers-reduced-motion: reduce) {
   .sys-switch__trilho, .sys-switch__bola { transition: none; }
 }
+
+/* ── AreaClicavel ────────────────────────────────────────────────────────── */
+/* :where() zera a especificidade: o que a tela definir (padding, fundo, borda…) sempre vence. */
+:where(.sys-area) {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sys-area:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: -2px; }
+.sys-area:disabled { cursor: not-allowed; }

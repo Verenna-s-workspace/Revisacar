@@ -2,6 +2,7 @@ import type { Agendamento } from '../../../types/agendamento';
 import { toISODate, WEEKDAYS_LONG, WEEKDAYS_SHORT, MONTHS } from '../../../utils/agenda';
 import { contagem } from './agendamentosMobileUtils';
 
+import { AreaClicavel } from '../../../components/system';
 interface MobileDiasTiraProps {
   dias: Date[];
   /** Dia aberto (fundo escuro). Na visão Semana nenhum dia fica selecionado. */
@@ -27,9 +28,8 @@ export function MobileDiasTira({ dias, selecionado, porDia, onEscolher }: Mobile
           .filter(Boolean)
           .join(' ');
         return (
-          <button
+          <AreaClicavel
             key={iso}
-            type="button"
             className={classe}
             aria-pressed={selecionadoISO === null ? undefined : iso === selecionadoISO}
             aria-current={iso === hojeISO ? 'date' : undefined}
@@ -39,7 +39,7 @@ export function MobileDiasTira({ dias, selecionado, porDia, onEscolher }: Mobile
             <span className="agm-tira__nome">{WEEKDAYS_SHORT[d.getDay()]}</span>
             <span className="agm-tira__num">{d.getDate()}</span>
             <span className="agm-tira__ponto" aria-hidden="true" />
-          </button>
+          </AreaClicavel>
         );
       })}
     </div>

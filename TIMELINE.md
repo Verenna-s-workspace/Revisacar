@@ -2202,3 +2202,14 @@ Troca de 10 botões crus (PR empilhado): `finm-sheet__opt` (5, em `LancamentoShe
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Componente AreaClicavel: cartões, linhas e células clicáveis (2026-12-17, branch `refactor/area-clicavel`)
+
+Novo `components/system/AreaClicavel.tsx` (`<button type="button">` sem cara de botão, texto à esquerda, foco visível; o reset usa `:where()`, então tudo que a tela definir vence), no README. Troca 21 botões crus de região clicável por ele (PR empilhado): linhas de resultado e foto da OS (`osf-opcao`, `osf-slot__btn`), `finm-reserva`, `finm-contas-tipo`, `finm-conta__corpo`, `vgm-kpi`/`vgm-alerta`/`vgm-os`, `esm-cartao`, eventos e células da Agenda (`ag-evento`, `ag-mes__chip`, `ag-mes__num`, `agm-evento`, dias da grade e da tira, `na-dia`, `na-slot`, `agm-grupo__cab`), `cfg-nav__item` e `sys-modal__pick`. Nenhum CSS de tela foi removido.
+
+- **Muda na tela:** nada deve mudar (as classes de cada tela continuam fazendo o layout); único efeito novo: o contorno de foco padrão passa a ser o azul do sistema quando a tela não define o próprio.
+- **Cuidado ao validar:** é a conversão mais mecânica da série e a que mais depende de olho, porque cada tela tem seu reset. Confira foco por teclado e hover nas listas da Agenda, Visão Geral, Estoque mobile e Financeiro mobile.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

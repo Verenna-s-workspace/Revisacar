@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { IcAlerta, IcCheck } from './icones';
 import './configuracoes.css';
 
+import { AreaClicavel } from '../../../components/system';
 /* Peças reutilizáveis da tela de Configurações. Os estilos (classes cfg-*) vivem em
  * configuracoes.css e só valem dentro de .cfg-page. */
 
@@ -19,16 +20,15 @@ export function NavSecoes({ itens, ativo, onSelecionar }: {
       {itens.map(item => {
         const selecionado = item.id === ativo;
         return (
-          <button
+          <AreaClicavel
             key={item.id}
-            type="button"
             className={`cfg-nav__item${selecionado ? ' cfg-nav__item--ativo' : ''}`}
             aria-current={selecionado ? 'page' : undefined}
             onClick={() => onSelecionar(item.id)}
           >
             <span className="cfg-nav__rotulo">{item.rotulo}</span>
             {item.emBreve && <span className="cfg-nav__tag">Em breve</span>}
-          </button>
+          </AreaClicavel>
         );
       })}
     </nav>

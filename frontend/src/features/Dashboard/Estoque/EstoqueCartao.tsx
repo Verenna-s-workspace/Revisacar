@@ -6,6 +6,7 @@ import { formatarQuantidade } from './estoqueFormat';
 import { IcAlerta, IcCaixa } from './icones';
 import { formatBRL } from '../../../utils/formato';
 
+import { AreaClicavel } from '../../../components/system';
 /**
  * Cartões da lista do celular. Mostram o essencial (foto, nome, categoria, quantidade e preço);
  * o resto fica no modal de detalhes, aberto ao tocar — mesma estratégia do mobile de Ordens.
@@ -18,8 +19,7 @@ export function ProdutoCartao({ item, onAbrir }: { item: EstoqueItem; onAbrir: (
   return (
     <li className="esm-item">
       {/* Estoque baixo reaproveita a paleta do status "recusada" da OS (variáveis --st-*), como no desktop */}
-      <button
-        type="button"
+      <AreaClicavel
         className={`esm-cartao${baixo ? ' esm-cartao--baixo os-status--recusada' : ''}`}
         aria-label={`Abrir ${item.nome}`}
         onClick={() => onAbrir(item)}
@@ -43,7 +43,7 @@ export function ProdutoCartao({ item, onAbrir }: { item: EstoqueItem; onAbrir: (
           </span>
           <span className="esm-preco"><Valor texto={formatBRL(item.preco)} /></span>
         </span>
-      </button>
+      </AreaClicavel>
     </li>
   );
 }
@@ -54,7 +54,7 @@ export function KitCartao({ kit, disponibilidade, onAbrir }: { kit: EstoqueKit; 
 
   return (
     <li className="esm-item">
-      <button type="button" className="esm-cartao" aria-label={`Abrir kit ${kit.nome}`} onClick={() => onAbrir(kit)}>
+      <AreaClicavel className="esm-cartao" aria-label={`Abrir kit ${kit.nome}`} onClick={() => onAbrir(kit)}>
         <EstoqueFoto src={kit.fotoDataUrl} />
         <span className="esm-info">
           <span className="esm-nome">{kit.nome}</span>
@@ -73,7 +73,7 @@ export function KitCartao({ kit, disponibilidade, onAbrir }: { kit: EstoqueKit; 
             </span>
           )}
         </span>
-      </button>
+      </AreaClicavel>
     </li>
   );
 }

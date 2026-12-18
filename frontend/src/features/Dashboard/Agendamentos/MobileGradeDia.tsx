@@ -4,6 +4,7 @@ import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento'
 import { toISODate } from '../../../utils/agenda';
 import type { Agendamento } from '../../../types/agendamento';
 import { APPOINTMENT_STATUS_CONFIG } from './StatusBadge';
+import { AreaClicavel } from '../../../components/system';
 import {
   CLASSE_STATUS,
   LINHAS_POR_HORA,
@@ -72,9 +73,8 @@ export function MobileGradeDia({ dia, agendamentos, onCardClick }: MobileGradeDi
               const sub = [ag.cliente, ag.veiculo, ag.placa].filter(Boolean).join(' · ');
               const tamanho = span <= 2 ? 'curto' : span === 3 ? 'medio' : 'cheio';
               return (
-                <button
+                <AreaClicavel
                   key={ag.id}
-                  type="button"
                   className={`agm-evento agm-evento--${tamanho} ${CLASSE_STATUS[ag.status]}`}
                   style={{ gridRow: `${linha} / span ${span}`, gridColumn: `${colIni} / span ${colSpan}` }}
                   aria-label={`${titulo}, ${ag.cliente}, placa ${ag.placa}, ${ag.horaInicio} às ${ag.horaFim}, ${status}`}
@@ -91,7 +91,7 @@ export function MobileGradeDia({ dia, agendamentos, onCardClick }: MobileGradeDi
                       </span>
                     )}
                   </span>
-                </button>
+                </AreaClicavel>
               );
             })}
 

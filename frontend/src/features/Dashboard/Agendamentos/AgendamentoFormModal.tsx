@@ -4,7 +4,7 @@ import { Icons } from '../../../components/icons/Icons';
 import { AgendaIcons } from './icones';
 import { Input } from '../../../components/inputs/Input';
 import { Textarea } from '../../../components/inputs/Textarea';
-import { Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection, IconButton } from '../../../components/system';
+import { Button, Modal, ModalBody, ModalChoices, ModalColumns, ModalFields, ModalFooter, ModalHeader, ModalNotice, ModalSection, IconButton, AreaClicavel } from '../../../components/system';
 import './novoAgendamento.css';
 import { useHorarioFuncionamento } from '../../../hooks/useHorarioFuncionamento';
 import { DuracaoSelector } from './DuracaoSelector';
@@ -178,9 +178,8 @@ export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onCl
                             const doMes = day.getMonth() === month;
                             const passado = iso < todayISO;
                             return (
-                              <button
+                              <AreaClicavel
                                 key={di}
-                                type="button"
                                 className={`na-dia${iso === todayISO ? ' na-dia--hoje' : ''}`}
                                 aria-pressed={iso === selectedDate}
                                 aria-label={doMes ? formatarData(iso, 'completa') : undefined}
@@ -188,7 +187,7 @@ export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onCl
                                 onClick={() => { setSelectedDate(iso); setSelectedSlot(null); }}
                               >
                                 {day.getDate()}
-                              </button>
+                              </AreaClicavel>
                             );
                           })}
                         </div>
@@ -211,9 +210,8 @@ export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onCl
                     {slots.map(slot => {
                       const ocupado = !!acharConflito(slot, fimDoSlot(slot), ocupados);
                       return (
-                        <button
+                        <AreaClicavel
                           key={slot}
-                          type="button"
                           className="na-slot"
                           aria-pressed={selectedSlot === slot}
                           disabled={ocupado}
@@ -221,7 +219,7 @@ export function AgendamentoFormModal({ initialDate, getOcupados, onConfirm, onCl
                         >
                           {slot}
                           {ocupado && <span className="na-slot__tag">ocupado</span>}
-                        </button>
+                        </AreaClicavel>
                       );
                     })}
                   </div>

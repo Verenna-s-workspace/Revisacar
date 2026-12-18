@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { useOrdemServico } from '../../../hooks/useOrdemServico';
-import { Button } from '../../../components/system';
+import { Button, AreaClicavel } from '../../../components/system';
 import { CameraCapture } from '../../../components/Camera/CameraCapture';
 import { PhotoGrid } from '../../../components/PhotoGrid';
 import { PularFotoSheet } from './PularFotoSheet';
@@ -78,8 +78,7 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
             const erro = pularSlot === item.slot ? undefined : fotosObrig.erros[item.slot];
             return (
               <div key={item.slot} id={`foto-${item.slot}`} className="osf-slot">
-                <button
-                  type="button" className="osf-slot__btn" data-estado={item.situacao} data-destaque={falta ? 'true' : undefined}
+                <AreaClicavel className="osf-slot__btn" data-estado={item.situacao} data-destaque={falta ? 'true' : undefined}
                   disabled={travado || ocupado}
                   aria-label={item.situacao === 'pendente' ? `Tirar foto: ${rotulo}` : item.situacao === 'foto' ? `Ver foto: ${rotulo}` : `${rotulo}: sem foto`}
                   onClick={() => {
@@ -98,7 +97,7 @@ export function EtapaFotos({ os, destacarFaltas }: Props) {
                       {item.motivo && <span style={{ fontSize: '0.75rem' }}>{item.motivo}</span>}
                     </>
                   )}
-                </button>
+                </AreaClicavel>
                 <div className="osf-slot__rotulo">{rotulo}</div>
                 {item.situacao !== 'pendente' && quando && <div className="osf-slot__dica">{item.porNome ? `${item.porNome} · ` : ''}{quando}</div>}
                 {erro && <div className="osf-slot__erro" role="alert">{erro}</div>}
