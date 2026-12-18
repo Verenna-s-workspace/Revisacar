@@ -202,15 +202,7 @@ export function ServicosMobile({
                           <span className="svm-situacao-rotulo">{s.ativo ? 'Ativo' : 'Inativo'}</span>
                         </button>
 
-                        <button
-                          type="button"
-                          className="svm-mais"
-                          aria-label={`Mais ações de ${s.nome}`}
-                          aria-haspopup="dialog"
-                          onClick={() => setAcaoItem(s)}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="lg" className="svm-mais" aria-label={`Mais ações de ${s.nome}`} aria-haspopup="dialog" onClick={() => setAcaoItem(s)} icon={IcReticencias} />
                       </div>
                     </div>
                   </li>

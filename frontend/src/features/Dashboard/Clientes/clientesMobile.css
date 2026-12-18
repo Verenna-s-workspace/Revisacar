@@ -226,25 +226,7 @@ body.dark .clm-sheet-backdrop {
   white-space: nowrap;
 }
 
-.clm-mais-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -10px -10px -10px 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--clm-mudo);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.clm-mais-btn:active {
-  background: var(--clm-surface-high);
-}
+.sys-icon-btn.clm-mais-btn { margin: -10px -10px -10px 0; color: var(--clm-mudo); }
 
 .clm-linha2 {
   display: flex;

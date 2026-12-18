@@ -267,16 +267,7 @@ export function VeiculosMobile({
                           {statusLabel}
                         </span>
                         <span className="vem-meta-topo">{metaTopo}</span>
-                        <button
-                          type="button"
-                          className="vem-mais-btn"
-                          aria-label={`Mais ações de ${v.marca} ${v.modelo}`}
-                          aria-haspopup="dialog"
-                          onPointerDown={e => e.stopPropagation()}
-                          onClick={e => { e.stopPropagation(); setAberto(null); setAcaoItem(v); }}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="lg" className="vem-mais-btn" aria-label={`Mais ações de ${v.marca} ${v.modelo}`} aria-haspopup="dialog" onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setAberto(null); setAcaoItem(v); }} icon={IcReticencias} />
                       </div>
 
                       <div className="vem-linha2">

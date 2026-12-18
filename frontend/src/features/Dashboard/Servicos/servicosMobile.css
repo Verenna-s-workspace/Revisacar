@@ -332,24 +332,7 @@ body.dark .svm-situacao-btn[aria-checked='true'] .svm-switch__thumb {
   color: var(--svm-texto);
 }
 
-.svm-mais {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -8px -10px -8px 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--svm-mudo);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.svm-mais:active {
-  background: var(--svm-surface-high);
-}
+.sys-icon-btn.svm-mais { margin: -8px -10px -8px 0; color: var(--svm-mudo); }
 
 /* ── Estados e paginação ─────────────────────────────────────────────────── */
 .svm-carregando {

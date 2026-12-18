@@ -2138,3 +2138,13 @@ Troca dos botões crus `ve-mais`, `cl-mais`, `os-mais`, `sv-mais` e `es-mais` (E
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Menu "⋯" das listas mobile e topo de Relatórios viram IconButton e Button (2026-12-17, branch `refactor/icon-mais-mobile`)
+
+Troca de `vem-mais-btn`, `clm-mais-btn`, `finm-mais-btn` e `svm-mais` ("⋯" dos cartões, abrem a gaveta de ações) por `IconButton size="lg"`, mantendo `aria-haspopup` e `onPointerDown`; cada classe ficou só com margem negativa e cor. Em Relatórios, `rel-topo__voltar` vira `IconButton size="lg"` e `rel-topo__filtros` (ícone de calendário + "Filtros"), `Button` secundário com ícone; saiu `.rel-topo__filtros`.
+
+- **Muda na tela:** kebabs 44 × 44 iguais, ícone ao tamanho do `IconButton` (22); Relatórios: voltar igual, Filtros 36 igual, 13/700 → 13/600; foco passa a ser o do sistema.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

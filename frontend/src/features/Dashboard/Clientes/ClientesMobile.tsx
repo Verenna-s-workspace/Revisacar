@@ -271,16 +271,7 @@ export function ClientesMobile({
                           <span className="privacidade-sr">Gasto total: </span>
                           {verValor && c.gastoTotal !== null ? <Valor texto={formatBRL(c.gastoTotal)} /> : '—'}
                         </span>
-                        <button
-                          type="button"
-                          className="clm-mais-btn"
-                          aria-label={`Mais ações de ${c.nome}`}
-                          aria-haspopup="dialog"
-                          onPointerDown={e => e.stopPropagation()}
-                          onClick={e => { e.stopPropagation(); setAberto(null); setAcaoItem(c); }}
-                        >
-                          {IcReticencias}
-                        </button>
+                        <IconButton size="lg" className="clm-mais-btn" aria-label={`Mais ações de ${c.nome}`} aria-haspopup="dialog" onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setAberto(null); setAcaoItem(c); }} icon={IcReticencias} />
                       </div>
 
                       <div className="clm-linha2">

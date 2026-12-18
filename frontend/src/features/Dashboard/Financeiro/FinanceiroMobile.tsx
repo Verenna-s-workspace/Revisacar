@@ -427,16 +427,7 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                                   {rotuloStatus(t)}
                                 </span>
                                 <span className="finm-meta-topo">{labelCategoria(t.tipo, t.categoria)} · {formatarData(t.data_competencia, 'curta')}</span>
-                                <button
-                                  type="button"
-                                  className="finm-mais-btn"
-                                  aria-label={`Mais detalhes de ${nomeDoLancamento(t)}`}
-                                  aria-haspopup="dialog"
-                                  onPointerDown={e => e.stopPropagation()}
-                                  onClick={e => { e.stopPropagation(); setAberto(null); setItemSheet(t); }}
-                                >
-                                  {IcReticencias}
-                                </button>
+                                <IconButton size="lg" className="finm-mais-btn" aria-label={`Mais detalhes de ${nomeDoLancamento(t)}`} aria-haspopup="dialog" onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setAberto(null); setItemSheet(t); }} icon={IcReticencias} />
                               </div>
 
                               <div className="finm-linha2">
