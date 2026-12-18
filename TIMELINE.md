@@ -1983,3 +1983,13 @@ Troca de `finm-acao` (novo lançamento, mobile) por `IconButton size="lg"` e das
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Ações da barra de Estoque mobile viram IconButton (2026-12-17, branch `refactor/icon-estoque`)
+
+Troca dos três botões crus `esm-acao` (novo kit, novo produto e filtros) por `IconButton size="lg"` (PR empilhado): kit e filtros `bordered`, novo produto transparente. `.esm-filtro-btn` ficou só com `position: relative` (o ponto de filtro ativo). Saíram `.esm-acao`, `--borda` e `--primaria`. O botão de filtros leva o ponto e `aria-haspopup`; `disabled` nos kits mantido.
+
+- **Muda na tela:** 44 × 44 igual; ícone 20 → 22; borda `--esm-borda-forte` passa a `--color-border-high` (mesmo tom no claro); desabilitado segue a 45% de opacidade.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

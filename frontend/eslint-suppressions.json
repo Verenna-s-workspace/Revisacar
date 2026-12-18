@@ -144,11 +144,6 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Estoque/EstoqueMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
-    }
-  },
   "src/features/Dashboard/Estoque/KitLinha.tsx": {
     "no-restricted-syntax": {
       "count": 1
