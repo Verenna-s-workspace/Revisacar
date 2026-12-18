@@ -6,6 +6,7 @@ import { dataLimiteConta } from './contasUtils';
 import type { Transacao } from './types';
 import { formatBRL, formatarData } from '../../../utils/formato';
 
+import { IconButton, Button } from '../../../components/system';
 /** Uma conta a pagar/receber: descrição, vencimento, valor e as ações. */
 export function ContaLinha({ t, corValor, podeEditar, onMarcarPago, onEditar }: {
   t: Transacao;
@@ -29,25 +30,12 @@ export function ContaLinha({ t, corValor, podeEditar, onMarcarPago, onEditar }: 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
         <span style={{ fontSize: '0.84rem', fontWeight: 700, color: corValor }}><Valor texto={formatBRL(t.valor)} /></span>
         {podeEditar && onEditar && (
-          <button
-            type="button"
-            onClick={() => onEditar(t)}
-            title="Editar lançamento"
-            aria-label="Editar lançamento"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 32, minHeight: 32, background: 'transparent', border: 'none', cursor: 'pointer', color: tokens.color.muted }}
-          >
-            {Icons.edit}
-          </button>
+          <IconButton size="sm" onClick={() => onEditar(t)} title="Editar lançamento" aria-label="Editar lançamento" style={{ color: tokens.color.muted }} icon={Icons.edit} />
         )}
         {podeEditar && onMarcarPago && (
-          <button
-            type="button"
-            onClick={() => onMarcarPago(t.id)}
-            title="Marcar como pago"
-            style={{ padding: '4px 9px', fontSize: '0.75rem', fontWeight: 700, borderRadius: 6, border: `1px solid ${tokens.color.ok}`, color: tokens.color.ok, background: 'transparent', cursor: 'pointer' }}
-          >
+          <Button size="sm" onClick={() => onMarcarPago(t.id)} title="Marcar como pago" style={{ color: tokens.color.ok, borderColor: tokens.color.ok }}>
             Pago
-          </button>
+          </Button>
         )}
       </div>
     </div>

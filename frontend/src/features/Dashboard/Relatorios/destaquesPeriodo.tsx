@@ -1,3 +1,4 @@
+import { AreaClicavel, Button } from '../../../components/system';
 import { Valor } from '../../../components/Privacidade';
 import { formatarNumero } from '../../../utils/relatorios';
 import type { ItemEstoqueMovimentado } from '../../../types/estoque';
@@ -57,10 +58,8 @@ export function DestaquesPeriodo({ itens, onVerItem }: DestaquesPeriodoProps) {
           <div className='rel-destaque__principal'>
             <span className='rel-destaque__selo'>Mais movimentado</span>
 <div className='rel-destaque__conteudo'>
-              <button
-                type='button'
+              <AreaClicavel
                 className='rel-destaque__moldura rel-destaque__moldura--lg'
-                style={{ cursor: 'pointer' }}
                 onClick={() => onVerItem(destaque.nome)}
                 title={`Ver ${destaque.nome} no Estoque`}
                 aria-label={`Ver ${destaque.nome} no Estoque`}
@@ -72,19 +71,15 @@ export function DestaquesPeriodo({ itens, onVerItem }: DestaquesPeriodoProps) {
                     <CaixasEmpilhadasSvg />
                   </div>
                 )}
-              </button>
+              </AreaClicavel>
               
 
               <div className='rel-destaque__info'>
                 <span className='rel-destaque__cat'>{destaque.categoria || 'Geral'}</span>
 
-                <button
-                  type='button'
-                  className='rel-destaque__link'
-                  onClick={() => onVerItem(destaque.nome)}
-                >
+                <Button variant='link' className='rel-destaque__link' onClick={() => onVerItem(destaque.nome)}>
                   {destaque.nome}
-                </button>
+                </Button>
 
                 {destaque.preco !== undefined && (
                   <div className='rel-destaque__preco'>
@@ -109,13 +104,9 @@ export function DestaquesPeriodo({ itens, onVerItem }: DestaquesPeriodoProps) {
                   </div>
                 </div>
 
-                <button
-                  type='button'
-                  className='rel-btn rel-btn--primario'
-                  onClick={() => onVerItem(destaque.nome)}
-                >
+                <Button variant='primary' onClick={() => onVerItem(destaque.nome)}>
                   Ver item
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -124,9 +115,8 @@ export function DestaquesPeriodo({ itens, onVerItem }: DestaquesPeriodoProps) {
           {secundarios.length > 0 && (
             <div className='rel-destaque__secundarios'>
               {secundarios.map((item, i) => (
-                <button
+                <AreaClicavel
                   key={item.id ?? item.nome}
-                  type='button'
                   className='rel-destaque__item-btn'
                   onClick={() => onVerItem(item.nome)}
                 >
@@ -138,7 +128,7 @@ export function DestaquesPeriodo({ itens, onVerItem }: DestaquesPeriodoProps) {
                       {formatarNumero(item.quantidade)} un. movimentadas
                     </span>
                   </div>
-                </button>
+                </AreaClicavel>
               ))}
             </div>
           )}

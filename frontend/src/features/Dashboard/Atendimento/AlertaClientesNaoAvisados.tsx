@@ -3,6 +3,7 @@ import { Icons } from '../../../components/icons/Icons';
 import { tokens } from '../../../constants';
 import type { OSAtendimento } from '../../../types/atendimento';
 
+import { AreaClicavel, Button } from '../../../components/system';
 interface AlertaClientesNaoAvisadosProps {
   clientes: OSAtendimento[];
   onAbrirOS: (ordem: OSAtendimento) => void;
@@ -48,7 +49,7 @@ export function AlertaClientesNaoAvisados({ clientes, onAbrirOS, onVerMais }: Al
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         {visiveis.map(ordem => (
-          <button
+          <AreaClicavel
             key={ordem.id}
             onClick={() => onAbrirOS(ordem)}
             style={{
@@ -74,37 +75,20 @@ export function AlertaClientesNaoAvisados({ clientes, onAbrirOS, onVerMais }: Al
               </div>
             </div>
             <span style={{ display: 'flex', color: 'rgba(255,255,255,0.78)', flexShrink: 0 }}>{Icons.arrow}</span>
-          </button>
+          </AreaClicavel>
         ))}
         {restantes > 0 && (
           // Os demais não cabem aqui: o botão abre a lista completa em Alertas.
           onVerMais ? (
-            <button
-              type="button"
+            <Button
+              block
+              icon={<span style={{ display: 'flex' }}>{Icons.arrow}</span>}
               onClick={onVerMais}
               aria-label={`Ver mais: ${restantes} outro${restantes > 1 ? 's' : ''} cliente${restantes > 1 ? 's' : ''} não avisado${restantes > 1 ? 's' : ''}`}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                width: '100%',
-                minHeight: 40,
-                marginTop: 4,
-                padding: '8px 10px',
-                background: 'white',
-                color: tokens.color.ferrari,
-                border: 'none',
-                borderRadius: 8,
-                cursor: 'pointer',
-                fontSize: '0.8rem',
-                fontWeight: 800,
-                fontFamily: tokens.fontSans,
-              }}
+              style={{ marginTop: 4, color: tokens.color.ferrari }}
             >
               Ver mais (+{restantes})
-              <span style={{ display: 'flex' }}>{Icons.arrow}</span>
-            </button>
+            </Button>
           ) : (
             <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.78)', textAlign: 'center', padding: '4px 0 0' }}>
               +{restantes} outro{restantes > 1 ? 's' : ''}

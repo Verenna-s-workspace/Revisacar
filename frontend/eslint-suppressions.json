@@ -29,42 +29,12 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Atendimento/AlertaClientesNaoAvisados.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/features/Dashboard/Atendimento/CartaoMobile.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
   },
-  "src/features/Dashboard/Financeiro/ContaLinha.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Financeiro/ContasListaCompleta.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Dashboard/Financeiro/ContasWidget.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Financeiro/FiltrosLancamentosModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Relatorios/destaquesPeriodo.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
-  "src/features/Dashboard/Relatorios/relatoriosHeader.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
