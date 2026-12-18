@@ -49,13 +49,6 @@ body.dark .osm-page {
 .osm-titulo { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--osm-texto); }
 .osm-subtitulo { margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--osm-mudo); }
 
-.osm-acao {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--osm-texto); cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.osm-acao svg { width: 22px; height: 22px; }
-
 .osm-busca-linha { padding: 8px 16px 12px; }
 .osm-busca {
   display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; box-sizing: border-box;
@@ -73,7 +66,7 @@ body.dark .osm-page {
 
 .osm-chip__qtd { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--osm-mudo); font-variant-numeric: tabular-nums; }
 
-.osm-page :is(.sys-btn, .osm-acao, .osm-acoes__btn):focus-visible,
+.osm-page :is(.sys-btn, .osm-acoes__btn):focus-visible,
 .osm-page .osm-cartao:focus-visible { outline: 2px solid var(--osm-foco); outline-offset: -2px; }
 
 /* ── Lista ───────────────────────────────────────────────────────────────── */
