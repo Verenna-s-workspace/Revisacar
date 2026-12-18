@@ -2213,3 +2213,14 @@ Novo `components/system/AreaClicavel.tsx` (`<button type="button">` sem cara de 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de Relatórios, contas do Financeiro e aviso do Atendimento viram componentes do sistema (2026-12-17, branch `refactor/botoes-relatorios-financeiro-legado`)
+
+Troca de 12 botões crus (PR empilhado). Relatórios: `rel-btn rel-btn--secundario` (Filtros) e `rel-btn--primario` (Ver item) por `Button`, `rel-destaque__link` por `Button link`, `rel-destaque__moldura` e `rel-destaque__item-btn` por `AreaClicavel`; saíram `.rel-btn*`. Financeiro (componentes antigos com estilo inline): editar e Pago em `ContaLinha` (`IconButton sm` e `Button sm`), Voltar e filtros em `ContasListaCompleta` (`Button link` e `Button chip`), Ver mais em `ContasWidget` (`Button link block`). Atendimento: linhas de `AlertaClientesNaoAvisados` por `AreaClicavel` e Ver mais por `Button` branco.
+
+- **Muda na tela:** Filtros/Ver item de Relatórios com o tamanho e a tipografia do `Button` (13/600); chips de contas 999 → 6 de raio e 30 de altura; Pago e editar 32 de altura, mesmas cores inline; Ver mais de Atendimento passa a 36, 13/600.
+- **Atenção:** `ContasWidget` só entrega tipos e não é renderizado em lugar nenhum; ainda assim foi convertido. `ContaLinha`, `ContasListaCompleta` e `AlertaClientesNaoAvisados` seguem com estilo inline (fora do escopo).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

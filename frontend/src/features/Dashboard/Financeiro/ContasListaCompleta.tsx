@@ -12,6 +12,7 @@ import type { Transacao } from './types';
 import { semAcento } from '../../../utils/texto';
 import { formatBRL } from '../../../utils/formato';
 
+import { Button } from '../../../components/system';
 type Filtro = 'todas' | 'vencidas' | 'a-vencer';
 
 const TEXTOS: Record<TipoContas, { titulo: string; subtitulo: string; vazio: string; cor: string }> = {
@@ -82,14 +83,9 @@ export function ContasListaCompleta({ tipo, itens, isMobile, podeEditar, onVolta
   return (
     <div ref={topo} style={{ display: 'flex', flexDirection: 'column', gap: 16, scrollMarginTop: 12 }}>
       <div>
-        <button
-          type="button"
-          onClick={onVoltar}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 0', background: 'transparent', border: 'none', color: tokens.color.muted, fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}
-        >
-          <span aria-hidden="true" style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}>{Icons.arrow}</span>
+        <Button variant="link" onClick={onVoltar} icon={<span aria-hidden="true" style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}>{Icons.arrow}</span>}>
           Voltar ao Financeiro
-        </button>
+        </Button>
         <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: tokens.color.text, margin: '4px 0 0' }}>{texto.titulo}</h2>
         <p style={{ fontSize: '0.82rem', color: tokens.color.muted, margin: '2px 0 0' }}>{texto.subtitulo}</p>
       </div>
@@ -114,20 +110,9 @@ export function ContasListaCompleta({ tipo, itens, isMobile, podeEditar, onVolta
           {chips.map(c => {
             const ativo = filtro === c.id;
             return (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={ativo}
-                onClick={() => setFiltro(c.id)}
-                style={{
-                  padding: '7px 14px', borderRadius: 999, fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer',
-                  border: `1px solid ${ativo ? 'var(--color-ferrari)' : tokens.color.border}`,
-                  background: ativo ? 'var(--color-ferrari)' : tokens.color.surface,
-                  color: ativo ? 'white' : tokens.color.text,
-                }}
-              >
+              <Button key={c.id} variant="chip" size={isMobile ? 'lg' : undefined} selected={ativo} onClick={() => setFiltro(c.id)}>
                 {c.rotulo} ({c.qtd})
-              </button>
+              </Button>
             );
           })}
         </div>

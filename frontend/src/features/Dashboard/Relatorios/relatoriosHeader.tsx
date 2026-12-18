@@ -117,14 +117,9 @@ export function RelatoriosHeader({ filtro, intervaloAtual, onChange, mobile, onV
         </div>
 
         <div className='rel-header__acoes'>
-          <button
-            type='button'
-            className='rel-btn rel-btn--secundario'
-            onClick={() => setModalPeriodo(true)}
-            aria-haspopup='dialog'
-          >
-            {IcCalendario} Filtros
-          </button>
+          <Button icon={IcCalendario} onClick={() => setModalPeriodo(true)} aria-haspopup='dialog'>
+            Filtros
+          </Button>
         </div>
       </header>
 

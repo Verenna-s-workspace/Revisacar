@@ -5,6 +5,7 @@ import { ContaLinha } from './ContaLinha';
 import { LIMITE_WIDGET_CONTAS, ordenarPorUrgencia } from './contasUtils';
 import type { Transacao } from './types';
 
+import { Button } from '../../../components/system';
 export type TipoContas = 'receber' | 'pagar';
 
 function Lista({ titulo, itens, corValor, onMarcarPago, podeEditar, onVerTodas }: {
@@ -33,14 +34,9 @@ function Lista({ titulo, itens, corValor, onMarcarPago, podeEditar, onVerTodas }
             <ContaLinha key={t.id} t={t} corValor={corValor} onMarcarPago={onMarcarPago} podeEditar={podeEditar} />
           ))}
           {restantes > 0 && (
-            <button
-              type="button"
-              onClick={onVerTodas}
-              aria-label={`Ver todas as ${ordenados.length} contas: ${titulo}`}
-              style={{ display: 'block', width: '100%', padding: '12px 18px', background: 'transparent', border: 'none', borderBottom: `1px solid ${tokens.color.border}`, color: 'var(--color-ferrari)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', textAlign: 'center' }}
-            >
+            <Button variant="link" block onClick={onVerTodas} aria-label={`Ver todas as ${ordenados.length} contas: ${titulo}`}>
               Ver mais · +{restantes} conta{restantes !== 1 ? 's' : ''}
-            </button>
+            </Button>
           )}
         </div>
       )}

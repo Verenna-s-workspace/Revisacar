@@ -216,50 +216,7 @@ body.dark .rel-page {
   color: var(--rel-mudo);
 }
 
-/* ── Botões ─────────────────────────────────────────────────────────────── */
-
-.rel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.rel-btn--primario {
-  background: var(--rel-surface);
-  border: 1.5px solid var(--rel-borda-forte);
-  color: var(--rel-texto);
-}
-
-.rel-btn--primario:hover:not(:disabled) {
-  background: var(--rel-surface-high);
-}
-
-.rel-btn--secundario {
-  background: var(--rel-surface);
-  color: var(--rel-texto);
-  border-color: var(--rel-borda-forte);
-  box-shadow: var(--rel-sombra-sm);
-}
-
-.rel-btn--secundario:hover:not(:disabled) {
-  background: var(--rel-surface-high);
-}
-
-.rel-page :is(.rel-btn, .rel-seg__btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
+.rel-page :is(.sys-btn, .rel-seg__btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
   outline: 2px solid var(--rel-foco);
   outline-offset: 2px;
 }
@@ -730,7 +687,7 @@ body.dark .rel-page {
   font-weight: 500;
 }
 
-.rel-destaque__link {
+.sys-btn.rel-destaque__link {
   padding: 0;
   border: 0;
   background: transparent;
@@ -744,7 +701,7 @@ body.dark .rel-page {
   margin-bottom: 6px;
 }
 
-.rel-destaque__link:hover {
+.sys-btn.rel-destaque__link:hover:not(:disabled) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1057,13 +1014,10 @@ body.dark .rel-page {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.rel-page--mobile .rel-btn {
-  min-height: 44px;
-}
 
 /* ── Foco, modal de período em telas estreitas e movimento ──────────────── */
 
-.rel-page--mobile :is(.rel-topo__voltar, .sys-btn, .rel-btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
+.rel-page--mobile :is(.rel-topo__voltar, .sys-btn, .rel-destaque__link, .rel-destaque__item-btn):focus-visible {
   outline: 2px solid var(--rel-foco);
   outline-offset: -2px;
 }
