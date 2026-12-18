@@ -2256,3 +2256,13 @@ osd-st, osd-ib (Trocar), osd-sel, osd-sis (×2) e orc-vers__b viraram AreaClicav
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## refactor(frontend): toggle "mostrar escondidos" do Alertas mobile (2026-12-17, branch `refactor/botao-alertas-escondidos`)
+
+alm-escondidos-toggle virou AreaClicavel (estilo mantido).
+
+- **Muda na tela:** Nada deve mudar. Conferir o botão de mostrar/ocultar alertas escondidos no mobile.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

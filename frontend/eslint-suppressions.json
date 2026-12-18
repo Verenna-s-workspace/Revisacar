@@ -1,9 +1,4 @@
 {
-  "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {
     "no-restricted-syntax": {
       "count": 1
