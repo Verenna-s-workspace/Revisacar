@@ -8,6 +8,7 @@ import { classeStatus, nomeDoLancamento, rotuloStatus } from './lancamentoUtils'
 import type { Transacao } from './types';
 import { formatBRL, formatarData } from '../../../utils/formato';
 
+import { Button } from '../../../components/system';
 interface Props {
   t: Transacao;
   podeEditar: boolean;
@@ -72,25 +73,25 @@ export function LancamentoSheet({ t, podeEditar, onFechar, onPagar, onEditar, on
         </dl>
 
         {podeEditar && t.status === 'pendente' && (
-          <button type="button" className="finm-sheet__opt finm-sheet__opt--ok" onClick={onPagar}>
+          <Button size="lg" className="finm-sheet__opt finm-sheet__opt--ok" onClick={onPagar}>
             {IcConfirmar}
             {entrada ? 'Marcar como recebido' : 'Marcar como pago'}
-          </button>
+          </Button>
         )}
         {podeEditar && (
-          <button type="button" className="finm-sheet__opt" onClick={onEditar}>
+          <Button size="lg" className="finm-sheet__opt" onClick={onEditar}>
             {IcEditar}
             Editar lançamento
-          </button>
+          </Button>
         )}
         {podeEditar && t.status !== 'cancelado' && (
-          <button type="button" className="finm-sheet__opt finm-sheet__opt--perigo" onClick={onCancelar}>
+          <Button variant="danger" size="lg" className="finm-sheet__opt" onClick={onCancelar}>
             {IcLixeira}
             Cancelar lançamento
-          </button>
+          </Button>
         )}
 
-        <button type="button" className="finm-sheet__cancel" onClick={onFechar}>Fechar</button>
+        <Button size="lg" className="finm-sheet__cancel" onClick={onFechar}>Fechar</Button>
       </div>
     </div>,
     document.body,
