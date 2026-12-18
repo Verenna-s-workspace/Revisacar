@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Icons } from '../../../components/icons/Icons';
-import { ActionSheet, Button, IconButton } from '../../../components/system';
+import { ActionSheet, Button, IconButton, AreaClicavel } from '../../../components/system';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
 import type { AlertaItem, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
@@ -211,14 +211,13 @@ export function AlertasMobile({
 
         {!loading && !erro && escondidos.length > 0 && (
           <>
-            <button
-              type="button"
+            <AreaClicavel
               className="alm-escondidos-toggle"
               aria-expanded={mostrarEscondidos}
               onClick={() => setMostrarEscondidos(v => !v)}
             >
               {textoBotaoEscondidos(mostrarEscondidos, escondidos.length)}
-            </button>
+            </AreaClicavel>
 
             {mostrarEscondidos && (
               <section className="alm-escondidos-lista" aria-label="Alertas adiados e dispensados">
