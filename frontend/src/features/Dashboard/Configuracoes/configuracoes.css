@@ -200,13 +200,8 @@ body.dark .cfg-page {
 .cfg-lista__cargo { width: 148px; }
 
 /* "Ativo / Inativo": botão em pílula (liga e desliga o acesso) */
-.cfg-pilula {
-  min-width: 68px; height: 28px; padding: 0 12px; border-radius: 999px;
-  border: 1px solid var(--cfg-borda-forte); background: var(--cfg-surface-high); color: var(--cfg-mudo);
-  font-family: var(--cfg-fonte); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer;
-}
-.cfg-pilula--ok { background: var(--color-ok-bg); color: var(--color-ok); border-color: var(--color-ok-border); }
-.cfg-pilula:focus-visible { outline: 2px solid var(--cfg-foco); outline-offset: 2px; }
+.sys-btn.cfg-pilula { min-width: 68px; }
+.sys-btn.cfg-pilula.is-selected { background: var(--color-ok-bg); color: var(--color-ok); border-color: var(--color-ok-border); }
 
 /* ── Interruptor ─────────────────────────────────────────────────────────── */
 .cfg-opcao-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }

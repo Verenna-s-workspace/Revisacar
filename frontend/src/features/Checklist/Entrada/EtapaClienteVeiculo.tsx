@@ -198,10 +198,13 @@ export function EtapaClienteVeiculo({ os, identificado, onIdentificar, onTrocarV
                 <p className="osf-nota">Nenhum cliente cadastrado com esse dado.</p>
               ) : null}
               <div className="osf-opcoes">
-                <button type="button" className="osf-opcao osf-opcao--novo" onClick={iniciarNovo}>
-                  <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                <Button
+                  block
+                  icon={<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>}
+                  onClick={iniciarNovo}
+                >
                   Cadastrar novo cliente
-                </button>
+                </Button>
               </div>
             </div>
           </>

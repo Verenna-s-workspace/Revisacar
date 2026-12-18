@@ -148,15 +148,15 @@ export function FuncionariosCard() {
                     onChangeValue={v => handleCargoChange(f.id, v)}
                   />
                 </div>
-                <button
-                  type="button"
-                  className={`cfg-pilula${f.ativo ? ' cfg-pilula--ok' : ''}`}
+                <Button
+                  variant="chip"
+                  className="cfg-pilula"
+                  selected={f.ativo}
                   onClick={() => handleToggleAtivo(f)}
                   title={f.ativo ? 'Clique para desativar o acesso' : 'Clique para reativar o acesso'}
-                  aria-pressed={f.ativo}
                 >
                   {f.ativo ? 'Ativo' : 'Inativo'}
-                </button>
+                </Button>
                 <IconButton
                   variant="bordered"
                   size="sm"

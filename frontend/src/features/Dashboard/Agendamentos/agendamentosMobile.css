@@ -114,15 +114,6 @@ body.dark .agm {
 /* Filtros ativos: o botão tem 44 px de toque; o desenho da pílula tem 32 */
 .agm-ativos { display: flex; align-items: center; gap: 4px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .agm-ativos::-webkit-scrollbar { display: none; }
-.agm-pilula { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; border: 0; background: transparent; cursor: pointer; }
-.agm-pilula__visual {
-  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 12px;
-  border: 1px dashed var(--agm-borda-forte); border-radius: 6px; color: var(--agm-texto-2);
-  font-size: 13px; line-height: 16px; font-weight: 500; white-space: nowrap;
-}
-.agm-pilula:active .agm-pilula__visual { background: var(--agm-surface-high); }
-.agm-pilula__visual svg { color: var(--agm-sutil); }
-.agm-pilula--limpar .agm-pilula__visual { border-style: solid; border-color: transparent; padding: 0 12px; font-weight: 700; color: var(--agm-texto); }
 
 /* ── Tira de dias (Seg 16 … Sáb 21) ──────────────────────────────────────── */
 .agm-tira { display: flex; gap: 4px; padding: 0 12px 12px; background: var(--agm-surface); }
