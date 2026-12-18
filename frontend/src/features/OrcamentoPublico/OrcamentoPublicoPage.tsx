@@ -6,6 +6,7 @@ import { mensagemPublica } from '../../utils/orcamento_link_utils';
 import { dataBR, formatBRL } from '../../utils/formato';
 import type { OrcamentoPublico } from '../../types/orcamento_link';
 
+import { Button } from '../../components/system';
 // Página que o CLIENTE abre pelo link (sem login). Pensada pro celular: uma coluna, botões grandes.
 // Só mostra o que o servidor manda em /publico/... (preço cobrado; nunca custo ou margem).
 
@@ -166,7 +167,7 @@ export function OrcamentoPublicoPage({ token }: { token: string }) {
             <h1 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>Não foi possível abrir o orçamento</h1>
             <Aviso tom="crit">{msg}</Aviso>
             {erro && (erro.status === 0 || erro.status >= 500 || erro.status === 429) && (
-              <button type="button" style={botao(tokens.color.ferrari, '#fff')} onClick={() => void carregar()}>Tentar de novo</button>
+              <Button variant="primary" size="lg" block onClick={() => void carregar()}>Tentar de novo</Button>
             )}
           </div>
         </div>
@@ -217,8 +218,8 @@ export function OrcamentoPublicoPage({ token }: { token: string }) {
 
         {dados.podeDecidir && modo === 'ver' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <button type="button" style={botao(tokens.color.ferrari, '#fff')} onClick={() => { setErroAcao(null); setModo('aprovar'); }}>Aprovar orçamento</button>
-            <button type="button" style={botao('transparent', tokens.color.textSecond, `1px solid ${tokens.color.border}`)} onClick={() => { setErroAcao(null); setModo('recusar'); }}>Recusar</button>
+            <Button variant="primary" size="lg" block onClick={() => { setErroAcao(null); setModo('aprovar'); }}>Aprovar orçamento</Button>
+            <Button variant="secondary" size="lg" block onClick={() => { setErroAcao(null); setModo('recusar'); }}>Recusar</Button>
           </div>
         )}
 
@@ -237,10 +238,10 @@ export function OrcamentoPublicoPage({ token }: { token: string }) {
               <input type="checkbox" checked={aceito} onChange={e => setAceito(e.target.checked)} style={{ width: 22, height: 22, marginTop: 1, flexShrink: 0 }} />
               <span>Li e aceito este orçamento de <strong>{formatBRL(o.total)}</strong> e autorizo a execução das peças e serviços listados.</span>
             </label>
-            <button type="submit" disabled={enviando} style={{ ...botao(tokens.color.ferrari, '#fff'), opacity: enviando ? 0.7 : 1 }}>
+            <Button type="submit" variant="primary" size="lg" block loading={enviando}>
               {enviando ? 'Enviando…' : 'Confirmar aprovação'}
-            </button>
-            <button type="button" disabled={enviando} style={botao('transparent', tokens.color.textSecond, `1px solid ${tokens.color.border}`)} onClick={() => setModo('ver')}>Voltar</button>
+            </Button>
+            <Button variant="secondary" size="lg" block disabled={enviando} onClick={() => setModo('ver')}>Voltar</Button>
           </form>
         )}
 
@@ -252,10 +253,10 @@ export function OrcamentoPublicoPage({ token }: { token: string }) {
               <textarea id="pub-motivo" value={motivo} onChange={e => setMotivo(e.target.value)} maxLength={500} rows={3}
                 placeholder="Ex.: achei o valor alto" style={{ ...campo, resize: 'vertical' }} />
             </div>
-            <button type="submit" disabled={enviando} style={{ ...botao(tokens.color.text, '#fff'), opacity: enviando ? 0.7 : 1 }}>
+            <Button type="submit" variant="danger" size="lg" block loading={enviando}>
               {enviando ? 'Enviando…' : 'Confirmar recusa'}
-            </button>
-            <button type="button" disabled={enviando} style={botao('transparent', tokens.color.textSecond, `1px solid ${tokens.color.border}`)} onClick={() => setModo('ver')}>Voltar</button>
+            </Button>
+            <Button variant="secondary" size="lg" block disabled={enviando} onClick={() => setModo('ver')}>Voltar</Button>
           </form>
         )}
 

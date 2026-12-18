@@ -9,6 +9,7 @@ import type { Categorias } from './types';
 import { IcFiltros } from '../Estoque/icones';
 import { formatarData } from '../../../utils/formato';
 
+import { Segmentado } from '../../../components/system';
 interface Props {
   filtros: FiltrosLancamentos;
   categorias: Categorias;
@@ -22,11 +23,7 @@ function Segmentos<T extends string>({ rotulo, valor, opcoes, onChange }: {
   rotulo: string; valor: T; opcoes: { id: T; texto: string }[]; onChange: (v: T) => void;
 }) {
   return (
-    <div className="fin-seg" role="group" aria-label={rotulo}>
-      {opcoes.map(o => (
-        <button key={o.id} type="button" aria-pressed={valor === o.id} onClick={() => onChange(o.id)}>{o.texto}</button>
-      ))}
-    </div>
+    <Segmentado ariaLabel={rotulo} value={valor} onChange={onChange} options={opcoes.map(o => ({ value: o.id, label: o.texto }))} />
   );
 }
 

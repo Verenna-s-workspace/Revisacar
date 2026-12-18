@@ -30,7 +30,7 @@ import type { FinanceiroProps } from './financeiroComum';
 import type { TipoContas } from './ContasWidget';
 import type { Transacao } from './types';
 import '../../../components/system/Status.css';
-// Os modais de Período e Filtros usam as classes .fin-opcoes / .fin-seg, que vivem no CSS do desktop.
+// Os modais de Período e Filtros usam a classe .fin-opcoes, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
 import './financeiroMobile.css';
 import { formatBRL, formatarData } from '../../../utils/formato';

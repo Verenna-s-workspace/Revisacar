@@ -2235,3 +2235,14 @@ Troca de 11 botões crus sem classe (PR empilhado) que você mandou abrir um a u
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões sem classe: Orçamento público, OwnerPicker e filtros de Lançamentos (2026-12-17, branch `refactor/botoes-sem-classe-2`)
+
+Troca de 14 botões (PR empilhado). `OrcamentoPublicoPage`: os 7 botões (Tentar de novo, Aprovar, Recusar, Confirmar, Voltar) viram `Button lg block` (`primary`, `secondary`, e `danger` para Confirmar recusa); o estado de envio usa `loading`. `OwnerPicker`: três `btnLink` viram `Button link` e a lista de resultados `AreaClicavel`; saiu a constante `btnLink`. `FiltrosLancamentosModal`: o grupo `.fin-seg` passa a `Segmentado`; saíram as regras `.fin-seg*` do desktop e do mobile.
+
+- **Muda na tela:** Orçamento público: botões 44 de altura, raio 6 (eram ~40 e 10), peso 600, Confirmar recusa passa de preto a vermelho contornado; filtros de Lançamentos: segmentado 28 → 36 de altura com o visual do `Segmentado`; OwnerPicker: links 12 → 13 de fonte.
+- **Atenção:** a Orçamento público é a página que o cliente final abre; vale conferir no celular antes de mesclar.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

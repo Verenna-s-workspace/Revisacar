@@ -7,6 +7,7 @@ import type { Cliente } from '../../../types/cliente';
 import type { VeiculoProprietario } from '../../../types/veiculo';
 import { semAcento } from '../../../utils/texto';
 
+import { Button, AreaClicavel } from '../../../components/system';
 // ── Seleção do proprietário (vínculo veículo ↔ cliente) ───────────────────────
 // Dois caminhos, ambos aceitos pelo backend (POST/PATCH /veiculos, campo `proprietario`):
 //   • cliente cadastrado → manda `clienteId`; o servidor confere que ele é da carteira da oficina;
@@ -64,11 +65,6 @@ export function mesmoProprietario(a: VeiculoProprietario | null | undefined, b: 
 const resumoContato = (doc?: string, tel?: string, email?: string) =>
   [doc ? formatCpfCnpj(doc) : '', tel ? formatPhoneBR(tel) : '', email].filter(Boolean).join(' · ');
 
-const btnLink: React.CSSProperties = {
-  border: 'none', background: 'transparent', color: tokens.color.ferrari, cursor: 'pointer',
-  fontSize: '0.78rem', fontWeight: 700, padding: 0, fontFamily: tokens.fontSans,
-};
-
 export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: OwnerPickerProps) {
   const [modo, setModo] = useState<Modo>(() =>
     value?.clienteId ? 'cadastrado' : value ? 'novo' : clientes.length > 0 ? 'cadastrado' : 'novo',
@@ -94,7 +90,7 @@ export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: Owne
                 {resumoContato(value.docCpfCnpj, value.telefone, value.email) || 'Cliente cadastrado'}
               </div>
             </div>
-            <button type="button" onClick={() => onChange(null)} style={btnLink}>Trocar</button>
+            <Button variant="link" onClick={() => onChange(null)}>Trocar</Button>
           </div>
         ) : (
           <>
@@ -115,8 +111,8 @@ export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: Owne
                   {clientes.length === 0 ? 'Nenhum cliente cadastrado ainda.' : 'Nenhum cliente encontrado para essa busca.'}
                 </div>
               ) : filtrados.map(c => (
-                <button
-                  key={c.id} type="button" role="option" aria-selected={false}
+                <AreaClicavel
+                  key={c.id} role="option" aria-selected={false}
                   onClick={() => onChange(clienteParaProprietario(c))}
                   style={{
                     display: 'block', width: '100%', textAlign: 'left', padding: '9px 14px', cursor: 'pointer',
@@ -128,15 +124,15 @@ export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: Owne
                   <div style={{ fontSize: '0.75rem', color: tokens.color.muted }}>
                     {resumoContato(c.cpfCnpj, c.telefone, c.email) || 'Sem documento ou contato'}
                   </div>
-                </button>
+                </AreaClicavel>
               ))}
             </div>
           </>
         )}
         <div>
-          <button type="button" onClick={() => trocarModo('novo')} style={btnLink}>
+          <Button variant="link" onClick={() => trocarModo('novo')}>
             + Cadastrar um novo cliente
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -175,9 +171,9 @@ export function OwnerPicker({ clientes, value, onChange, name, autoFocus }: Owne
       </div>
       {clientes.length > 0 && (
         <div>
-          <button type="button" onClick={() => trocarModo('cadastrado')} style={btnLink}>
+          <Button variant="link" onClick={() => trocarModo('cadastrado')}>
             ← Escolher um cliente já cadastrado
-          </button>
+          </Button>
         </div>
       )}
     </div>
