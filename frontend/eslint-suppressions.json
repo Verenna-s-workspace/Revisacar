@@ -96,7 +96,7 @@
   },
   "src/features/Dashboard/Configuracoes/cfgUi.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     }
   },
   "src/features/Dashboard/Estoque/CriarKitModal.tsx": {
@@ -150,16 +150,6 @@
     }
   },
   "src/features/Dashboard/Relatorios/relatoriosHeader.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Servicos/ServicosDesktop.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Servicos/ServicosMobile.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
