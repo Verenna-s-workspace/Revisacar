@@ -213,25 +213,7 @@ body.dark .vem-page {
   white-space: nowrap;
 }
 
-.vem-mais-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -10px -10px -10px 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--vem-mudo);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.vem-mais-btn:active {
-  background: var(--vem-surface-high);
-}
+.sys-icon-btn.vem-mais-btn { margin: -10px -10px -10px 0; color: var(--vem-mudo); }
 
 .vem-linha2 {
   display: flex;

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Button, IconButton } from '../../../components/system';
 import { BotaoPrivacidade } from '../../../components/Privacidade';
 import { formatarIntervalo, resolverIntervalo } from '../../../utils/relatorios';
 import type { FiltroPeriodo, IntervaloDatas, PeriodoPreset } from '../../../types/relatorios';
@@ -81,27 +82,21 @@ export function RelatoriosHeader({ filtro, intervaloAtual, onChange, mobile, onV
     return (
       <header className='rel-topo'>
         <div className='rel-topo__barra'>
-          <button
-            type='button'
+          <IconButton
+            size='lg'
             className='rel-topo__voltar'
             onClick={onVoltar}
             aria-label='Voltar para a Visão Geral'
-          >
-            {Icons.chevL}
-          </button>
+            icon={Icons.chevL}
+          />
           <div className='rc-barra__titulos'>
             <h1 className='rel-topo__titulo'>Relatórios</h1>
             <p className='rel-topo__subtitulo'>{formatarIntervalo(intervaloAtual)}</p>
           </div>
           <BotaoPrivacidade variante='mobile' />
-          <button
-            type='button'
-            className='rel-topo__filtros'
-            onClick={() => setModalPeriodo(true)}
-            aria-haspopup='dialog'
-          >
-            {IcCalendario} Filtros
-          </button>
+          <Button icon={IcCalendario} onClick={() => setModalPeriodo(true)} aria-haspopup='dialog'>
+            Filtros
+          </Button>
         </div>
 
         {modal}

@@ -510,25 +510,7 @@ body.dark .finm-sheet-backdrop {
   white-space: nowrap;
 }
 
-.finm-mais-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -10px -10px -10px 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--finm-mudo);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-mais-btn:active {
-  background: var(--finm-surface-high);
-}
+.sys-icon-btn.finm-mais-btn { margin: -10px -10px -10px 0; color: var(--finm-mudo); }
 
 .finm-linha2 {
   display: flex;
