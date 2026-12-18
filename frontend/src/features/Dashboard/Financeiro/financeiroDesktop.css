@@ -275,13 +275,6 @@ body.dark .fin-page {
 .fin-grupo + .fin-grupo { margin-top: 4px; }
 .fin-grupo__titulo { margin: 0; font-size: 13px; line-height: 16px; font-weight: 700; color: var(--sm-texto); }
 .fin-grupo__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.fin-seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--sm-surface-alta); border-radius: 8px; align-self: flex-start; }
-.fin-seg button {
-  height: 28px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--sm-texto-2);
-}
-.fin-seg button[aria-pressed='true'] { background: var(--sm-surface); color: var(--sm-texto); box-shadow: var(--sm-sombra-sm); }
-.fin-seg button:focus-visible { outline: 2px solid #3469EC; outline-offset: 2px; }
 
 /* Movimentos da reserva (modal) */
 .fin-movimentos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }

@@ -1165,21 +1165,7 @@ body.dark .finm-sheet-backdrop {
 
 /* ── Modais de Período e Filtros no celular ──────────────────────────────────
  * Eles são os mesmos do desktop (classes .fin-*, definidas em financeiroDesktop.css).
- * Em tela estreita os grupos de opções quebram de linha em vez de estourar a largura. */
-@media (max-width: 640px) {
-  .fin-seg {
-    display: flex;
-    flex-wrap: wrap;
-    align-self: stretch;
-  }
-
-  .fin-seg button {
-    flex: 1 1 auto;
-    min-height: 36px;
-  }
-
-  }
-
+ * Em tela estreita o intervalo de datas passa para uma coluna. */
 @media (max-width: 480px) {
   .fin-opcao__datas {
     grid-template-columns: minmax(0, 1fr);

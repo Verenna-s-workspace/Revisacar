@@ -24,16 +24,6 @@
       "count": 1
     }
   },
-  "src/features/Dashboard/Financeiro/FiltrosLancamentosModal.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Dashboard/Veiculos/OwnerPicker.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
-    }
-  },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -42,11 +32,6 @@
   "src/features/Orcamento/VersoesLista.tsx": {
     "no-restricted-syntax": {
       "count": 1
-    }
-  },
-  "src/features/OrcamentoPublico/OrcamentoPublicoPage.tsx": {
-    "no-restricted-syntax": {
-      "count": 7
     }
   },
   "src/pages/AuthScreen.tsx": {
