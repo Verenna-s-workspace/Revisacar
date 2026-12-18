@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import type { CSSProperties } from 'react';
-import { btnAccent, btnDisabled } from '../../components/estilos_botao';
 import { Button } from '../../components/system';
 import { useToast } from '../../components/Toast';
 import { api } from '../../utils/api';
@@ -51,34 +49,17 @@ export function BotaoPdfOsConcluida({ ordemId, osNum, status, bloco, secundario 
     }
   };
 
-  const estilo: CSSProperties = {
-    ...(liberado && !gerando ? btnAccent : btnDisabled),
-    ...(bloco ? { width: '100%' } : {}),
-    ...(gerando ? { cursor: 'progress' } : {}),
-  };
-
-  if (secundario) {
-    return (
-      <Button
-        variant="secondary" onClick={() => { void clicar(); }} aria-disabled={!liberado || gerando} loading={gerando}
-        title={liberado ? 'Baixar o relatório final da OS em PDF' : MSG_OS_NAO_FINALIZADA}
-        style={{ minHeight: 44, ...(liberado ? {} : { opacity: 0.6 }) }}
-      >
-        {gerando ? 'Gerando PDF…' : 'Gerar PDF da OS Concluída'}
-      </Button>
-    );
-  }
-
   return (
-    <button
-      type="button"
+    <Button
+      variant={liberado ? (secundario ? 'secondary' : 'primary') : 'secondary'}
+      size="lg"
+      block={bloco}
       onClick={() => { void clicar(); }}
       aria-disabled={!liberado || gerando}
-      aria-busy={gerando}
+      loading={gerando}
       title={liberado ? 'Baixar o relatório final da OS em PDF' : MSG_OS_NAO_FINALIZADA}
-      style={estilo}
     >
       {gerando ? 'Gerando PDF…' : 'Gerar PDF da OS Concluída'}
-    </button>
+    </Button>
   );
 }

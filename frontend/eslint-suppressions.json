@@ -1,9 +1,4 @@
 {
-  "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/pages/AuthScreen.tsx": {
     "no-restricted-syntax": {
       "count": 1

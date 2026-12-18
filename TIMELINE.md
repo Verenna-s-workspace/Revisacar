@@ -2266,3 +2266,13 @@ alm-escondidos-toggle virou AreaClicavel (estilo mantido).
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## refactor(frontend): sheets do Financeiro no Modal padrão e botão de PDF da OS no Button (2026-12-17, branch `refactor/modal-sheets-financeiro-pdf`)
+
+LancamentoSheet e a folha de ReservaMobile viraram Modal padrão (cabeçalho, destaque de valor, seções, linhas e rodapé com ações); BotaoPdfOsConcluida virou Button (primary/secondary, block, aria-disabled com cara de inativo via regra nova no sistema); CSS .finm-sheet*/.finm-movimento* removido.
+
+- **Muda na tela:** Lançamento: título + selo de estado, valor em destaque, "Detalhes" em lista e ações no rodapé (Fechar, Cancelar lançamento, Editar, Marcar como pago/recebido). Reserva: ícone, saldo em destaque, avisos como notices, Resumo, Movimentos em linhas com valor e Desfazer à direita, rodapé Fechar/Retirar. Esc, foco preso e clique fora vêm do Modal. O botão do PDF fica 44 px e, fora de finalizada, 60% de opacidade (antes cinza).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

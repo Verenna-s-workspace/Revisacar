@@ -253,3 +253,6 @@ button.sys-switch.sys-switch.sys-switch--rotulo { min-height: 44px; padding: 0 8
 }
 .sys-area:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: -2px; }
 .sys-area:disabled { cursor: not-allowed; }
+
+/* Botão "bloqueado por regra" (aria-disabled): continua recebendo o clique para explicar o motivo (toast), mas parece inativo. */
+.sys-btn[aria-disabled='true']:not(:disabled) { opacity: 0.6; cursor: not-allowed; }
