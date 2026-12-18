@@ -2036,3 +2036,14 @@ Troca dos botões crus `na-cal__nav` (mês anterior e próximo, no calendário d
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Sino de alertas da Visão Geral mobile vira IconButton (2026-12-17, branch `refactor/icon-visao-geral`)
+
+Troca do botão cru `vgm-btn-icone` (sino com contador) por `IconButton size="lg"` (PR empilhado). `.vgm-btn-icone` ficou só com `position: relative` (o contador `vgm-badge` é absoluto); a regra comum com o botão do olho de privacidade foi desfeita.
+
+- **Muda na tela:** 44 × 44 igual; o contador pode andar 1 px (o `IconButton` tem borda transparente de 1 px); raio 0 → 6 (só aparece ao pressionar); foco passa a ser o do `IconButton`.
+- **Ficaram crus, por decisão da lista:** o FAB `vgm-fab` (botão flutuante com cor de marca e sombra) e `vg-link` da `VisaoGeralDesktop` (link com texto).
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
