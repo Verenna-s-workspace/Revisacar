@@ -1,6 +1,7 @@
 // Partes compartilhadas por AlertasDesktop e AlertasMobile (padrão <tela>Comum).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Button } from '../../../components/system';
 import { api } from '../../../utils/api';
 import { limparOpcionais, mensagemDoErro } from '../../../utils/api_erro';
 import { telefoneParaWhatsApp } from '../../../utils/orcamento_link_utils';
@@ -362,21 +363,21 @@ export interface AcoesDosBotoes {
   abrirRegistrarCompra: (alerta: AlertaItem) => Promise<unknown>;
 }
 
-/** Botões de ação de um alerta, por fonte. Cada vista passa as próprias classes CSS. */
+/** Botões de ação de um alerta, por fonte. Cada vista passa o tamanho do `Button` (desktop `sm`, mobile `lg`) e, se precisar, uma classe. */
 export function botoesDoAlerta(
   alerta: AlertaItem,
-  classes: { ghost: string; secondary: string },
+  visual: { size: 'sm' | 'lg'; className?: string },
   { onAcao, handleAdiar, abrirRegistrarPagamento, abrirWhatsApp, abrirAjustarMinimo, abrirRegistrarCompra }: AcoesDosBotoes,
 ) {
   if (alerta.fonte === 'os_sem_pagamento') {
     return (
       <>
-        <button type="button" className={classes.ghost} onClick={() => void handleAdiar(alerta.id, 3)}>
+        <Button variant="ghost" size={visual.size} className={visual.className} onClick={() => void handleAdiar(alerta.id, 3)}>
           Adiar 3 dias
-        </button>
-        <button type="button" className={classes.secondary} onClick={() => abrirRegistrarPagamento(alerta)}>
+        </Button>
+        <Button size={visual.size} className={visual.className} onClick={() => abrirRegistrarPagamento(alerta)}>
           Registrar pagamento
-        </button>
+        </Button>
       </>
     );
   }
@@ -384,12 +385,12 @@ export function botoesDoAlerta(
   if (alerta.fonte === 'orcamento_sem_resposta') {
     return (
       <>
-        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acao)}>
+        <Button variant="ghost" size={visual.size} className={visual.className} onClick={() => onAcao(alerta.acao)}>
           Abrir OS
-        </button>
-        <button type="button" className={classes.secondary} onClick={() => abrirWhatsApp(alerta)}>
+        </Button>
+        <Button size={visual.size} className={visual.className} onClick={() => abrirWhatsApp(alerta)}>
           Lembrar pelo WhatsApp
-        </button>
+        </Button>
       </>
     );
   }
@@ -397,12 +398,12 @@ export function botoesDoAlerta(
   if (alerta.fonte === 'estoque_baixo') {
     return (
       <>
-        <button type="button" className={classes.ghost} onClick={() => void abrirAjustarMinimo(alerta)}>
+        <Button variant="ghost" size={visual.size} className={visual.className} onClick={() => void abrirAjustarMinimo(alerta)}>
           Ajustar mínimo
-        </button>
-        <button type="button" className={classes.secondary} onClick={() => void abrirRegistrarCompra(alerta)}>
+        </Button>
+        <Button size={visual.size} className={visual.className} onClick={() => void abrirRegistrarCompra(alerta)}>
           Registrar compra
-        </button>
+        </Button>
       </>
     );
   }
@@ -410,12 +411,12 @@ export function botoesDoAlerta(
   if (alerta.fonte === 'reserva_sem_estoque') {
     return (
       <>
-        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acao)}>
+        <Button variant="ghost" size={visual.size} className={visual.className} onClick={() => onAcao(alerta.acao)}>
           {alerta.acao.rotulo}
-        </button>
-        <button type="button" className={classes.secondary} onClick={() => void abrirRegistrarCompra(alerta)}>
+        </Button>
+        <Button size={visual.size} className={visual.className} onClick={() => void abrirRegistrarCompra(alerta)}>
           Registrar compra
-        </button>
+        </Button>
       </>
     );
   }
@@ -423,13 +424,13 @@ export function botoesDoAlerta(
   return (
     <>
       {alerta.acaoSecundaria && (
-        <button type="button" className={classes.ghost} onClick={() => onAcao(alerta.acaoSecundaria!)}>
+        <Button variant="ghost" size={visual.size} className={visual.className} onClick={() => onAcao(alerta.acaoSecundaria!)}>
           {alerta.acaoSecundaria.rotulo}
-        </button>
+        </Button>
       )}
-      <button type="button" className={classes.secondary} onClick={() => onAcao(alerta.acao)}>
+      <Button size={visual.size} className={visual.className} onClick={() => onAcao(alerta.acao)}>
         {alerta.acao.rotulo}
-      </button>
+      </Button>
     </>
   );
 }

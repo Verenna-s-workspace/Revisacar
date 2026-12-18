@@ -133,46 +133,6 @@ body.dark .al-page {
 }
 
 /* ── Botões ──────────────────────────────────────────────────────────────── */
-.al-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--al-texto);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  flex: none;
-  transition: background 0.13s ease, border-color 0.13s ease;
-}
-
-.al-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.al-btn--ghost:hover:not(:disabled) {
-  background: var(--al-surface-high);
-}
-
-.al-btn--secondary {
-  background: var(--al-surface);
-  border-color: var(--al-borda-forte);
-  box-shadow: var(--al-sombra-sm);
-}
-
-.al-btn--secondary:hover:not(:disabled) {
-  background: var(--al-surface-high);
-}
-
 .sys-icon-btn.al-btn--icone {
   color: var(--al-mudo);
 }
@@ -186,7 +146,7 @@ body.dark .al-page {
   color: var(--al-texto);
 }
 
-.al-page :is(.al-btn, .sys-btn, .al-popover__item):focus-visible {
+.al-page :is(.sys-btn, .al-popover__item):focus-visible {
   outline: 2px solid var(--al-foco);
   outline-offset: 2px;
 }
