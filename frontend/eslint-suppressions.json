@@ -131,17 +131,12 @@
   },
   "src/features/Dashboard/Financeiro/FinanceiroMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 3
-    }
-  },
-  "src/features/Dashboard/Financeiro/LancamentoSheet.tsx": {
-    "no-restricted-syntax": {
-      "count": 4
+      "count": 2
     }
   },
   "src/features/Dashboard/Financeiro/ReservaMobile.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 1
     }
   },
   "src/features/Dashboard/Relatorios/destaquesPeriodo.tsx": {

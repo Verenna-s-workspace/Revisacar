@@ -723,32 +723,12 @@ body.dark .finm-sheet-backdrop {
   font-weight: 500;
 }
 
-.finm-conta__btn {
+.sys-btn.finm-conta__btn {
   position: relative;
   z-index: 1;
   grid-column: 2;
   grid-row: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
   margin: -10px 0 -8px;
-  padding: 0 12px;
-  border: 1px solid var(--finm-borda-forte);
-  border-radius: 6px;
-  background: var(--finm-surface);
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: var(--finm-sombra-sm);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-conta__btn:active {
-  background: var(--finm-surface-high);
 }
 
 /* ── Gráficos ────────────────────────────────────────────────────────────── */
@@ -1071,72 +1051,37 @@ body.dark .finm-sheet-backdrop {
   color: var(--finm-ok);
 }
 
-.finm-sheet__opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.sys-btn.finm-sheet__opt {
   width: 100%;
-  min-height: 48px;
+  justify-content: flex-start;
+  gap: 10px;
   padding: 0 14px;
-  box-sizing: border-box;
-  border: 1px solid var(--finm-borda);
-  border-radius: 8px;
-  background: var(--finm-surface);
-  color: var(--finm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
   text-align: left;
-  cursor: pointer;
 }
 
-.finm-sheet__opt svg {
+.sys-btn.finm-sheet__opt svg {
   flex: none;
   color: var(--finm-mudo);
 }
 
-.finm-sheet__opt:active:not(:disabled) {
-  background: var(--finm-surface-high);
-}
-
-.finm-sheet__opt:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.finm-sheet__opt--ok,
-.finm-sheet__opt--ok svg {
+.sys-btn.finm-sheet__opt--ok,
+.sys-btn.finm-sheet__opt--ok svg {
   color: var(--finm-ok);
 }
 
-.finm-sheet__opt--ok {
+.sys-btn.finm-sheet__opt--ok {
   background: var(--finm-ok-bg);
   border-color: var(--finm-ok-borda);
 }
 
-.finm-sheet__opt--perigo,
-.finm-sheet__opt--perigo svg {
-  color: var(--finm-perigo);
-}
-
-.finm-sheet__opt--perigo {
-  background: var(--finm-perigo-bg);
-  border-color: var(--finm-perigo-borda);
-}
-
-.finm-sheet__cancel {
+.sys-btn.finm-sheet__cancel {
   flex: none;
   width: 100%;
-  min-height: 48px;
   margin-top: 2px;
-  border: 0;
-  border-radius: 8px;
   background: var(--finm-surface-high);
   color: var(--finm-texto-2);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 /* Movimentos da reserva (dentro da folha) */
@@ -1195,30 +1140,18 @@ body.dark .finm-sheet-backdrop {
   color: var(--finm-ok);
 }
 
-.finm-movimento__desfazer {
+.sys-btn.finm-movimento__desfazer {
   flex: none;
-  min-height: 44px;
   padding: 0 6px;
-  border: 0;
-  background: transparent;
   color: var(--finm-texto-2);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.finm-movimento__desfazer:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
-.finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-conta__btn, .finm-conta__corpo):focus-visible,
+.finm-page :is(.sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-conta__corpo):focus-visible,
 .finm-page .finm-cartao:focus-visible,
-.finm-sheet :is(.finm-sheet__opt, .finm-sheet__cancel, .finm-movimento__desfazer):focus-visible {
+.finm-sheet .sys-btn:focus-visible {
   outline: 2px solid var(--finm-foco);
   outline-offset: -2px;
 }

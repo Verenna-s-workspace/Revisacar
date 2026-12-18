@@ -522,15 +522,15 @@ export function FinanceiroMobile(p: FinanceiroMobileProps) {
                           </button>
                           <span className="finm-conta__valor"><Valor texto={formatBRL(t.valor)} /></span>
                           {p.podeEditar && (
-                            <button
-                              type="button"
+                            <Button
+                              size="lg"
                               className="finm-conta__btn"
+                              icon={contasTipo === 'receber' ? IcReceber : IcPagar}
                               onClick={() => p.onMarcarPago(t.id)}
                               aria-label={`${contasTipo === 'receber' ? 'Receber' : 'Pagar'}: ${nomeDoLancamento(t)}`}
                             >
-                              {contasTipo === 'receber' ? IcReceber : IcPagar}
                               {contasTipo === 'receber' ? 'Receber' : 'Pagar'}
-                            </button>
+                            </Button>
                           )}
                         </li>
                       ))}

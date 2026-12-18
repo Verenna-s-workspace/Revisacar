@@ -2180,3 +2180,14 @@ Novo `components/system/Interruptor.tsx` (`role="switch"`; `md` 44 × 26 e `sm` 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões das folhas e das contas do Financeiro mobile viram Button (2026-12-17, branch `refactor/botoes-sheet-financeiro`)
+
+Troca de 10 botões crus (PR empilhado): `finm-sheet__opt` (5, em `LancamentoSheet` e `ReservaMobile`) e `finm-sheet__cancel` (2) por `Button secondary lg` (o de cancelar lançamento, `danger`); `finm-movimento__desfazer` por `Button link lg`; `finm-conta__btn` (Receber/Pagar) por `Button secondary lg` com ícone. As classes ficaram só com alinhamento à esquerda, tom verde de "Marcar como pago", fundo cinza do Fechar e posição na grade.
+
+- **Muda na tela:** opções 48 → 44, raio 8 → 6, 14/600 → 13/600; "cancelar lançamento" passa de fundo rosado a `danger` branco com contorno vermelho; Fechar 48 → 44, raio 8 → 6, 14/700 → 13/600; Desfazer e Receber/Pagar iguais (13/700 → 13/600).
+- **Ficaram crus:** `finm-reserva` e `finm-contas-tipo` (cartões de resumo clicáveis). `LancamentoSheet` e `ReservaMobile` são folhas feitas à mão; o certo é migrá-las para o `Modal` do sistema, o que muda o visual e pede revisão tela a tela.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

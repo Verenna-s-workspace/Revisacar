@@ -8,6 +8,7 @@ import { textoDoMovimento, useDesfazerRetirada } from './reservaComum';
 import { formatBRL, formatarInstanteCurto } from '../../../utils/formato';
 import type { ReservaProps } from './reservaComum';
 
+import { Button } from '../../../components/system';
 const MOSTRAR_INICIAL = 8;
 
 /**
@@ -72,15 +73,15 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
             </dl>
 
             {podeRetirar && (
-              <button
-                type="button"
+              <Button
+                size="lg"
                 className="finm-sheet__opt"
                 disabled={reserva.saldo <= 0}
                 // Fecha a folha antes: o modal de retirada abre por cima de tudo.
                 onClick={() => { setAberta(false); setRetirando(true); }}
               >
                 Retirar da reserva
-              </button>
+              </Button>
             )}
 
             <h3 className="finm-sheet__secao">Movimentos</h3>
@@ -99,23 +100,23 @@ export function ReservaMobile({ reserva, erro, podeRetirar, onRetirar, onDesfaze
                         {m.tipo === 'deposito' ? '+ ' : '- '}<Valor texto={formatBRL(m.valor)} />
                       </span>
                       {podeRetirar && m.tipo === 'retirada' && (
-                        <button type="button" className="finm-movimento__desfazer" disabled={desfazendo === m.id} onClick={() => desfazer(m)}>
+                        <Button variant="link" size="lg" className="finm-movimento__desfazer" disabled={desfazendo === m.id} onClick={() => desfazer(m)}>
                           Desfazer
-                        </button>
+                        </Button>
                       )}
                     </li>
                   ))}
                 </ul>
                 {reserva.movimentos.length > MOSTRAR_INICIAL && (
-                  <button type="button" className="finm-sheet__opt" onClick={() => setVerTodos(v => !v)}>
+                  <Button size="lg" className="finm-sheet__opt" onClick={() => setVerTodos(v => !v)}>
                     {verTodos ? 'Mostrar menos' : `Ver todos (${reserva.movimentos.length}${reserva.truncado ? '+' : ''})`}
-                  </button>
+                  </Button>
                 )}
                 {reserva.truncado && <p className="finm-sheet__texto">Mostrando os mais recentes; os totais somam todos.</p>}
               </>
             )}
 
-            <button type="button" className="finm-sheet__cancel" onClick={() => setAberta(false)}>Fechar</button>
+            <Button size="lg" className="finm-sheet__cancel" onClick={() => setAberta(false)}>Fechar</Button>
           </div>
         </div>,
         document.body,
