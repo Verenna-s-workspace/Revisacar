@@ -362,40 +362,13 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Abas (Lançamentos · Contas · Gráficos) ──────────────────────────────── */
-.finm-abas {
-  display: flex;
-  padding: 0 8px;
-  background: var(--finm-surface);
-  border-bottom: 1px solid var(--finm-borda);
-}
-
-.finm-aba {
-  flex: 1 1 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 8px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--finm-mudo);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.finm-aba[aria-selected='true'] {
-  color: var(--finm-texto);
-  border-bottom-color: var(--finm-texto);
+.sys-seg.finm-abas {
+  width: auto;
+  margin: 12px 16px;
 }
 
 .finm-aba__qtd {
+  margin-left: 6px;
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
@@ -1340,7 +1313,7 @@ body.dark .finm-sheet-backdrop {
 }
 
 /* ── Foco e movimento ────────────────────────────────────────────────────── */
-.finm-page :is(.finm-acao, .sys-btn, .finm-link-btn, .finm-aba, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
+.finm-page :is(.finm-acao, .sys-btn, .finm-link-btn, .finm-reserva, .finm-contas-tipo, .finm-mais-btn, .finm-acoes__btn, .finm-conta__btn, .finm-conta__corpo, .finm-vazio__btn, .finm-aviso__btn):focus-visible,
 .finm-page .finm-cartao:focus-visible,
 .finm-sheet :is(.finm-sheet__opt, .finm-sheet__cancel, .finm-movimento__desfazer):focus-visible {
   outline: 2px solid var(--finm-foco);

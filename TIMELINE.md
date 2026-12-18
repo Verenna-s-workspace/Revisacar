@@ -1907,3 +1907,15 @@ Troca do seletor de visão da Agenda (desktop e mobile) pelo componente `Segment
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (Agenda a 1280 e a 390 px, troca de visão por clique e por setas).
+
+## Abas do Financeiro mobile viram `Segmentado` (2026-12-16, branch `refactor/segmentado-financeiro`)
+
+Troca das abas `finm-aba` (Lançamentos · Contas · Gráficos) por `Segmentado mode="tabs" size="lg" block` (PR empilhado). Mantidos `id` das abas e `aria-controls` dos painéis; os contadores `finm-aba__qtd` seguem como parte do rótulo.
+
+- Saíram `.finm-abas` (barra) e `.finm-aba`; `.sys-seg.finm-abas` só dá margem `12px 16px` e `width: auto`.
+- **Muda na tela:** a barra com sublinhado (48 de altura, de ponta a ponta) vira pílula segmentada de 44 com margem lateral de 16; a aba ativa passa de sublinhado a fundo claro com sombra.
+- O contador `finm-aba__qtd` ganhou `margin-left: 6px` no lugar do `gap`.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`): saiu o `<button>` cru das abas.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (Financeiro a 390 px: troca de aba, setas, contador de alerta).
