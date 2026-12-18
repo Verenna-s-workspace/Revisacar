@@ -273,9 +273,9 @@ export function AlertasMobile({
       {desfazer && (
         <div className="alm-desfazer" role="status">
           <span>{desfazer.texto}</span>
-          <button type="button" className="alm-desfazer__btn" onClick={() => void handleRestaurar(desfazer.id)}>
+          <Button variant="link" size="lg" className="alm-desfazer__btn" onClick={() => void handleRestaurar(desfazer.id)}>
             Desfazer
-          </button>
+          </Button>
         </div>
       )}
 

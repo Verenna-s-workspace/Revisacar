@@ -2088,3 +2088,13 @@ Troca de `vem-aviso__btn` (Tentar novamente) por `Button secondary lg` e dos doi
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Desfazer do aviso de Alertas vira Button link (2026-12-17, branch `refactor/acao-alertas-desfazer`)
+
+Troca dos botões crus `al-desfazer__btn` (desktop) e `alm-desfazer__btn` (mobile) por `Button variant="link"` (PR empilhado; `size="lg"` no mobile). Os dois ficaram só com cor herdada do aviso escuro (`color: inherit`), sublinhado e padding, com o prefixo `.sys-btn.`.
+
+- **Muda na tela:** texto continua sublinhado e na cor do aviso; no mobile a altura de toque segue 44; foco passa a ser o do `Button`; fonte 13/700 → 13/600.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

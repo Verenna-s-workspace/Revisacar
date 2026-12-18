@@ -316,9 +316,9 @@ export function AlertasDesktop({
       {desfazer && (
         <div className="al-desfazer" role="status">
           <span>{desfazer.texto}</span>
-          <button type="button" className="al-desfazer__btn" onClick={() => void handleRestaurar(desfazer.id)}>
+          <Button variant="link" className="al-desfazer__btn" onClick={() => void handleRestaurar(desfazer.id)}>
             Desfazer
-          </button>
+          </Button>
         </div>
       )}
 
