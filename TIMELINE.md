@@ -2057,3 +2057,13 @@ Troca de `clm-aviso__btn` (Tentar novamente) por `Button secondary lg` e dos doi
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Botões de aviso e de estado vazio do Financeiro mobile viram Button (2026-12-17, branch `refactor/acao-financeiro`)
+
+Troca de `finm-aviso__btn` (Tentar de novo) e dos dois `finm-vazio__btn` (Limpar filtros em Lançamentos e em Contas) por `Button secondary lg` (PR empilhado). `.finm-vazio__btn` ficou só com `margin-top: 8px`; saiu `.finm-aviso__btn`.
+
+- **Muda na tela:** botão do aviso deixa de ter a cor do aviso e fica com 44 (era 36, 12/700); estado vazio: 13/700 → 13/600.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.
