@@ -92,21 +92,6 @@ body.dark .alm-page {
   padding: 8px 12px 4px 4px;
 }
 
-.alm-voltar {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--alm-texto);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .alm-titulo {
   margin: 0;
   font-size: 18px;
@@ -578,7 +563,7 @@ body.dark .alm-page {
   cursor: pointer;
 }
 
-.alm-page :is(.sys-btn, .alm-voltar, .alm-atualizar, .alm-btn, .alm-mais-btn, .alm-cartao__menu-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible {
+.alm-page :is(.sys-btn, .alm-atualizar, .alm-btn, .alm-mais-btn, .alm-cartao__menu-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible {
   outline: 2px solid var(--alm-foco);
   outline-offset: 2px;
 }

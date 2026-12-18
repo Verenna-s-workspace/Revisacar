@@ -1919,3 +1919,17 @@ Troca das abas `finm-aba` (Lançamentos · Contas · Gráficos) por `Segmentado 
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador (Financeiro a 390 px: troca de aba, setas, contador de alerta).
+
+## Componente `IconButton` e seu primeiro uso, o botão Voltar do mobile (2026-12-17, branch `refactor/icon-button-voltar`)
+
+Novo `components/system/IconButton.tsx` (CSS em `system.css`, documentado em `components/README.md`): quadrado só com ícone.
+
+- **Props:** `aria-label` obrigatório (o tipo exige), `icon`, `size` (`sm` 32 · `md` 36, padrão · `lg` 44), `variant` (`ghost` sem fundo, padrão · `bordered` com borda e sombra leve). Raio 6; ícone 20 (22 no `lg`); fundo `--color-surface-high` ao pressionar e, com mouse, no hover; foco com contorno azul. Cor, quando a tela precisa, vai em `className`.
+- **Tamanho padrão:** `md` (36) no desktop; no celular cada tela passa `size="lg"` (44), que é a medida da maioria dos botões atuais.
+- **Usado em:** Voltar de AlertasMobile, AtendimentoMobile, ServicosMobile e VeiculosMobile. Saíram `.alm-voltar`, `.atm-voltar`, `.svm-voltar` e `.vem-voltar`.
+- **Muda na tela:** 44 × 44 igual; o raio passa de 0 para 6 (só aparece ao pressionar); o ícone passa a ter 22 de lado; o contorno de foco passa a ser o do `IconButton`.
+- **Aviso:** a variante `icon` do `Button` (quadrado 36 com borda) é o `IconButton bordered`. Só `FuncionariosCard` a usa. Proposta: unificar depois, trocando esse uso por `IconButton variant="bordered"` e apagando `sys-btn--icon` (inclui a regra `.cfg-page .sys-btn--icon`). Não mexi.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador (o Voltar das 4 telas a 390 px: tamanho, toque e foco).

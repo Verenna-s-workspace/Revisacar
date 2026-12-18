@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Skeleton } from '../../../components/Skeleton';
 import { Icons } from '../../../components/icons/Icons';
-import { ActionSheet, Button } from '../../../components/system';
+import { ActionSheet, Button, IconButton } from '../../../components/system';
 import { OPCOES_ADIAR, maisGrave } from '../../../utils/alertas';
 import type { AlertaItem, GrupoAlertas } from '../../../utils/alertas';
 import { ALVO } from '../../../utils/destaque';
@@ -76,9 +76,7 @@ export function AlertasMobile({
     <div className="alm-page">
       <header className="alm-topo">
         <div className="alm-barra">
-          <button type="button" className="alm-voltar" onClick={onVoltar} aria-label="Voltar para a Visão Geral">
-            {ICONE_VOLTAR}
-          </button>
+          <IconButton size="lg" onClick={onVoltar} aria-label="Voltar para a Visão Geral" icon={ICONE_VOLTAR} />
           <div className="rc-barra__titulos">
             <h1 className="alm-titulo">Alertas</h1>
             <p className="alm-subtitulo">

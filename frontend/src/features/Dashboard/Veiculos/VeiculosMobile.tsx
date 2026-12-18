@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDeslizarParaAcoes } from '../../../hooks/useDeslizarParaAcoes';
-import { ActionSheet, Button } from '../../../components/system';
+import { ActionSheet, Button, IconButton } from '../../../components/system';
 import { Skeleton } from '../../../components/Skeleton';
 import { Placa } from '../../../components/placa/Placa';
 import { VEICULO_STATUS_CONFIG } from './StatusBadge';
@@ -96,14 +96,7 @@ export function VeiculosMobile({
       {/* Topo */}
       <header className="vem-topo">
         <div className="vem-barra">
-          <button
-            type="button"
-            className="vem-voltar"
-            onClick={onVoltar}
-            aria-label="Voltar para a Visão Geral"
-          >
-            {IcSetaEsq}
-          </button>
+          <IconButton size="lg" onClick={onVoltar} aria-label="Voltar para a Visão Geral" icon={IcSetaEsq} />
 
           <div className="rc-barra__titulos">
             <h1 className="vem-titulo">Veículos</h1>

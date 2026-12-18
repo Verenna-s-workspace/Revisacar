@@ -1,5 +1,7 @@
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
+export { IconButton } from './IconButton';
+export type { IconButtonProps } from './IconButton';
 export { Segmentado } from './Segmentado';
 export type { SegmentadoProps, SegmentadoOption } from './Segmentado';
 export { SeloStatus, StatusOS } from './SeloStatus';

@@ -125,3 +125,33 @@ body.dark .sys-seg__item.is-selected { background: var(--color-border-high); }
 .sys-seg__item:disabled { color: var(--color-subtle); cursor: not-allowed; }
 .sys-seg__item:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sys-seg__item { transition: none; } }
+
+/* ── IconButton ──────────────────────────────────────────────────────────── */
+/* Quadrado só com ícone. md 36 · sm 32 · lg 44 · raio 6 · ícone 20 (22 no lg). */
+.sys-icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sys-icon-btn svg { width: 20px; height: 20px; }
+.sys-icon-btn--sm { width: 32px; height: 32px; }
+.sys-icon-btn--lg { width: 44px; height: 44px; }
+.sys-icon-btn--lg svg { width: 22px; height: 22px; }
+.sys-icon-btn--bordered { background: var(--color-surface); border-color: var(--color-border-high); box-shadow: var(--shadow-xs); }
+.sys-icon-btn:active:not(:disabled) { background: var(--color-surface-high); }
+@media (hover: hover) and (pointer: fine) {
+  .sys-icon-btn:hover:not(:disabled) { background: var(--color-surface-high); }
+}
+.sys-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sys-icon-btn:focus-visible { outline: 2px solid var(--sys-foco, #3469EC); outline-offset: 2px; }
