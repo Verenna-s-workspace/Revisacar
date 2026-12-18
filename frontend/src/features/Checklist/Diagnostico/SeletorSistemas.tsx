@@ -1,6 +1,6 @@
 import { SECTIONS } from '../../../constants';
 import { SectionIcon } from './SectionIcon';
-import { Button } from '../../../components/system';
+import { Button, AreaClicavel } from '../../../components/system';
 import { IcCheck } from './icones';
 import './diagnostico.css';
 
@@ -31,8 +31,8 @@ export function SeletorSistemas({ selected, onToggle, onToggleAll, layout }: Sel
         {SECTIONS.map((sec) => {
           const ativo = selected.has(sec.id);
           return (
-            <button
-              key={sec.id} type="button" role="checkbox" aria-checked={ativo} className="osd-sel" onClick={() => onToggle(sec.id)}
+            <AreaClicavel
+              key={sec.id} role="checkbox" aria-checked={ativo} className="osd-sel" onClick={() => onToggle(sec.id)}
             >
               <span className="osd-sel__caixa" aria-hidden="true">{ativo && <IcCheck size={14} />}</span>
               <span className="osd-sel__ic"><SectionIcon id={sec.id} size={16} /></span>
@@ -40,7 +40,7 @@ export function SeletorSistemas({ selected, onToggle, onToggleAll, layout }: Sel
                 <span className="osd-sel__nome">{sec.label}</span>
                 <span className="osd-sel__det">{sec.isDynamic ? 'Itens que você digita' : `${sec.items.length} itens`}</span>
               </span>
-            </button>
+            </AreaClicavel>
           );
         })}
       </div>

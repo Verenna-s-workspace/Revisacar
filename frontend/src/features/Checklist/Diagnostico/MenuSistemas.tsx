@@ -4,6 +4,7 @@ import type { ContagemSistema } from '../../../utils/diagnostico_os';
 import { IcCheck, IcMais } from './icones';
 import './diagnostico.css';
 
+import { AreaClicavel } from '../../../components/system';
 interface MenuSistemasProps {
   sistemas: Section[];
   ativo?: string;
@@ -28,8 +29,7 @@ export function MenuSistemas({ sistemas, ativo, contagens, feitos, total, onSele
           const c = contagens[sec.id];
           return (
             <li key={sec.id}>
-              <button
-                type="button" className="osd-sis" aria-current={sec.id === ativo ? 'true' : undefined} onClick={() => onSelecionar(sec.id)}
+              <AreaClicavel className="osd-sis" aria-current={sec.id === ativo ? 'true' : undefined} onClick={() => onSelecionar(sec.id)}
               >
                 {c?.completo
                   ? <span className="osd-sis__ok"><IcCheck size={16} /></span>
@@ -42,15 +42,15 @@ export function MenuSistemas({ sistemas, ativo, contagens, feitos, total, onSele
                   </>
                 )}
                 <span className="osd-sis__cont">{c ? `${c.feitos}/${c.total}` : ''}</span>
-              </button>
+              </AreaClicavel>
             </li>
           );
         })}
         <li>
-          <button type="button" className="osd-sis osd-sis--add" onClick={onAdicionar}>
+          <AreaClicavel className="osd-sis osd-sis--add" onClick={onAdicionar}>
             <span className="osd-sel__ic"><IcMais size={16} /></span>
             <span className="osd-sis__nome">Adicionar sistema</span>
-          </button>
+          </AreaClicavel>
         </li>
       </ul>
     </nav>

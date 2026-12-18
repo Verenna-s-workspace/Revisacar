@@ -1,35 +1,10 @@
 {
-  "src/features/Checklist/Diagnostico/ItemInspecao.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Checklist/Diagnostico/MenuSistemas.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "src/features/Checklist/Diagnostico/SeletorSistemas.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Dashboard/Alertas/AlertasMobile.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
   },
-  "src/features/Dashboard/Atendimento/CartaoMobile.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/features/Fechamento/BotaoPdfOsConcluida.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/features/Orcamento/VersoesLista.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
