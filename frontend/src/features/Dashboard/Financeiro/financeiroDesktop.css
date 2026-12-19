@@ -55,8 +55,9 @@
 
 body.dark .fin-page {
   --fin-bg: var(--color-bg, #09090b);
-  --fin-surface: var(--color-surface, #151518);
-  --fin-surface-high: var(--color-surface-high, #1c1c21);
+  /* Gráfico congelado (Fase 6): literais, não leem --color-* */
+  --fin-surface: #151518;
+  --fin-surface-high: #1c1c21;
   --fin-borda: rgba(255, 255, 255, 0.1);
   --fin-borda-forte: rgba(255, 255, 255, 0.18);
   --fin-texto: #f4f4f5;
