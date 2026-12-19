@@ -2297,6 +2297,14 @@ KpiCards.tsx e ContasWidget.tsx apagados (nenhuma tela renderizava os componente
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
 
+## Fase 6, PR 3: CSS da sidebar e das barras do topo vai para junto do componente (2026-12-18, branch `refactor/css-junto-componente`)
+
+Movidos com `git mv`: `styles/sidebar.css` → `components/layout/Sidebar.css`, `styles/topbar.css` → `components/Topbar.css`, `styles/apptopbar.css` → `components/AppTopbar.css`, `styles/desktop-topbar.css` → `components/BarraTopoDesktop.css`, `styles/busca-global.css` → `components/BuscaGlobal.css`. Cada um era importado por um único componente; o `import` ficou na mesma linha do mesmo arquivo, só com o caminho novo (por isso a ordem de carga não muda). Comentário de `Navigation.tsx` ajustado. `styles/` ficou com `comum.css` (global, `main.tsx`) e `dashboard.css` (o import duplicado dele em `Navigation.tsx` e `pages/Dashboard.tsx` fica para o PR 4). `index.css` não foi tocado.
+
+- **Muda na tela:** Nada.
+- **Ordem de carga / cascata:** o CSS gerado em `dist/` é idêntico ao da `main` (mesmos arquivos, mesmas regras, mesma ordem; 0 linhas diferentes), então nenhum seletor mudou de precedência.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/` (vazio).
 ## Fase 6, PR 2: `constants/index.ts` separado em `tokens.ts` e `checklist.ts` (2026-12-18, branch `refactor/constants-split`)
 
 `constants/tokens.ts` guarda o objeto `tokens` (fontes, cores, raios, sombras, transições). `constants/checklist.ts` guarda `SECTIONS`, `STATUS_CONFIG` (OK/Atenção/Crítico/N/A, que lê `tokens`), `COMBUSTIVEL_OPTIONS` e `NIVEL_COMBUSTIVEL_OPTIONS`. O `index.ts` ficou com `API_BASE` (que não é de nenhum dos dois) e reexporta o resto, então os ~45 importadores não foram tocados. Mudança de bloco, sem reformatar: o conteúdo movido é idêntico ao anterior (conferido linha a linha, ignorando linhas em branco).

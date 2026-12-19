@@ -5,7 +5,7 @@ import { mensagemDoErro } from '../utils/api_erro';
 import { ROTULO_STATUS } from '../utils/ordem_status';
 import type { StatusOrdem } from '../utils/ordem_status';
 import type { GrupoBusca, RespostaBusca, ResultadoBusca, TipoResultadoBusca } from '../types/busca';
-import '../styles/busca-global.css';
+import './BuscaGlobal.css';
 
 /**
  * Paleta da busca global (⌘K / Ctrl+K). Procura clientes, veículos e ordens de serviço da oficina

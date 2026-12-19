@@ -5,7 +5,7 @@ import { rotuloDoCargo } from '../utils/cargo';
 import { BotaoPrivacidade } from './Privacidade';
 import { rotuloDoAtalho, useBuscaGlobal } from '../context/BuscaGlobalContext';
 import type { NavPage } from '../types/dashboard';
-import '../styles/desktop-topbar.css';
+import './BarraTopoDesktop.css';
 
 /**
  * Top-bar do desktop (56px): breadcrumb, busca global (⌘K), privacidade (ocultar valores),
