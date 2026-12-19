@@ -53,6 +53,20 @@ export const tokens = {
     accentDim:   'var(--color-accent-dim)',
   },
 
+  // Status da OS (ids do código). Valores em styles/tokens.css.
+  status: {
+    os: {
+      em_orcamento: { dot: 'var(--os-status-em_orcamento-dot)', bg: 'var(--os-status-em_orcamento-bg)', border: 'var(--os-status-em_orcamento-border)', text: 'var(--os-status-em_orcamento-text)' },
+      pendente_aprovacao: { dot: 'var(--os-status-pendente_aprovacao-dot)', bg: 'var(--os-status-pendente_aprovacao-bg)', border: 'var(--os-status-pendente_aprovacao-border)', text: 'var(--os-status-pendente_aprovacao-text)' },
+      aprovada: { dot: 'var(--os-status-aprovada-dot)', bg: 'var(--os-status-aprovada-bg)', border: 'var(--os-status-aprovada-border)', text: 'var(--os-status-aprovada-text)' },
+      em_execucao: { dot: 'var(--os-status-em_execucao-dot)', bg: 'var(--os-status-em_execucao-bg)', border: 'var(--os-status-em_execucao-border)', text: 'var(--os-status-em_execucao-text)' },
+      aguardando: { dot: 'var(--os-status-aguardando-dot)', bg: 'var(--os-status-aguardando-bg)', border: 'var(--os-status-aguardando-border)', text: 'var(--os-status-aguardando-text)' },
+      finalizada: { dot: 'var(--os-status-finalizada-dot)', bg: 'var(--os-status-finalizada-bg)', border: 'var(--os-status-finalizada-border)', text: 'var(--os-status-finalizada-text)' },
+      recusada: { dot: 'var(--os-status-recusada-dot)', bg: 'var(--os-status-recusada-bg)', border: 'var(--os-status-recusada-border)', text: 'var(--os-status-recusada-text)' },
+      cancelada:          { dot: 'var(--os-status-cancelada-dot)' },
+    },
+  },
+
   radius: {
     sm:   'var(--radius-sm)',
     md:   'var(--radius-md)',
