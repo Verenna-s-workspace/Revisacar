@@ -128,8 +128,8 @@
   scrollbar-width: none;
   /* Sombras de rolagem em CSS puro: só aparecem quando há item escondido em cima/embaixo. */
   background:
-    linear-gradient(var(--color-bg) 30%, rgba(0, 0, 0, 0)) 0 0 / 100% 18px no-repeat local,
-    linear-gradient(rgba(0, 0, 0, 0), var(--color-bg) 70%) 0 100% / 100% 18px no-repeat local,
+    linear-gradient(var(--os-bg-surface) 30%, rgba(0, 0, 0, 0)) 0 0 / 100% 18px no-repeat local,
+    linear-gradient(rgba(0, 0, 0, 0), var(--os-bg-surface) 70%) 0 100% / 100% 18px no-repeat local,
     radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0)) 0 0 / 100% 8px no-repeat scroll,
     radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0)) 0 100% / 100% 8px no-repeat scroll;
 }

@@ -257,7 +257,7 @@ export function OrdensPage({ ordens, loading, onNewOS, onLoadOS, onNav, isMobile
 
   // ── Celular: lista redesenhada em ./Ordens (OrdensMobile) ──
   return (
-    <div style={{ background: 'var(--color-bg)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
       <MobileSafeTop />
       <OrdensMobile
         ordens={ordens}
