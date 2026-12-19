@@ -5,7 +5,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .sv-page {
-  --sv-bg: #FFFFFF;
+  --sv-bg: var(--os-bg-canvas);
   --sv-surface: #FFFFFF;
   --sv-surface-high: #EEF0F3;
   --sv-borda: #E2E5EA;
@@ -15,8 +15,8 @@
   --sv-mudo: #666E7B;
   --sv-sutil: #868D98;
 
-  --sv-marca: #E01500;
-  --sv-marca-hover: #C21200;
+  --sv-marca: var(--os-primary-default);
+  --sv-marca-hover: var(--os-primary-hover);
   --sv-foco: #3469EC;
 
   --sv-chip-ativo-bg: #1A1D22;

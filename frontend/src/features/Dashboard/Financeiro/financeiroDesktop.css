@@ -13,7 +13,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .fin-page {
-  --fin-bg: #FFFFFF;
+  --fin-bg: var(--os-bg-canvas);
   --fin-surface: #FFFFFF;
   --fin-surface-high: #EEF0F3;
   --fin-borda: #E2E5EA;
@@ -25,8 +25,8 @@
   --fin-perigo: #A50C34;
   --fin-ok: #12673D;
 
-  --fin-marca: #E01500;
-  --fin-marca-hover: #C21200;
+  --fin-marca: var(--os-primary-default);
+  --fin-marca-hover: var(--os-primary-hover);
   --fin-foco: #3469EC;
 
   /* Gráfico de fluxo de caixa (validadas pelo validate_palette: ΔE ≥ 26 p/ daltonismo, contraste ≥ 3:1) */

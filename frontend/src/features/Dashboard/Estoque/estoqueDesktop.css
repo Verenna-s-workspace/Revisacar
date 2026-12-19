@@ -15,7 +15,7 @@
 
 .es-page {
   /* Neutros */
-  --es-bg: #FFFFFF;
+  --es-bg: var(--os-bg-canvas);
   --es-surface: #FFFFFF;
   --es-surface-high: #EEF0F3;
   --es-borda: #E2E5EA;
@@ -27,8 +27,8 @@
   --es-perigo: #A50C34;
 
   /* Marca (uma ação principal por tela) e foco */
-  --es-marca: #E01500;
-  --es-marca-hover: #C21200;
+  --es-marca: var(--os-primary-default);
+  --es-marca-hover: var(--os-primary-hover);
   --es-foco: #3469EC;
 
   --es-chip-ativo-bg: #1A1D22;

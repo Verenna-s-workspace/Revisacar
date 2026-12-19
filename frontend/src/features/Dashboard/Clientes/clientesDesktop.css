@@ -6,7 +6,7 @@
 
 .cl-page {
   /* Neutros */
-  --cl-bg: #FFFFFF;
+  --cl-bg: var(--os-bg-canvas);
   --cl-surface: #FFFFFF;
   --cl-surface-high: #EEF0F3;
   --cl-borda: #E2E5EA;
@@ -17,8 +17,8 @@
   --cl-sutil: #868D98;
 
   /* Marca e foco */
-  --cl-marca: #E01500;
-  --cl-marca-hover: #C21200;
+  --cl-marca: var(--os-primary-default);
+  --cl-marca-hover: var(--os-primary-hover);
   --cl-foco: #3469EC;
 
   --cl-chip-ativo-bg: #1A1D22;

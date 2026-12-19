@@ -7,7 +7,7 @@
 
 .os-page {
   /* Neutros */
-  --os-bg: #FFFFFF;
+  --os-bg: var(--os-bg-canvas);
   --os-surface: #FFFFFF;
   --os-surface-high: #EEF0F3;
   --os-borda: #E2E5EA;
@@ -18,8 +18,8 @@
   --os-sutil: #868D98;
 
   /* Marca (uma ação principal por tela) e foco */
-  --os-marca: #E01500;
-  --os-marca-hover: #C21200;
+  --os-marca: var(--os-primary-default);
+  --os-marca-hover: var(--os-primary-hover);
   --os-foco: #3469EC;
 
   --os-chip-ativo-bg: #1A1D22;

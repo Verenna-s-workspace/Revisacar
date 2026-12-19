@@ -5,7 +5,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .svm-page {
-  --svm-bg: #FFFFFF;
+  --svm-bg: var(--os-bg-canvas);
   --svm-surface: #FFFFFF;
   --svm-surface-high: #EEF0F3;
   --svm-borda: #E2E5EA;
@@ -14,8 +14,8 @@
   --svm-texto-2: #4F5661;
   --svm-mudo: #666E7B;
   --svm-sutil: #868D98;
-  --svm-marca: #E01500;
-  --svm-marca-hover: #C21200;
+  --svm-marca: var(--os-primary-default);
+  --svm-marca-hover: var(--os-primary-hover);
   --svm-foco: #3469EC;
   --svm-chip-ativo-bg: #1A1D22;
   --svm-chip-ativo-fg: #FFFFFF;

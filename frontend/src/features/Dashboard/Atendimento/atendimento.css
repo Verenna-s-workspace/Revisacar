@@ -9,7 +9,7 @@
 
 .at-page,
 .atm-page {
-  --at-bg: #FFFFFF;
+  --at-bg: var(--os-bg-canvas);
   --at-surface: #FFFFFF;
   --at-surface-high: #EEF0F3;
   --at-borda: #E2E5EA;

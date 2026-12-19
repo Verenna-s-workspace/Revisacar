@@ -5,7 +5,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .osm-page {
-  --osm-bg: #FFFFFF;
+  --osm-bg: var(--os-bg-canvas);
   --osm-surface: #FFFFFF;
   --osm-surface-high: #EEF0F3;
   --osm-borda: #E2E5EA;

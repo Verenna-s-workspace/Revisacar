@@ -4,14 +4,14 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .rv-tb {
-  --tb-bg: #FFFFFF;
+  --tb-bg: var(--os-bg-canvas);
   --tb-borda: #E2E5EA;
   --tb-texto: #1A1D22;
   --tb-texto-2: #4F5661;
   --tb-mudo: #666E7B;
   --tb-sutil: #868D98;
   --tb-surface-high: #EEF0F3;
-  --tb-marca: #E01500;
+  --tb-marca: var(--os-primary-default);
   --tb-foco: #3469EC;
   --tb-sombra-menu: 0 8px 24px rgba(17, 19, 23, 0.14), 0 2px 6px rgba(17, 19, 23, 0.08);
 

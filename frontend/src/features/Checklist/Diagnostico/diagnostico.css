@@ -88,7 +88,7 @@
 .osd-item__id { grid-column: 1; grid-row: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .osd-item__nome { font-size: 0.875rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .osd-item__obs { margin: 0; font-size: 0.8125rem; line-height: 1.35; color: var(--color-muted); overflow-wrap: anywhere; }
-.osd-item__obs[data-tom='crit'] { color: var(--color-ferrari-dark); font-weight: 500; }
+.osd-item__obs[data-tom='crit'] { color: var(--color-crit-dark); font-weight: 500; }
 .osd-item__status { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .osd-item__acoes { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 6px; }
 .osd-item__editor { grid-column: 1 / -1; min-width: 0; }
@@ -102,7 +102,7 @@
 .osd-st:hover { background: var(--color-surface-high); }
 .osd-st[data-tom='ok'] { color: var(--color-ok); }
 .osd-st[data-tom='warn'] { color: var(--color-warn); }
-.osd-st[data-tom='crit'] { color: var(--color-ferrari-dark); }
+.osd-st[data-tom='crit'] { color: var(--color-crit-dark); }
 /* Selecionado = sólido. Atenção sólido usa texto escuro + borda âmbar escura para passar 3:1. Ícone + texto sempre. */
 .osd-st[aria-checked='true'][data-tom='ok'] { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
 .osd-st[aria-checked='true'][data-tom='warn'] { background: #F5A524; border-color: #934F09; color: #1A1D22; }
@@ -143,7 +143,7 @@
 .osd-res__lin b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-second); }
 .osd-res__lin[data-tom='ok'] b { color: var(--color-ok); }
 .osd-res__lin[data-tom='warn'] b { color: var(--color-warn); }
-.osd-res__lin[data-tom='crit'] b { color: var(--color-ferrari-dark); }
+.osd-res__lin[data-tom='crit'] b { color: var(--color-crit-dark); }
 .osd-res__rot { margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--color-text-second); }
 .osd-res__troca { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; color: var(--color-text); }
 .osd-res__troca li { display: flex; gap: 8px; overflow-wrap: anywhere; }

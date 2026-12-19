@@ -20,8 +20,8 @@
   --sm-texto-2: #4F5661;
   --sm-mudo: #666E7B;
   --sm-sutil: #868D98;
-  --sm-marca: #E01500;
-  --sm-marca-hover: #C21200;
+  --sm-marca: var(--os-primary-default);
+  --sm-marca-hover: var(--os-primary-hover);
   --sm-ativo: #1A1D22;           /* estado "ligado" do interruptor (como o chip ativo) */
   --sm-sombra-sm: 0 1px 2px rgba(17, 19, 23, 0.06);
   --sm-sombra: 0 24px 64px rgba(17, 19, 23, 0.22), 0 4px 12px rgba(17, 19, 23, 0.08);
@@ -241,7 +241,7 @@ body:has(.sys-modal-backdrop) { overflow: hidden; }
   background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .sys-modal__row-btn:hover { background: var(--sm-surface-alta); }
-.sys-modal__row-btn:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: -2px; }
+.sys-modal__row-btn:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: -2px; }
 .sys-modal__row-icon {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
   border-radius: 6px; background: var(--sm-surface-alta); color: var(--sm-mudo);
@@ -311,7 +311,7 @@ body:has(.sys-modal-backdrop) { overflow: hidden; }
 .sys-modal__switch-input:checked + .sys-modal__switch-track { background: var(--sm-ativo); }
 body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { background: #151518; }
 .sys-modal__switch-input:checked + .sys-modal__switch-track::after { transform: translateX(16px); }
-.sys-modal__switch-input:focus-visible + .sys-modal__switch-track { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-modal__switch-input:focus-visible + .sys-modal__switch-track { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: 2px; }
 .sys-modal__switch-input:disabled + .sys-modal__switch-track { opacity: 0.5; }
 
 /* ── Abas (ModalTabs) ────────────────────────────────────────────────────── */
@@ -327,7 +327,7 @@ body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { b
 }
 .sys-modal__tab:hover { color: var(--sm-texto); }
 .sys-modal__tab[aria-selected='true'] { color: var(--sm-texto); border-bottom-color: var(--sm-ativo); }
-.sys-modal__tab:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: -2px; }
+.sys-modal__tab:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: -2px; }
 @media (max-width: 640px) { .sys-modal__tabs { padding: 0 16px; } }
 
 /* ── Vídeo / mídia embutida (Central de Aprendizado) ─────────────────────── */
@@ -365,7 +365,7 @@ body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { b
 .sys-modal__photo svg { max-width: 60%; max-height: 60%; }
 .sys-modal__photo-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .sys-modal__photo-btn { position: relative; }
-.sys-modal__photo-btn:focus-within { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-modal__photo-btn:focus-within { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: 2px; }
 .sys-modal__photo-btn[aria-disabled='true'] { opacity: 0.7; }
 .sys-modal__photo-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; font-size: 0; }
 .sys-modal__photo-hint { margin: 0; font-size: 12px; line-height: 16px; color: var(--sm-mudo); text-align: center; }
@@ -381,12 +381,12 @@ body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { b
   font-size: 12px; line-height: 16px; font-weight: 600; text-align: center;
 }
 .sys-modal__grade-add:hover:not([aria-disabled='true']) { background: var(--sm-surface); color: var(--sm-texto); }
-.sys-modal__grade-add:focus-within { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-modal__grade-add:focus-within { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: 2px; }
 .sys-modal__grade-add[aria-disabled='true'] { opacity: 0.6; }
 .sys-modal__grade-item { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--sm-borda); border-radius: 6px; }
 .sys-modal__grade-img { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .sys-modal__grade-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sys-modal__grade-img:focus-visible, .sys-modal__grade-x:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: -2px; }
+.sys-modal__grade-img:focus-visible, .sys-modal__grade-x:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: -2px; }
 .sys-modal__grade-x {
   position: absolute; top: 4px; right: 4px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
   border: 1px solid var(--sm-borda); border-radius: 50%; background: var(--sm-surface); color: var(--sm-texto-2); cursor: pointer;
@@ -406,7 +406,7 @@ body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { b
   font-family: inherit; font-size: 13px; line-height: 16px; font-weight: 700; color: var(--sm-erro-texto);
 }
 .sys-modal__sub-remove:hover { background: var(--sm-erro-bg); }
-.sys-modal__sub-remove:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-modal__sub-remove:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: 2px; }
 
 /* ── Busca com resultados e linhas de item (kit, receita, componentes) ───── */
 .sys-modal__pick-list {
@@ -443,7 +443,7 @@ body.dark .sys-modal__switch-input:checked + .sys-modal__switch-track::after { b
 .sys-modal__choice:hover { background: var(--sm-surface-alta); }
 .sys-modal__choice[aria-pressed='true'] { background: var(--sm-ativo); border-color: var(--sm-ativo); color: #fff; }
 body.dark .sys-modal__choice[aria-pressed='true'] { color: #151518; }
-.sys-modal__choice:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: 2px; }
+.sys-modal__choice:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: 2px; }
 .sys-modal__choices--touch .sys-modal__choice { min-height: 48px; padding: 0 16px; }
 .sys-modal__choice:disabled { cursor: not-allowed; opacity: 0.6; }
 .sys-modal__choice--dot::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
@@ -463,7 +463,7 @@ body.dark .sys-modal__choice[aria-pressed='true'] { color: #151518; }
   transition: background 0.13s ease;
 }
 .sys-modal__action:hover, .sys-modal__action:active { background: var(--sm-surface-alta); }
-.sys-modal__action:focus-visible { outline: 2px solid var(--color-accent, #CC1400); outline-offset: -2px; }
+.sys-modal__action:focus-visible { outline: 2px solid var(--color-accent, var(--os-primary-default)); outline-offset: -2px; }
 .sys-modal__action-icon { flex: none; display: inline-flex; color: var(--sm-mudo); }
 .sys-modal__action-icon svg { width: 18px; height: 18px; stroke-width: 1.75; }
 .sys-modal__action--danger, .sys-modal__action--danger .sys-modal__action-icon { color: var(--sm-erro-texto); }

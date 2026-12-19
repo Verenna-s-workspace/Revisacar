@@ -15,7 +15,7 @@
 
 .agm {
   /* Neutros (mesmos valores do desktop e de Veículos) */
-  --agm-bg: #FFFFFF;
+  --agm-bg: var(--os-bg-canvas);
   --agm-surface: #FFFFFF;
   --agm-surface-high: #EEF0F3;
   --agm-borda: #E2E5EA;
@@ -27,8 +27,8 @@
   --agm-sutil: #868D98;
 
   /* Marca, foco e destaque de "hoje" */
-  --agm-marca: #E01500;
-  --agm-marca-hover: #C21200;
+  --agm-marca: var(--os-primary-default);
+  --agm-marca-hover: var(--os-primary-hover);
   --agm-foco: #3469EC;
   --agm-hoje-bg: #FFF1EE;
   --agm-hoje-fg: #BA1100;
