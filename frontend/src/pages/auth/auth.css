@@ -482,7 +482,7 @@
 }
 .auth-picker-item:last-child { border-bottom: 0; }
 .auth-picker-item:hover,
-.auth-picker-item.is-selected { background: var(--color-crit-bg); }
+.auth-picker-item.is-selected { background: var(--color-ferrari-mid); }
 .auth-picker-empty { padding: 18px; text-align: center; font-size: 0.85rem; color: var(--color-muted); }
 .auth-avatar {
   width: 38px;

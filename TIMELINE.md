@@ -2354,3 +2354,58 @@ Sem mudança visual. Para cada classe de `styles/dashboard.css` e dos grupos `ve
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/`.
 **NÃO validado:** navegador.
+
+## Fase 6, PR 6: marca × erro, auditoria dos papéis (2026-12-19, branch `refactor/marca-vs-erro`)
+
+Hoje `--color-accent` e `--color-crit` valem o mesmo `#CC1400`, então um uso trocado passa despercebido. Auditei todos os usos de `--color-ferrari*`, `--color-accent*`, `--color-crit*`, `tokens.color.ferrari/ferrariMid/crit/critBg/critBorder` e do hex `#CC1400` (108 declarações em CSS, 1 delas em bloco escuro, e ~50 em TS/TSX) e reatribuí só o que é óbvio, sem mudar valor.
+
+**Reatribuído (1 uso)**
+- `pages/auth/auth.css`, `.auth-picker-item.is-selected`: usava `--color-crit-bg` como realce de item selecionado (não é erro). Passou a `--color-ferrari-mid`, que vale o mesmo `rgba(204,20,0,0.06)`. No modo escuro (pausado) deixa de usar o tom vermelho-claro de erro e usa o da marca.
+
+**Já estavam certos (não mexi):** erro de campo (`.inp.error`, `.inp-error-text`, `.inp-required`), avisos de erro (`.sv-aviso`, `.svm-aviso`, `.cfg-aviso--crit`, `.cfg-risco`, `.auth-alert--error`, `.osf-aviso[data-tom='crit']`), ação destrutiva (`.topbar-menu__item--danger`, `.cfg-btn--risco`, `.osf-menu button[data-perigo]`), status crítico do diagnóstico (`.osd-*[data-tom='crit']`), `Toast` de erro, `STATUS_CONFIG.crit`, conta vencida no Financeiro. Marca: botão primário (`.sys-btn--primary`, `.auth-btn`, `.topbar-button--accent`), item ativo da sidebar, link (`.sys-btn--link`), logo, foco (`outline: … var(--color-ferrari|accent)`).
+
+**Ambíguos (ficam como estão, para você decidir)**
+1. `diagnostico.css`: itens de tom crítico usam `--color-ferrari-dark` (`.osd-item__obs[data-tom='crit']`, `.osd-st[data-tom='crit']`, `.osd-res__lin[data-tom='crit'] b`). O papel é erro, mas o valor é `#A01000` (mais escuro, para contraste), e não há `crit-dark`. Trocar por `--color-crit` clarearia o texto. No PR 8, `ferrari-dark` vira `primary-hover` (`#BA1100`) e esse texto ficaria vermelho de marca em vez de carmim: pede um token `crit` escuro (derivado, 4,5:1) quando você quiser.
+2. `.osd-auto` (selo "auto" em peça adicionada pelo botão Trocar): `ferrari-dark` + `accent-dim`. Informativo, não erro nem ação.
+3. `AlertaClientesNaoAvisados.tsx`: card inteiro com `tokens.color.ferrari` de fundo (alerta de urgência).
+4. `OrcamentoPublicoPage.tsx:203`: total do orçamento em `ferrari` (destaque).
+5. `.cfg-estado__icone` (ícone de estado vazio/erro em Configurações) usa `crit`.
+6. `.osf-slot__btn[data-destaque='true']` (foto obrigatória que falta, em `crit`): é validação, então deixei; se preferir foco de marca, é aqui.
+7. `index.css:224-226`: foco global com `--color-accent` (`outline` e `border-color … !important`); o Figma tem `focus/ring` azul, mas a regra do prompt manda foco de marca ficar com `accent`.
+8. `PhotoGrid` e `SeletorDono` usam `ferrari`/`ferrariMid` para hover e seleção (marca).
+
+**⚠ Gráfico que o PR 1 não listou:** `PALETA_DONUT` em `Financeiro/categoriaLabels.ts` (donut de despesas por categoria, desktop e mobile) tem hex literais (`#CC1400`, `#B35C00`, `#A01000`, `#6B6760`, `#740C00`, `#1A7F4B`) e não foi catalogado no PR 1. Como são literais, o PR 8 (repontar apelidos) não os muda, **mas** o item 3 do PR 8 e o PR 10 (trocar hex literal por `var(--os-…)`) mudariam o `#CC1400` dela. Coloquei um aviso no arquivo e **excluo a paleta** dessas trocas. O PR 1 anunciava os gráficos como `FluxoCaixaBarras` e `Relatorios`; faltou o donut.
+
+### Relatório de auditoria (seção 4, item 3), só leitura, nada foi alterado
+
+**Botões primários por tela.** Contagem estática de `variant="primary"`, `btnAccent`, `.auth-btn`, `.topbar-button--accent` e `.sys-btn--primary` (não é o que aparece ao mesmo tempo; confirme no navegador):
+
+| Tela | Total | Na tela | Em modal/sheet |
+| --- | --- | --- | --- |
+| Veículos | 8 | 4 | 4 |
+| Estoque | 8 | 4 | 4 |
+| Financeiro | 7 | 2 | 5 |
+| Agendamentos | 7 | 2 | 5 |
+| Clientes | 7 | 4 | 3 |
+| Configurações | 7 | 7 | 0 |
+| Orçamento (OS) | 6 | 6 | 0 |
+| Checklist | 5 | 4 | 1 |
+| Serviços | 3 | 2 | 1 |
+| Orçamento público, Redefinir senha, Login do funcionário | 3 cada | 3 | 0 |
+| Visão Geral, Ordens, Relatórios, Acesso da equipe | 1 cada | 1 | 0 |
+
+Casos que fogem de "1 por tela": `ClientesDesktop` (3) e `VeiculosDesktop` (3) têm um primário no cabeçalho, um em "Tentar novamente" (estado de erro) e um no estado vazio (alternam entre si, na prática 1 visível); `LinkCliente` (OS) tem 3 `Button primary` + `btnAccent` (4 CTAs no mesmo bloco); as telas de login têm vários `.auth-btn` que alternam por etapa; Configurações tem 7 no mesmo arquivo de seções. Botões primários também em estado de erro ("Tentar novamente", em Estoque e Orçamento público) disputam o destaque.
+
+**Vermelho de marca onde o Figma pede grafite.**
+- Checkbox: `index.css:230`, `input[type="checkbox"] { accent-color: #CC1400 }` (global). Deveria ser `control/checked` `#1A1D22`.
+- Switch: o `.sys-switch` e o `.sys-modal__switch-track` não usam vermelho no estado ligado (só o foco, `outline` em `accent`). Foco é azul no Figma.
+- Abas: `.sys-modal__tab` só usa vermelho no foco; `.auth-switch button[aria-pressed='true']` (alternador Entrar/Criar conta) usa `ferrari-dark` no item ativo; `.auth-step.is-active` (passo ativo do cadastro) usa `ferrari` de fundo.
+- KPI: nenhum seletor de KPI usa `ferrari`/`accent`/`crit` (os KPIs usam as variáveis locais `--xx-marca` só em alguns detalhes dentro das telas); `esm-filtro-btn__ponto` (ponto do botão de filtro do Estoque mobile) usa `--esm-marca`.
+
+**⚠ Paletas locais `--xx-marca` (afeta os PRs 8 e 10).** O prompt cita só `--sm-*` e `--finm-*`, mas existem ~28 variáveis `--*-marca: #E01500` com `-marca-hover: #C21200`, uma por tela, mais `--bs-marca: #CC1400` (busca) e `--tb-marca` (barra do topo): `--ve-`, `--vem-`, `--fin-`, `--finm-`, `--vg-`, `--vgm-`, `--os-marca` (Ordens), `--ag-`, `--agm-`, `--sv-`, `--svm-`, `--rel-`, `--cl-`, `--clm-`, `--cfg-`, `--es-`, `--esm-`, `--tb-`, `--bs-` e `--sm-`. O hover delas vale `#C21200`, e o Figma pede `#BA1100`. Essas telas já estão com a marca nova `#E01500` (só os apelidos globais, `--bs-marca` e `index.css` ainda valem `#CC1400`).
+
+- **Muda na tela:** Nada no tema claro (o realce do seletor de funcionário tem o mesmo valor).
+- Diff do CSS do `dist/` (`main` × branch): 1 regra (`.auth-picker-item.is-selected`, `crit-bg` → `ferrari-mid`, mesmo valor).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
+**NÃO validado:** navegador (a contagem de botões é estática).
