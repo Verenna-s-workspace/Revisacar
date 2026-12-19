@@ -4,8 +4,7 @@
  * Tudo vive sob .clm-page (e .clm-sheet-backdrop para o portal no body).
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-.clm-page,
-.clm-sheet-backdrop {
+.clm-page {
   --clm-bg: #FFFFFF;
   --clm-surface: #FFFFFF;
   --clm-surface-high: #EEF0F3;
@@ -34,8 +33,7 @@
   font-family: var(--clm-fonte);
 }
 
-body.dark .clm-page,
-body.dark .clm-sheet-backdrop {
+body.dark .clm-page {
   --clm-bg: var(--color-bg, #09090b);
   --clm-surface: var(--color-surface, #151518);
   --clm-surface-high: var(--color-surface-high, #1c1c21);
@@ -326,114 +324,6 @@ body.dark .clm-sheet-backdrop {
 }
 
 /* ── Bottom Sheet de ações do cliente ────────────────────────────────────── */
-.clm-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-drawer-backdrop, 2000);
-  background: rgba(15, 23, 42, 0.45);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.clm-sheet {
-  width: 100%;
-  max-height: 85dvh;
-  overflow-y: auto;
-  background: var(--clm-surface);
-  border-radius: 20px 20px 0 0;
-  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 -10px 25px -5px rgba(15, 23, 42, 0.16);
-  font-family: var(--clm-fonte);
-  color: var(--clm-texto);
-}
-
-.clm-sheet__grab {
-  width: 38px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--clm-borda-forte);
-  margin: 0 auto 2px;
-}
-
-.clm-sheet__titulo {
-  margin: 0;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 700;
-  color: var(--clm-texto);
-}
-
-.clm-sheet__sub {
-  margin: 0 0 4px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--clm-mudo);
-}
-
-.clm-sheet__opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid var(--clm-borda);
-  border-radius: 8px;
-  background: var(--clm-surface);
-  color: var(--clm-texto);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.clm-sheet__opt svg {
-  flex: none;
-  color: var(--clm-mudo);
-}
-
-.clm-sheet__opt:active {
-  background: var(--clm-surface-high);
-}
-
-.clm-sheet__opt--perigo,
-.clm-sheet__opt--perigo svg {
-  color: #A50C34;
-}
-
-.clm-sheet__opt--perigo {
-  background: #FFF0F3;
-  border-color: #FFC2CF;
-}
-
-body.dark .clm-sheet__opt--perigo,
-body.dark .clm-sheet__opt--perigo svg {
-  color: #fda4af;
-}
-
-body.dark .clm-sheet__opt--perigo {
-  background: rgba(244, 63, 94, 0.14);
-  border-color: rgba(244, 63, 94, 0.32);
-}
-
-.clm-sheet__cancel {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 2px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--clm-surface-high);
-  color: var(--clm-texto-2);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
 
 .clm-page :is(.sys-btn, .clm-mais-btn):focus-visible,
 .clm-page .clm-cartao:focus-visible {
