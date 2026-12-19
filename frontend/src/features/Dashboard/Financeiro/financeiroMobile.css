@@ -29,13 +29,15 @@
   --finm-chip-ativo-fg: #FFFFFF;
   --finm-sombra-sm: 0 1px 2px rgba(17, 19, 23, 0.06);
 
-  /* Variáveis que o gráfico de barras e o tooltip (FluxoCaixaBarras) leem — mesmos valores do desktop */
-  --fin-surface: var(--finm-surface);
-  --fin-surface-high: var(--finm-surface-high);
-  --fin-borda: var(--finm-borda);
-  --fin-texto: var(--finm-texto);
-  --fin-texto-2: var(--finm-texto-2);
-  --fin-mudo: var(--finm-mudo);
+  /* Variáveis que o gráfico de barras e o tooltip (FluxoCaixaBarras) leem — mesmos valores do desktop.
+     CONGELADAS (Fase 6): valores literais, não apontam para --finm-* nem para tokens globais,
+     para a troca de paleta não mudar a cor do gráfico. */
+  --fin-surface: #FFFFFF;
+  --fin-surface-high: #EEF0F3;
+  --fin-borda: #E2E5EA;
+  --fin-texto: #1A1D22;
+  --fin-texto-2: #4F5661;
+  --fin-mudo: #666E7B;
   --fin-entradas: #2F6FDE;
   --fin-saidas: #B35C00;
   --fin-sombra-menu: 0 8px 24px rgba(17, 19, 23, 0.14), 0 2px 6px rgba(17, 19, 23, 0.08);
@@ -76,6 +78,13 @@ body.dark .finm-page {
   --finm-sombra-sm: none;
   --fin-entradas: #5b93f0;
   --fin-saidas: #e0860b;
+  /* Gráfico congelado (ver o bloco claro): literais no escuro também */
+  --fin-surface: #151518;
+  --fin-surface-high: #1c1c21;
+  --fin-borda: rgba(255, 255, 255, 0.1);
+  --fin-texto: #f4f4f5;
+  --fin-texto-2: #d4d4d8;
+  --fin-mudo: #9ca3af;
   --fin-sombra-menu: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 

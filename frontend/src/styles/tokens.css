@@ -1,0 +1,100 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Tokens de cor do RevisaCar — paleta do Figma, prefixo --os-.
+ * Nome do Figma `grupo/nome` vira `--os-grupo-nome` (a barra vira hífen).
+ *
+ * Fase 6, PR 1: os tokens existem mas AINDA NÃO são usados por nenhum arquivo.
+ * Os apelidos antigos (--color-*, --os-* em português) seguem valendo como estão.
+ * Importado em main.tsx antes de qualquer outro CSS.
+ *
+ * Modo escuro pausado: este arquivo só define o tema claro.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Superfícies ────────────────────────────────────────────────────────── */
+  --os-bg-canvas: #ffffff; /* TEMP: vira #F6F7F9 no PR 9 */
+  --os-bg-surface: #ffffff;
+  --os-bg-surface-sunken: #eef0f3;
+  --os-bg-hover: #eef0f3;
+  --os-bg-inverse: #1a1d22;
+
+  /* ── Bordas ─────────────────────────────────────────────────────────────── */
+  --os-border-default: #e2e5ea;
+  --os-border-strong: #c9ced6;
+  --os-border-control: #868d98;
+
+  /* ── Texto ──────────────────────────────────────────────────────────────── */
+  --os-text-default: #1a1d22;
+  --os-text-muted: #4f5661;
+  --os-text-subtle: #666e7b;
+  --os-text-disabled: #868d98;
+
+  /* ── Marca e ação ───────────────────────────────────────────────────────── */
+  --os-primary-default: #e01500;
+  --os-primary-hover: #ba1100;
+  --os-primary-pressed: #940e00;
+  --os-primary-subtle: #fff1ee;
+  --os-primary-text: #ba1100;
+  --os-focus-ring: #3469ec;
+  --os-control-checked: #1a1d22;
+
+  /* ── Feedback ───────────────────────────────────────────────────────────── */
+  --os-success-default: #15804a;
+  --os-success-subtle: #eefbf3;
+  --os-warning-default: #f5a524; /* contraste 2,04:1 sobre branco: não usar como texto */
+  --os-warning-subtle: #fff8eb;
+  --os-danger-default: #c8103f;
+  --os-danger-subtle: #fff0f3;
+  --os-info-default: #1f4fd6;
+  --os-info-subtle: #eff5ff;
+
+  /* ── Status da OS ───────────────────────────────────────────────────────────
+   * Um conjunto por id de status do código (-dot, -bg, -border, -text).
+   * O -dot vem do Figma; -bg, -border e -text copiam os valores atuais de
+   * components/system/Status.css.
+   * ─────────────────────────────────────────────────────────────────────────── */
+
+  /* status/os/em-orcamento (Figma) — ainda sem classe em Status.css */
+  --os-status-em_orcamento-dot: #868d98;
+  --os-status-em_orcamento-bg: #eef0f3; /* derivado */
+  --os-status-em_orcamento-border: #e2e5ea; /* derivado */
+  --os-status-em_orcamento-text: #3b4049; /* derivado */
+
+  /* status/os/aguardando-aprovacao (Figma) */
+  --os-status-pendente_aprovacao-dot: #e0860b;
+  --os-status-pendente_aprovacao-bg: #fff8eb;
+  --os-status-pendente_aprovacao-border: #fdd98a;
+  --os-status-pendente_aprovacao-text: #934f09;
+
+  /* status/os/aprovada (Figma) */
+  --os-status-aprovada-dot: #8458f0;
+  --os-status-aprovada-bg: #f5f3ff;
+  --os-status-aprovada-border: #dcd3fd;
+  --os-status-aprovada-text: #5b2fb8;
+
+  /* status/os/em-execucao (Figma) */
+  --os-status-em_execucao-dot: #3469ec;
+  --os-status-em_execucao-bg: #eff5ff;
+  --os-status-em_execucao-border: #bcd4fd;
+  --os-status-em_execucao-text: #1b3fae;
+
+  /* status/os/aguardando-peca (Figma) */
+  --os-status-aguardando-dot: #ea580c;
+  --os-status-aguardando-bg: #fff4ed;
+  --os-status-aguardando-border: #fec8a5;
+  --os-status-aguardando-text: #9a370c;
+
+  /* status/os/concluida (Figma); no código o id é "finalizada" */
+  --os-status-finalizada-dot: #1e9c5b;
+  --os-status-finalizada-bg: #eefbf3;
+  --os-status-finalizada-border: #aee9c5;
+  --os-status-finalizada-text: #12673d;
+
+  /* status/os/recusada (Figma) */
+  --os-status-recusada-dot: #e62753;
+  --os-status-recusada-bg: #fff0f3;
+  --os-status-recusada-border: #ffc2cf;
+  --os-status-recusada-text: #a50c34;
+
+  /* status/os/cancelada (Figma) — não existe como status de OS no código: só o token, sem uso */
+  --os-status-cancelada-dot: #868d98;
+}

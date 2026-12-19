@@ -2296,3 +2296,32 @@ KpiCards.tsx e ContasWidget.tsx apagados (nenhuma tela renderizava os componente
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Fase 6, PR 1: `tokens.css` com a paleta do Figma (sem uso) e gráficos congelados (2026-12-18, branch `chore/tokens-base`)
+
+Novo `frontend/src/styles/tokens.css`, importado em `main.tsx` antes de `index.css`, com todos os tokens `--os-<grupo>-<nome>` da paleta do Figma (superfícies, bordas, texto, marca, feedback) e os status da OS como `--os-status-<id>-{dot,bg,border,text}` (ids do código; `bg/border/text` copiados do `Status.css`). `em_orcamento` tem token com `bg/border/text` derivados (neutros) e **sem classe**; `--os-status-cancelada-dot` existe sem uso. `--os-bg-canvas` vale `#FFFFFF` com o comentário TEMP (vira `#F6F7F9` no PR 9). Nenhum arquivo usa os tokens ainda; `--color-*` e os `--os-*` em português não foram tocados.
+
+**Gráficos congelados.** Gráficos achados (todos `recharts`): `Financeiro/FluxoCaixaBarras` (desktop e mobile), `Relatorios/relatoriosGraficos` (Faturamento e Ordens) e `Relatorios/relatoriosSparkline`. Visão Geral não tem gráfico (só ícones SVG). As cores desses gráficos já vêm de variáveis próprias da tela (`--fin-*`, `--rel-*`), com hex literal no tema claro. Os pontos que dependiam de apelido que os PRs 8 e 10 vão mexer eram:
+
+- `financeiroMobile.css`: `--fin-surface/-surface-high/-borda/-texto/-texto-2/-mudo` apontavam para `--finm-*` (claro e escuro);
+- `financeiroDesktop.css` e `relatorios.css` (bloco escuro): `--fin-surface`, `--fin-surface-high`, `--rel-surface`, `--rel-surface-high` liam `--color-surface*`.
+
+Todos passaram a valor literal, o mesmo que já resolviam. Não foi criado `constants/coresGraficos.ts`: as cores dos gráficos moram em variáveis CSS (o TS só cita `var(--fin-…)`/`var(--rel-…)`), então o congelamento ficou no CSS de origem; congelar em TS tiraria o ajuste do modo escuro.
+
+| Gráfico | Elemento | Antes | Depois |
+| --- | --- | --- | --- |
+| Fluxo de caixa (Financeiro, desktop) | entradas / saídas | `#2F6FDE` / `#B35C00` | idêntico |
+| | grade e eixo (`--fin-borda`), texto do eixo (`--fin-mudo`), cursor (`--fin-surface-high`) | `#E2E5EA`, `#666E7B`, `#EEF0F3` | idêntico |
+| | tooltip: fundo, texto, texto 2 | `#FFFFFF`, `#1A1D22`, `#4F5661` | idêntico |
+| Fluxo de caixa (Financeiro, mobile) | entradas / saídas | `#2F6FDE` / `#B35C00` | idêntico |
+| | grade, eixo, cursor, tooltip | via `--finm-*` = `#E2E5EA`, `#666E7B`, `#EEF0F3`, `#FFFFFF`, `#1A1D22`, `#4F5661` | literais, mesmos valores |
+| Faturamento e Ordens (Relatórios) | série atual / anterior | `#2F6FDE` / `#B35C00` | idêntico |
+| | grade/eixo `#E2E5EA`, texto `#666E7B`, cursor de linha `#C9CED6`, cursor de barra `#EEF0F3` | | idêntico |
+| Sparkline (Relatórios) | série | `#2F6FDE` | idêntico |
+| (escuro, pausado) | `--fin-surface/-surface-high`, `--rel-surface/-surface-high` | `#151518` / `#1C1C21` via `--color-*` | literais `#151518` / `#1C1C21` |
+
+- **Muda na tela:** Nada. Os tokens novos não têm uso e os valores congelados são os que já valiam.
+- Diff do CSS do `dist/` (`main` × branch): só o `:root` novo em `app.css` e 4 linhas em `FinanceiroPage.css`, `PeriodoModal.css` e `RelatoriosPage.css` (variáveis dos gráficos, de `var(…)` para o mesmo valor literal).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
+**NÃO validado:** navegador.
