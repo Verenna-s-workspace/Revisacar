@@ -55,7 +55,7 @@ function PlaceholderPage({ page, onNav, isMobile, onNewOS }: { page: NavPage; on
     </div>
   );
   if (isMobile) return (
-    <div style={{ background: tokens.color.bg, minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
       <MobileSafeTop />{content}<MobileNav active={page} onNav={onNav} onNewOS={onNewOS} />
     </div>
   );
@@ -73,14 +73,14 @@ function PlaceholderPage({ page, onNav, isMobile, onNewOS }: { page: NavPage; on
 
 function ShellPage({ page, onNav, isMobile, onNewOS, semCabecalho = false, mobileSemRecuo = false, children }: { page: NavPage; onNav: (p: NavPage) => void; isMobile: boolean; onNewOS: () => void; /** Desktop: a tela traz o próprio cabeçalho (sem o "Olá, …" nem o respiro padrão). */ semCabecalho?: boolean; /** Celular: a tela é de borda a borda e traz o próprio topo (incluindo o olhinho da privacidade), como Clientes. */ mobileSemRecuo?: boolean; children: React.ReactNode }) {
   if (isMobile && mobileSemRecuo) return (
-    <div style={{ background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
       <MobileSafeTop />
       {children}
       <MobileNav active={page} onNav={onNav} onNewOS={onNewOS} />
     </div>
   );
   if (isMobile) return (
-    <div style={{ background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
+    <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       <MobileSafeTop />
       {TELAS_COM_PRIVACIDADE.includes(page) && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '4px 4px 0' }}><BotaoPrivacidade variante="mobile" /></div>
@@ -150,7 +150,7 @@ function DashboardConteudo({ onNewOS, onLoadOS, onNewOSComPrefill, onOpenLearnin
       );
     }
     return (
-      <div style={{ background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
         <MaisPage onNav={handleNav} />
         <MobileNav active="mais" onNav={handleNav} onNewOS={onNewOS} />
       </div>

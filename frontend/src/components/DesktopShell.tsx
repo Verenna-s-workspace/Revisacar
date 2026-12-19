@@ -25,12 +25,12 @@ interface Props {
 
 export function DesktopShell({ page, onNav, onNewOS, recuo = false, children }: Props) {
   return (
-    <div style={{ display: 'flex', minHeight: '100dvh', background: 'var(--color-bg)' }}>
+    <div style={{ display: 'flex', minHeight: '100dvh', background: 'var(--os-bg-canvas)' }}>
       <Sidebar active={page} onNav={onNav} onNewOS={onNewOS} />
       <main
         style={{
           flex: 1, minWidth: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column',
-          background: 'var(--color-bg)',
+          background: 'var(--os-bg-canvas)',
         }}
       >
         <BarraTopoDesktop page={page} onNav={onNav} />

@@ -103,7 +103,7 @@ export function SeletorDono({ clientes, value, onChange, name, autoFocus }: Sele
               role="listbox" aria-label="Clientes cadastrados"
               style={{
                 maxHeight: 188, overflowY: 'auto', borderRadius: 12,
-                border: `1px solid ${tokens.color.border}`, background: tokens.color.bg,
+                border: `1px solid ${tokens.color.border}`, background: 'var(--os-bg-surface)',
               }}
             >
               {filtrados.length === 0 ? (

@@ -2409,3 +2409,30 @@ Casos que fogem de "1 por tela": `ClientesDesktop` (3) e `VeiculosDesktop` (3) t
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
 **NÃO validado:** navegador (a contagem de botões é estática).
+## Fase 6, PR 5: fundo de página (canvas) e superfície separados, sem mudar cor (2026-12-19, branch `refactor/fundo-superficie`, empilhado sobre `chore/css-morto`)
+
+Os dois papéis que usavam `--color-bg`/`#fff` passam a ter token próprio: `var(--os-bg-canvas)` (fundo da página, atrás dos cards) e `var(--os-bg-surface)` (card, modal, input, popover, menu, linha de lista, barra fixa). Os dois ainda valem `#FFFFFF`, então nada muda. Empilhado porque o PR 4 poda os mesmos CSS (`dashboard.css`, `*Mobile.css`).
+
+**Canvas (para você revisar antes do PR 9)**
+- CSS: `body` (`index.css`), `.os-page` (Ordens desktop, era `--os-bg`), `.auth-page`, `.agm-shell` (Agenda mobile).
+- TS/TSX (raízes de tela): `App.tsx` (tela de aviso), `DesktopShell` (raiz e `main`), `PaginaFaseOS`, mobile de `VeiculosPage`, `AlertasPage`, `AtendimentoPage`, `RelatoriosPage`, `ServicosPage`, `OrdensPage`, `ClientesPage`, `EstoquePage`, `Dashboard.tsx` (4 raízes), `ChecklistEntradaPage`, `ChecklistDiagnosticoPage`, `OrcamentoPublicoPage`, `AcessoEquipePage`.
+
+**Surface**
+- `.inp` (campo), `.topbar` (barra do topo mobile/checklists, `color-mix` 90%), os 2 degradês de rolagem de `.rv-sb__corpo` (sidebar), bolas dos interruptores (`.sys-switch__bola`, `.sys-modal__switch-track::after`, `.auth-switch-thumb`), Ordens desktop (`.os-busca`, `.os-popover`, `.os-campo select`, `.os-card`, `.os-linha`, `.os-menu`, antes `--os-surface`), auth (`.inp:not(.error)`, `.auth-picker-trigger`, `.auth-pin-box`, `.auth-pin-key:hover`), `SeletorDono`.
+
+**Dúvidas e o que ficou como está**
+1. `--color-bg-alt` (`#FAFAF8`, **não é branco**): `.inp-textarea`, `.dashboard-order-row:hover` e `PhotoGrid` (`tokens.color.bgAlt` ×2). Trocar mudaria a cor; seção 4, item 7 manda manter o valor. Fica fora do PR.
+2. `.rv-sb__dica { color: var(--color-bg) }`: é cor de texto (branco sobre o fundo escuro da dica), não fundo.
+3. `.auth-pin-key:hover` foi para surface (mesmo branco de hoje); como é estado de hover, talvez devesse ser `--os-bg-hover` num PR futuro.
+4. Fora do app e não tocados: `landing/landing.css` (5 `#fff`, página de marketing com CSS próprio), `PlacaMercosul.css` (o branco é o da placa real), `ignicao.css` (animação).
+5. Blocos `body.dark` não foram tocados. Efeito colateral no modo escuro (pausado): os usos trocados deixam de acompanhar `--color-bg` no escuro, porque `--os-bg-canvas`/`--os-bg-surface` só têm valor claro.
+6. Sidebar e barra do topo desktop não leem `--color-bg`: a sidebar usa tokens `--color-surface`/próprios e `BarraTopoDesktop` usa `--tb-bg: #FFFFFF`; ficam como surface (seção 4, item 6) sem alteração.
+
+**Achado que afeta o PR 9 (decisão sua):** quase toda tela tem um token local `--xx-bg: #FFFFFF` usado como fundo da raiz da tela (`--ve-bg`, `--vem-bg`, `--fin-bg`, `--finm-bg`, `--vg-bg`, `--al-bg`, `--alm-bg`, `--at-bg`, `--osm-bg`, `--ag-bg`, `--agm-bg`, `--sv-bg`, `--svm-bg`, `--rel-bg`, `--cl-bg`, `--clm-bg`, `--cfg-bg`, `--es-bg`, `--esm-bg`, `--mais-bg`, e `--bs-bg`/`--tb-bg` da busca e da barra do topo). Eles não estão na lista deste PR e não leem `--os-bg-canvas`. Se o PR 9 só mudar `--os-bg-canvas`, `body`, `DesktopShell` e as raízes inline mudam, mas o fundo de cada tela continua branco e cobre o canvas. Para o canvas aparecer, esses tokens teriam de apontar para `var(--os-bg-canvas)`. Não mexi, para não improvisar.
+
+- **Muda na tela:** Nada.
+- **Prova de que nenhuma cor mudou:** normalizei o CSS gerado dos dois lados (PR 4 × este), trocando `var(--os-bg-canvas)`, `var(--os-bg-surface)`, `var(--color-bg)`, `var(--os-bg)`, `var(--os-surface)` e `#fff/#ffffff` por `#fff` (todos valem branco no tema claro): sobram 2 regras com as mesmas declarações em outra ordem (o minificador reposiciona `background`). Os usos em TSX são strings simples (`'var(--color-bg)'`/`tokens.color.bg` → `'var(--os-bg-canvas)'`/`'var(--os-bg-surface)'`). `tokens.color.bg` ficou sem uso; a definição foi mantida (PR 8/10).
+- Remoção do import de `tokens` em `AlertasPage`, `ClientesPage`, `ServicosPage` e `VeiculosPage` (só serviam para `tokens.color.bg`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/` normalizado.
+**NÃO validado:** navegador.

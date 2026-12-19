@@ -11,7 +11,7 @@ import { Button } from '../../components/system';
 // Só mostra o que o servidor manda em /publico/... (preço cobrado; nunca custo ou margem).
 
 const pagina: React.CSSProperties = {
-  minHeight: '100dvh', background: tokens.color.bg, fontFamily: tokens.fontSans, color: tokens.color.text,
+  minHeight: '100dvh', background: 'var(--os-bg-canvas)', fontFamily: tokens.fontSans, color: tokens.color.text,
   display: 'flex', justifyContent: 'center', padding: '20px 16px 48px', boxSizing: 'border-box',
 };
 const coluna: React.CSSProperties = { width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 14 };
