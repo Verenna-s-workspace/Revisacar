@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useResponsive } from '../hooks/useResponsive';
 import { AppTopbar } from './AppTopbar';
 import type { SaveStatus } from '../types';
-import '../styles/topbar.css';
+import './Topbar.css';
 
 interface TopbarProps {
   saveStatus: SaveStatus;

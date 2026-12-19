@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import '../styles/apptopbar.css';
+import './AppTopbar.css';
 
 /**
  * Barra superior global do RevisaCar (layout compacto/mobile).

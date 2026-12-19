@@ -9,7 +9,7 @@ import { rotuloDoCargo } from '../../utils/cargo';
 import { AppTopbar } from '../AppTopbar';
 import { useNomeOficina } from '../../hooks/useNomeOficina';
 import { semAnimacaoDeLargura, useSidebarColapsada } from '../../hooks/useSidebarColapsada';
-import '../../styles/sidebar.css';
+import './Sidebar.css';
 import { ICONES_PAGINA, ICONES_SIDEBAR } from './SidebarIcons';
 
 /** Telas que mostram valores financeiros — só nelas aparece o botão do Modo Privacidade. */
@@ -30,7 +30,7 @@ export { NAV_ITEMS };
 // ── Sidebar (desktop) ─────────────────────────────────────────────────────────
 //
 // Encostada na lateral, em altura total, com versão expandida e compacta (botão no
-// cabeçalho). Estilos em styles/sidebar.css; ícones em ./SidebarIcons; o estado
+// cabeçalho). Estilos em ./Sidebar.css; ícones em ./SidebarIcons; o estado
 // expandida/compacta fica em hooks/useSidebarColapsada (sobrevive à navegação,
 // porque cada página monta a sua própria <Sidebar>). A assinatura é a mesma de
 // antes — as páginas não mudam. É a própria <aside> que anima a largura, e o
