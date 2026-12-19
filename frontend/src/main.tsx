@@ -1,5 +1,6 @@
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import './styles/tokens.css';
 import './index.css';
 import './styles/comum.css';
 import { App } from './App';
