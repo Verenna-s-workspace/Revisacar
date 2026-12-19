@@ -4,7 +4,7 @@
    com telas reais, ícones em círculos e rodapé colorido. Fonte geométrica (Outfit). */
 
 :root {
-  --vermelho: #e01500;
+  --vermelho: var(--os-primary-default);
   --vermelho-escuro: #b81100;
   --vermelho-fundo: #c51200;
   --rosado: #fdeceb;

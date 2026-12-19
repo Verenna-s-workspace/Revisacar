@@ -338,6 +338,6 @@ const confirmBtn: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: '0.05em',
   cursor: 'pointer',
-  boxShadow: '0 2px 12px rgba(204,20,0,0.35)',
+  boxShadow: '0 2px 12px rgba(224,21,0,0.35)',
   transition: 'opacity 0.15s',
 };

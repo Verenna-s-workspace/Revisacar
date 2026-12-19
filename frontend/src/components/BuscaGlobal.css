@@ -3,14 +3,14 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .rv-busca {
-  --bs-bg: #FFFFFF;
+  --bs-bg: var(--os-bg-canvas);
   --bs-borda: #E2E5EA;
   --bs-texto: #1A1D22;
   --bs-texto-2: #4F5661;
   --bs-mudo: #666E7B;
   --bs-surface: #F3F4F6;
   --bs-ativo: #FDEDEA;
-  --bs-marca: #CC1400;
+  --bs-marca: var(--os-primary-default);
   --bs-foco: #3469EC;
 
   position: fixed;
@@ -33,7 +33,7 @@ body.dark .rv-busca {
   --bs-texto-2: #d4d4d8;
   --bs-mudo: #9ca3af;
   --bs-surface: #1c1c21;
-  --bs-ativo: rgba(204, 20, 0, 0.18);
+  --bs-ativo: rgba(224, 21, 0, 0.18);
 }
 
 @keyframes rv-busca-entra { from { opacity: 0; } to { opacity: 1; } }

@@ -11,7 +11,7 @@
   --vgm-texto-2: #4F5661;
   --vgm-mudo: #666E7B;
   --vgm-sutil: #868D98;
-  --vgm-marca: #E01500;
+  --vgm-marca: var(--os-primary-default);
   --vgm-foco: #3469EC;
   --vgm-crit: #A50C34; --vgm-warn: #934F09; --vgm-info: #12673D;
   --vgm-fonte: var(--font-sans, 'DM Sans', 'Inter', sans-serif);

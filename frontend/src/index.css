@@ -39,54 +39,56 @@
 --mobile-bottom-nav-h: calc(57px + env(safe-area-inset-bottom));
 
   /* Colors — Brand red */
-  --color-ferrari: #CC1400;
-  --color-ferrari-dark: #A01000;
-  --color-ferrari-deep: #740C00;
-  --color-ferrari-glow: rgba(204,20,0,0.14);
-  --color-ferrari-mid: rgba(204,20,0,0.06);
+  --color-ferrari: var(--os-primary-default);
+  --color-ferrari-dark: var(--os-primary-hover);
+  --color-ferrari-deep: var(--os-primary-pressed);
+  --color-ferrari-glow: rgba(224,21,0,0.14); /* derivado */
+  --color-ferrari-mid: rgba(224,21,0,0.06); /* derivado */
 
   /* Colors — Backgrounds */
-  --color-bg: #FFFFFF;
+  --color-bg: var(--os-bg-canvas);
   --color-bg-alt: #FAFAF8;
-  --color-surface: #FFFFFF;
-  --color-surface-high: #EEF0F3;
-  --color-card: #FFFFFF;
+  --color-surface: var(--os-bg-surface);
+  --color-surface-high: var(--os-bg-surface-sunken);
+  --color-card: var(--os-bg-surface);
 
   /* Colors — Borders */
-  --color-border: #E2E5EA;
+  --color-border: var(--os-border-default);
   --color-border-md: #D6D2C8;
-  --color-border-high: #C9CED6;
+  --color-border-high: var(--os-border-strong);
 
   /* Colors — Text */
-  --color-text: #1A1D22;
+  --color-text: var(--os-text-default);
   --color-text-high: #0D0D0D;
-  --color-text-second: #4F5661;
-  --color-muted: #6B6760;
-  --color-subtle: #736E65;   /* era #9A958C (2,8:1); agora 5:1 sobre branco */
-  --color-ghost: #8A857C;    /* era #C8C4BB (1,7:1); só ícones/desabilitado. Texto usa --color-subtle */
+  --color-text-second: var(--os-text-muted);
+  --color-muted: var(--os-text-subtle);
+  --color-subtle: var(--os-text-subtle);
+  --color-ghost: var(--os-text-disabled); /* só ícones/desabilitado. Texto usa --color-subtle */
 
   /* Colors — Status */
-  --color-ok: #1A7F4B;
-  --color-ok-bg: rgba(26,127,75,0.08);
-  --color-ok-border: rgba(26,127,75,0.2);
+  --color-ok: var(--os-success-default);
+  --color-ok-bg: var(--os-success-subtle);
+  --color-ok-border: rgba(21,128,74,0.2); /* derivado */
 
   --color-warn: #B35C00;
   --color-warn-bg: rgba(179,92,0,0.08);
   --color-warn-border: rgba(179,92,0,0.2);
 
-  --color-crit: #CC1400;
-  --color-crit-bg: rgba(204,20,0,0.06);
-  --color-crit-border: rgba(204,20,0,0.2);
+  --color-crit: var(--os-danger-default);
+  --color-crit-bg: var(--os-danger-subtle);
+  --color-crit-border: rgba(200,16,63,0.2); /* derivado */
+  /* Sem equivalente no Figma: mantém o valor antigo de ferrari-dark. Usado só pelo texto crítico do diagnóstico. */
+  --color-crit-dark: #A01000;
 
-  --color-na: #8A8580;
-  --color-na-bg: rgba(138,133,128,0.08);
-  --color-na-border: rgba(138,133,128,0.2);
+  --color-na: var(--os-text-disabled);
+  --color-na-bg: rgba(134,141,152,0.08); /* derivado */
+  --color-na-border: rgba(134,141,152,0.2); /* derivado */
 
   /* Colors — Accent */
-  --color-accent: #CC1400;
-  --color-accent-hover: #E01500;
-  --color-accent-dim: rgba(204,20,0,0.1);
-  --color-accent-light: rgba(204,20,0,0.08);
+  --color-accent: var(--os-primary-default);
+  --color-accent-hover: var(--os-primary-hover);
+  --color-accent-dim: rgba(224,21,0,0.1); /* derivado */
+  --color-accent-light: rgba(224,21,0,0.08); /* derivado */
 
   /* Radius */
   --radius-sm: 4px;
@@ -100,7 +102,7 @@
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
   --shadow-lg: 0 12px 32px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.05);
-  --shadow-ferrari: 0 0 16px rgba(204,20,0,0.25);
+  --shadow-ferrari: 0 0 16px rgba(224,21,0,0.25); /* derivado */
   --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.8);
 
   /* Transitions */
@@ -184,12 +186,12 @@ body {
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: var(--color-surface-high); }
 ::-webkit-scrollbar-thumb { background: var(--color-border-high); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #CC1400; }
+::-webkit-scrollbar-thumb:hover { background: var(--os-primary-default); }
 
-::selection { background: rgba(204,20,0,0.12); color: inherit; }
+::selection { background: rgba(224,21,0,0.12); color: inherit; } /* derivado */
 
 :focus-visible {
-  outline: 2px solid #CC1400;
+  outline: 2px solid var(--os-primary-default);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -227,7 +229,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   box-shadow: none !important;
 }
 
-input[type="checkbox"] { accent-color: #CC1400; }
+input[type="checkbox"] { accent-color: var(--os-primary-default); }
 
 .checklist-item { transition: background 0.15s ease; }
 /* Hover só onde existe mouse; no toque ele "gruda" depois do tap */

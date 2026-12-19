@@ -8,7 +8,7 @@
 
 .cfg-page {
   /* Neutros */
-  --cfg-bg: #FFFFFF;
+  --cfg-bg: var(--os-bg-canvas);
   --cfg-surface: #FFFFFF;
   --cfg-surface-high: #EEF0F3;
   --cfg-hover: #F5F6F8;
@@ -21,8 +21,8 @@
   --cfg-sutil: #868D98;
 
   /* Marca (uma ação principal por painel) e foco */
-  --cfg-marca: #E01500;
-  --cfg-marca-hover: #C21200;
+  --cfg-marca: var(--os-primary-default);
+  --cfg-marca-hover: var(--os-primary-hover);
   --cfg-foco: #3469EC;
 
   --cfg-ativo-bg: #1A1D22;

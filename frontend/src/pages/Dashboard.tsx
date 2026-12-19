@@ -48,7 +48,7 @@ function PlaceholderPage({ page, onNav, isMobile, onNewOS }: { page: NavPage; on
   const nav = NAV_ITEMS.find(n => n.id === page);
   const content = (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 40 }}>
-      <div style={{ width: 72, height: 72, borderRadius: 20, background: 'rgba(204,20,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#CC1400' }}>{nav?.icon}</div>
+      <div style={{ width: 72, height: 72, borderRadius: 20, background: 'rgba(224,21,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--os-primary-default)' }}>{nav?.icon}</div>
       <div style={{ fontWeight: 700, fontSize: '1.1rem', color: tokens.color.text }}>{nav?.label}</div>
       <div style={{ color: tokens.color.muted, fontSize: '0.87rem', textAlign: 'center', maxWidth: 280 }}>Esta tela está em desenvolvimento.</div>
       <Button variant="primary" onClick={() => onNav('dashboard')}>← Dashboard</Button>

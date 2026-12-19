@@ -90,7 +90,7 @@ body:has(.dashboard-modal-backdrop) { overflow: hidden; }
   --nav-icone: #868D98;
   --nav-rotulo: #666E7B;
   --nav-rotulo-ativo: #1A1D22;
-  --nav-ativo: #E01500;
+  --nav-ativo: var(--os-primary-default);
 
   position: fixed;
   bottom: 0;
@@ -334,8 +334,8 @@ body.dark .dashboard-mobile-bottom-nav {
 @media (hover: hover) and (pointer: fine) {
   .dashboard-card--clicavel:hover {
     transform: translateY(-3px);
-    border-color: rgba(204, 20, 0, 0.3);
-    box-shadow: 0 12px 28px -10px rgba(204, 20, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
+    border-color: rgba(224, 21, 0, 0.3);
+    box-shadow: 0 12px 28px -10px rgba(224, 21, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -368,8 +368,8 @@ body.dark .dashboard-mobile-bottom-nav {
     border-color: var(--color-border);
   }
   50% {
-    box-shadow: 0 19px 28px -10px rgba(204, 20, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
-    border-color: rgba(204, 20, 0, 0.3);
+    box-shadow: 0 19px 28px -10px rgba(224, 21, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
+    border-color: rgba(224, 21, 0, 0.3);
   }
 }
 
@@ -377,8 +377,8 @@ body.dark .dashboard-mobile-bottom-nav {
 @media (prefers-reduced-motion: reduce) {
   .destaque-aura {
     animation: none;
-    box-shadow: 0 12px 28px -10px rgba(204, 20, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
-    border-color: rgba(204, 20, 0, 0.3);
+    box-shadow: 0 12px 28px -10px rgba(224, 21, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.06);
+    border-color: rgba(224, 21, 0, 0.3);
   }
   .dashboard-card--clicavel,
   .privacidade-grafico__conteudo,

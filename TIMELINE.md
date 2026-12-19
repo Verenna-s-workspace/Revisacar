@@ -2480,3 +2480,65 @@ Os dois papéis que usavam `--color-bg`/`#fff` passam a ter token próprio: `var
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/` normalizado.
 **NÃO validado:** navegador.
+
+
+## Fase 6, PR 8: valores da paleta do Figma (2026-12-19, branch `feat/paleta-valores`)
+
+**Este PR muda a cor das telas.** O fundo da página continua branco (`--os-bg-canvas: #ffffff`; vira `#F6F7F9` no PR 9).
+
+### Apelidos repontados (`src/index.css`, tema claro)
+| Apelido | Antes | Agora |
+|---|---|---|
+| `--color-ferrari`, `--color-accent`, `--color-crit` (marca) | `#CC1400` | `--os-primary-default` `#E01500` (crit: ver abaixo) |
+| `--color-accent-hover` | `#E01500` (mais claro que a base) | `--os-primary-hover` `#BA1100` |
+| `--color-ferrari-dark` | `#A01000` | `--os-primary-hover` `#BA1100` |
+| `--color-ferrari-deep` | `#740C00` | `--os-primary-pressed` `#940E00` |
+| `--color-ferrari-glow/-mid`, `--color-accent-dim/-light`, `--shadow-ferrari`, `::selection` | `rgba(204,20,0,α)` | `rgba(224,21,0,α)` (derivado) |
+| `--color-crit` | `#CC1400` | `--os-danger-default` `#C8103F` |
+| `--color-crit-bg` | `rgba(204,20,0,0.06)` | `--os-danger-subtle` `#FFF0F3` (sólido) |
+| `--color-crit-border` | `rgba(204,20,0,0.2)` | `rgba(200,16,63,0.2)` (derivado) |
+| `--color-ok` / `-bg` / `-border` | `#1A7F4B` / `rgba(26,127,75,.08)` / `rgba(26,127,75,.2)` | `#15804A` / `#EEFBF3` (sólido) / `rgba(21,128,74,.2)` (derivado) |
+| `--color-bg` | `#FFFFFF` | `--os-bg-canvas` (ainda `#FFFFFF`) |
+| `--color-surface`, `--color-card` | `#FFFFFF` | `--os-bg-surface` |
+| `--color-surface-high` | `#EEF0F3` | `--os-bg-surface-sunken` (igual) |
+| `--color-border` / `--color-border-high` | `#E2E5EA` / `#C9CED6` | `--os-border-default` / `--os-border-strong` (iguais) |
+| `--color-text` / `--color-text-second` | `#1A1D22` / `#4F5661` | `--os-text-default` / `--os-text-muted` (iguais) |
+| `--color-muted` | `#6B6760` (quente) | `--os-text-subtle` `#666E7B` |
+| `--color-subtle` | `#736E65` (quente) | `--os-text-subtle` `#666E7B` |
+| `--color-ghost` | `#8A857C` (quente) | `--os-text-disabled` `#868D98` |
+| `--color-na` / `-bg` / `-border` | `#8A8580` / `rgba(138,133,128,.08/.2)` | `#868D98` / `rgba(134,141,152,.08/.2)` (derivado) |
+
+**Mantidos (sem equivalente no Figma):** `--color-text-high #0D0D0D`, `--color-border-md #D6D2C8`, `--color-bg-alt #FAFAF8`, `--color-warn*` (`#B35C00` e derivados), sombras (menos a `--shadow-ferrari`, que só trocou o tom do vermelho). **Novo:** `--color-crit-dark: #A01000` (mantém o valor antigo de `ferrari-dark`), usado só pelos três textos críticos do diagnóstico (`.osd-item__obs`, `.osd-st`, `.osd-res__lin`), para não virarem `#BA1100`.
+
+### Paletas locais
+- 20 `--xx-marca` (inclui `--sm-marca` em `modal.css`, `--tb-marca`, `--os-marca` das Ordens e `--bs-marca`, que era `#CC1400`) → `var(--os-primary-default)`.
+- 14 `--xx-marca-hover` (`#C21200`) → `var(--os-primary-hover)` (`#BA1100`).
+- 22 `--xx-bg: #FFFFFF` (fundo de raiz de cada tela) → `var(--os-bg-canvas)` (decisão da usuária: no PR 8). Ainda branco.
+- Os demais valores locais (`--xx-borda`, `--xx-texto`, `--xx-mudo`…) já eram os hex do Figma e ficam como estão até o PR 10.
+- `rgba(204,20,0,α)` → `rgba(224,21,0,α)` em `Sidebar.css`, `Topbar.css`, `dashboard.css`, `auth.css`, `BuscaGlobal.css` (`--bs-ativo`), `estilos_botao.ts`, `CameraCapture.tsx`, `Dashboard.tsx` (derivado).
+- Hex literais `#CC1400`/`#E01500` → `var(--os-primary-default)`: `index.css` (barra de rolagem `:hover`, `:focus-visible`, `accent-color` do checkbox), os 11 fallbacks `var(--color-accent, #CC1400)`, `dashboard.css` (`--nav-ativo`), `landing.css` (`--vermelho`), `Dashboard.tsx`.
+- **Fora, de propósito:** `categoriaLabels.ts` (`PALETA_DONUT`, gráfico), `exportPDF.ts`, logos em `public/`, `manifest.json` e `index.html` (já `#e01500`).
+- `--color-ferrari-dark` em `auth.css` (`.auth-switch`, botão pressionado) passa a `#BA1100` junto com o resto.
+
+### Muda na tela (conferir no navegador)
+- **Marca** `#CC1400` → `#E01500` (mais clara): botões primários, links, foco, realces, checkbox, barra de rolagem, seleção de texto.
+- **Hover do botão primário** fica mais escuro que a base (antes ficava mais claro).
+- **Neutros mais frios:** textos `muted`, `subtle`, `ghost` e `na` saem do cinza quente (`#6B6760`, `#736E65`, `#8A857C`, `#8A8580`) para o frio do Figma.
+- **Erros mais carmim:** tudo que lê `--color-crit*` vai de `#CC1400` para `#C8103F`; fundo do erro passa de translúcido a `#FFF0F3` sólido (só diferente em cima de fundo não branco).
+- **Sucesso:** `#1A7F4B` → `#15804A`, fundo `#EEFBF3` sólido.
+- Sombras e brilhos avermelhados (`shadow-ferrari`, glow da sidebar, cartões do dashboard) com o novo vermelho.
+- O texto crítico do diagnóstico fica em `#A01000` (tijolo), enquanto o erro virou `#C8103F` (carmim): possível descompasso visual, a decidir.
+- Modo escuro: não validado. O bloco `body.dark` não foi alterado.
+
+### Prova de que os gráficos não mudaram
+Comparei o CSS gerado em `dist/` da `main` com o da branch para tudo que o gráfico lê: variáveis `--fin-*`, `--finm-*`, `--rel-*` (série, grade, eixo, cursor, tooltip, legenda) e as regras `.fin-tooltip*`, `.rel-tooltip*`, `.fin-legenda*`, `.rel-legenda*`, `.fin-grafico`, `.rel-grafico`, `.fin-despesas__ponto`, `.finm-despesa__ponto`. **Diferença nesses itens: vazia.** As únicas variáveis `--fin/finm/rel` que mudam são `--xx-bg`, `--xx-marca` e `--xx-marca-hover`, e nenhuma regra de gráfico as lê (busca no CSS). O donut usa `PALETA_DONUT` (literal, intocado) e o tooltip padrão do recharts. Nenhum gráfico lia uma cor alterada que não tivesse sido congelada no PR 1.
+
+### Decisões em aberto (listadas, não resolvidas)
+- Checkbox global: Figma pede grafite (`--os-control-checked`); aqui só foi para a marca nova.
+- `:focus-visible` global segue em marca (o Figma tem `--os-focus-ring` azul).
+- Tom do texto crítico do diagnóstico (`--color-crit-dark`, `#A01000`) × erro `#C8103F`.
+- `--color-ok-bg` e `--color-crit-bg` agora sólidos (token `subtle`); se alguma tela usa sobre fundo cinza, trocar por rgba derivado.
+- `#FDEDEA` e `#FFF1EE` (fundos suaves de marca nas paletas locais) mantidos.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos como na `main`), `npm run knip`, `npm run build`, prova dos gráficos acima.
+**NÃO validado:** navegador, modo escuro.

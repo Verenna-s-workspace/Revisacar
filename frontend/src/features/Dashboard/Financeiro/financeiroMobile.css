@@ -8,7 +8,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .finm-page {
-  --finm-bg: #FFFFFF;
+  --finm-bg: var(--os-bg-canvas);
   --finm-surface: #FFFFFF;
   --finm-surface-high: #EEF0F3;
   --finm-borda: #E2E5EA;
@@ -17,7 +17,7 @@
   --finm-texto-2: #4F5661;
   --finm-mudo: #666E7B;
   --finm-sutil: #868D98;
-  --finm-marca: #E01500;
+  --finm-marca: var(--os-primary-default);
   --finm-foco: #3469EC;
   --finm-ok: #12673D;
   --finm-ok-bg: #EEFBF3;

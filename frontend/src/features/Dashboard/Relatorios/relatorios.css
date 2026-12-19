@@ -6,7 +6,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .rel-page {
-  --rel-bg: #FFFFFF;
+  --rel-bg: var(--os-bg-canvas);
   --rel-surface: #FFFFFF;
   --rel-surface-high: #EEF0F3;
   --rel-borda: #E2E5EA;
@@ -18,8 +18,8 @@
   --rel-perigo: #A50C34;
   --rel-ok: #12673D;
 
-  --rel-marca: #E01500;
-  --rel-marca-hover: #C21200;
+  --rel-marca: var(--os-primary-default);
+  --rel-marca-hover: var(--os-primary-hover);
   --rel-foco: #3469EC;
 
   /* Mesma paleta dos gráficos da tela de Financeiro */

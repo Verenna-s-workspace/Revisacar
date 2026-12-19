@@ -7,7 +7,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .al-page {
-  --al-bg: #FFFFFF;
+  --al-bg: var(--os-bg-canvas);
   --al-surface: #FFFFFF;
   --al-surface-high: #EEF0F3;
   --al-borda: #E2E5EA;

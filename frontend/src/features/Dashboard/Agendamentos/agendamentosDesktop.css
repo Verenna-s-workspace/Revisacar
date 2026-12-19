@@ -12,7 +12,7 @@
 
 .ag-page {
   /* Neutros */
-  --ag-bg: #FFFFFF;
+  --ag-bg: var(--os-bg-canvas);
   --ag-surface: #FFFFFF;
   --ag-surface-high: #EEF0F3;
   --ag-painel: #F6F7F9;
@@ -25,8 +25,8 @@
   --ag-sutil: #868D98;
 
   /* Marca, foco e destaque de "hoje" (Figma) */
-  --ag-marca: #E01500;
-  --ag-marca-hover: #C21200;
+  --ag-marca: var(--os-primary-default);
+  --ag-marca-hover: var(--os-primary-hover);
   --ag-foco: #3469EC;
   --ag-hoje-bg: #FFF1EE;
   --ag-hoje-fg: #BA1100;

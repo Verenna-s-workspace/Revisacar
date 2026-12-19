@@ -9,7 +9,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .esm-page {
-  --esm-bg: #FFFFFF;
+  --esm-bg: var(--os-bg-canvas);
   --esm-surface: #FFFFFF;
   --esm-surface-high: #EEF0F3;
   --esm-borda: #E2E5EA;
@@ -18,8 +18,8 @@
   --esm-texto-2: #4F5661;
   --esm-mudo: #666E7B;
   --esm-sutil: #868D98;
-  --esm-marca: #E01500;
-  --esm-marca-hover: #C21200;
+  --esm-marca: var(--os-primary-default);
+  --esm-marca-hover: var(--os-primary-hover);
   --esm-foco: #3469EC;
   --esm-chip-ativo-bg: #1A1D22;
   --esm-chip-ativo-fg: #FFFFFF;

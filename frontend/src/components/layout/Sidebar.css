@@ -216,7 +216,7 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(204, 20, 0, 0.1) 0%, rgba(204, 20, 0, 0.025) 62%, rgba(204, 20, 0, 0) 100%),
+    linear-gradient(180deg, rgba(224, 21, 0, 0.1) 0%, rgba(224, 21, 0, 0.025) 62%, rgba(224, 21, 0, 0) 100%),
     var(--color-surface);
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
 }
@@ -261,7 +261,7 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .rv-sb__card-btn svg { width: 17px; height: 17px; color: var(--color-ferrari); stroke-width: 2.2; }
-.rv-sb__card-btn:hover { border-color: rgba(204, 20, 0, 0.5); }
+.rv-sb__card-btn:hover { border-color: rgba(224, 21, 0, 0.5); }
 .rv-sb__card-btn:focus-visible { outline: 2px solid var(--color-ferrari); outline-offset: 2px; }
 
 /* Compacta: o cartão some e o botão vira um círculo branco com o + vermelho. */
@@ -280,8 +280,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border-color: rgba(204, 20, 0, 0.35);
-  box-shadow: 0 1px 3px rgba(204, 20, 0, 0.18);
+  border-color: rgba(224, 21, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(224, 21, 0, 0.18);
 }
 .rv-sb[data-colapsada="true"] .rv-sb__card-btn svg { width: 19px; height: 19px; }
 

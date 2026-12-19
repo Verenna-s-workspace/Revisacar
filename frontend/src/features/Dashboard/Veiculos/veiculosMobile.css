@@ -5,7 +5,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .vem-page {
-  --vem-bg: #FFFFFF;
+  --vem-bg: var(--os-bg-canvas);
   --vem-surface: #FFFFFF;
   --vem-surface-high: #EEF0F3;
   --vem-borda: #E2E5EA;
@@ -14,7 +14,7 @@
   --vem-texto-2: #4F5661;
   --vem-mudo: #666E7B;
   --vem-sutil: #868D98;
-  --vem-marca: #E01500;
+  --vem-marca: var(--os-primary-default);
   --vem-foco: #3469EC;
   --vem-chip-ativo-bg: #1A1D22;
   --vem-chip-ativo-fg: #FFFFFF;

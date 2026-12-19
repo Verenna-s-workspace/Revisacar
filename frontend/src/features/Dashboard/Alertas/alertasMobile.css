@@ -7,7 +7,7 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .alm-page {
-  --alm-bg: #FFFFFF;
+  --alm-bg: var(--os-bg-canvas);
   --alm-surface: #FFFFFF;
   --alm-surface-high: #EEF0F3;
   --alm-borda: #E2E5EA;

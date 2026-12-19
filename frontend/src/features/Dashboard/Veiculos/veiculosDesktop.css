@@ -6,7 +6,7 @@
 
 .ve-page {
   /* Neutros */
-  --ve-bg: #FFFFFF;
+  --ve-bg: var(--os-bg-canvas);
   --ve-surface: #FFFFFF;
   --ve-surface-high: #EEF0F3;
   --ve-borda: #E2E5EA;
@@ -17,8 +17,8 @@
   --ve-sutil: #868D98;
 
   /* Marca e foco */
-  --ve-marca: #E01500;
-  --ve-marca-hover: #C21200;
+  --ve-marca: var(--os-primary-default);
+  --ve-marca-hover: var(--os-primary-hover);
   --ve-foco: #3469EC;
 
   --ve-chip-ativo-bg: #1A1D22;
