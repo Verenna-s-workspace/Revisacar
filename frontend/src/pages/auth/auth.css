@@ -26,7 +26,7 @@
     max(16px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
-  background: var(--color-bg);
+  background: var(--os-bg-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
 }
@@ -202,7 +202,7 @@
   left: 4px;
   width: calc(50% - 4px);
   border-radius: 999px;
-  background: #fff;
+  background: var(--os-bg-surface);
   box-shadow: 0 4px 14px rgba(70, 4, 0, 0.25);
   transform: translate3d(0, 0, 0);
   transition: transform 0.55s var(--auth-ease);
@@ -373,7 +373,7 @@
   font-size: 0.92rem;
 }
 .auth-form-inner .inp:not(.error) {
-  background: var(--color-bg);
+  background: var(--os-bg-surface);
   border-color: transparent;
 }
 .auth-form-inner .inp:hover { box-shadow: none; }
@@ -441,7 +441,7 @@
   padding: 8px 14px;
   border-radius: 14px;
   border: 1px solid transparent;
-  background: var(--color-bg);
+  background: var(--os-bg-surface);
   text-align: left;
   font-family: inherit;
   cursor: pointer;
@@ -509,7 +509,7 @@
   place-items: center;
   border-radius: 14px;
   border: 1.5px solid transparent;
-  background: var(--color-bg);
+  background: var(--os-bg-surface);
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--color-text);
@@ -535,7 +535,7 @@
   cursor: pointer;
   transition: background-color 0.12s ease, transform 0.1s ease, opacity 0.15s ease;
 }
-.auth-pin-key:hover:not(:disabled) { background: var(--color-bg); }
+.auth-pin-key:hover:not(:disabled) { background: var(--os-bg-surface); }
 .auth-pin-key:active:not(:disabled) { transform: scale(0.95); }
 .auth-pin-key:disabled { cursor: not-allowed; opacity: 0.5; }
 .auth-pin-key.is-muted { color: var(--color-muted); }
