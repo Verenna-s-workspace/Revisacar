@@ -31,7 +31,7 @@ function TelaCarregando() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'var(--color-bg)'
+      background: 'var(--os-bg-canvas)'
     }}>
       <div style={{
         padding: '20px',

@@ -207,7 +207,7 @@ export function EstoquePage({ onNav, isMobile, onNewOS, initialSearch }: Estoque
   // Celular: tela redesenhada em ./Estoque (EstoqueMobile). Tocar num item/kit abre o modal de detalhes.
   if (isMobile) {
     return (
-      <div style={{ background: 'var(--color-bg)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
         <MobileSafeTop />
         <EstoqueMobile
           itens={itens}

@@ -37,7 +37,7 @@
   padding: 28px 32px 40px;
   flex: 1 0 auto;
   min-height: 100%;
-  background: var(--os-bg);
+  background: var(--os-bg-canvas);
   color: var(--os-texto);
   font-family: var(--os-fonte);
 }
@@ -91,7 +91,7 @@ body.dark .os-page {
 .os-busca {
   display: flex; align-items: center; gap: 8px;
   width: 280px; height: 36px; padding: 0 12px;
-  border: 1px solid var(--os-borda); border-radius: 6px; background: var(--os-surface);
+  border: 1px solid var(--os-borda); border-radius: 6px; background: var(--os-bg-surface);
   color: var(--os-sutil); cursor: text;
 }
 .os-busca:focus-within { border-color: var(--os-foco); box-shadow: 0 0 0 2px color-mix(in srgb, var(--os-foco) 25%, transparent); }
@@ -108,14 +108,14 @@ body.dark .os-page {
 .os-popover {
   position: absolute; z-index: 20; top: calc(100% + 6px); right: 0;
   width: 248px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
-  background: var(--os-surface); border: 1px solid var(--os-borda); border-radius: 8px;
+  background: var(--os-bg-surface); border: 1px solid var(--os-borda); border-radius: 8px;
   box-shadow: var(--os-sombra-menu);
 }
 .os-campo { display: flex; flex-direction: column; gap: 6px; }
 .os-campo > span { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--os-texto); }
 .os-campo select {
   height: 36px; padding: 0 10px; border: 1px solid var(--os-borda-forte); border-radius: 6px;
-  background: var(--os-surface); color: var(--os-texto);
+  background: var(--os-bg-surface); color: var(--os-texto);
   font-family: inherit; font-size: 14px; line-height: 20px;
 }
 .os-campo select:focus-visible { outline: 2px solid var(--os-foco); outline-offset: 1px; }
@@ -124,7 +124,7 @@ body.dark .os-page {
 /* ── Cartão da tabela ────────────────────────────────────────────────────── */
 .os-card {
   display: flex; flex-direction: column;
-  background: var(--os-surface); border: 1px solid var(--os-borda); border-radius: 8px;
+  background: var(--os-bg-surface); border: 1px solid var(--os-borda); border-radius: 8px;
 }
 .os-card__rolagem { overflow-x: auto; border-radius: 8px 8px 0 0; }
 .os-tabela { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: collapse; }
@@ -144,7 +144,7 @@ body.dark .os-page {
   vertical-align: middle; overflow: hidden;
 }
 .os-tabela tbody tr:first-child td { border-top: 0; }
-.os-linha { background: var(--os-surface); cursor: pointer; transition: background 0.1s ease; }
+.os-linha { background: var(--os-bg-surface); cursor: pointer; transition: background 0.1s ease; }
 .os-linha:hover, .os-linha--menu { background: var(--os-surface-high); }
 .os-linha:focus-visible { outline-offset: -2px; }
 
@@ -167,7 +167,7 @@ body.dark .os-page {
 .os-menu {
   position: fixed; z-index: var(--z-modal, 9999);
   min-width: 176px; padding: 4px; display: flex; flex-direction: column;
-  background: var(--os-surface); border: 1px solid var(--os-borda); border-radius: 8px;
+  background: var(--os-bg-surface); border: 1px solid var(--os-borda); border-radius: 8px;
   box-shadow: var(--os-sombra-menu); font-family: var(--os-fonte);
 }
 .os-menu__sep { height: 1px; margin: 4px 0; background: var(--os-borda); }
