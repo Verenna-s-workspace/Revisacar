@@ -57,7 +57,7 @@ export function PaginaFaseOS({
   );
 
   return (
-    <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--color-bg)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
+    <div style={{ fontFamily: 'var(--font-sans)', background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       {isDesktop ? (
         <BarraTopoDesktop
           page="ordens"

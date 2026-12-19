@@ -62,7 +62,7 @@ export function AcessoEquipePage({ codigo, children }: Props) {
   return (
     <div style={{
       minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      padding: 24, background: 'var(--color-bg, #fff)', color: 'var(--color-text, #111)',
+      padding: 24, background: 'var(--os-bg-canvas)', color: 'var(--color-text, #111)',
       fontFamily: 'inherit',
     }}>
       <div style={{ maxWidth: 380, width: '100%', textAlign: 'center' }} role={erro ? 'alert' : 'status'}>

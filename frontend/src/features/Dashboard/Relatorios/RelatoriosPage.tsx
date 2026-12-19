@@ -89,7 +89,7 @@ export function RelatoriosPage({
     return (
       <div
         style={{
-          background: 'var(--color-bg)',
+          background: 'var(--os-bg-canvas)',
           minHeight: '100dvh',
           paddingBottom: 'var(--mobile-bottom-nav-h)',
           display: 'flex',

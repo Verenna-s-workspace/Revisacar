@@ -11,7 +11,7 @@
  * Pesos 400/500/700 (o 600 do Figma vira 700, como no resto do redesign).
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-.agm-shell { background: #FFFFFF; }
+.agm-shell { background: var(--os-bg-canvas); }
 
 .agm {
   /* Neutros (mesmos valores do desktop e de Veículos) */
