@@ -2297,6 +2297,12 @@ KpiCards.tsx e ContasWidget.tsx apagados (nenhuma tela renderizava os componente
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
 
+## Fase 6, PR 2: `constants/index.ts` separado em `tokens.ts` e `checklist.ts` (2026-12-18, branch `refactor/constants-split`)
+
+`constants/tokens.ts` guarda o objeto `tokens` (fontes, cores, raios, sombras, transições). `constants/checklist.ts` guarda `SECTIONS`, `STATUS_CONFIG` (OK/Atenção/Crítico/N/A, que lê `tokens`), `COMBUSTIVEL_OPTIONS` e `NIVEL_COMBUSTIVEL_OPTIONS`. O `index.ts` ficou com `API_BASE` (que não é de nenhum dos dois) e reexporta o resto, então os ~45 importadores não foram tocados. Mudança de bloco, sem reformatar: o conteúdo movido é idêntico ao anterior (conferido linha a linha, ignorando linhas em branco).
+
+- **Muda na tela:** Nada.
+- Diff do CSS do `dist/` (`main` × branch): vazio.
 ## Fase 6, PR 1: `tokens.css` com a paleta do Figma (sem uso) e gráficos congelados (2026-12-18, branch `chore/tokens-base`)
 
 Novo `frontend/src/styles/tokens.css`, importado em `main.tsx` antes de `index.css`, com todos os tokens `--os-<grupo>-<nome>` da paleta do Figma (superfícies, bordas, texto, marca, feedback) e os status da OS como `--os-status-<id>-{dot,bg,border,text}` (ids do código; `bg/border/text` copiados do `Status.css`). `em_orcamento` tem token com `bg/border/text` derivados (neutros) e **sem classe**; `--os-status-cancelada-dot` existe sem uso. `--os-bg-canvas` vale `#FFFFFF` com o comentário TEMP (vira `#F6F7F9` no PR 9). Nenhum arquivo usa os tokens ainda; `--color-*` e os `--os-*` em português não foram tocados.
