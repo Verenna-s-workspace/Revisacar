@@ -48,8 +48,9 @@
 
 body.dark .rel-page {
   --rel-bg: var(--color-bg, #09090b);
-  --rel-surface: var(--color-surface, #151518);
-  --rel-surface-high: var(--color-surface-high, #1c1c21);
+  /* Gráfico congelado (Fase 6): literais, não leem --color-* */
+  --rel-surface: #151518;
+  --rel-surface-high: #1c1c21;
   --rel-borda: rgba(255, 255, 255, 0.1);
   --rel-borda-forte: rgba(255, 255, 255, 0.18);
   --rel-texto: #f4f4f5;
