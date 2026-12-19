@@ -2296,3 +2296,13 @@ KpiCards.tsx e ContasWidget.tsx apagados (nenhuma tela renderizava os componente
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## Fase 6, PR 2: `constants/index.ts` separado em `tokens.ts` e `checklist.ts` (2026-12-18, branch `refactor/constants-split`)
+
+`constants/tokens.ts` guarda o objeto `tokens` (fontes, cores, raios, sombras, transições). `constants/checklist.ts` guarda `SECTIONS`, `STATUS_CONFIG` (OK/Atenção/Crítico/N/A, que lê `tokens`), `COMBUSTIVEL_OPTIONS` e `NIVEL_COMBUSTIVEL_OPTIONS`. O `index.ts` ficou com `API_BASE` (que não é de nenhum dos dois) e reexporta o resto, então os ~45 importadores não foram tocados. Mudança de bloco, sem reformatar: o conteúdo movido é idêntico ao anterior (conferido linha a linha, ignorando linhas em branco).
+
+- **Muda na tela:** Nada.
+- Diff do CSS do `dist/` (`main` × branch): vazio.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
+**NÃO validado:** navegador.
