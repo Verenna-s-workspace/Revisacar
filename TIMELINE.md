@@ -2286,3 +2286,13 @@ LancamentoSheet e a folha de ReservaMobile viraram Modal padrão (cabeçalho, de
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
 **NÃO validado:** navegador.
+
+## refactor(frontend): remove KpiCards e ContasWidget (sem uso) e move os tipos para types.ts (2026-12-17, branch `refactor/remove-kpicards-contaswidget`)
+
+KpiCards.tsx e ContasWidget.tsx apagados (nenhuma tela renderizava os componentes). ResumoFinanceiro e TipoContas foram para Financeiro/types.ts e os imports foram ajustados.
+
+- **Muda na tela:** Nada: os componentes não eram renderizados em lugar nenhum.
+- `eslint-suppressions.json` atualizado (`npm run lint:suppressions`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`.
+**NÃO validado:** navegador.

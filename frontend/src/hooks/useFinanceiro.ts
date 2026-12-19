@@ -3,7 +3,7 @@ import { api } from '../utils/api';
 import { mensagemDoErro } from '../utils/api_erro';
 import { fusoDoNavegador } from '../utils/fuso';
 import type { Transacao, Categorias } from '../features/Dashboard/Financeiro/types';
-import type { ResumoFinanceiro } from '../features/Dashboard/Financeiro/KpiCards';
+import type { ResumoFinanceiro } from '../features/Dashboard/Financeiro/types';
 
 const CATEGORIAS_VAZIAS: Categorias = { entrada: [], saida: [], formas_pagamento: [] };
 
