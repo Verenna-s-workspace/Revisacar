@@ -7,8 +7,7 @@ import { Valor } from '../../../components/Privacidade';
 import { ContaLinha } from './ContaLinha';
 import { labelCategoria } from './categoriaLabels';
 import { ordenarPorUrgencia, somaValores } from './contasUtils';
-import type { TipoContas } from './ContasWidget';
-import type { Transacao } from './types';
+import type { TipoContas, Transacao } from './types';
 import { semAcento } from '../../../utils/texto';
 import { formatBRL } from '../../../utils/formato';
 

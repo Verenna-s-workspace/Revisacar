@@ -4,9 +4,7 @@ import { formatBRL, formatarData } from '../../../utils/formato';
 import { lancamentosParaCsv } from '../../../utils/financeiro_utils';
 import type { FiltrosLancamentos, PeriodoSel } from '../../../utils/financeiro_utils';
 import { labelCategoria, LABEL_FORMA_PAGAMENTO, LABEL_STATUS } from './categoriaLabels';
-import type { ResumoFinanceiro } from './KpiCards';
-import type { TipoContas } from './ContasWidget';
-import type { Categorias, ReservaResumo, Transacao } from './types';
+import type { Categorias, ReservaResumo, ResumoFinanceiro, TipoContas, Transacao } from './types';
 
 export interface FinanceiroProps {
   periodo: PeriodoSel;

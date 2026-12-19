@@ -67,3 +67,21 @@ export interface ReservaResumo {
   /** true = há mais movimentos do que os mostrados (os totais continuam somando todos). */
   truncado: boolean;
 }
+
+export interface ResumoFinanceiro {
+  faturamento: number;
+  /** Soma das taxas de maquininha das entradas do período (já descontada do lucro). */
+  taxas?: number;
+  despesas: number;
+  recebido: number;
+  saldo: number;
+  a_receber: number;
+  a_pagar: number;
+  vencido_receber: number;
+  vencido_pagar: number;
+  lucro?: number;
+  margem_percentual?: number;
+}
+
+/** Qual das duas listas de contas pendentes (a receber ou a pagar). */
+export type TipoContas = 'receber' | 'pagar';

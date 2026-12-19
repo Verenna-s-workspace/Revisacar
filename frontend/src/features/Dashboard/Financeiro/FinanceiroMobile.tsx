@@ -27,8 +27,7 @@ import { PeriodoModal } from './PeriodoModal';
 import { FiltrosLancamentosModal } from './FiltrosLancamentosModal';
 import { despesasPorCategoria, exportarLancamentosCsv, pilulasDosFiltros } from './financeiroComum';
 import type { FinanceiroProps } from './financeiroComum';
-import type { TipoContas } from './ContasWidget';
-import type { Transacao } from './types';
+import type { TipoContas, Transacao } from './types';
 import '../../../components/system/Status.css';
 // Os modais de Período e Filtros usam a classe .fin-opcoes, que vivem no CSS do desktop.
 import './financeiroDesktop.css';
