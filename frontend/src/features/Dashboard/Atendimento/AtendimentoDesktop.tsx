@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { tokens } from '../../../constants';
 import { useAuth } from '../../../context/AuthContext';
 import { Segmentado } from '../../../components/system';
 import type { Agendamento } from '../../../types/agendamento';
@@ -28,10 +29,10 @@ interface Props {
 // Organização do quadro: 4 colunas, cada uma com a sua cor.
 // (os ids são os mesmos de sempre — a derivação das colunas não mudou)
 const COLUNAS: { id: KanbanColunaId; titulo: string; cor: string; vazio: string }[] = [
-  { id: 'fila',        titulo: 'Fila',                 cor: '#8458F0', vazio: 'Nenhum carro na fila.' },
-  { id: 'em_execucao', titulo: 'Em execução',          cor: '#3469EC', vazio: 'Nenhum carro em execução.' },
-  { id: 'bloqueado',   titulo: 'Aguardando peça',      cor: '#EA580C', vazio: 'Nenhum carro parado.' },
-  { id: 'concluido',   titulo: 'Pronto para entregar', cor: '#1E9C5B', vazio: 'Os carros prontos hoje aparecem aqui.' },
+  { id: 'fila',        titulo: 'Fila',                 cor: tokens.status.os.aprovada.dot, vazio: 'Nenhum carro na fila.' },
+  { id: 'em_execucao', titulo: 'Em execução',          cor: tokens.status.os.em_execucao.dot, vazio: 'Nenhum carro em execução.' },
+  { id: 'bloqueado',   titulo: 'Aguardando peça',      cor: tokens.status.os.aguardando.dot, vazio: 'Nenhum carro parado.' },
+  { id: 'concluido',   titulo: 'Pronto para entregar', cor: tokens.status.os.finalizada.dot, vazio: 'Os carros prontos hoje aparecem aqui.' },
 ];
 
 type Escopo = 'todos' | 'meus';

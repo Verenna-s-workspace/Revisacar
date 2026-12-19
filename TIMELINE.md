@@ -2354,3 +2354,48 @@ Sem mudança visual. Para cada classe de `styles/dashboard.css` e dos grupos `ve
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/`.
 **NÃO validado:** navegador.
+
+
+## Fase 6, PR 7: status da OS lê tokens `--os-status-*` (2026-12-19, branch `refactor/status-os-tokens`)
+
+Sem mudança visual. Só os status da **OS** entram; Agendamento, Cliente e Veículo não foram tocados.
+
+- **`components/system/Status.css`:** as 6 classes existentes (`pendente_aprovacao`, `aprovada`, `em_execucao`, `aguardando`, `finalizada`, `recusada`) passam a ler `--os-status-<id>-{bg,border,dot,text}`. O selo sem modificador (cinza) lê `--os-status-em_orcamento-*`. Os valores do Figma são os mesmos que já estavam no arquivo; nenhum ponto divergiu. O bloco `body.dark` ficou como estava.
+- **Não criei classe** para `em_orcamento` nem `rascunho` (decisão em aberto, pulada). `--os-status-em_orcamento-*` continuam derivados do neutro, só sem classe própria.
+- **`constants/tokens.ts`:** `tokens.status.os[id] = { dot, bg, border, text }` com `var(--os-status-…)` para os 7 ids de OS; `cancelada` só tem `dot`, sem uso.
+- **`AtendimentoDesktop.tsx`:** as 4 cores de coluna (`#8458F0`, `#3469EC`, `#EA580C`, `#1E9C5B`) viraram `tokens.status.os.{aprovada,em_execucao,aguardando,finalizada}.dot`. O valor resolvido é o mesmo.
+
+### Proposta de mapeamento (decisão em aberto, NÃO aplicada)
+Hoje, em código, o que existe:
+- **Agendamento** (`agendamentosComum.ts`, `CLASSE_STATUS`) já usa as classes da OS: pendente→`pendente_aprovacao`, agendado→`aprovada`, em_andamento→`em_execucao`, aguardando_pagamento→`aguardando`, pronto_retirada e concluido→`finalizada`, recusado→`recusada`, cancelado→`ag-tom-neutro` (cinza).
+- **Cliente** (`ClientesMobile.tsx`) usa as classes da OS: em_atendimento→`em_execucao`, aguardando_aprovacao→`pendente_aprovacao`, pagamento_pendente→`recusada`, pronto_retirada→`finalizada`, agendado→`aprovada`, disponivel→neutro. Nos modais, `CLIENTE_STATUS_TOM` usa `info/attention/error/success` (ModalBadge).
+- **Veículo** só tem `VEICULO_STATUS_TOM` (modais): disponivel→success, na_oficina→attention, aguardando_aprovacao→info, pronto_entrega→success.
+
+Proposta, status a status (para a usuária decidir):
+| Entidade | Status | Token proposto | Observação |
+|---|---|---|---|
+| Agendamento | pendente | `pendente_aprovacao` | já é assim |
+| | agendado | `aprovada` | já é assim |
+| | em_andamento | `em_execucao` | já é assim |
+| | aguardando_pagamento | `aguardando` | já é assim, mas "aguardando" no Figma é *peça*; avaliar se pagamento merece tom próprio |
+| | pronto_retirada, concluido | `finalizada` | os dois ficam iguais; separar só se o Figma pedir |
+| | recusado | `recusada` | já é assim |
+| | cancelado | `--os-status-cancelada-dot` + neutro | o token existe no Figma; falta par bg/borda/texto, hoje usa `ag-tom-neutro` |
+| Cliente | em_atendimento | `em_execucao` | já é assim |
+| | aguardando_aprovacao | `pendente_aprovacao` | já é assim |
+| | pagamento_pendente | `recusada` | **ponto frágil**: vermelho de recusa para "falta pagar"; sugiro `aguardando` (laranja) |
+| | pronto_retirada | `finalizada` | já é assim |
+| | agendado | `aprovada` | já é assim |
+| | disponivel | neutro (`em_orcamento`) | já é assim |
+| Veículo | disponivel | neutro (`em_orcamento`) | hoje success no modal; sugiro alinhar ao Cliente |
+| | na_oficina | `em_execucao` | hoje attention no modal |
+| | aguardando_aprovacao | `pendente_aprovacao` | hoje info no modal |
+| | pronto_entrega | `finalizada` | success, igual |
+
+Os "tons" dos modais (`info/attention/error/success`) são outra família (feedback) e só mudam se a usuária quiser unificar com as classes de OS.
+
+- **Muda na tela:** Nada.
+- **Diff do CSS do `dist/` (`main` × branch):** o selo passa de hex para `var(--os-status-…)`. Trocando cada `var` pelo valor do `tokens.css` e comparando em minúsculas, o diff é **zero linhas**.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
+**NÃO validado:** navegador (cor da bolinha das colunas do Atendimento e dos selos de OS).
