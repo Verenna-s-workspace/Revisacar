@@ -2339,3 +2339,18 @@ Todos passaram a valor literal, o mesmo que já resolviam. Não foi criado `cons
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
 **NÃO validado:** navegador.
+
+## Fase 6, PR 4: remove CSS comprovadamente sem uso (2026-12-19, branch `chore/css-morto`)
+
+Sem mudança visual. Para cada classe de `styles/dashboard.css` e dos grupos `vem-sheet*`, `clm-sheet*`, `svm-sheet*` e `alm-sheet*` (TIMELINE, Fase 3.3) procurei uso em todo `.ts/.tsx/.css/.html/.js` fora do próprio arquivo, mais construção dinâmica (prefixo + `${…}`, concatenação, `classList`). Nenhuma das classes removidas é montada dinamicamente. A poda foi feita sobre a árvore do CSS: de uma lista de seletores sai só a parte morta, e regra com `:not/:is/:where/:has` não é tocada.
+
+- **Removidas:** 100 das 126 classes de `dashboard.css` (`dashboard-sidebar*`, `dashboard-modal*`, `dashboard-mobile-drawer*`, `dashboard-error-banner*`, `dashboard-topbar*`, `dashboard-area-chart`, `dashboard-sparkline*`, `dashboard-grid-2/3`, `dashboard-kpi-row`, `dashboard-layout`, `dashboard-shell`, `dashboard-skeleton`, `ordens-tabela*`, `visao-geral*`, `vehicle-card*`, `kanban-lista`, `home-shell`, `start-screen-shell`, `stats-faixa`, `faixa-rolavel`, `lc-icon`, `privacidade-blur-suave` e as variantes sem uso de `dashboard-card`/`dashboard-button`) e os `@keyframes` `dashboard-drawer-fade`, `dashboard-drawer-slide` e `dashboard-sheet-up` (sem nenhuma referência). `styles/dashboard.css` foi de 39 KB para 11,6 KB. Nos CSS mobile: 8 classes `vem-sheet*` (`veiculosMobile.css`), 8 `clm-sheet*` (`clientesMobile.css`), 12 `svm-sheet*` (`servicosMobile.css`) e 8 `alm-sheet*` (`alertasMobile.css`). Comentários de seção que ficaram sem conteúdo também saíram.
+- **Import duplicado:** `dashboard.css` era importado por `Navigation.tsx` e por `pages/Dashboard.tsx`. Saiu o de `pages/Dashboard.tsx`, e ficou o de `Navigation.tsx`. Testei os dois jeitos: tirando o de `Navigation.tsx`, o CSS migrava do chunk `DesktopShell` para o chunk `Dashboard` (ordem de carga diferente); tirando o de `Dashboard.tsx`, cada trecho continua no mesmo arquivo de saída.
+- **`dashboard.css` não esvaziou:** ficaram as 26 classes vivas (`dashboard-card*`, `dashboard-button`, `dashboard-order-row*`, `dashboard-mobile-bottom-nav*`, `dashboard-mobile-topbar__button`, `dashboard-form-grid-2col`, `privacidade-*`, `destaque-aura`, `os-orc-valor`, `rv-safe-top`) e as regras globais sem classe (`button, nav`, `input, textarea, select`, `:root`, `[data-destaque-id]`).
+- **Mantido por dúvida (listar):** `body:has(.dashboard-modal-backdrop)` em `dashboard.css` (a classe não é usada em lugar nenhum, então a regra nunca casa, mas usa `:has`) e o seletor `.alm-page :is(.sys-btn, .alm-mais-btn, .alm-escondidos-toggle, .alm-sheet__opt, .alm-sheet__cancel):focus-visible` em `alertasMobile.css` (mistura classes vivas e mortas dentro de `:is`).
+
+- **Muda na tela:** Nada. Só saíram regras que nenhum elemento usa.
+- **Diff do CSS do `dist/` (`main` × branch):** só somem regras. As linhas `+` são seletores que encolheram (`.clm-page, .clm-sheet {…}` virou `.clm-page {…}`; `button, nav, .dashboard-mobile-bottom-nav, …` perdeu os itens mortos). Nenhum arquivo CSS gerado apareceu ou sumiu.
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/`.
+**NÃO validado:** navegador.

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import '../styles/dashboard.css';
 import { tokens } from '../constants';
 import { useResponsive } from '../hooks/useResponsive';
 import { useOrdens } from '../hooks/useOrdens';
