@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { tokens } from '../../../constants';
 import { MobileNav, MobileSafeTop } from '../../../components/layout/Navigation';
 import { DesktopShell } from '../../../components/DesktopShell';
 import { useVeiculos } from '../../../hooks/useVeiculos';
@@ -168,7 +167,7 @@ export function VeiculosPage({ onNav, isMobile, onNewOS, onNewOSComPrefill, abri
 
   if (isMobile) {
     return (
-      <div style={{ background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)', display: 'flex', flexDirection: 'column' }}>
         <MobileSafeTop />
         <VeiculosMobile
           veiculos={filtered}

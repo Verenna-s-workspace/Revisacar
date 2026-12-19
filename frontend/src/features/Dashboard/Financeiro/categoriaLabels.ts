@@ -48,6 +48,8 @@ export const LABEL_STATUS: Record<string, string> = {
 
 // Paleta pro donut de categorias — deriva das cores que o app já usa em vez
 // de inventar um arco-íris novo.
+// COR DE GRÁFICO: não trocar por token nem por var(--os-…) (Fase 6, seção 6 do prompt:
+// gráficos não mudam de cor). Os valores abaixo ficam literais de propósito.
 export const PALETA_DONUT = [
   '#CC1400', // ferrari
   '#B35C00', // warn

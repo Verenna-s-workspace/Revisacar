@@ -2399,3 +2399,84 @@ Os "tons" dos modais (`info/attention/error/success`) são outra família (feedb
 
 **Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
 **NÃO validado:** navegador (cor da bolinha das colunas do Atendimento e dos selos de OS).
+## Fase 6, PR 6: marca × erro, auditoria dos papéis (2026-12-19, branch `refactor/marca-vs-erro`)
+
+Hoje `--color-accent` e `--color-crit` valem o mesmo `#CC1400`, então um uso trocado passa despercebido. Auditei todos os usos de `--color-ferrari*`, `--color-accent*`, `--color-crit*`, `tokens.color.ferrari/ferrariMid/crit/critBg/critBorder` e do hex `#CC1400` (108 declarações em CSS, 1 delas em bloco escuro, e ~50 em TS/TSX) e reatribuí só o que é óbvio, sem mudar valor.
+
+**Reatribuído (1 uso)**
+- `pages/auth/auth.css`, `.auth-picker-item.is-selected`: usava `--color-crit-bg` como realce de item selecionado (não é erro). Passou a `--color-ferrari-mid`, que vale o mesmo `rgba(204,20,0,0.06)`. No modo escuro (pausado) deixa de usar o tom vermelho-claro de erro e usa o da marca.
+
+**Já estavam certos (não mexi):** erro de campo (`.inp.error`, `.inp-error-text`, `.inp-required`), avisos de erro (`.sv-aviso`, `.svm-aviso`, `.cfg-aviso--crit`, `.cfg-risco`, `.auth-alert--error`, `.osf-aviso[data-tom='crit']`), ação destrutiva (`.topbar-menu__item--danger`, `.cfg-btn--risco`, `.osf-menu button[data-perigo]`), status crítico do diagnóstico (`.osd-*[data-tom='crit']`), `Toast` de erro, `STATUS_CONFIG.crit`, conta vencida no Financeiro. Marca: botão primário (`.sys-btn--primary`, `.auth-btn`, `.topbar-button--accent`), item ativo da sidebar, link (`.sys-btn--link`), logo, foco (`outline: … var(--color-ferrari|accent)`).
+
+**Ambíguos (ficam como estão, para você decidir)**
+1. `diagnostico.css`: itens de tom crítico usam `--color-ferrari-dark` (`.osd-item__obs[data-tom='crit']`, `.osd-st[data-tom='crit']`, `.osd-res__lin[data-tom='crit'] b`). O papel é erro, mas o valor é `#A01000` (mais escuro, para contraste), e não há `crit-dark`. Trocar por `--color-crit` clarearia o texto. No PR 8, `ferrari-dark` vira `primary-hover` (`#BA1100`) e esse texto ficaria vermelho de marca em vez de carmim: pede um token `crit` escuro (derivado, 4,5:1) quando você quiser.
+2. `.osd-auto` (selo "auto" em peça adicionada pelo botão Trocar): `ferrari-dark` + `accent-dim`. Informativo, não erro nem ação.
+3. `AlertaClientesNaoAvisados.tsx`: card inteiro com `tokens.color.ferrari` de fundo (alerta de urgência).
+4. `OrcamentoPublicoPage.tsx:203`: total do orçamento em `ferrari` (destaque).
+5. `.cfg-estado__icone` (ícone de estado vazio/erro em Configurações) usa `crit`.
+6. `.osf-slot__btn[data-destaque='true']` (foto obrigatória que falta, em `crit`): é validação, então deixei; se preferir foco de marca, é aqui.
+7. `index.css:224-226`: foco global com `--color-accent` (`outline` e `border-color … !important`); o Figma tem `focus/ring` azul, mas a regra do prompt manda foco de marca ficar com `accent`.
+8. `PhotoGrid` e `SeletorDono` usam `ferrari`/`ferrariMid` para hover e seleção (marca).
+
+**⚠ Gráfico que o PR 1 não listou:** `PALETA_DONUT` em `Financeiro/categoriaLabels.ts` (donut de despesas por categoria, desktop e mobile) tem hex literais (`#CC1400`, `#B35C00`, `#A01000`, `#6B6760`, `#740C00`, `#1A7F4B`) e não foi catalogado no PR 1. Como são literais, o PR 8 (repontar apelidos) não os muda, **mas** o item 3 do PR 8 e o PR 10 (trocar hex literal por `var(--os-…)`) mudariam o `#CC1400` dela. Coloquei um aviso no arquivo e **excluo a paleta** dessas trocas. O PR 1 anunciava os gráficos como `FluxoCaixaBarras` e `Relatorios`; faltou o donut.
+
+### Relatório de auditoria (seção 4, item 3), só leitura, nada foi alterado
+
+**Botões primários por tela.** Contagem estática de `variant="primary"`, `btnAccent`, `.auth-btn`, `.topbar-button--accent` e `.sys-btn--primary` (não é o que aparece ao mesmo tempo; confirme no navegador):
+
+| Tela | Total | Na tela | Em modal/sheet |
+| --- | --- | --- | --- |
+| Veículos | 8 | 4 | 4 |
+| Estoque | 8 | 4 | 4 |
+| Financeiro | 7 | 2 | 5 |
+| Agendamentos | 7 | 2 | 5 |
+| Clientes | 7 | 4 | 3 |
+| Configurações | 7 | 7 | 0 |
+| Orçamento (OS) | 6 | 6 | 0 |
+| Checklist | 5 | 4 | 1 |
+| Serviços | 3 | 2 | 1 |
+| Orçamento público, Redefinir senha, Login do funcionário | 3 cada | 3 | 0 |
+| Visão Geral, Ordens, Relatórios, Acesso da equipe | 1 cada | 1 | 0 |
+
+Casos que fogem de "1 por tela": `ClientesDesktop` (3) e `VeiculosDesktop` (3) têm um primário no cabeçalho, um em "Tentar novamente" (estado de erro) e um no estado vazio (alternam entre si, na prática 1 visível); `LinkCliente` (OS) tem 3 `Button primary` + `btnAccent` (4 CTAs no mesmo bloco); as telas de login têm vários `.auth-btn` que alternam por etapa; Configurações tem 7 no mesmo arquivo de seções. Botões primários também em estado de erro ("Tentar novamente", em Estoque e Orçamento público) disputam o destaque.
+
+**Vermelho de marca onde o Figma pede grafite.**
+- Checkbox: `index.css:230`, `input[type="checkbox"] { accent-color: #CC1400 }` (global). Deveria ser `control/checked` `#1A1D22`.
+- Switch: o `.sys-switch` e o `.sys-modal__switch-track` não usam vermelho no estado ligado (só o foco, `outline` em `accent`). Foco é azul no Figma.
+- Abas: `.sys-modal__tab` só usa vermelho no foco; `.auth-switch button[aria-pressed='true']` (alternador Entrar/Criar conta) usa `ferrari-dark` no item ativo; `.auth-step.is-active` (passo ativo do cadastro) usa `ferrari` de fundo.
+- KPI: nenhum seletor com `kpi` no nome usa `ferrari`, `accent`, `crit` nem as variáveis `--xx-marca` (busca por seletor no CSS; KPIs montados com estilo inline em TSX não entraram nessa busca). Achado fora de KPI: `esm-filtro-btn__ponto` (ponto do botão de filtro do Estoque mobile) usa `--esm-marca`.
+
+**⚠ Paletas locais `--xx-marca` (afeta os PRs 8 e 10).** O prompt cita só `--sm-*` e `--finm-*`, mas existem ~28 variáveis `--*-marca: #E01500` com `-marca-hover: #C21200`, uma por tela, mais `--bs-marca: #CC1400` (busca) e `--tb-marca` (barra do topo): `--ve-`, `--vem-`, `--fin-`, `--finm-`, `--vg-`, `--vgm-`, `--os-marca` (Ordens), `--ag-`, `--agm-`, `--sv-`, `--svm-`, `--rel-`, `--cl-`, `--clm-`, `--cfg-`, `--es-`, `--esm-`, `--tb-`, `--bs-` e `--sm-`. O hover delas vale `#C21200`, e o Figma pede `#BA1100`. Essas telas já estão com a marca nova `#E01500` (só os apelidos globais, `--bs-marca` e `index.css` ainda valem `#CC1400`).
+
+- **Muda na tela:** Nada no tema claro (o realce do seletor de funcionário tem o mesmo valor).
+- Diff do CSS do `dist/` (`main` × branch): 1 regra (`.auth-picker-item.is-selected`, `crit-bg` → `ferrari-mid`, mesmo valor).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos, os mesmos da `main`), `npm run knip`, `npm run build`, diff do CSS do `dist/`.
+**NÃO validado:** navegador (a contagem de botões é estática).
+## Fase 6, PR 5: fundo de página (canvas) e superfície separados, sem mudar cor (2026-12-19, branch `refactor/fundo-superficie`, empilhado sobre `chore/css-morto`)
+
+Os dois papéis que usavam `--color-bg`/`#fff` passam a ter token próprio: `var(--os-bg-canvas)` (fundo da página, atrás dos cards) e `var(--os-bg-surface)` (card, modal, input, popover, menu, linha de lista, barra fixa). Os dois ainda valem `#FFFFFF`, então nada muda. Empilhado porque o PR 4 poda os mesmos CSS (`dashboard.css`, `*Mobile.css`).
+
+**Canvas (para você revisar antes do PR 9)**
+- CSS: `body` (`index.css`), `.os-page` (Ordens desktop, era `--os-bg`), `.auth-page`, `.agm-shell` (Agenda mobile).
+- TS/TSX (raízes de tela): `App.tsx` (tela de aviso), `DesktopShell` (raiz e `main`), `PaginaFaseOS`, mobile de `VeiculosPage`, `AlertasPage`, `AtendimentoPage`, `RelatoriosPage`, `ServicosPage`, `OrdensPage`, `ClientesPage`, `EstoquePage`, `Dashboard.tsx` (4 raízes), `ChecklistEntradaPage`, `ChecklistDiagnosticoPage`, `OrcamentoPublicoPage`, `AcessoEquipePage`.
+
+**Surface**
+- `.inp` (campo), `.topbar` (barra do topo mobile/checklists, `color-mix` 90%), os 2 degradês de rolagem de `.rv-sb__corpo` (sidebar), bolas dos interruptores (`.sys-switch__bola`, `.sys-modal__switch-track::after`, `.auth-switch-thumb`), Ordens desktop (`.os-busca`, `.os-popover`, `.os-campo select`, `.os-card`, `.os-linha`, `.os-menu`, antes `--os-surface`), auth (`.inp:not(.error)`, `.auth-picker-trigger`, `.auth-pin-box`, `.auth-pin-key:hover`), `SeletorDono`.
+
+**Dúvidas e o que ficou como está**
+1. `--color-bg-alt` (`#FAFAF8`, **não é branco**): `.inp-textarea`, `.dashboard-order-row:hover` e `PhotoGrid` (`tokens.color.bgAlt` ×2). Trocar mudaria a cor; seção 4, item 7 manda manter o valor. Fica fora do PR.
+2. `.rv-sb__dica { color: var(--color-bg) }`: é cor de texto (branco sobre o fundo escuro da dica), não fundo.
+3. `.auth-pin-key:hover` foi para surface (mesmo branco de hoje); como é estado de hover, talvez devesse ser `--os-bg-hover` num PR futuro.
+4. Fora do app e não tocados: `landing/landing.css` (5 `#fff`, página de marketing com CSS próprio), `PlacaMercosul.css` (o branco é o da placa real), `ignicao.css` (animação).
+5. Blocos `body.dark` não foram tocados. Efeito colateral no modo escuro (pausado): os usos trocados deixam de acompanhar `--color-bg` no escuro, porque `--os-bg-canvas`/`--os-bg-surface` só têm valor claro.
+6. Sidebar e barra do topo desktop não leem `--color-bg`: a sidebar usa tokens `--color-surface`/próprios e `BarraTopoDesktop` usa `--tb-bg: #FFFFFF`; ficam como surface (seção 4, item 6) sem alteração.
+
+**Achado que afeta o PR 9 (decisão sua):** quase toda tela tem um token local `--xx-bg: #FFFFFF` usado como fundo da raiz da tela (`--ve-bg`, `--vem-bg`, `--fin-bg`, `--finm-bg`, `--vg-bg`, `--al-bg`, `--alm-bg`, `--at-bg`, `--osm-bg`, `--ag-bg`, `--agm-bg`, `--sv-bg`, `--svm-bg`, `--rel-bg`, `--cl-bg`, `--clm-bg`, `--cfg-bg`, `--es-bg`, `--esm-bg`, `--mais-bg`, e `--bs-bg`/`--tb-bg` da busca e da barra do topo). Eles não estão na lista deste PR e não leem `--os-bg-canvas`. Se o PR 9 só mudar `--os-bg-canvas`, `body`, `DesktopShell` e as raízes inline mudam, mas o fundo de cada tela continua branco e cobre o canvas. Para o canvas aparecer, esses tokens teriam de apontar para `var(--os-bg-canvas)`. Não mexi, para não improvisar.
+
+- **Muda na tela:** Nada.
+- **Prova de que nenhuma cor mudou:** normalizei o CSS gerado dos dois lados (PR 4 × este), trocando `var(--os-bg-canvas)`, `var(--os-bg-surface)`, `var(--color-bg)`, `var(--os-bg)`, `var(--os-surface)` e `#fff/#ffffff` por `#fff` (todos valem branco no tema claro): sobram 2 regras com as mesmas declarações em outra ordem (o minificador reposiciona `background`). Os usos em TSX são strings simples (`'var(--color-bg)'`/`tokens.color.bg` → `'var(--os-bg-canvas)'`/`'var(--os-bg-surface)'`). `tokens.color.bg` ficou sem uso; a definição foi mantida (PR 8/10).
+- Remoção do import de `tokens` em `AlertasPage`, `ClientesPage`, `ServicosPage` e `VeiculosPage` (só serviam para `tokens.color.bg`).
+
+**Validado:** `tsc --noEmit`, `npm run lint` (0 erros, 43 avisos), `npm run knip`, `npm run build`, `npm run lint:suppressions` (sem mudança), diff do CSS do `dist/` normalizado.
+**NÃO validado:** navegador.

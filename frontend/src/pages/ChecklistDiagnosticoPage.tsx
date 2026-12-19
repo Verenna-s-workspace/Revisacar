@@ -118,7 +118,7 @@ export function ChecklistDiagnosticoPage({ os, onBackToStart, onNextChecklist, o
   const identificado = !!veiculo.placa || !!os.orderId;
 
   return (
-    <div style={{ fontFamily: tokens.fontSans, background: tokens.color.bg, minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
+    <div style={{ fontFamily: tokens.fontSans, background: 'var(--os-bg-canvas)', minHeight: '100dvh', paddingBottom: 'var(--mobile-bottom-nav-h)' }}>
       {isDesktop ? (
         <BarraTopoDesktop
           page="ordens"

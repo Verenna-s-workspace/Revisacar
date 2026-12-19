@@ -173,7 +173,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-bg);
+  background: var(--os-bg-canvas);
   color: var(--color-text);
   min-height: 100vh;
   min-height: 100dvh;   /* dvh: não corta o rodapé com a barra de endereço do mobile */
